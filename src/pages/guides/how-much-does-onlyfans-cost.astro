@@ -1,0 +1,40 @@
+---
+import GuidePage from '../../components/GuidePage.astro';
+import Src from '../../components/Src.astro';
+import Figure from '../../components/Figure.astro';
+const P = 'onlyfans';
+---
+<GuidePage cat="fan" crumbName="How much does OnlyFans cost?" published="2026-11-29"
+  title="How Much Does OnlyFans Cost? Subscriptions, Tips, Tax"
+  description="What OnlyFans costs fans: $4.99–$50 subscriptions, free pages, bundles up to $250, tip and daily limits, tax and extra charges, from its help center."
+  h1="How much does OnlyFans cost? Subscriptions, tips and extra charges"
+  lead="OnlyFans itself is free to join; you pay creators. Here is the full picture from the OnlyFans help center: the price range creators can set, bundles, tips and spending limits, the tax and extra charges you may see, and how renewals work."
+  sources={[[P, 'price'], [P, 'usd'], [P, 'tax'], [P, 'juris'], [P, 'tiplimit'], [P, 'limits'], [P, 'wallet'], [P, 'renew'], [P, 'trials'], [P, 'cancel'], [P, 'refund'], [P, 'subscribe'], [P, 'statement']]}
+  related={[{ href: '/reviews/onlyfans/', label: 'OnlyFans review for subscribers' }, { href: '/compare/fansly-vs-onlyfans/', label: 'Fansly vs OnlyFans' }, { href: '/alternatives/onlyfans/', label: 'OnlyFans alternatives' }, { href: '/fan-platforms/', label: 'Fan platforms compared' }]}>
+  <h2>The short answer</h2>
+  <p>A paid OnlyFans subscription costs between <strong>$4.99 and $50 a month</strong>, set by each creator. Some creators run free pages and charge only for individual posts and messages. Multi-month bundles can cost up to <strong>$250</strong>.<Src p={P} f="price" /> Everything is charged in US dollars, and tax or other charges can be added depending on where you live.<Src p={P} f="usd" /><Src p={P} f="tax" /></p>
+  <Figure src="/img/charts/onlyfans-price-limits.svg" height={380} alt="Bar chart of OnlyFans limits in US dollars: lowest paid subscription $4.99 a month, highest $50 a month, maximum tip $100 for new users and $200 after 4 months, maximum bundle $250, daily spend limit for new users $500." caption="Price range and platform caps from the OnlyFans help center, checked 29 November 2026." />
+
+  <h2>Subscription prices</h2>
+  <ul>
+    <li><strong>Monthly subscription:</strong> $4.99 to $50, chosen by the creator.<Src p={P} f="price" /></li>
+    <li><strong>Free pages:</strong> $0 to subscribe; creators earn from pay-per-view posts and paid messages instead.<Src p={P} f="price" /> Subscribing to a free page costs nothing, but you still need a verified email and a payment card on file.<Src p={P} f="subscribe" /></li>
+    <li><strong>Bundles:</strong> two or more months bought at once, up to $250.<Src p={P} f="price" /></li>
+  </ul>
+
+  <h2>Tips and spending limits</h2>
+  <p>New users can tip up to $100 at a time, rising to $200 after four months. New users can also spend up to $500 a day, with higher limits for long-standing accounts in good standing.<Src p={P} f="tiplimit" /> The limits are set automatically; to change them you email support.<Src p={P} f="limits" /> You can top up a Wallet and pay subscriptions, tips and paid messages from it, and optionally use it for renewals.<Src p={P} f="wallet" /></p>
+
+  <h2>Tax, extra charges and currency</h2>
+  <p>Depending on where you live, OnlyFans adds sales or indirect tax to subscription and pay-per-view prices.<Src p={P} f="tax" /> In some places there is also a separate jurisdiction charge.<Src p={P} f="juris" /> Both are shown before you confirm a payment. Because prices are in US dollars, your bank may add a currency conversion fee.<Src p={P} f="usd" /></p>
+
+  <h2>Renewals: how a one-off becomes monthly</h2>
+  <p>Paid subscriptions renew automatically unless you switch off auto-renew, the subscription was a free trial, a payment was declined or the creator raised the price.<Src p={P} f="renew" /> Discounted subscriptions renew at the full price when the promotion ends unless auto-renew is off.<Src p={P} f="trials" /> Statements show "OnlyFans", "OF" or "OnlyFans.com".<Src p={P} f="statement" /></p>
+  <Figure src="/img/charts/how-onlyfans-billing-works.svg" height={260} alt="Diagram of OnlyFans billing in four steps: subscribe with a verified email and payment card; pay in USD with possible tax; auto-renew unless switched off, a free trial, declined or after a price rise; cancel on the Following page with access until the period ends and no refund." />
+
+  <h2>Can you get money back?</h2>
+  <p>Subscriptions are non-refundable; when you unsubscribe you keep access until the period ends.<Src p={P} f="cancel" /> Tips, streams, paid posts and paid messages are also non-refundable unless the Terms of Service were violated.<Src p={P} f="refund" /></p>
+
+  <h2>Example: what one creator could cost in a month</h2>
+  <p>Say a creator charges $9.99 a month and you send one $5 tip. Before tax that is $14.99, charged in US dollars. Where tax applies, OnlyFans shows the total with tax before you confirm. This is an illustration, not a quote: prices are set by each creator.</p>
+</GuidePage>

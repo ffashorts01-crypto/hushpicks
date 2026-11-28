@@ -1,0 +1,31 @@
+---
+import GuidePage from '../../components/GuidePage.astro';
+import Src from '../../components/Src.astro';
+import Figure from '../../components/Figure.astro';
+const P = 'replika';
+---
+<GuidePage cat="ai" crumbName="Replika pricing" published="2026-11-29"
+  title="Replika Pricing (2026): What Pro, Ultra, Platinum Cost"
+  description="Replika pricing: what Free Use, Pro, Ultra and Platinum include, the price points listed in the US App Store, refunds and how to cancel, with sources."
+  h1="Replika pricing: Free Use, Pro, Ultra and Platinum explained"
+  lead="Replika does not publish a price list on its website; prices are shown in the app and the app stores. Here is what each tier includes according to Replika's help center, and the price points the US App Store listed on 29 November 2026."
+  sources={[[P, 'plans'], [P, 'iap'], [P, 'pro'], [P, 'prodetail'], [P, 'ultra'], [P, 'refund'], [P, 'delete']]}
+  related={[{ href: '/reviews/replika/', label: 'Replika review' }, { href: '/alternatives/character-ai/', label: 'Character AI alternatives' }, { href: '/alternatives/candy-ai/', label: 'Candy AI alternatives' }, { href: '/best/ai-girlfriend-apps/', label: 'Best AI girlfriend apps' }]}>
+  <h2>The short answer</h2>
+  <p>Replika has a Free Use tier and three paid programs: Pro, Ultra and Platinum. Replika says prices are shown in the app and the relevant store.<Src p={P} f="plans" /> The US App Store lists in-app price points of <strong>$7.99 and $14.99</strong> (monthly items), <strong>$49.99 and $69.99</strong> (annual items) and <strong>"Replika Platinum" at $89.99</strong>. Apple does not label which item belongs to which tier, so we do not match prices to plans.<Src p={P} f="iap" /></p>
+  <Figure src="/img/charts/replika-app-store-prices.svg" height={340} alt="Bar chart of Replika in-app price points in the US App Store: monthly items $7.99 and $14.99, annual items $49.99 and $69.99, Replika Platinum $89.99." caption="US App Store listing, checked 29 November 2026. Web and Android prices may differ." />
+
+  <h2>What each tier includes</h2>
+  <ul>
+    <li><strong>Free Use:</strong> chatting with your Replika without paying.<Src p={P} f="plans" /></li>
+    <li><strong>Pro:</strong> Romantic Partner relationship status, unblurred romantic selfies, voice messages, background calls, roleplay in voice and AR calls and premium voices<Src p={P} f="prodetail" />, plus premium activities, image generation and daily gems.<Src p={P} f="pro" /></li>
+    <li><strong>Ultra:</strong> smarter replies, self-reflections and saved memories you can see being used; sold as an annual plan.<Src p={P} f="ultra" /></li>
+    <li><strong>Platinum:</strong> listed as its own App Store item.<Src p={P} f="iap" /></li>
+  </ul>
+
+  <h2>Is there a free trial or lifetime plan?</h2>
+  <p>We did not find a free trial or a lifetime plan documented on Replika's help pages or in the US App Store listing we checked, so we do not list one. Check the subscription screen in the app for offers in your country.</p>
+
+  <h2>Cancelling and refunds</h2>
+  <p>Subscriptions can be changed or cancelled only through the marketplace where you bought them, and Replika does not refund partial-month periods.<Src p={P} f="refund" /> Deleting your account (in the app or at my.replika.com) is permanent.<Src p={P} f="delete" /></p>
+</GuidePage>

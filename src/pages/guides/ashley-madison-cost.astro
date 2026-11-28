@@ -1,0 +1,38 @@
+---
+import GuidePage from '../../components/GuidePage.astro';
+import Src from '../../components/Src.astro';
+import Figure from '../../components/Figure.astro';
+const P = 'ashley-madison';
+---
+<GuidePage cat="dating" crumbName="How much does Ashley Madison cost?" published="2026-11-29"
+  title="How Much Does Ashley Madison Cost? Credits Explained"
+  description="Ashley Madison cost in 2026: how credits work, what is free, US App Store package prices, Priority Messages, auto top-up and refunds, from official pages."
+  h1="How much does Ashley Madison cost? Credits, packages and what is free"
+  lead="Ashley Madison does not charge a monthly fee for messaging. You buy credit packages and spend them on conversations. Here is what is free, what costs credits, what packages cost in the US App Store and which settings can make you spend more than you meant to."
+  sources={[[P, 'credits'], [P, 'freeperks'], [P, 'creditsuse'], [P, 'priority'], [P, 'topup'], [P, 'collect'], [P, 'iap'], [P, 'pay'], [P, 'refunds'], [P, 'refunddetail'], [P, 'descriptor']]}
+  related={[{ href: '/reviews/ashley-madison/', label: 'Ashley Madison review' }, { href: '/compare/adultfriendfinder-vs-ashley-madison/', label: 'AdultFriendFinder vs Ashley Madison' }, { href: '/best/hookup-sites/', label: 'Best hookup sites' }, { href: '/adult-dating/', label: 'Adult dating compared' }]}>
+  <h2>The short answer</h2>
+  <p>Joining Ashley Madison is free, but there is no free trial, and you need credits to message people. New members are offered an Introductory Package of 100 credits.<Src p={P} f="credits" /> In the US App Store on 29 November 2026, credit packages ranged from <strong>$41.99 to $120.99</strong>; Apple does not show how many credits each contains.<Src p={P} f="iap" /> Web prices are shown after you sign up.</p>
+  <Figure src="/img/charts/ashley-madison-app-store-prices.svg" height={340} alt="Bar chart of Ashley Madison items in the US App Store: Introductory Package from $41.99 to $93.99, Premium Package from $99.99 to $120.99, Mobile Access $19.99." caption="Top in-app items listed by Apple on 29 November 2026. The same package name appears at several prices." />
+
+  <h2>What is free</h2>
+  <p>All members get free daily Winks, free daily Private Key requests, unlimited Favorites and access to Discover.<Src p={P} f="freeperks" /></p>
+
+  <h2>What costs credits</h2>
+  <ul>
+    <li><strong>Messages.</strong> A first message to someone costs credits; after that, non-priority messages to the same member are free.<Src p={P} f="creditsuse" /></li>
+    <li><strong>Extra Winks and Private Key requests</strong> beyond the free daily ones.<Src p={P} f="creditsuse" /></li>
+    <li><strong>Priority Messages</strong> (boosted delivery and a read receipt) cost credits and are on by default.<Src p={P} f="priority" /></li>
+    <li><strong>Collect Messages</strong> let the person you contact pay the credits to read and reply, if they accept.<Src p={P} f="collect" /></li>
+  </ul>
+  <Figure src="/img/charts/how-ashley-madison-credits-work.svg" height={278} alt="Diagram of Ashley Madison credits in four steps: join free with daily Winks and Private Key requests and no free trial; buy the introductory 100-credit package; the first message costs credits and follow-ups to the same member are free unless Priority; Auto-Credit Top-Up refills at 12 credits unless turned off." />
+
+  <h2>Two settings to check</h2>
+  <p><strong>Auto-Credit Top-Up</strong> refills your credits when the balance drops to 12 or fewer, using the most recent package you bought; if that was the 100-credit introductory package, it tops up with the 200-credit package.<Src p={P} f="topup" /> <strong>Priority Messages</strong> are switched on by default.<Src p={P} f="priority" /> Turn either off if you want to control spending.</p>
+
+  <h2>Paying and your statement</h2>
+  <p>Ashley Madison accepts major credit cards (including prepaid), PayPal, Google Pay in the US and money orders in the US and Canada.<Src p={P} f="pay" /> Card charges use a discreet descriptor without the Ashley Madison name; Apple Pay, Google Pay or iTunes may show it.<Src p={P} f="descriptor" /></p>
+
+  <h2>Refunds</h2>
+  <p>Purchases are generally final, but cooling-off rights apply where local law provides them.<Src p={P} f="refunds" /> App Store purchases are refunded only through Apple, e-Transfers and money orders are non-refundable, and cooling-off refunds are prorated back to a card or another refundable method.<Src p={P} f="refunddetail" /></p>
+</GuidePage>

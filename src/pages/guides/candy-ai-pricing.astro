@@ -1,0 +1,34 @@
+---
+import GuidePage from '../../components/GuidePage.astro';
+import Src from '../../components/Src.astro';
+import Figure from '../../components/Figure.astro';
+const P = 'candy-ai';
+---
+<GuidePage cat="ai" crumbName="Candy AI pricing" published="2026-11-29"
+  title="Candy AI Pricing (2026): Plans, Tokens and Refunds"
+  description="Candy AI pricing: Premium at €3.99–€13.99 a month (EUR display), what the free tier and paid plans include, tokens, Premium Plus, refunds and cancelling."
+  h1="Candy AI pricing: plans, tokens and what you actually get"
+  lead="Candy AI sells a Premium subscription in three lengths and uses tokens for images, voice and video. Here are the prices it displayed on 29 November 2026, what each plan includes, how tokens work and what happens when you cancel."
+  sources={[[P, 'price'], [P, 'free'], [P, 'paid'], [P, 'plus'], [P, 'tokens'], [P, 'topup'], [P, 'tokenrefund'], [P, 'refund'], [P, 'euwithdraw'], [P, 'cancel'], [P, 'cancelhow'], [P, 'nopause'], [P, 'tokensterms'], [P, 'tokenshelp'], [P, 'pay'], [P, 'billing']]}
+  related={[{ href: '/reviews/candy-ai/', label: 'Candy AI review' }, { href: '/alternatives/candy-ai/', label: 'Candy AI alternatives' }, { href: '/best/free-ai-girlfriend-apps/', label: 'Free AI girlfriend apps' }, { href: '/best/ai-girlfriend-apps/', label: 'Best AI girlfriend apps' }]}>
+  <h2>Candy AI prices</h2>
+  <p>Viewed from Germany on 29 November 2026, Candy AI's subscription page showed Premium at <strong>€3.99 a month</strong> on the 12-month plan, <strong>€8.99 a month</strong> on the 3-month plan, or <strong>€9.99 for the first month</strong> on the monthly plan, then €13.99 a month.<Src p={P} f="price" /> At those monthly rates, 12 months come to €47.88 and 3 months to €26.97. Prices can differ in other countries and currencies.</p>
+  <Figure src="/img/charts/candy-ai-prices.svg" height={300} alt="Bar chart of Candy AI Premium per-month prices in euros: 12-month plan €3.99, 3-month plan €8.99, monthly plan €9.99 for the first month and €13.99 after that." caption="Per-month prices as displayed in EUR from Germany on 29 November 2026." />
+
+  <h2>Free vs Premium vs Premium Plus</h2>
+  <ul>
+    <li><strong>Free:</strong> up to 5 messages in total across all characters, one custom character and one generated image.<Src p={P} f="free" /></li>
+    <li><strong>Premium:</strong> unlimited chat and 100 tokens a month; yearly subscribers get their 100 tokens monthly, not all at once.<Src p={P} f="paid" /></li>
+    <li><strong>Premium Plus:</strong> 330 tokens a month, 20 memory slots, 5 chat clones and 10% bonus tokens on top-ups for quarterly and yearly plans.<Src p={P} f="plus" /> We did not find a Premium Plus price on the public pages we checked.</li>
+  </ul>
+
+  <h2>What tokens pay for</h2>
+  <p>Tokens pay for image and video generation, creating a custom AI, listening to voice messages, voice calls (beta) and private content packs.<Src p={P} f="tokens" /> You can buy extra tokens at any time from the tokens page.<Src p={P} f="topup" /> Separately bought token packages can be refunded only within 24 hours, only if unused and only for card payments.<Src p={P} f="tokenrefund" /></p>
+
+  <h2>Refunds and cancelling</h2>
+  <p>Refunds can generally be requested within 24 hours of payment if no more than 20 tokens were used; only card payments qualify.<Src p={P} f="refund" /> EU and UK residents may withdraw within 14 days of the first purchase, with the refund reduced in proportion to what was used; this does not apply to renewals.<Src p={P} f="euwithdraw" /></p>
+  <p>You cancel under My Profile &gt; Settings &gt; Unsubscribe.<Src p={P} f="cancelhow" /> Subscriptions cannot be paused.<Src p={P} f="nopause" /> Cancelling stops renewals and Premium stays active to the end of the billing period; a refund is a separate request.<Src p={P} f="cancel" /> Candy AI's sources disagree on leftover tokens: the Terms say unused tokens expire when a cancelled subscription ends,<Src p={P} f="tokensterms" /> while a help article says the balance stays on the account but is hidden on the free plan.<Src p={P} f="tokenshelp" /> Use your tokens before the period ends to be safe.</p>
+
+  <h2>Paying and your statement</h2>
+  <p>Candy AI accepts credit and debit cards, cryptocurrency, Apple Pay, Google Pay and bank transfer (Volt, Pix).<Src p={P} f="pay" /> Card statements show "EverAI".<Src p={P} f="billing" /></p>
+</GuidePage>
