@@ -1,0 +1,60 @@
+---
+import ReviewPage from '../../components/ReviewPage.astro';
+import Src from '../../components/Src.astro';
+import Figure from '../../components/Figure.astro';
+const P = 'onlyfans';
+---
+<ReviewPage id={P} published="2026-11-29" appCategory="SocialNetworkingApplication"
+  offers={{ price: '4.99', priceCurrency: 'USD', note: 'Creators set subscriptions from $4.99 to $50 a month, or run free pages.' }}
+  title="OnlyFans Review for Subscribers (2026): Prices, Safety"
+  description="OnlyFans reviewed for fans: subscription prices, auto-renew rules, tips and spending limits, tax, refunds, billing names and privacy, from its help center."
+  h1="OnlyFans review for subscribers: prices, billing, safety"
+  lead="OnlyFans is the best-known fan subscription site. This review looks at it from the subscriber's side: what you pay, how renewals and refunds work, what shows on your statement and what OnlyFans says about age checks and privacy."
+  skipIf="you need refunds, billing in your own currency or a statement that does not name the site."
+  quick={[
+    { label: 'Subscription price', value: 'Set by each creator: $4.99–$50 a month, or free' },
+    { label: 'Bundles', value: 'Multi-month bundles up to $250' },
+    { label: 'Currency', value: 'USD; your bank may add conversion fees' },
+    { label: 'Extra charges', value: 'Sales tax and a jurisdiction charge in some places, shown before you pay' },
+    { label: 'Tips', value: 'Up to $100 per tip for new users, $200 after 4 months' },
+    { label: 'On your statement', value: '"OnlyFans", "OF" or "OnlyFans.com"' },
+    { label: 'Refunds', value: 'None, unless the Terms of Service were violated' },
+    { label: 'Age checks', value: 'Age and identity confirmed before opening an account' },
+  ]}
+  toc={[{ id: 'quick', label: 'Quick facts' }, { id: 'proscons', label: 'Pros and cons' }, { id: 'cost', label: 'What you pay' }, { id: 'renewals', label: 'Renewals and trials' }, { id: 'privacy', label: 'Privacy and billing' }, { id: 'refunds', label: 'Refunds' }, { id: 'faq', label: 'FAQ' }]}>
+
+  <section id="cost"><h2>What you pay on OnlyFans</h2>
+    <p>Creators choose their own subscription price between $4.99 and $50 a month, or run a free account and sell individual posts and messages. They can also sell bundles of two or more months, up to $250.<Src p={P} f="price" /> All prices are shown and charged in US dollars, and your bank or card provider may add a currency conversion fee.<Src p={P} f="usd" /></p>
+    <p>Depending on where you live, OnlyFans adds sales or indirect tax and, in some places, a separate jurisdiction charge. Both are shown before you confirm a payment.<Src p={P} f="tax" /><Src p={P} f="juris" /></p>
+    <p>Tips have caps: new users can tip up to $100 at a time, rising to $200 after four months, and new users can spend up to $500 a day in total.<Src p={P} f="tiplimit" /> Limits are set automatically; to change them you email support.<Src p={P} f="limits" /> You can also top up a Wallet and pay subscriptions, tips and paid messages from it.<Src p={P} f="wallet" /></p>
+    <Figure src="/img/charts/onlyfans-price-limits.svg" height={380} alt="Bar chart of OnlyFans limits in US dollars: lowest paid subscription $4.99 a month, highest $50 a month, maximum tip $100 for new users and $200 after 4 months, maximum bundle $250, daily spend limit for new users $500." caption="Creator price range and platform caps from the OnlyFans help center. Tax may be added on top." />
+    <p>For a full breakdown, read <a href="/guides/how-much-does-onlyfans-cost/">how much OnlyFans costs</a>.</p>
+  </section>
+
+  <section id="renewals"><h2>Renewals, trials and discounts</h2>
+    <p>Subscriptions renew automatically unless you switch off auto-renew, the subscription was a free trial, a payment was declined or the creator raised the price.<Src p={P} f="renew" /> Free trials do not auto-renew, but a discounted subscription renews at the full price when the promotion ends unless you turn auto-renew off.<Src p={P} f="trials" /></p>
+    <Figure src="/img/charts/how-onlyfans-billing-works.svg" height={260} alt="Diagram of OnlyFans billing in four steps: subscribe with a verified email and payment card; pay in USD with possible tax; auto-renew unless switched off, a free trial, declined or after a price rise; cancel on the Following page with access until the period ends and no refund." />
+  </section>
+
+  <section id="privacy"><h2>Privacy, billing and age checks</h2>
+    <ul>
+      <li><strong>Statement name.</strong> Card statements show "OnlyFans", "OF" or "OnlyFans.com", so the charge is recognisable.<Src p={P} f="statement" /></li>
+      <li><strong>Age and identity.</strong> You must provide information to confirm your age and identity before opening an account.<Src p={P} f="age" /></li>
+      <li><strong>Payment card.</strong> Subscribing needs a verified email and a valid payment card; free creator pages cost nothing.<Src p={P} f="subscribe" /></li>
+      <li><strong>No downloads.</strong> Downloading or copying content is not allowed; pay-per-view content stays available until you have finished viewing it.<Src p={P} f="nodownload" /></li>
+      <li><strong>Leaving.</strong> Fan accounts can be deleted in Settings, and deletion cannot be undone.<Src p={P} f="delete" /></li>
+    </ul>
+  </section>
+
+  <section id="refunds"><h2>Cancelling and refunds</h2>
+    <p>To cancel, unsubscribe on your Following page. You keep access until the paid period ends, but subscriptions are non-refundable.<Src p={P} f="cancel" /> Tips, streams, paid posts and paid messages are also non-refundable unless the Terms of Service were violated; those cases go to support by email.<Src p={P} f="refund" /></p>
+  </section>
+
+  <section id="faq"><h2>Questions people ask</h2>
+    <details><summary>Is OnlyFans safe for subscribers?</summary><p>OnlyFans checks age and identity before you can open an account and shows tax and extra charges before you pay. The main downsides are that purchases are non-refundable and statements name OnlyFans.</p></details>
+    <details><summary>How much does an OnlyFans subscription cost?</summary><p>Between $4.99 and $50 a month, set by each creator, or nothing for free pages. Bundles can cost up to $250, and tax may be added.</p></details>
+    <details><summary>Will OnlyFans show on my bank statement?</summary><p>Yes. Charges show as "OnlyFans", "OF" or "OnlyFans.com".</p></details>
+    <details><summary>Does a free trial turn into a paid subscription?</summary><p>No. OnlyFans says free trials do not auto-renew. Discounted subscriptions do renew at full price unless you switch auto-renew off.</p></details>
+    <details><summary>What are the alternatives?</summary><p>See <a href="/alternatives/onlyfans/">OnlyFans alternatives</a>, our <a href="/reviews/fansly/">Fansly review</a> and <a href="/compare/fansly-vs-onlyfans/">Fansly vs OnlyFans</a>.</p></details>
+  </section>
+</ReviewPage>

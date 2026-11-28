@@ -1,0 +1,62 @@
+{
+  "character-ai": {
+    "name": "Character.AI",
+    "home": "https://character.ai/",
+    "facts": [
+      {
+        "id": "free",
+        "text": "Character.AI says it offers free, unlimited messaging to all users.",
+        "source": "https://support.character.ai/hc/en-us/articles/55845963766555-C-ai-FAQ",
+        "checked": "2026-11-29"
+      },
+      {
+        "id": "plus",
+        "text": "c.ai+ adds skipping waiting rooms, faster replies (about 2–3x), a members' community channel and a badge; the help page says reply content is the same as on the free plan.",
+        "source": "https://support.character.ai/hc/en-us/articles/55845963766555-C-ai-FAQ",
+        "checked": "2026-11-29"
+      },
+      {
+        "id": "pay",
+        "text": "c.ai+ can be paid by credit card, Apple Pay or Google Pay and cancelled from your profile.",
+        "source": "https://support.character.ai/hc/en-us/articles/55845963766555-C-ai-FAQ",
+        "checked": "2026-11-29"
+      },
+      {
+        "id": "lite",
+        "text": "(c.ai) lite sits between free and c.ai+: a daily amount of premium chat-style messages, fewer ads, 30 memory pins instead of 15 and chat customization; c.ai+ has no ads and unlimited premium chats.",
+        "source": "https://support.character.ai/hc/en-us/articles/56173313531675-About-c-ai-lite",
+        "checked": "2026-11-29"
+      },
+      {
+        "id": "iap",
+        "text": "US App Store in-app purchases: Character.AI+ at $9.99 and $94.99, Character.AI Lite at $4.99, Charms packs from $0.99 to $99.99.",
+        "source": "https://apps.apple.com/us/app/character-ai-chat-talk-text/id1671705818",
+        "checked": "2026-11-29"
+      },
+      {
+        "id": "app",
+        "text": "The iOS app is sold by Character Technologies, Inc. and rated 18+ in the US App Store.",
+        "source": "https://apps.apple.com/us/app/character-ai-chat-talk-text/id1671705818",
+        "checked": "2026-11-29"
+      },
+      {
+        "id": "nsfw",
+        "text": "Pornographic content is against Character.AI's terms of service, and the help center says it will not be supported in the future.",
+        "source": "https://support.character.ai/hc/en-us/articles/15063955587611-What-about-NSFW",
+        "checked": "2026-11-29"
+      },
+      {
+        "id": "memory",
+        "text": "Characters have a limited conversation context, so they can appear to forget things not mentioned recently.",
+        "source": "https://support.character.ai/hc/en-us/articles/15063870278171-Why-do-Characters-forget-things",
+        "checked": "2026-11-29"
+      },
+      {
+        "id": "export",
+        "text": "You can export your data and chats from Profile settings on the web and in the app.",
+        "source": "https://support.character.ai/hc/en-us/articles/30299431702555-How-do-I-export-all-my-data-How-can-I-export-my-chats",
+        "checked": "2026-11-29"
+      }
+    ]
+  }
+}

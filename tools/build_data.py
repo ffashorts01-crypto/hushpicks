@@ -456,6 +456,104 @@ PL("fansly")["cons"]=[("Possible $5 monthly inactive fee taken from your wallet"
 
 setf("kindroid","nofree","There is no ongoing free tier: each person gets one new-account preview (50 messages, or 15 in some regions, 5 selfies, 5,000 audio credits and up to 2 Kindroids), after which the account becomes read-only until subscribing.")
 
+
+# ---- Overnight batch 2, 2026-11-29 (sources re-read into /workspace/adult-reviews/overnight/raw/) ----
+U.update({
+ "of_renew":"https://onlyfans.com/help/258/263/266",
+ "of_subscribe":"https://onlyfans.com/help/258/263/265",
+ "of_download":"https://onlyfans.com/help/258/263/271",
+ "of_tip":"https://onlyfans.com/help/258/272/274",
+ "of_wallet":"https://onlyfans.com/help/258/272/277",
+ "of_limits":"https://onlyfans.com/help/258/272/278",
+ "of_tax":"https://onlyfans.com/help/258/272/279",
+ "of_juris":"https://onlyfans.com/help/258/272/280",
+ "of_refund":"https://onlyfans.com/help/258/282/285",
+ "replika_pro":"https://help.replika.com/hc/en-us/articles/360032500052-What-is-Replika-Pro",
+ "cb_tickets":"https://support.chaturbate.com/hc/en-us/articles/360035585012-How-do-I-buy-tickets-to-a-show",
+ "cb_fanclub":"https://support.chaturbate.com/hc/en-us/articles/360037110472-How-do-I-cancel-a-fan-club-membership",
+ "cb_mobile":"https://support.chaturbate.com/hc/en-us/articles/360036142412-Can-I-view-the-site-on-a-mobile-device",
+ "aff_free":"https://adultfriendfinder.zendesk.com/hc/en-us/articles/45015961031316-Is-membership-really-free",
+ "aff_close":"https://adultfriendfinder.zendesk.com/hc/en-us/articles/45586799141140-Closing-Account",
+ "aff_privacy":"https://adultfriendfinder.zendesk.com/hc/en-us/articles/45586600692500-Privacy-Preferences",
+ "aff_billq":"https://adultfriendfinder.zendesk.com/hc/en-us/articles/45814575349268-I-have-a-question-about-my-bill",
+ "am_using":"https://help.ashleymadison.com/en/articles/267073-using-ashley-madison",
+})
+addf("onlyfans",
+ F("renew","Subscriptions renew automatically unless you switch off auto-renew, the subscription was a free trial, a payment was declined or the creator raised the price.","of_renew",d=D2),
+ F("subscribe","To subscribe you need a verified email and a valid payment card; subscribing to a free creator account costs nothing.","of_subscribe",d=D2),
+ F("tiplimit","New users can tip up to $100 at a time, rising to $200 after 4 months; new users can spend up to $500 a day, with higher limits for long-standing accounts in good standing.","of_tip",d=D2),
+ F("limits","Payment limits are set automatically; to change them you email OnlyFans support.","of_limits",d=D2),
+ F("wallet","A Wallet can be topped up and used for subscriptions, tips and paid messages, and optionally as the main payment method for renewals.","of_wallet",d=D2),
+ F("tax","Depending on where you live, sales or indirect tax is added to subscription and pay-per-view prices; the total is shown before you confirm.","of_tax",d=D2),
+ F("juris","In some places an extra jurisdiction charge applies; it is also shown before you confirm.","of_juris",d=D2),
+ F("refund","Subscriptions, tips, streams, paid posts and paid messages are non-refundable unless the Terms of Service were violated; such cases go to support by email.","of_refund",d=D2),
+ F("nodownload","Downloading or copying content is not allowed; pay-per-view content stays available until you have finished viewing it.","of_download",d=D2),
+)
+sig("onlyfans", T2=["refund"], T3=["trials","renew"])
+PL("onlyfans")["pros"]=[("Published price limits for creator subscriptions","price"),("Free trials don't auto-renew; a price rise stops auto-renewal","trials,renew"),("Taxes and extra charges shown before you pay","tax,juris"),("Age and identity checks before account opening","age")]
+PL("onlyfans")["cons"]=[("Statements name OnlyFans","statement"),("Non-refundable except for Terms of Service violations","refund"),("Charged in USD only","usd"),("Tax and a jurisdiction charge can be added on top","tax,juris")]
+
+addf("replika",
+ F("prodetail","Replika Pro lets you set the relationship status to Romantic Partner, unblurs romantic selfies, and adds voice messages, background calls, roleplay in voice and AR calls and premium voices.","replika_pro",d=D2),
+)
+addf("chaturbate",
+ F("tickets","Some broadcasters sell tickets to shows, paid by tipping the requested number of tokens; once the show starts it is hidden from everyone without a ticket.","cb_tickets",d=D2),
+ F("fanclub","Fan club memberships are cancelled under My Profile > Memberships, with a confirmation email showing when access ends.","cb_fanclub",d=D2),
+ F("mobile","The site works on mobile devices: you can watch, hear sound, tip and chat.","cb_mobile",d=D2),
+)
+addf("adultfriendfinder",
+ F("free","Standard membership is free and includes blogs, interest groups, member stories, contests and live model shows and chats; paid upgrades unlock full access.","aff_free",d=D2),
+ F("close","Under Settings > Close Account you can hide your profile or delete the account by confirming with your password.","aff_close",d=D2),
+ F("privacy","Privacy Preferences control your profile's visibility to guests and search engines, whether others see that you viewed their profile, and the use of your photos in newsletters and social media.","aff_privacy",d=D2),
+ F("billphone","Billing questions go to a toll-free phone line (US and Canada only).","aff_billq",d=D2),
+)
+sig("adultfriendfinder", V2=["free"], Q1=["free"], C1=["free"], S1=["close"], S4=["privacy"])
+PL("adultfriendfinder")["pros"]=[("Free standard membership with groups, blogs and live shows","free"),("Neutral-sounding billing descriptor","descriptor"),("Auto-renew can be paused, not only cancelled","renew"),("Detailed privacy settings and self-serve deletion","privacy,close")]
+PL("adultfriendfinder")["cons"]=[("Gold prices only visible on the order page","gold"),("No refund policy found on official help pages",""),("Billing help by phone only for the US and Canada","billphone")]
+
+setf("ashley-madison","iap","US App Store in-app purchases (top items listed on 29 Nov 2026): Introductory Package at $41.99, $69.99, $71.99, $84.99, $89.99 or $93.99; Premium Package at $99.99, $104.99 or $120.99; Mobile Access $19.99. Apple does not show how many credits each item contains.")
+for _f in PL("ashley-madison")["facts"]:
+    if _f["id"]=="iap": _f["checked"]=D2
+addf("ashley-madison",
+ F("creditsuse","Membership is free, but credits are needed to send messages, Winks and Private Key requests beyond the free daily ones; after a first message, further non-priority messages to the same member are free.","am_using",d=D2),
+ F("priority","Priority Messages (boosted delivery with a read receipt) cost credits and are switched on by default; this can be changed.","am_using",d=D2),
+ F("topup","Auto-Credit Top-Up refills credits when the balance drops to 12 or fewer, using the most recent package bought (the 200-credit package if that was the 100-credit introductory one).","am_using",d=D2),
+ F("collect","A Collect Message lets the recipient pay the credits to read and reply, if they accept.","am_using",d=D2),
+ F("refunddetail","App Store purchases are refunded only through Apple; e-Transfers and money orders are non-refundable; where a statutory cooling-off period applies, a prorated refund goes back to a refundable payment method such as a card.","am_refunds",d=D2),
+)
+PL("ashley-madison")["cons"]=[("No free trial; messaging runs on credits","credits,creditsuse"),("Priority Messages cost extra and are on by default","priority"),("Auto-Credit Top-Up can buy credits automatically","topup"),("Purchases generally non-refundable outside cooling-off rights","refunds,refunddetail")]
+
+# Re-read on 2026-11-29 with unchanged wording (overnight/raw): mark those facts as checked today.
+_reread={"of_price","of_pay","of_statement","of_cancel","of_trials","of_age","of_delete","replika_choose","replika_ultra","replika_delete","replika_privacy","replika_as",
+ "fs_follow","fs_tiers","fs_renew","fs_currency","fs_inactive","fs_av","fs_find","fs_download","cb_supp","cb_buy","cb_vat","cb_refund","cb_deact","cb_supp_cancel","cb_home",
+ "am_free","am_billing","am_refunds","am_account","am_home","aff_upgrade","aff_bill","aff_renew","aff_pay","aff_av","aff_home",
+ "sc_free","sc_tokens","sc_cost","sc_ult","sc_refund","sc_paymentico","sc_cards","sc_delete","sc_2fa",
+ "candy_subs","candy_paid","candy_plus","candy_free","candy_tokens","candy_refund","candy_billing","candy_pay","candy_delete","candy_cancel"}
+_rr={U[k] for k in _reread if k in U}
+for _p in P:
+    for _f in _p["facts"]:
+        if _f["source"] in _rr: _f["checked"]=D2
+
+# Facts for pages about services we do not rate (no score, no CTA): src/data/extra_facts.json
+EXTRA={"character-ai":{"name":"Character.AI","home":"https://character.ai/","facts":[
+ {"id":"free","text":"Character.AI says it offers free, unlimited messaging to all users.","source":"https://support.character.ai/hc/en-us/articles/55845963766555-C-ai-FAQ"},
+ {"id":"plus","text":"c.ai+ adds skipping waiting rooms, faster replies (about 2–3x), a members' community channel and a badge; the help page says reply content is the same as on the free plan.","source":"https://support.character.ai/hc/en-us/articles/55845963766555-C-ai-FAQ"},
+ {"id":"pay","text":"c.ai+ can be paid by credit card, Apple Pay or Google Pay and cancelled from your profile.","source":"https://support.character.ai/hc/en-us/articles/55845963766555-C-ai-FAQ"},
+ {"id":"lite","text":"(c.ai) lite sits between free and c.ai+: a daily amount of premium chat-style messages, fewer ads, 30 memory pins instead of 15 and chat customization; c.ai+ has no ads and unlimited premium chats.","source":"https://support.character.ai/hc/en-us/articles/56173313531675-About-c-ai-lite"},
+ {"id":"iap","text":"US App Store in-app purchases: Character.AI+ at $9.99 and $94.99, Character.AI Lite at $4.99, Charms packs from $0.99 to $99.99.","source":"https://apps.apple.com/us/app/character-ai-chat-talk-text/id1671705818"},
+ {"id":"app","text":"The iOS app is sold by Character Technologies, Inc. and rated 18+ in the US App Store.","source":"https://apps.apple.com/us/app/character-ai-chat-talk-text/id1671705818"},
+ {"id":"nsfw","text":"Pornographic content is against Character.AI's terms of service, and the help center says it will not be supported in the future.","source":"https://support.character.ai/hc/en-us/articles/15063955587611-What-about-NSFW"},
+ {"id":"memory","text":"Characters have a limited conversation context, so they can appear to forget things not mentioned recently.","source":"https://support.character.ai/hc/en-us/articles/15063870278171-Why-do-Characters-forget-things"},
+ {"id":"export","text":"You can export your data and chats from Profile settings on the web and in the app.","source":"https://support.character.ai/hc/en-us/articles/30299431702555-How-do-I-export-all-my-data-How-can-I-export-my-chats"},
+]}}
+for _e in EXTRA.values():
+    for _f in _e["facts"]: _f["checked"]=D2
+json.dump(EXTRA,open(f"{OUT}/src/data/extra_facts.json","w"),indent=2,ensure_ascii=False)
+with open(f"{OUT}/docs/extra-facts.csv","w",newline="") as f:
+    w=csv.writer(f); w.writerow(["service","fact_id","fact","source_url","checked"])
+    for k,e in EXTRA.items():
+        for x in e["facts"]: w.writerow([k,x["id"],x["text"],x["source"],x["checked"]])
+
 # Facts whose source page was re-read on 2026-11-29 get that check date.
 import glob
 _today={l.split("URL: ",1)[1].strip() for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"raw2","*.txt")) for l in open(f).read().splitlines()[:1] if l.startswith("URL: ")}

@@ -29,6 +29,11 @@ export const REVIEWS: Record<string, string> = {
   'candy-ai': '/reviews/candy-ai/',
   stripchat: '/reviews/stripchat/',
   fanvue: '/reviews/fanvue/',
+  replika: '/reviews/replika/',
+  onlyfans: '/reviews/onlyfans/',
+  fansly: '/reviews/fansly/',
+  'ashley-madison': '/reviews/ashley-madison/',
+  chaturbate: '/reviews/chaturbate/',
 };
 export const reviewUrl = (id: string): string | undefined => REVIEWS[id];
 // Where a platform's details live: its review if published, otherwise its card on the category list.
@@ -39,13 +44,28 @@ export const GUIDES: Record<Cat, { href: string; title: string; blurb: string }[
     { href: '/best/free-ai-girlfriend-apps/', title: 'Free AI girlfriend apps', blurb: 'What each app lets you do without paying.' },
     { href: '/reviews/candy-ai/', title: 'Candy AI review', blurb: 'Prices, tokens, refunds and privacy, with sources.' },
     { href: '/alternatives/candy-ai/', title: 'Candy AI alternatives', blurb: 'Replika, Kindroid and Nomi compared with Candy AI.' },
+    { href: '/reviews/replika/', title: 'Replika review', blurb: 'Free Use, Pro, Ultra and Platinum, privacy and refunds.' },
+    { href: '/alternatives/character-ai/', title: 'Character AI alternatives', blurb: 'Companion apps with memory, voice and fewer content limits.' },
+    { href: '/guides/candy-ai-pricing/', title: 'Candy AI pricing', blurb: 'Plans, tokens and refunds, with the prices shown today.' },
+    { href: '/guides/replika-pricing/', title: 'Replika pricing', blurb: 'What each tier includes and what the App Store lists.' },
   ],
   fan: [
     { href: '/compare/fansly-vs-onlyfans/', title: 'Fansly vs OnlyFans', blurb: 'Billing, renewals, refunds and privacy side by side.' },
     { href: '/reviews/fanvue/', title: 'Fanvue review', blurb: 'Renewals, refunds, AI creators and privacy for fans.' },
+    { href: '/reviews/onlyfans/', title: 'OnlyFans review', blurb: 'Prices, renewals, tax, refunds and privacy for subscribers.' },
+    { href: '/reviews/fansly/', title: 'Fansly review', blurb: 'Following, tiers, refunds, fees and age checks.' },
+    { href: '/guides/how-much-does-onlyfans-cost/', title: 'How much does OnlyFans cost?', blurb: 'Subscription range, tips, limits, tax and bundles.' },
   ],
-  cam: [{ href: '/reviews/stripchat/', title: 'Stripchat review', blurb: 'Free access, tokens, Ultimate and privacy.' }],
-  dating: [],
+  cam: [
+    { href: '/reviews/stripchat/', title: 'Stripchat review', blurb: 'Free access, tokens, Ultimate and privacy.' },
+    { href: '/reviews/chaturbate/', title: 'Chaturbate review', blurb: 'Supporter membership, token payments, refunds and age checks.' },
+    { href: '/compare/stripchat-vs-chaturbate/', title: 'Stripchat vs Chaturbate', blurb: 'Free access, tokens, memberships and refunds side by side.' },
+  ],
+  dating: [
+    { href: '/reviews/ashley-madison/', title: 'Ashley Madison review', blurb: 'Credits, discretion tools, refunds and who it suits.' },
+    { href: '/guides/ashley-madison-cost/', title: 'How much does Ashley Madison cost?', blurb: 'Credit packages, what costs credits and what is free.' },
+    { href: '/compare/adultfriendfinder-vs-ashley-madison/', title: 'AdultFriendFinder vs Ashley Madison', blurb: 'Free features, payments, privacy and billing compared.' },
+  ],
 };
 export const pfact = (pid: string, fid: string) => {
   const p = byId(pid);

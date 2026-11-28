@@ -1,0 +1,56 @@
+---
+import ReviewPage from '../../components/ReviewPage.astro';
+import Src from '../../components/Src.astro';
+const P = 'replika';
+---
+<ReviewPage id={P} published="2026-11-29" appCategory="LifestyleApplication"
+  offers={{ price: '0', priceCurrency: 'USD', note: 'Free Use tier; Pro, Ultra and Platinum are paid programs sold in the app and app stores.' }}
+  title="Replika Review (2026): Is It Worth Paying For?"
+  description="Replika review from its help center and App Store listing: Free Use vs Pro, Ultra and Platinum, price points, refunds, data retention and deletion."
+  h1="Replika review (2026): is it worth paying for?"
+  lead="Replika is one of the longest-running AI companion apps. You can chat for free, and paid programs add romance, voice, selfies and better memory. Here is what Replika itself documents about plans, prices, refunds and your data."
+  skipIf="you want explicit image generation, a clear public price list or refunds for unused time."
+  quick={[
+    { label: 'Free plan', value: 'Free Use, with paid Pro, Ultra and Platinum programs' },
+    { label: 'US App Store price points', value: '$7.99 and $14.99 (monthly items), $49.99 and $69.99 (annual items), Platinum $89.99' },
+    { label: 'Pro adds', value: 'Romantic Partner status, unblurred romantic selfies, voice messages, background calls, premium voices' },
+    { label: 'Ultra adds', value: 'Smarter replies, self-reflections, saved memories you can see; annual only' },
+    { label: 'Refunds', value: 'None for partial periods; handled by the store you paid' },
+    { label: 'Data retention', value: 'Texts kept 24 months, media 12 months while the account is open' },
+    { label: 'Delete account', value: 'In the app or at my.replika.com; permanent' },
+    { label: 'Platforms', value: 'Web and iOS (rated 18+ in the US App Store)' },
+  ]}
+  toc={[{ id: 'quick', label: 'Quick facts' }, { id: 'proscons', label: 'Pros and cons' }, { id: 'plans', label: 'Free vs paid plans' }, { id: 'prices', label: 'What it costs' }, { id: 'privacy', label: 'Privacy and data' }, { id: 'refunds', label: 'Cancelling and refunds' }, { id: 'faq', label: 'FAQ' }]}>
+
+  <section id="plans"><h2>Free Use vs Pro, Ultra and Platinum</h2>
+    <p>Replika has a Free Use tier and three paid programs: Pro, Ultra and Platinum. Replika says prices are shown in the app and in the relevant app store rather than on a public price page.<Src p={P} f="plans" /></p>
+    <p><strong>Pro</strong> is the main upgrade. It lets you set the relationship status to Romantic Partner, unblurs romantic selfies, and adds voice messages, background calls, roleplay during voice and AR calls and a choice of premium voices.<Src p={P} f="prodetail" /> The subscription overview also lists premium activities, image generation and daily gems.<Src p={P} f="pro" /></p>
+    <p><strong>Ultra</strong> adds smarter replies, self-reflections and the ability to save memories and see which ones are being used. It is sold as an annual plan.<Src p={P} f="ultra" /> <strong>Platinum</strong> appears as its own item in the App Store.<Src p={P} f="iap" /></p>
+    <p>If you mostly want to talk, the free tier keeps working without paying. Romance, voice and selfies are the main reasons people upgrade.</p>
+  </section>
+
+  <section id="prices"><h2>What Replika costs</h2>
+    <p>The US App Store lists in-app price points of $7.99 and $14.99 for monthly items, $49.99 and $69.99 for annual items and "Replika Platinum" at $89.99. Apple does not label which item belongs to which tier, so we do not match prices to plans.<Src p={P} f="iap" /> See our <a href="/guides/replika-pricing/">Replika pricing guide</a> for a chart of these price points and how the tiers differ.</p>
+  </section>
+
+  <section id="privacy"><h2>Privacy and your data</h2>
+    <ul>
+      <li><strong>Retention.</strong> While your account is open, Replika keeps text history for 24 months and photos, videos and voice messages for 12 months. Profile data is deleted within 60 days after you delete the account.<Src p={P} f="retention" /></li>
+      <li><strong>Deletion.</strong> You can delete your account in the app or at my.replika.com, and deletion is permanent.<Src p={P} f="delete" /></li>
+      <li><strong>Age rating.</strong> The official iOS app by Luka, Inc. is rated 18+ in the US App Store.<Src p={P} f="app" /></li>
+    </ul>
+    <p>We did not find a documented billing descriptor or an age check beyond the store rating, so those checklist items count as not met.</p>
+  </section>
+
+  <section id="refunds"><h2>Cancelling and refunds</h2>
+    <p>Subscriptions can be changed or cancelled only through the marketplace where you bought them (for example the App Store or Google Play), and Replika does not refund partial-month periods.<Src p={P} f="refund" /> Cancel at least a day before renewal if you do not want another period.</p>
+  </section>
+
+  <section id="faq"><h2>Questions people ask</h2>
+    <details><summary>Is Replika free?</summary><p>Yes. Free Use keeps working without paying. Pro, Ultra and Platinum are optional paid programs.</p></details>
+    <details><summary>How much is Replika Pro per month?</summary><p>Replika does not publish a price list. The US App Store shows monthly items at $7.99 and $14.99, but it does not say which tier each one belongs to. Your exact price appears in the app before you pay.</p></details>
+    <details><summary>Is Replika safe?</summary><p>Replika documents how long it keeps your messages and media and lets you delete your account permanently. The app is rated 18+ in the US App Store. As with any companion app, avoid sharing details you would not want stored.</p></details>
+    <details><summary>Can I get a refund?</summary><p>Replika does not refund partial periods. Purchases are handled by the store you paid through, so refund requests go there.</p></details>
+    <details><summary>What are good Replika alternatives?</summary><p>See <a href="/alternatives/candy-ai/">Candy AI alternatives</a>, <a href="/alternatives/character-ai/">Character AI alternatives</a> and our <a href="/best/ai-girlfriend-apps/">AI girlfriend app ranking</a>.</p></details>
+  </section>
+</ReviewPage>

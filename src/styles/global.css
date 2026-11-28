@@ -134,3 +134,4 @@ a.src{font-size:.72em;vertical-align:super;margin-left:2px;color:var(--muted);te
 .checklist{width:100%;border-collapse:collapse;font-size:.92rem}.checklist th,.checklist td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}.checklist .y{color:#1d7a46;font-weight:700}.checklist .n{color:var(--muted)}
 .qf{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}.qf dt{font-weight:600}.qf dd{margin:0}
 .content section{margin-bottom:34px}
+figure.chart{margin:20px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px}figure.chart img{display:block;width:100%;height:auto}figure.chart figcaption{padding:6px 8px 2px}

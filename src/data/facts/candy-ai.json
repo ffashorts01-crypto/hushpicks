@@ -8,77 +8,77 @@
       "text": "Premium shown in EUR on 29 Nov 2026 (viewed from Germany): 12 months at €3.99/month, 3 months at €8.99/month, or 1 month at €9.99 for the first month, then €13.99/month.",
       "source": "https://candy.ai/subscriptions",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "paid",
       "text": "Paid plans include unlimited chat and 100 tokens per month; yearly subscribers receive their 100 tokens monthly, not all at once.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/44102896051481-What-can-I-do-as-a-paid-user",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "plus",
       "text": "Premium Plus lists 330 tokens per month, 20 memory slots, 5 chat clones and 10% bonus tokens on top-ups for quarterly and yearly plans.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/55659274151961-What-is-Premium-Plus",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "free",
       "text": "Free users can send up to 5 messages in total (across all characters), create one custom character and generate one image.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/44221410602649-What-can-I-do-as-a-free-user",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "tokens",
       "text": "Tokens pay for image and video generation, creating a custom AI, listening to voice messages, voice calls (beta) and private content packs.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/44107152413721-What-can-I-do-with-tokens",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "refund",
       "text": "Refunds can generally be requested within 24 hours of payment if no more than 20 tokens were used; only card payments qualify.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/31412767929881-Am-I-eligible-for-a-refund",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "billing",
       "text": "Card statements show the charge as \"EverAI\".",
       "source": "https://everai.zendesk.com/hc/en-us/articles/37774302428057-What-s-the-charge-in-the-billing-statement",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "pay",
       "text": "Accepted payment methods include credit and debit cards, cryptocurrency, Apple Pay, Google Pay and bank transfer (Volt, Pix).",
       "source": "https://everai.zendesk.com/hc/en-us/articles/37064851811737-What-are-the-accepted-payment-methods",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "delete",
       "text": "Accounts can be deleted in Settings (\"Danger Zone\"); some data is kept for legally mandated periods.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/44221693958169-How-can-I-delete-my-account-with-you",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "cancel",
       "text": "Cancelling stops renewals and Premium stays active to the end of the billing period; a refund is a separate request.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/63174958446617-Does-Canceling-My-Subscription-Automatically-Give-Me-a-Refund",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "scale",
       "text": "The subscription page states \"Trusted by 50M Users\" (self-reported).",
       "source": "https://candy.ai/subscriptions",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "operator",

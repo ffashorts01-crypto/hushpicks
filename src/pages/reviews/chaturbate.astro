@@ -1,0 +1,58 @@
+---
+import ReviewPage from '../../components/ReviewPage.astro';
+import Src from '../../components/Src.astro';
+const P = 'chaturbate';
+---
+<ReviewPage id={P} published="2026-11-29" appCategory="EntertainmentApplication"
+  offers={{ price: '19.95', priceCurrency: 'USD', note: 'Supporter membership per month; tokens are bought separately.' }}
+  title="Chaturbate Review (2026): Tokens, Supporter, Privacy"
+  description="Chaturbate reviewed from its support center: Supporter at $19.95 a month, ways to buy tokens, ticket shows, refunds, age checks and leaving the site."
+  h1="Chaturbate review: tokens, Supporter membership and privacy"
+  lead="Chaturbate is one of the largest live cam sites, paid with tokens. Here is what its support center documents about memberships, buying tokens, refunds, age checks and leaving the site."
+  skipIf="you want card token prices published up front or a self-serve refund process."
+  quick={[
+    { label: 'Supporter membership', value: '$19.95 a month' },
+    { label: 'Supporter adds', value: 'No ads, private messages, anonymous tipping, room previews, one-time 200-token bonus' },
+    { label: 'Token payments', value: 'Visa, Mastercard, Discover, crypto, wire, money order and regional methods' },
+    { label: 'Wire rate', value: '$0.08 per token (minimum $250)' },
+    { label: 'VAT', value: 'May be included in the price shown, depending on region' },
+    { label: 'Refunds', value: 'Billing phone line or support ticket' },
+    { label: 'Age checks', value: 'Face scan or AgeKey for visitors from Germany' },
+    { label: 'Mobile', value: 'Watch, tip and chat in a mobile browser' },
+  ]}
+  toc={[{ id: 'quick', label: 'Quick facts' }, { id: 'proscons', label: 'Pros and cons' }, { id: 'supporter', label: 'Supporter membership' }, { id: 'tokens', label: 'Buying tokens' }, { id: 'shows', label: 'Ticket shows and fan clubs' }, { id: 'privacy', label: 'Privacy and age checks' }, { id: 'refunds', label: 'Refunds' }, { id: 'faq', label: 'FAQ' }]}>
+
+  <section id="supporter"><h2>Supporter membership</h2>
+    <p>Supporter costs $19.95 a month and adds an ad-free interface, private messages, anonymous tipping, room previews and a one-time bonus of 200 tokens.<Src p={P} f="supporter" /> You manage or cancel it under My Profile &gt; Memberships, and an email confirms the end date.<Src p={P} f="cancel" /></p>
+  </section>
+
+  <section id="tokens"><h2>Buying tokens</h2>
+    <p>Tokens can be bought by Visa, Mastercard or Discover card, cryptocurrency (minimum 250 tokens), wire transfer (minimum $250, credited at $0.08 per token) or a certified check or money order (minimum $160).<Src p={P} f="pay" /> Depending on your region, VAT may be included in the token price you see.<Src p={P} f="vat" /> Card package prices are shown when you buy, and we did not create an account, so we do not quote them.</p>
+    <p>For how token sites compare, see <a href="/compare/stripchat-vs-chaturbate/">Stripchat vs Chaturbate</a>.</p>
+  </section>
+
+  <section id="shows"><h2>Ticket shows and fan clubs</h2>
+    <p>Some broadcasters sell tickets to shows: you tip the requested number of tokens, and once the show starts it is hidden from everyone without a ticket.<Src p={P} f="tickets" /> Fan club memberships are cancelled under My Profile &gt; Memberships, with a confirmation email showing when access ends.<Src p={P} f="fanclub" /> The site works on mobile devices, where you can watch, hear sound, tip and chat.<Src p={P} f="mobile" /></p>
+  </section>
+
+  <section id="privacy"><h2>Privacy and age checks</h2>
+    <ul>
+      <li><strong>Age verification.</strong> Visitors from Germany are asked to verify their age by face scan or AgeKey before entering.<Src p={P} f="av" /></li>
+      <li><strong>Anonymous tipping</strong> comes with Supporter.<Src p={P} f="supporter" /></li>
+      <li><strong>Leaving.</strong> You can disable your account from a link on the home page; accounts disabled for more than 120 days cannot be reactivated.<Src p={P} f="deactivate" /></li>
+    </ul>
+    <p>We did not find a documented card billing descriptor, so that item counts as not met in the score.</p>
+  </section>
+
+  <section id="refunds"><h2>Refunds</h2>
+    <p>Billing questions and refunds go to a billing support phone line, and refunds about a broadcaster interaction go through a support ticket. Tips are voluntary.<Src p={P} f="refund" /></p>
+  </section>
+
+  <section id="faq"><h2>Questions people ask</h2>
+    <details><summary>How much is Chaturbate Supporter?</summary><p>$19.95 a month. It includes a one-time 200-token bonus, but tokens are otherwise bought separately.</p></details>
+    <details><summary>How much do Chaturbate tokens cost?</summary><p>Chaturbate publishes the wire-transfer rate of $0.08 per token (minimum $250). Card package prices are shown at checkout and VAT may be included depending on your region.</p></details>
+    <details><summary>Can I pay without a card?</summary><p>Yes: cryptocurrency, wire transfer, certified check or money order, and other regional methods.</p></details>
+    <details><summary>Can I get a refund?</summary><p>Contact billing support by phone, or open a ticket for issues with a broadcaster. Tips are voluntary.</p></details>
+    <details><summary>What are the alternatives?</summary><p>See our <a href="/best/cam-sites/">best cam sites</a> ranking and the <a href="/reviews/stripchat/">Stripchat review</a>.</p></details>
+  </section>
+</ReviewPage>

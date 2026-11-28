@@ -1,77 +1,112 @@
 {
   "platform": "ashley-madison",
   "name": "Ashley Madison",
-  "checked": "2026-11-28",
+  "checked": "2026-11-29",
   "facts": [
     {
       "id": "credits",
       "text": "Ashley Madison has no free trials; new members are offered an Introductory Package of 100 credits.",
       "source": "https://help.ashleymadison.com/en/articles/271991-discounts-free-trials",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "freeperks",
       "text": "Free daily Winks, free daily Private Key requests, unlimited Favorites and access to Discover are included for members.",
       "source": "https://help.ashleymadison.com/en/articles/271991-discounts-free-trials",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "iap",
-      "text": "US App Store in-app purchases include an Introductory Package ($71.99 / $84.99), Premium Package ($104.99 / $120.99), Elite Package ($149.99–$197.99), Ultimate Package ($249.99), a 50 Credit Promo ($14.99) and Ashley Madison Preferred ($32.99).",
+      "text": "US App Store in-app purchases (top items listed on 29 Nov 2026): Introductory Package at $41.99, $69.99, $71.99, $84.99, $89.99 or $93.99; Premium Package at $99.99, $104.99 or $120.99; Mobile Access $19.99. Apple does not show how many credits each item contains.",
       "source": "https://apps.apple.com/us/app/ashley-madison-discreet-dating/id359478823",
       "source_type": "app_store",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "descriptor",
       "text": "Card charges use a discreet descriptor that does not mention Ashley Madison; Apple Pay, Google Pay or iTunes may show the name, and banks can override it.",
       "source": "https://help.ashleymadison.com/en/articles/262516-billing-payments",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "pay",
       "text": "Accepted: major credit cards (including prepaid), PayPal, Google Pay (US) and money orders (US/Canada); third-party cards are not allowed.",
       "source": "https://help.ashleymadison.com/en/articles/262516-billing-payments",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "refunds",
       "text": "Purchases are generally final; there are no refunds for unused subscription time, but cooling-off rights apply where local law provides them.",
       "source": "https://help.ashleymadison.com/en/articles/271996-refunds",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "deactivation",
       "text": "Members can choose temporary deactivation or full deletion; deactivated data is kept for 12 months for reactivation.",
       "source": "https://help.ashleymadison.com/en/articles/271998-your-account",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "privacy",
       "text": "The site lists photo encryption, permission-based private image sharing, a stealth mode on iOS and anonymous billing.",
       "source": "https://www.ashleymadison.com/",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "operator",
       "text": "Operated by Ruby Life Inc.; the site says it has been running since 2002.",
       "source": "https://www.ashleymadison.com/",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "inclusive",
       "text": "The site addresses singles, open relationships, polyamory and ethical non-monogamy as well as married members.",
       "source": "https://www.ashleymadison.com/",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "creditsuse",
+      "text": "Membership is free, but credits are needed to send messages, Winks and Private Key requests beyond the free daily ones; after a first message, further non-priority messages to the same member are free.",
+      "source": "https://help.ashleymadison.com/en/articles/267073-using-ashley-madison",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "priority",
+      "text": "Priority Messages (boosted delivery with a read receipt) cost credits and are switched on by default; this can be changed.",
+      "source": "https://help.ashleymadison.com/en/articles/267073-using-ashley-madison",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "topup",
+      "text": "Auto-Credit Top-Up refills credits when the balance drops to 12 or fewer, using the most recent package bought (the 200-credit package if that was the 100-credit introductory one).",
+      "source": "https://help.ashleymadison.com/en/articles/267073-using-ashley-madison",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "collect",
+      "text": "A Collect Message lets the recipient pay the credits to read and reply, if they accept.",
+      "source": "https://help.ashleymadison.com/en/articles/267073-using-ashley-madison",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "refunddetail",
+      "text": "App Store purchases are refunded only through Apple; e-Transfers and money orders are non-refundable; where a statutory cooling-off period applies, a prorated refund goes back to a refundable payment method such as a card.",
+      "source": "https://help.ashleymadison.com/en/articles/271996-refunds",
+      "source_type": "official",
+      "checked": "2026-11-29"
     }
   ]
 }

@@ -1,0 +1,8 @@
+---
+import extra from '../data/extra_facts.json';
+interface Props { s: string; f: string }
+const { s, f } = Astro.props;
+const fact = (extra as Record<string, { facts: { id: string; source: string; checked: string }[] }>)[s].facts.find((x) => x.id === f);
+if (!fact) throw new Error(`Unknown extra fact ${s}.${f}`);
+---
+<a class="src" href={fact.source} rel="nofollow noopener" target="_blank" title={`Source, checked ${fact.checked}`}>source</a>

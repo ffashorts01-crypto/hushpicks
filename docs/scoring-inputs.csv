@@ -92,8 +92,8 @@ onlyfans,fan,safety,S2,Discreet billing descriptor documented,0,,
 onlyfans,fan,safety,S3,Age assurance beyond a checkbox documented or observed,1,age,https://onlyfans.com/help/258/259/261
 onlyfans,fan,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",0,,
 onlyfans,fan,trust,T1,Documented self-serve cancellation,1,cancel,https://onlyfans.com/help/258/263/267
-onlyfans,fan,trust,T2,Documented refund window or refund route,0,,
-onlyfans,fan,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",1,trials,https://onlyfans.com/help/258/263/268
+onlyfans,fan,trust,T2,Documented refund window or refund route,1,refund,https://onlyfans.com/help/258/282/285
+onlyfans,fan,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",1,trials;renew,https://onlyfans.com/help/258/263/268; https://onlyfans.com/help/258/263/266
 onlyfans,fan,ease,E1,Works in a web browser,1,delete,https://onlyfans.com/help/258/259/262
 onlyfans,fan,ease,E2,Official iOS app,0,,
 onlyfans,fan,ease,E3,Free account creation,0,,
@@ -240,24 +240,24 @@ ashley-madison,dating,ease,E3,Free account creation,1,freeperks,https://help.ash
 ashley-madison,dating,community,C1,Documented discovery or community feature,1,freeperks,https://help.ashleymadison.com/en/articles/271991-discounts-free-trials
 ashley-madison,dating,community,C2,Publishes a size figure (self-reported),0,,
 adultfriendfinder,dating,value,V1,Prices visible before signing up (official page or app store),0,,
-adultfriendfinder,dating,value,V2,Ongoing free use without paying,0,,
+adultfriendfinder,dating,value,V2,Ongoing free use without paying,1,free,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45015961031316-Is-membership-really-free
 adultfriendfinder,dating,value,V3,Monthly or pay-as-you-go option,1,gold,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587413511828-How-do-I-upgrade-my-membership
 adultfriendfinder,dating,value,V4,"Longer plan, bundle or bulk discount",1,gold,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587413511828-How-do-I-upgrade-my-membership
-adultfriendfinder,dating,quality,Q1,Meaningful free features,0,,
+adultfriendfinder,dating,quality,Q1,Meaningful free features,1,free,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45015961031316-Is-membership-really-free
 adultfriendfinder,dating,quality,Q2,Matching tools (e.g. see who liked you),0,,
 adultfriendfinder,dating,quality,Q3,Private photo controls,0,,
 adultfriendfinder,dating,quality,Q4,Inclusive relationship options,0,,
-adultfriendfinder,dating,safety,S1,Documented self-serve account deletion or deactivation,0,,
+adultfriendfinder,dating,safety,S1,Documented self-serve account deletion or deactivation,1,close,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45586799141140-Closing-Account
 adultfriendfinder,dating,safety,S2,Discreet billing descriptor documented,1,descriptor,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587306714260-What-shows-on-my-bill-when-I-upgrade
 adultfriendfinder,dating,safety,S3,Age assurance beyond a checkbox documented or observed,1,av,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45814846072852-Age-Verification
-adultfriendfinder,dating,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",0,,
+adultfriendfinder,dating,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",1,privacy,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45586600692500-Privacy-Preferences
 adultfriendfinder,dating,trust,T1,Documented self-serve cancellation,1,renew,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587472858004-What-is-Auto-Renew-and-how-do-I-turn-it-on-off
 adultfriendfinder,dating,trust,T2,Documented refund window or refund route,0,,
 adultfriendfinder,dating,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",1,renew,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587472858004-What-is-Auto-Renew-and-how-do-I-turn-it-on-off
 adultfriendfinder,dating,ease,E1,Works in a web browser,1,join,https://adultfriendfinder.com/
 adultfriendfinder,dating,ease,E2,Official iOS app,0,,
 adultfriendfinder,dating,ease,E3,Free account creation,1,join,https://adultfriendfinder.com/
-adultfriendfinder,dating,community,C1,Documented discovery or community feature,0,,
+adultfriendfinder,dating,community,C1,Documented discovery or community feature,1,free,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45015961031316-Is-membership-really-free
 adultfriendfinder,dating,community,C2,Publishes a size figure (self-reported),0,,
 feeld,dating,value,V1,Prices visible before signing up (official page or app store),1,iap,https://apps.apple.com/us/app/feeld-open-curious-dating/id887914690
 feeld,dating,value,V2,Ongoing free use without paying,1,free,https://support.feeld.co/hc/en-gb/articles/9406793654556-Majestic-membership-explained

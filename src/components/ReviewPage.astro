@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Mono from './Mono.astro';
 import ScoreBars from './ScoreBars.astro';
 import CtaButton from './CtaButton.astro';
+import Figure from './Figure.astro';
 import { CATS, DATA, SITE, byCat, byId, abs, detailUrl, facts, fmtDate, type Cat } from '../lib/data';
 interface QF { label: string; value: string }
 interface Toc { id: string; label: string }
@@ -55,6 +56,7 @@ const jsonld = [{
         <section id="score"><h2>Score breakdown</h2>
           <p>{p.name} scores <strong>{p.score.toFixed(1)}/10</strong> under our <a href="/how-we-rate/">published method</a>: each criterion is scored from how many of its checklist items an official source confirms, and anything we could not confirm counts as not met.</p>
           <ScoreBars p={p} />
+          <Figure src={`/img/charts/score-${p.id}.svg`} height={330} alt={`Bar chart of ${p.name}'s score by criterion: ${DATA.criteria.map((cr) => `${cr.label} ${(p.breakdown as Record<string, number>)[cr.key].toFixed(1)}`).join(', ')}; overall ${p.score.toFixed(1)} out of 10.`} />
           <div class="tbl-wrap" style="margin-top:16px"><table class="checklist"><caption class="sr-only">Checklist items for {p.name}</caption>
             <thead><tr><th scope="col">Criterion</th><th scope="col">Checklist item</th><th scope="col">Confirmed?</th></tr></thead>
             <tbody>{rows.map((r) => <tr><td>{r.crit}</td><td>{r.label}</td><td>{r.ev ? <span class="y">Yes</span> : <span class="n">Not confirmed</span>}{r.ev && r.ev.map((e) => <> <a class="src" href={fi[e].source} rel="nofollow noopener" target="_blank">source</a></>)}</td></tr>)}</tbody>

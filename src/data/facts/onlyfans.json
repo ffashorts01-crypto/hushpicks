@@ -1,56 +1,119 @@
 {
   "platform": "onlyfans",
   "name": "OnlyFans",
-  "checked": "2026-11-28",
+  "checked": "2026-11-29",
   "facts": [
     {
       "id": "price",
       "text": "Creators can set a subscription price between $4.99 and $50 per month, or run a free account; multi-month bundles can cost up to $250.",
       "source": "https://onlyfans.com/help/196/217/218",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "usd",
       "text": "Prices are shown and charged in USD; payment providers may add conversion fees. A valid payment card is required to pay.",
       "source": "https://onlyfans.com/help/258/272/275",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "statement",
       "text": "Card statements show \"OnlyFans\", \"OF\" or \"OnlyFans.com\".",
       "source": "https://onlyfans.com/help/258/272/276",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "cancel",
       "text": "All subscriptions are non-refundable; you can unsubscribe on the Following page and keep access until the period ends.",
       "source": "https://onlyfans.com/help/258/263/267",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "trials",
       "text": "Creator free trials do not auto-renew; discounted subscriptions renew at full price unless auto-renew is turned off.",
       "source": "https://onlyfans.com/help/258/263/268",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "age",
       "text": "You must provide information to confirm age and identity before opening an account.",
       "source": "https://onlyfans.com/help/258/259/261",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
     },
     {
       "id": "delete",
       "text": "Fan accounts can be deleted in Settings; deletion cannot be undone.",
       "source": "https://onlyfans.com/help/258/259/262",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "renew",
+      "text": "Subscriptions renew automatically unless you switch off auto-renew, the subscription was a free trial, a payment was declined or the creator raised the price.",
+      "source": "https://onlyfans.com/help/258/263/266",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "subscribe",
+      "text": "To subscribe you need a verified email and a valid payment card; subscribing to a free creator account costs nothing.",
+      "source": "https://onlyfans.com/help/258/263/265",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "tiplimit",
+      "text": "New users can tip up to $100 at a time, rising to $200 after 4 months; new users can spend up to $500 a day, with higher limits for long-standing accounts in good standing.",
+      "source": "https://onlyfans.com/help/258/272/274",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "limits",
+      "text": "Payment limits are set automatically; to change them you email OnlyFans support.",
+      "source": "https://onlyfans.com/help/258/272/278",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "wallet",
+      "text": "A Wallet can be topped up and used for subscriptions, tips and paid messages, and optionally as the main payment method for renewals.",
+      "source": "https://onlyfans.com/help/258/272/277",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "tax",
+      "text": "Depending on where you live, sales or indirect tax is added to subscription and pay-per-view prices; the total is shown before you confirm.",
+      "source": "https://onlyfans.com/help/258/272/279",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "juris",
+      "text": "In some places an extra jurisdiction charge applies; it is also shown before you confirm.",
+      "source": "https://onlyfans.com/help/258/272/280",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "refund",
+      "text": "Subscriptions, tips, streams, paid posts and paid messages are non-refundable unless the Terms of Service were violated; such cases go to support by email.",
+      "source": "https://onlyfans.com/help/258/282/285",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "nodownload",
+      "text": "Downloading or copying content is not allowed; pay-per-view content stays available until you have finished viewing it.",
+      "source": "https://onlyfans.com/help/258/263/271",
+      "source_type": "official",
+      "checked": "2026-11-29"
     }
   ]
 }
