@@ -1,0 +1,25 @@
+<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-desc">
+  <div class="box">
+    <p class="eyebrow">Adults only</p>
+    <h2 id="gate-title">Are you 18 or older?</h2>
+    <p id="gate-desc" class="muted">This site reviews adult platforms. It contains no explicit images, but the topics are for adults. By continuing you confirm you are at least 18 and of legal age where you live.</p>
+    <div class="row">
+      <button class="btn btn-cta" type="button" data-age-yes>Yes, I'm 18 or older</button>
+      <a class="btn btn-ghost" href="https://www.google.com/" rel="nofollow">No, leave</a>
+    </div>
+    <p class="tiny">We remember your answer for 12 months in one essential cookie. See our <a href="/privacy/">privacy policy</a>.</p>
+  </div>
+</div>
+<script is:inline>
+(function(){
+  var b=document.querySelector('[data-age-yes]');
+  if(!b)return;
+  if(document.documentElement.classList.contains('gate-on')){setTimeout(function(){b.focus()},0)}
+  b.addEventListener('click',function(){
+    document.cookie='hp_age=1;max-age=31536000;path=/;SameSite=Lax'+(location.protocol==='https:'?';Secure':'');
+    try{localStorage.setItem('hp_age','1')}catch(e){}
+    document.documentElement.classList.remove('gate-on');
+    document.dispatchEvent(new Event('hp:age-ok'));
+  });
+})();
+</script>

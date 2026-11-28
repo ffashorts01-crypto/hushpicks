@@ -1,0 +1,22 @@
+---
+import { type Platform } from '../lib/data';
+interface Props { list: Platform[]; caption: string }
+const { list, caption } = Astro.props;
+---
+<div class="tbl-wrap stack">
+  <table class="cmp">
+    <caption class="sr-only">{caption}</caption>
+    <thead><tr><th scope="col">Platform</th><th scope="col">Score</th><th scope="col">Price</th><th scope="col">Free option</th><th scope="col">Statement shows</th></tr></thead>
+    <tbody>
+      {list.map((p, i) => (
+        <tr>
+          <td data-l="Platform"><a href={`#${p.id}`}>{i + 1}. {p.name}</a></td>
+          <td data-l="Score" class="num">{p.score.toFixed(1)}</td>
+          <td data-l="Price">{p.price_short}</td>
+          <td data-l="Free option">{p.free_short}</td>
+          <td data-l="Statement shows">{p.billing_short}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

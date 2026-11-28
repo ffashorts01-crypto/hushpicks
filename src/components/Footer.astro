@@ -1,0 +1,28 @@
+---
+import { CATS, SITE, fmtDate } from '../lib/data';
+---
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>HushPicks</h2>
+        <p>Research-based reviews and comparisons of adult platforms: AI companions, fan platforms, cam sites and adult dating. Written by the {SITE.author}. Facts last checked {fmtDate(SITE.lastChecked)}.</p>
+      </div>
+      <div><h2>Categories</h2><ul>{Object.values(CATS).map((c) => <li><a href={c.hub}>{c.name}</a></li>)}</ul></div>
+      <div><h2>Guides</h2><ul>{Object.values(CATS).map((c) => <li><a href={c.list}>{c.listName}</a></li>)}</ul></div>
+      <div><h2>About</h2><ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/how-we-rate/">How we rate</a></li>
+        <li><a href="/affiliate-disclosure/">Affiliate disclosure</a></li>
+        <li><a href="/privacy/">Privacy policy</a></li>
+        <li><a href="/terms/">Terms of use</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><button class="linkbtn" type="button" data-open-consent>Privacy choices</button></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <p>For adults 18+ only. HushPicks does not host adult content and is not affiliated with the platforms it reviews. Brand names belong to their owners. Prices and features change; always confirm on the platform before paying.</p>
+      <p>© 2026 HushPicks</p>
+    </div>
+  </div>
+</footer>

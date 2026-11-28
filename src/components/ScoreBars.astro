@@ -1,0 +1,14 @@
+---
+import { DATA, type Platform } from '../lib/data';
+interface Props { p: Platform }
+const { p } = Astro.props;
+const br = p.breakdown as Record<string, number>;
+---
+<div class="bars" aria-label={`Score breakdown for ${p.name}`}>
+  {DATA.criteria.map((c) => (
+    <div class="bar">
+      <span>{c.label} <small>({c.weight}%)</small></span><b>{br[c.key].toFixed(1)}</b>
+      <div class="track" aria-hidden="true"><i style={`width:${br[c.key] * 10}%`}></i></div>
+    </div>
+  ))}
+</div>

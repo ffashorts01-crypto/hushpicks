@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/data';
+const umamiOn = SITE.analytics.umami.enabled && SITE.analytics.umami.websiteId;
+---
+<Base title="Privacy Policy | HushPicks" description="What data HushPicks processes: one essential age-confirmation cookie, cookieless Cloudflare Web Analytics and optional, consent-based click statistics." crumbs={[{ name: 'Privacy policy', href: '/privacy/' }]}>
+  <div class="wrap prose" style="padding-bottom:40px">
+    <h1>Privacy policy</h1>
+    <p class="note">Draft: the legal name and address of the data controller still need to be added before launch, and this policy should be reviewed by a lawyer.</p>
+    <h2>Who is responsible</h2>
+    <p>HushPicks (operator details: TODO). Contact: see our <a href="/contact/">contact page</a>.</p>
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>Age confirmation.</strong> When you confirm you are 18 or older, we store <code>hp_age=1</code> in a first-party cookie and in your browser's local storage for 12 months so we don't ask again. It contains no personal data and is not used for tracking.</li>
+      <li><strong>Privacy choice.</strong> If you make a choice in our privacy banner, we store it in local storage as <code>hp_consent</code>.</li>
+      <li><strong>Hosting logs.</strong> Our site is served by Cloudflare. Like any web host, Cloudflare processes technical data such as IP addresses to deliver pages and protect against abuse.</li>
+      <li><strong>Page statistics.</strong> We use Cloudflare Web Analytics to count page views. According to Cloudflare it does not use cookies or local storage and does not fingerprint visitors.</li>
+      <li><strong>Click statistics (optional).</strong> {umamiOn ? 'With your consent we count clicks on partner links using Umami.' : 'Not active. If we turn on click statistics (Umami) later, it will only run after you allow it in our privacy banner.'}</li>
+    </ul>
+    <h2>Partner links</h2>
+    <p>When you follow a partner link, the destination site and any affiliate network may set their own cookies under their own privacy policies. We do not receive your name or payment details from them.</p>
+    <h2>Your rights</h2>
+    <p>Depending on where you live, you may have the right to access, correct or delete personal data and to object to processing. You can clear our cookie and local storage at any time in your browser, and change your privacy choice using the "Privacy choices" link in the footer.</p>
+    <h2>Changes</h2>
+    <p>We will update this page when our practices change.</p>
+  </div>
+</Base>

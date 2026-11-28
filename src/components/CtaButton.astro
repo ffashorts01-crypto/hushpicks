@@ -1,0 +1,10 @@
+---
+import { goHref } from '../lib/data';
+interface Props { id: string; name: string; slot: string; full?: boolean }
+const { id, name, slot, full = false } = Astro.props;
+const page = Astro.url.pathname;
+---
+<a class="btn btn-cta" href={goHref(id)} rel="sponsored nofollow noopener" target="_blank"
+  data-umami-event="outbound-click" data-umami-event-platform={id} data-umami-event-slot={slot} data-umami-event-page={page}
+  style={full ? 'width:100%' : undefined}>Visit {name} <span aria-hidden="true">↗</span><span class="sr-only"> (sponsored link, opens in a new tab)</span></a>
+<span class="sp-note">Ad · we may earn a commission</span>

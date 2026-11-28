@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import { DATA, CATS, SITE, byCat, fmtDate, abs, type Cat } from '../lib/data';
+const sigLabel: Record<string, string> = Object.fromEntries(DATA.criteria.flatMap((c) => c.signals.filter((s) => s.label).map((s) => [s.id, s.label as string])));
+const cats = Object.keys(CATS) as Cat[];
+const q = DATA.quality_signals as Record<string, Record<string, string>>;
+const jsonld = [{ '@type': 'AboutPage', name: 'How HushPicks rates platforms', url: abs('/how-we-rate/'), dateModified: DATA.checked, publisher: { '@id': SITE.url + '/#org' } }];
+---
+<Base title="How We Rate: HushPicks Review Methodology, Criteria and Weights"
+  description="How HushPicks scores adult platforms: six weighted criteria, a 20-item evidence checklist, research-based sourcing and no pay-for-placement. Full scoring inputs included."
+  crumbs={[{ name: 'How we rate', href: '/how-we-rate/' }]} jsonld={jsonld}>
+  <div class="wrap prose" style="padding-bottom:40px">
+    <p class="eyebrow">Methodology · last updated {fmtDate(DATA.checked)}</p>
+    <h1>How we rate</h1>
+    <p class="lead muted" style="font-size:1.1rem">Our reviews are research-based. We do not claim to have used these services. Instead, we collect facts that platforms publish about themselves and score them with the same checklist every time.</p>
+
+    <h2>What "research-based" means</h2>
+    <ul>
+      <li>We read official pricing pages, help-center articles, terms, privacy policies and US App Store listings.</li>
+      <li>Every fact we publish is stored with its source URL and the date we checked it. You can open the sources under each platform on our ranking pages.</li>
+      <li>If we cannot verify something from an official or similarly reliable source, we leave it out rather than guess.</li>
+      <li>A few facts are direct observations of a public page, such as an age-verification prompt shown to visitors from Germany. We label these.</li>
+      <li>We do not publish screenshots of adult content or images of real people.</li>
+    </ul>
+
+    <h2>The six criteria and their weights</h2>
+    <div class="weights">
+      {DATA.criteria.map((c) => <div class="w-row"><span>{c.label}</span><b>{c.weight}%</b><div class="track" aria-hidden="true"><i style={`width:${c.weight * 4}%`}></i></div></div>)}
+    </div>
+
+    <h2>The checklist</h2>
+    <p>Each criterion is made of yes/no checklist items. An item counts as met only when a source confirms it; anything unconfirmed counts as not met. A criterion score is 1 + 9 × (items met ÷ items in the criterion), rounded to the nearest 0.5. The overall score is the weighted average of the six criterion scores, rounded to one decimal.</p>
+    {DATA.criteria.filter((c) => c.key !== 'quality').map((c) => (
+      <><h3>{c.label} ({c.weight}%)</h3><ul>{c.signals.map((s) => <li>{sigLabel[s.id]}</li>)}</ul></>
+    ))}
+    <h3>Product quality (20%), by category</h3>
+    {cats.map((k) => <><p style="margin:.6em 0 .2em"><strong>{CATS[k].name}</strong></p><ul>{Object.values(q[k]).map((s) => <li>{s}</li>)}</ul></>)}
+
+    <h2>What we never do</h2>
+    <ul>
+      <li>Commission rates never enter the score, and partners cannot buy a position. Lists are sorted by score.</li>
+      <li>We don't write "we tested" or "I used" about services we haven't used.</li>
+      <li>We don't publish a price we could not find on an official page or app store listing.</li>
+    </ul>
+
+    <h2>Limits of this method</h2>
+    <p>Because unconfirmed items count as not met, platforms that publish less information score lower, even if the missing feature exists. Prices differ by country and change often; App Store figures are US listings. Community size is rarely verifiable, so that criterion relies on documented features and self-reported figures. We re-check facts at least every three months and whenever we learn of a change.</p>
+
+    <h2>Scoring inputs for every platform</h2>
+    <p>Checklist items met, by criterion. Criterion scores are out of 10.</p>
+  </div>
+  <div class="wrap" style="padding-bottom:48px">
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <thead><tr><th scope="col">Platform</th>{DATA.criteria.map((c) => <th scope="col">{c.label}</th>)}<th scope="col">Score</th></tr></thead>
+        <tbody>
+          {cats.flatMap((k) => byCat(k)).map((p) => {
+            const br = p.breakdown as Record<string, number>;
+            const sig = p.signals as Record<string, string[] | null>;
+            return (
+              <tr>
+                <td><a href={`${CATS[p.category as Cat].list}#${p.id}`}>{p.name}</a><br /><span class="small muted">{CATS[p.category as Cat].name}</span></td>
+                {DATA.criteria.map((c) => <td>{br[c.key].toFixed(1)}<br /><span class="small muted">{c.signals.filter((s) => sig[s.id]).length}/{c.signals.length} items</span></td>)}
+                <td class="num">{p.score.toFixed(1)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:10px">Corrections: if a fact is wrong or out of date, tell us via our <a href="/contact/">contact page</a> and we will re-check it and update the score.</p>
+  </div>
+</Base>

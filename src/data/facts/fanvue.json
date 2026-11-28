@@ -1,0 +1,77 @@
+{
+  "platform": "fanvue",
+  "name": "Fanvue",
+  "checked": "2026-11-28",
+  "facts": [
+    {
+      "id": "cycle",
+      "text": "Subscriptions bill in 30-day cycles and renew automatically unless you cancel; renewal and trial end dates are listed under Settings > Payments & Subscriptions > Manage My Subscriptions. The subscribe pop-up shows the price, renewal cycle and any trial or discount terms.",
+      "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "bundles",
+      "text": "Some creators offer 3, 6 or 12-month bundles paid upfront at a discount.",
+      "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "reminder",
+      "text": "Fanvue emails fans 24 hours before a free trial converts to a paid subscription.",
+      "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "pricechange",
+      "text": "When a creator changes price, fans either opt in to the new price or their auto-renewal is turned off; the price never rises without agreement.",
+      "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "currency",
+      "text": "Fans are billed in their local currency.",
+      "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "pay",
+      "text": "Accepted: Visa and Mastercard (credit/debit), Apple Pay, Google Pay, PIX (Brazil) and Wallet credits (top-up by card, Apple Pay or crypto). Not accepted: PayPal, Discover, bank transfers.",
+      "source": "https://help.fanvue.com/en/articles/7860539-payment-methods-on-fanvue",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "statement",
+      "text": "All charges appear as \"FANVUE\" or \"SHIFT HOLDINGS LTD\", with no creator name.",
+      "source": "https://help.fanvue.com/en/articles/10476796-how-does-fanvue-show-up-on-my-bank-statement",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ppv",
+      "text": "Pay-per-view purchases stay accessible after a subscription ends unless the creator deletes them.",
+      "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ai",
+      "text": "Creator bios can carry an AI label; original AI creators are welcome on the platform.",
+      "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "join",
+      "text": "Free to join; 18+ only.",
+      "source": "https://www.fanvue.com/",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    }
+  ]
+}

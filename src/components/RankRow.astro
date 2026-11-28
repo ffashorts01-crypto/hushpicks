@@ -1,0 +1,21 @@
+---
+import Mono from './Mono.astro';
+import CtaButton from './CtaButton.astro';
+import { CATS, type Platform, type Cat } from '../lib/data';
+interface Props { p: Platform; rank: number; slot: string }
+const { p, rank, slot } = Astro.props;
+const c = CATS[p.category as Cat];
+---
+<div class="rank">
+  <span class="n">{rank}</span>
+  <div class="id"><Mono p={p} /><div><h3>{p.name}</h3><span class="small muted">{p.tagline}</span></div></div>
+  <div class="score"><b>{p.score.toFixed(1)}</b><span>/10</span></div>
+  <ul class="facts">
+    <li>{p.price_short}</li>
+    <li>Free option: {p.free_short}</li>
+  </ul>
+  <div class="actions">
+    <CtaButton id={p.id} name={p.name} slot={slot} />
+    <a class="btn btn-ghost" href={`${c.list}#${p.id}`}>Details and sources</a>
+  </div>
+</div>

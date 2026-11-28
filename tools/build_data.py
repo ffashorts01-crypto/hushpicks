@@ -1,0 +1,394 @@
+import json, csv, os
+D="2026-11-28"
+OUT=os.environ.get("HP_SITE",os.path.join(os.path.dirname(os.path.abspath(__file__)),".."))
+U={ # source URLs
+ "candy_subs":"https://candy.ai/subscriptions",
+ "candy_paid":"https://everai.zendesk.com/hc/en-us/articles/44102896051481-What-can-I-do-as-a-paid-user",
+ "candy_plus":"https://everai.zendesk.com/hc/en-us/articles/55659274151961-What-is-Premium-Plus",
+ "candy_free":"https://everai.zendesk.com/hc/en-us/articles/44221410602649-What-can-I-do-as-a-free-user",
+ "candy_tokens":"https://everai.zendesk.com/hc/en-us/articles/44107152413721-What-can-I-do-with-tokens",
+ "candy_refund":"https://everai.zendesk.com/hc/en-us/articles/31412767929881-Am-I-eligible-for-a-refund",
+ "candy_billing":"https://everai.zendesk.com/hc/en-us/articles/37774302428057-What-s-the-charge-in-the-billing-statement",
+ "candy_pay":"https://everai.zendesk.com/hc/en-us/articles/37064851811737-What-are-the-accepted-payment-methods",
+ "candy_delete":"https://everai.zendesk.com/hc/en-us/articles/44221693958169-How-can-I-delete-my-account-with-you",
+ "candy_cancel":"https://everai.zendesk.com/hc/en-us/articles/63174958446617-Does-Canceling-My-Subscription-Automatically-Give-Me-a-Refund",
+ "candy_home":"https://candy.ai/",
+ "replika_choose":"https://help.replika.com/hc/en-us/articles/39551043419149-Choosing-a-Subscription",
+ "replika_ultra":"https://help.replika.com/hc/en-us/articles/37292892831885-What-is-Replika-Ultra",
+ "replika_as":"https://apps.apple.com/us/app/replika-ai-companion-chat/id1158555867",
+ "replika_delete":"https://help.replika.com/hc/en-us/articles/115001095932-How-do-I-delete-my-account",
+ "replika_privacy":"https://replika.com/legal/privacy/en",
+ "nomi_as":"https://apps.apple.com/us/app/nomi-ai-companion-with-a-soul/id6450270929",
+ "nomi_wiki":"https://wiki.nomi.ai/Does_Nomi_offer_refunds%3F",
+ "nomi_refund":"https://nomi.ai/refund-policy/",
+ "nomi_cancel":"https://nomi.ai/cancellation-policy/",
+ "kin_as":"https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161",
+ "kin_subs":"https://kindroid.ai/v2/docs/subscriptions/",
+ "kin_iap":"https://kindroid.ai/v2/docs/in-app-purchases/",
+ "of_price":"https://onlyfans.com/help/196/217/218",
+ "of_pay":"https://onlyfans.com/help/258/272/275",
+ "of_statement":"https://onlyfans.com/help/258/272/276",
+ "of_cancel":"https://onlyfans.com/help/258/263/267",
+ "of_trials":"https://onlyfans.com/help/258/263/268",
+ "of_age":"https://onlyfans.com/help/258/259/261",
+ "of_delete":"https://onlyfans.com/help/258/259/262",
+ "fs_follow":"https://help.fansly.com/en/articles/12313819-difference-between-following-and-subscribing",
+ "fs_tiers":"https://help.fansly.com/en/articles/12314338-changing-subscription-tiers",
+ "fs_renew":"https://help.fansly.com/en/articles/12314286-what-is-auto-renew",
+ "fs_currency":"https://help.fansly.com/en/articles/10544591-what-currency-does-fansly-use",
+ "fs_inactive":"https://help.fansly.com/en/articles/12328836-what-is-an-inactive-status-charge",
+ "fs_av":"https://help.fansly.com/en/articles/11845000-global-age-verification-requirement",
+ "fs_av_us":"https://help.fansly.com/en/articles/12871972-u-s-age-verification-requirement",
+ "fs_find":"https://help.fansly.com/en/articles/12845175-how-can-i-find-new-content",
+ "fs_download":"https://help.fansly.com/en/articles/10544527-downloading-media-on-fansly",
+ "fs_home":"https://fansly.com/",
+ "fv_subs":"https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
+ "fv_pay":"https://help.fanvue.com/en/articles/7860539-payment-methods-on-fanvue",
+ "fv_statement":"https://help.fanvue.com/en/articles/10476796-how-does-fanvue-show-up-on-my-bank-statement",
+ "fv_home":"https://www.fanvue.com/",
+ "lf_signup":"https://loyalfans.zendesk.com/hc/en-us/articles/9454876274204-How-to-sign-up-for-LoyalFans-com",
+ "lf_sub":"https://loyalfans.zendesk.com/hc/en-us/articles/9455788025244-What-do-you-get-with-a-subscription",
+ "lf_trials":"https://loyalfans.zendesk.com/hc/en-us/articles/9455895732380-Free-Trials-Discounted-Subscriptions-and-Bundles",
+ "lf_cancel":"https://loyalfans.zendesk.com/hc/en-us/articles/9455677313820-How-to-cancel-a-subscription",
+ "lf_store":"https://loyalfans.zendesk.com/hc/en-us/articles/9455997880348-Video-Store-Streaming-Downloads-and-Discounts",
+ "lf_home":"https://www.loyalfans.com/",
+ "sc_free":"https://support.stripchat.com/hc/en-us/articles/4410728046481-What-is-Stripchat-and-is-it-free-to-use",
+ "sc_tokens":"https://support.stripchat.com/hc/en-us/articles/4410728004113-What-are-Stripchat-tokens-and-why-do-I-need-them",
+ "sc_cost":"https://support.stripchat.com/hc/en-us/articles/4410727942545-How-much-does-a-token-cost",
+ "sc_ult":"https://support.stripchat.com/hc/en-us/articles/4410734551057-What-is-Ultimate-subscription-and-how-can-I-become-an-Ultimate-member",
+ "sc_refund":"https://support.stripchat.com/hc/en-us/articles/12809525558417-Tokens-Refund-Policy",
+ "sc_paymentico":"https://support.stripchat.com/hc/en-us/articles/51423609884433-Why-does-Paymentico-appear-on-my-bank-statement",
+ "sc_cards":"https://support.stripchat.com/hc/en-us/articles/4410734519825-Can-I-buy-tokens-with-a-debit-prepaid-virtual-card",
+ "sc_delete":"https://support.stripchat.com/hc/en-us/articles/4410727951505-How-to-delete-Stripchat-account-permanently",
+ "sc_2fa":"https://support.stripchat.com/hc/en-us/articles/4410727918481-Two-factor-authentication-how-to-set-it-up",
+ "sc_home":"https://stripchat.com/",
+ "cb_supp":"https://support.chaturbate.com/hc/en-us/articles/360038443751-What-is-a-supporter-membership",
+ "cb_buy":"https://support.chaturbate.com/hc/en-us/articles/360036511091-How-do-I-buy-tokens",
+ "cb_vat":"https://support.chaturbate.com/hc/en-us/articles/54134890355988-Do-token-prices-include-VAT-Why-is-my-token-price-higher",
+ "cb_refund":"https://support.chaturbate.com/hc/en-us/articles/360034119311-How-do-I-get-a-refund",
+ "cb_deact":"https://support.chaturbate.com/hc/en-us/articles/360036103452-How-do-I-deactivate-my-account",
+ "cb_supp_cancel":"https://support.chaturbate.com/hc/en-us/articles/360036468611-How-do-I-cancel-my-supporter-membership",
+ "cb_home":"https://chaturbate.com/",
+ "lj_faq":"https://www.livejasmin.com/en/faq",
+ "lj_home":"https://www.livejasmin.com/",
+ "am_free":"https://help.ashleymadison.com/en/articles/271991-discounts-free-trials",
+ "am_billing":"https://help.ashleymadison.com/en/articles/262516-billing-payments",
+ "am_refunds":"https://help.ashleymadison.com/en/articles/271996-refunds",
+ "am_account":"https://help.ashleymadison.com/en/articles/271998-your-account",
+ "am_as":"https://apps.apple.com/us/app/ashley-madison-discreet-dating/id359478823",
+ "am_home":"https://www.ashleymadison.com/",
+ "aff_upgrade":"https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587413511828-How-do-I-upgrade-my-membership",
+ "aff_bill":"https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587306714260-What-shows-on-my-bill-when-I-upgrade",
+ "aff_renew":"https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587472858004-What-is-Auto-Renew-and-how-do-I-turn-it-on-off",
+ "aff_pay":"https://adultfriendfinder.zendesk.com/hc/en-us/articles/45814641957908-Payment-Options",
+ "aff_av":"https://adultfriendfinder.zendesk.com/hc/en-us/articles/45814846072852-Age-Verification",
+ "aff_home":"https://adultfriendfinder.com/",
+ "fe_majestic":"https://feeld.co/the-app/majestic",
+ "fe_help":"https://support.feeld.co/hc/en-gb/articles/9406793654556-Majestic-membership-explained",
+ "fe_as":"https://apps.apple.com/us/app/feeld-open-curious-dating/id887914690",
+ "fe_delete":"https://support.feeld.co/hc/en-gb/articles/9406766899484-Delete-your-account",
+ "fe_home":"https://feeld.co/",
+}
+def F(fid, text, src, kind="official"): return {"id":fid,"text":text,"source":U[src],"source_type":kind,"checked":D}
+P=[]
+def plat(**k): P.append(k)
+
+plat(id="candy-ai",name="Candy AI",category="ai",home="https://candy.ai/",mono="CA",
+ tagline="Character-based AI companion site with chat, images, voice and video on a token system.",
+ best_for="People who want visual and voice features alongside chat and accept a token budget on top of the subscription.",
+ facts=[
+ F("price","Premium shown in EUR on 28 Nov 2026 (viewed from Germany): 12 months at €3.99/month, 3 months at €8.99/month, or 1 month at €9.99 for the first month, then €13.99/month.","candy_subs"),
+ F("paid","Paid plans include unlimited chat and 100 tokens per month; yearly subscribers receive their 100 tokens monthly, not all at once.","candy_paid"),
+ F("plus","Premium Plus lists 330 tokens per month, 20 memory slots, 5 chat clones and 10% bonus tokens on top-ups for quarterly and yearly plans.","candy_plus"),
+ F("free","Free users can send up to 5 messages in total (across all characters), create one custom character and generate one image.","candy_free"),
+ F("tokens","Tokens pay for image and video generation, creating a custom AI, listening to voice messages, voice calls (beta) and private content packs.","candy_tokens"),
+ F("refund","Refunds can generally be requested within 24 hours of payment if no more than 20 tokens were used; only card payments qualify.","candy_refund"),
+ F("billing","Card statements show the charge as \"EverAI\".","candy_billing"),
+ F("pay","Accepted payment methods include credit and debit cards, cryptocurrency, Apple Pay, Google Pay and bank transfer (Volt, Pix).","candy_pay"),
+ F("delete","Accounts can be deleted in Settings (\"Danger Zone\"); some data is kept for legally mandated periods.","candy_delete"),
+ F("cancel","Cancelling stops renewals and Premium stays active to the end of the billing period; a refund is a separate request.","candy_cancel"),
+ F("scale","The subscription page states \"Trusted by 50M Users\" (self-reported).","candy_subs"),
+ ],
+ pros=[("Clear published prices and a 24-hour refund window for card payments","price,refund"),("Discreet card descriptor (\"EverAI\")","billing"),("Wide payment choice including crypto and app wallets","pay"),("Self-serve account deletion","delete")],
+ cons=[("Free tier is only 5 messages in total","free"),("Images, voice and video draw on a limited token allowance","paid,tokens"),("No official iOS app found in the US App Store","")],
+ signals=dict(V1=["price"],V2=None,V3=["price"],V4=["price"],Q1=["tokens"],Q2=["tokens"],Q3=["plus"],Q4=["free"],S1=["delete"],S2=["billing"],S3=None,S4=None,T1=["cancel"],T2=["refund"],T3=None,E1=["price"],E2=None,E3=["free"],C1=None,C2=["scale"]))
+
+plat(id="replika",name="Replika",category="ai",home="https://replika.com/",mono="Re",
+ tagline="Long-running AI companion app focused on conversation, with paid tiers for voice, images and memory.",
+ best_for="People who mainly want an ongoing conversational companion and a usable free tier.",
+ facts=[
+ F("plans","Replika offers Free Use plus three paid programs: Pro, Ultra and Platinum. Prices are shown in the app and the relevant store.","replika_choose"),
+ F("iap","The US App Store lists in-app price points of $7.99 and $14.99 (monthly items), $49.99 and $69.99 (annual items) and \"Replika Platinum\" at $89.99; Apple does not label which item belongs to which tier.","replika_as","app_store"),
+ F("pro","Pro unlocks relationship status, premium activities, selfies, image generation, voice messaging, background calls, daily gems and premium voices.","replika_choose"),
+ F("ultra","Ultra adds smarter replies, self-reflections and the ability to save memories and see which are used; it is sold as an annual plan.","replika_ultra"),
+ F("refund","No refunds for partial-month periods; subscriptions can be changed or cancelled only through the marketplace where they were bought.","replika_choose"),
+ F("delete","Accounts can be deleted in the app or at my.replika.com; deletion is permanent.","replika_delete"),
+ F("retention","While an account is open, text history is kept for 24 months and photos, videos and voice messages for 12 months; profile data is deleted within 60 days after the account is deleted.","replika_privacy"),
+ F("app","Official iOS app by Luka, Inc., rated 18+ in the US App Store; avatar customization and image generation are listed features.","replika_as","app_store"),
+ ],
+ pros=[("A free tier that keeps working without paying","plans"),("Published data-retention limits and self-serve deletion","retention,delete"),("Available on iOS and on the web","app,delete")],
+ cons=[("Tier prices are not published by Replika itself; store items are unlabeled","plans,iap"),("No refunds for partial periods","refund"),("Ultra memory features are annual-only","ultra")],
+ signals=dict(V1=["iap"],V2=["plans"],V3=["iap"],V4=["iap"],Q1=["pro"],Q2=["pro"],Q3=["ultra"],Q4=["app"],S1=["delete"],S2=None,S3=None,S4=["retention"],T1=["refund"],T2=None,T3=None,E1=["delete"],E2=["app"],E3=["plans"],C1=None,C2=None))
+
+plat(id="nomi",name="Nomi",category="ai",home="https://nomi.ai/",mono="No",
+ tagline="Memory-focused AI companion app with selfies, voice and group chats.",
+ best_for="People who care most about long-term memory and want a daily free allowance before paying.",
+ facts=[
+ F("iap","US App Store in-app purchases: Standard Plan $15.99, Standard Plan Quarterly $39.99, Standard Plan Yearly $99.99; Launch Plan Monthly $9.99 and Yearly $59.99; credit packs from $4.99 (40 credits) to $99.99 (1,800 credits).","nomi_as","app_store"),
+ F("free","Nomi's wiki describes an indefinite free plan with 50 messages per day.","nomi_wiki"),
+ F("refund","Payments are non-refundable except at Nomi's discretion; no refunds for unused time, partial months or downgrades.","nomi_refund"),
+ F("downgrade","After downgrading to free, one-on-one chats continue, while group chats, video creation, voice messages and calls become read-only.","nomi_refund"),
+ F("cancel","Subscriptions renew automatically; cancelling keeps benefits until the end of the period. Cancel where you bought it; deleting the app does not cancel. Web purchases are cancelled in the Subscription tab.","nomi_cancel"),
+ F("features","App Store description lists short- and long-term memory, selfies, voice messages, group chat and customizable backstories.","nomi_as","app_store"),
+ F("app","iOS app sold by AI GLIMPSE INC, rated 18+ in the US App Store.","nomi_as","app_store"),
+ ],
+ pros=[("Daily free allowance of 50 messages","free"),("Memory, selfies, voice and group chat in one app","features"),("Monthly, quarterly and yearly options","iap")],
+ cons=[("Strict no-refund policy","refund"),("Voice and group features turn read-only after downgrading","downgrade"),("We could not confirm a self-serve account deletion path","")],
+ signals=dict(V1=["iap"],V2=["free"],V3=["iap"],V4=["iap"],Q1=["features"],Q2=["features"],Q3=["features"],Q4=["features"],S1=None,S2=None,S3=None,S4=None,T1=["cancel"],T2=None,T3=None,E1=["cancel"],E2=["app"],E3=["free"],C1=None,C2=None))
+
+plat(id="kindroid",name="Kindroid",category="ai",home="https://kindroid.ai/",mono="Ki",
+ tagline="Customizable AI companion with long-term memory, voice and video calls and selfies.",
+ best_for="People who want deep customization and are ready to pay from the start.",
+ facts=[
+ F("iap","US App Store in-app purchases: Kindroid Subscription $15.99, 3-month $42.99, yearly $159.99; Ultra add-on $28.99 and MAX add-on $68.99.","kin_as","app_store"),
+ F("checkout","Kindroid's docs say the exact price for your country and platform is shown at checkout and buying on the web is usually cheaper than through app stores.","kin_iap"),
+ F("trial","New users can get a 3-day trial that needs a payment method and converts to a subscription unless cancelled; an email reminder is sent 1 day before it converts.","kin_subs"),
+ F("nofree","There is no ongoing free tier: each person gets one new-account preview, after which the account becomes read-only until subscribing.","kin_subs"),
+ F("refund","Refunds are considered case by case; generally all sales are final.","kin_subs"),
+ F("cancel","Web subscriptions are managed at Profile > Billing; app store subscriptions through the store.","kin_subs"),
+ F("export","Read-only accounts can still view, export and delete their content.","kin_subs"),
+ F("features","App Store description lists long-term memory, real-time voice calls, live video calls, AI selfies and fully customizable characters.","kin_as","app_store"),
+ F("app","iOS app sold by Beautifully Incorporated, rated 18+ in the US App Store.","kin_as","app_store"),
+ ],
+ pros=[("Memory, voice calls, video calls and selfies","features"),("Trial reminder email a day before it converts","trial"),("Content can be exported and deleted","export")],
+ cons=[("No ongoing free tier","nofree"),("Trial requires a payment method","trial"),("Refunds only at the company's discretion","refund")],
+ signals=dict(V1=["iap"],V2=None,V3=["iap"],V4=["iap"],Q1=["features"],Q2=["features"],Q3=["features"],Q4=["features"],S1=["export"],S2=None,S3=None,S4=None,T1=["cancel"],T2=None,T3=["trial"],E1=["cancel"],E2=["app"],E3=["nofree"],C1=None,C2=None))
+
+plat(id="onlyfans",name="OnlyFans",category="fan",home="https://onlyfans.com/",mono="OF",
+ tagline="Creator subscription platform where each creator sets their own price, within published limits.",
+ best_for="Fans whose favourite creators are already there and who don't mind the brand name on statements.",
+ facts=[
+ F("price","Creators can set a subscription price between $4.99 and $50 per month, or run a free account; multi-month bundles can cost up to $250.","of_price"),
+ F("usd","Prices are shown and charged in USD; payment providers may add conversion fees. A valid payment card is required to pay.","of_pay"),
+ F("statement","Card statements show \"OnlyFans\", \"OF\" or \"OnlyFans.com\".","of_statement"),
+ F("cancel","All subscriptions are non-refundable; you can unsubscribe on the Following page and keep access until the period ends.","of_cancel"),
+ F("trials","Creator free trials do not auto-renew; discounted subscriptions renew at full price unless auto-renew is turned off.","of_trials"),
+ F("age","You must provide information to confirm age and identity before opening an account.","of_age"),
+ F("delete","Fan accounts can be deleted in Settings; deletion cannot be undone.","of_delete"),
+ ],
+ pros=[("Published price limits for creator subscriptions","price"),("Free trials don't auto-renew","trials"),("Age and identity checks before account opening","age")],
+ cons=[("Statements name OnlyFans","statement"),("Subscriptions are non-refundable","cancel"),("Charged in USD only","usd")],
+ signals=dict(V1=["price"],V2=["price"],V3=["price"],V4=["price"],Q1=["price"],Q2=["trials"],Q3=None,Q4=None,S1=["delete"],S2=None,S3=["age"],S4=None,T1=["cancel"],T2=None,T3=["trials"],E1=["delete"],E2=None,E3=None,C1=None,C2=None))
+
+plat(id="fansly",name="Fansly",category="fan",home="https://fansly.com/",mono="Fs",
+ tagline="Creator platform with free following, tiered subscriptions and a For You discovery feed.",
+ best_for="Fans who like discovering new creators through a feed and want tiered options.",
+ facts=[
+ F("follow","Following creators is free; subscribing is paid, each creator sets perks and prices, and subscriptions auto-renew unless switched off.","fs_follow"),
+ F("tiers","Creators can offer multiple tiers; switching tiers starts the new tier at full price and forfeits remaining time on the old one.","fs_tiers"),
+ F("renew","Auto-renew is on by default and can be disabled per subscription; access continues to the end of the period.","fs_renew"),
+ F("usd","All purchases and tips are shown and processed in USD.","fs_currency"),
+ F("inactive","An inactive status charge may apply if an account has no activity for 12 consecutive months.","fs_inactive"),
+ F("av","Age verification through Ondato is required in some countries (for example the UK, Australia and Brazil) and several US states.","fs_av"),
+ F("fyp","A personalised For You Page recommends creators beyond the ones you follow.","fs_find"),
+ F("collection","Purchased media cannot be downloaded but stays viewable in your Media Collection.","fs_download"),
+ ],
+ pros=[("Free following before you pay","follow"),("Discovery feed for finding creators","fyp"),("Purchased media stays in your collection","collection")],
+ cons=[("Possible inactive status charge after 12 months without activity","inactive"),("Switching tiers forfeits remaining time","tiers"),("USD only","usd")],
+ signals=dict(V1=None,V2=["follow"],V3=["follow"],V4=None,Q1=["tiers"],Q2=["follow"],Q3=["collection"],Q4=None,S1=None,S2=None,S3=["av"],S4=None,T1=["renew"],T2=None,T3=None,E1=["follow"],E2=None,E3=["follow"],C1=["fyp"],C2=None))
+
+plat(id="fanvue",name="Fanvue",category="fan",home="https://www.fanvue.com/",mono="Fv",
+ tagline="Creator subscription platform that also welcomes labelled AI creators.",
+ best_for="Fans who want clear renewal terms, local-currency billing and payment options beyond cards.",
+ facts=[
+ F("cycle","Subscriptions bill in 30-day cycles and renew automatically unless you cancel; renewal and trial end dates are listed under Settings > Payments & Subscriptions > Manage My Subscriptions. The subscribe pop-up shows the price, renewal cycle and any trial or discount terms.","fv_subs"),
+ F("bundles","Some creators offer 3, 6 or 12-month bundles paid upfront at a discount.","fv_subs"),
+ F("reminder","Fanvue emails fans 24 hours before a free trial converts to a paid subscription.","fv_subs"),
+ F("pricechange","When a creator changes price, fans either opt in to the new price or their auto-renewal is turned off; the price never rises without agreement.","fv_subs"),
+ F("currency","Fans are billed in their local currency.","fv_subs"),
+ F("pay","Accepted: Visa and Mastercard (credit/debit), Apple Pay, Google Pay, PIX (Brazil) and Wallet credits (top-up by card, Apple Pay or crypto). Not accepted: PayPal, Discover, bank transfers.","fv_pay"),
+ F("statement","All charges appear as \"FANVUE\" or \"SHIFT HOLDINGS LTD\", with no creator name.","fv_statement"),
+ F("ppv","Pay-per-view purchases stay accessible after a subscription ends unless the creator deletes them.","fv_subs"),
+ F("ai","Creator bios can carry an AI label; original AI creators are welcome on the platform.","fv_subs"),
+ F("join","Free to join; 18+ only.","fv_home"),
+ ],
+ pros=[("Price never goes up without your agreement","pricechange"),("Reminder 24 hours before a trial converts","reminder"),("Billed in local currency, several payment options","currency,pay")],
+ cons=[("Statements may say \"FANVUE\"","statement"),("No PayPal","pay"),("AI creators sit alongside human creators; check the label","ai")],
+ signals=dict(V1=None,V2=None,V3=["cycle"],V4=["bundles"],Q1=["bundles"],Q2=["reminder"],Q3=["ppv"],Q4=["pay"],S1=None,S2=None,S3=None,S4=None,T1=["cycle"],T2=None,T3=["reminder","pricechange"],E1=["join"],E2=None,E3=["join"],C1=None,C2=None))
+
+plat(id="loyalfans",name="LoyalFans",category="fan",home="https://www.loyalfans.com/",mono="LF",
+ tagline="Creator subscription site with a separate video store and multi-month bundles.",
+ best_for="Fans who also want to buy individual videos, some of them downloadable.",
+ facts=[
+ F("signup","Fan accounts are free to create; sign-up asks you to confirm you are 18+.","lf_signup"),
+ F("sub","A subscription gives 30 days of access to a creator's timeline, including subscriber-only posts as well as free posts.","lf_sub"),
+ F("trials","Free trials need a registered card; a 10-cent test charge is made and refunded.","lf_trials"),
+ F("bundles","Creators may offer 3, 6 or 12-month bundles that renew for the same length unless cancelled.","lf_trials"),
+ F("cancel","Active subscriptions can be cancelled from the subscribed list or the creator's timeline.","lf_cancel"),
+ F("store","A video store sells streaming and downloadable clips; not all creators allow downloads.","lf_store"),
+ F("av","Visitors in Germany must verify their age; LoyalFans says it does not collect or store identifying information in that process (seen on the homepage from Germany).","lf_home"),
+ ],
+ pros=[("Free posts visible before subscribing","sub"),("Video store with some downloadable clips","store"),("Bundles for longer access","bundles")],
+ cons=[("Free trials need a card on file","trials"),("Little public information on billing descriptors and refunds","")],
+ signals=dict(V1=None,V2=["sub"],V3=["sub"],V4=["bundles"],Q1=["bundles"],Q2=["trials"],Q3=["store"],Q4=None,S1=None,S2=None,S3=["av"],S4=["av"],T1=["cancel"],T2=None,T3=None,E1=["signup"],E2=None,E3=["signup"],C1=["store"],C2=None))
+
+plat(id="stripchat",name="Stripchat",category="cam",home="https://stripchat.com/",mono="SC",
+ tagline="Live cam site that is free to watch, with tokens for tips and private shows.",
+ best_for="Viewers who want free browsing first and privacy options like invisible mode.",
+ facts=[
+ F("free","Stripchat describes itself as free to use in any browser; tokens are optional.","sc_free"),
+ F("tokens","Tokens pay for tips and for Private, Exclusive Private, Spy and Group shows and model albums.","sc_tokens"),
+ F("cost","Token packages and prices depend on country and payment method and are shown after clicking the plus button; bigger packages carry bigger discounts.","sc_cost"),
+ F("ultimate","Ultimate membership adds invisible mode, anonymous tips, unlimited private messages and stream previews; it can be monthly or annual (annual includes 2 free months) and does not include tokens.","sc_ult"),
+ F("refund","Refund requests must arrive within 48 hours of the disputed event; Private shows over 5 minutes are not fully refundable.","sc_refund"),
+ F("descriptor","Card charges may appear under Paymentico or another payment provider rather than Stripchat.","sc_paymentico"),
+ F("cards","Visa, Mastercard, Maestro, Discover, Diners Club and JCB are accepted, including prepaid and virtual cards.","sc_cards"),
+ F("deactivate","Accounts can be deactivated in Settings and Privacy; permanent deletion is a separate process.","sc_delete"),
+ F("twofa","Two-factor authentication is available for user accounts.","sc_2fa"),
+ ],
+ pros=[("Free to watch, tokens optional","free"),("Discreet billing via payment provider names","descriptor"),("Invisible mode and anonymous tips with Ultimate; 2FA","ultimate,twofa")],
+ cons=[("Token prices only visible inside your account and vary by country","cost"),("Refund window is short (48 hours)","refund"),("Ultimate costs extra and includes no tokens","ultimate")],
+ signals=dict(V1=None,V2=["free"],V3=["tokens"],V4=["ultimate","cost"],Q1=["free"],Q2=["tokens"],Q3=["ultimate"],Q4=["tokens"],S1=["deactivate"],S2=["descriptor"],S3=None,S4=["ultimate","twofa"],T1=["deactivate"],T2=["refund"],T3=None,E1=["free"],E2=None,E3=["free"],C1=None,C2=None))
+
+plat(id="chaturbate",name="Chaturbate",category="cam",home="https://chaturbate.com/",mono="CB",
+ tagline="Token-based cam site with an optional Supporter membership and published non-card rates.",
+ best_for="Viewers who want published membership pricing and crypto or other non-card payment options.",
+ facts=[
+ F("supporter","Supporter membership costs $19.95/month and adds an ad-free interface, private messages, anonymous tipping, room previews and a one-time bonus of 200 tokens.","cb_supp"),
+ F("pay","Tokens can be bought by Visa, Mastercard or Discover card, cryptocurrency (minimum 250 tokens), wire transfer (minimum $250, credited at $0.08 per token) or certified check/money order (minimum $160).","cb_buy"),
+ F("vat","Depending on region, VAT may be included in the token price shown.","cb_vat"),
+ F("refund","Billing questions and refunds go to a billing support phone line; refunds related to a broadcaster interaction go through a support ticket. Tips are voluntary.","cb_refund"),
+ F("deactivate","Accounts can be disabled from a link on the home page; accounts disabled for more than 120 days cannot be reactivated.","cb_deact"),
+ F("cancel","Supporter memberships are managed in My Profile > Memberships, with an email confirming the end date.","cb_supp_cancel"),
+ F("av","Visitors from Germany are asked to verify their age (face scan or AgeKey) before entering (observed from Germany).","cb_home"),
+ ],
+ pros=[("Published Supporter price","supporter"),("Many payment routes including crypto and wire","pay"),("Anonymous tipping with Supporter","supporter")],
+ cons=[("Card token package prices not published publicly","pay"),("Refund route is phone or ticket only","refund"),("Our official sources did not confirm free viewing or a discreet billing name","")],
+ signals=dict(V1=["supporter","pay"],V2=None,V3=["pay"],V4=None,Q1=None,Q2=["supporter"],Q3=["supporter"],Q4=None,S1=["deactivate"],S2=None,S3=["av"],S4=["supporter"],T1=["cancel"],T2=["refund"],T3=None,E1=["av"],E2=None,E3=None,C1=None,C2=None))
+
+plat(id="livejasmin",name="LiveJasmin",category="cam",home="https://www.livejasmin.com/",mono="LJ",
+ tagline="Premium-oriented cam site using credits, with per-second private chat billing.",
+ best_for="Viewers who want per-second billing in private chat and a free basic tier to look around.",
+ facts=[
+ F("basic","Basic membership includes unlimited chat in the Free Chat area.","lj_faq"),
+ F("premium","Buying at least 27.99 credits makes you a Premium member with private chat, offline messages and Surprises.","lj_faq"),
+ F("persecond","Private chat uses per-second billing.","lj_faq"),
+ F("smartbuy","SmartBuy can automatically top up credits when the balance falls to 7 credits (default package 27.99); it can be switched off in settings.","lj_faq"),
+ F("pro","Pro Membership has a 30-day free trial, after which it is charged every 30 days unless cancelled; it can be cancelled at any time.","lj_faq"),
+ F("descriptor","Transactions appear as JWSbill.com or CCbill.com depending on the payment provider.","lj_faq"),
+ F("forget","Members can delete their data via Privacy Settings > \"Forget My Data\".","lj_faq"),
+ F("content","Purchased premium photos and videos stay accessible for 90 days.","lj_faq"),
+ F("av","Visitors from Germany are told local law requires age verification (observed from Germany).","lj_home"),
+ ],
+ pros=[("Per-second billing in private chat","persecond"),("Discreet billing names","descriptor"),("Self-serve \"Forget My Data\"","forget")],
+ cons=[("Credit prices only visible after login","premium"),("Pro trial auto-charges after 30 days","pro"),("Purchased content expires after 90 days","content")],
+ signals=dict(V1=None,V2=["basic"],V3=["premium"],V4=None,Q1=["basic"],Q2=["persecond"],Q3=["pro"],Q4=["content"],S1=["forget"],S2=["descriptor"],S3=["av"],S4=None,T1=["pro"],T2=None,T3=None,E1=["basic"],E2=None,E3=["basic"],C1=None,C2=None))
+
+plat(id="ashley-madison",name="Ashley Madison",category="dating",home="https://www.ashleymadison.com/",mono="AM",
+ tagline="Long-running discreet dating site built around credits rather than a flat subscription.",
+ best_for="Adults who prioritise discretion tools and are fine with paying per conversation.",
+ facts=[
+ F("credits","Ashley Madison has no free trials; new members are offered an Introductory Package of 100 credits.","am_free"),
+ F("freeperks","Free daily Winks, free daily Private Key requests, unlimited Favorites and access to Discover are included for members.","am_free"),
+ F("iap","US App Store in-app purchases include an Introductory Package ($71.99 / $84.99), Premium Package ($104.99 / $120.99), Elite Package ($149.99–$197.99), Ultimate Package ($249.99), a 50 Credit Promo ($14.99) and Ashley Madison Preferred ($32.99).","am_as","app_store"),
+ F("descriptor","Card charges use a discreet descriptor that does not mention Ashley Madison; Apple Pay, Google Pay or iTunes may show the name, and banks can override it.","am_billing"),
+ F("pay","Accepted: major credit cards (including prepaid), PayPal, Google Pay (US) and money orders (US/Canada); third-party cards are not allowed.","am_billing"),
+ F("refunds","Purchases are generally final; there are no refunds for unused subscription time, but cooling-off rights apply where local law provides them.","am_refunds"),
+ F("deactivation","Members can choose temporary deactivation or full deletion; deactivated data is kept for 12 months for reactivation.","am_account"),
+ F("privacy","The site lists photo encryption, permission-based private image sharing, a stealth mode on iOS and anonymous billing.","am_home"),
+ F("operator","Operated by Ruby Life Inc.; the site says it has been running since 2002.","am_home"),
+ ],
+ pros=[("Strong discretion tools: private photos, stealth mode on iOS","privacy"),("Discreet billing descriptor","descriptor"),("Some free daily interactions","freeperks")],
+ cons=[("No free trial; credit packages are expensive in the App Store","credits,iap"),("Purchases generally non-refundable","refunds"),("Messaging runs on credits","credits")],
+ signals=dict(V1=["iap"],V2=["freeperks"],V3=["iap"],V4=["iap"],Q1=["freeperks"],Q2=None,Q3=["privacy"],Q4=None,S1=["deactivation"],S2=["descriptor"],S3=None,S4=["privacy"],T1=["refunds"],T2=["refunds"],T3=None,E1=["pay"],E2=["iap"],E3=["freeperks"],C1=["freeperks"],C2=None))
+
+plat(id="adultfriendfinder",name="AdultFriendFinder",category="dating",home="https://adultfriendfinder.com/",mono="AF",
+ tagline="Adult social and dating network with 1, 3 and 12-month Gold memberships.",
+ best_for="Adults who want an explicit-friendly community and flexible payment methods.",
+ facts=[
+ F("gold","There are three starter Gold packages: 1 month, 3 months and 12 months; prices are shown on the order page.","aff_upgrade"),
+ F("descriptor","Orders are billed as \"FFNHelp.com*FRIENDF\".","aff_bill"),
+ F("renew","Auto-renew can be paused for 1, 2 or 3 months or cancelled in Billing History & Credit Card Info.","aff_renew"),
+ F("pay","Payment options include credit cards (Visa, Mastercard, Discover), checking account (US), direct debit, gift cards, cash/check/money order and SMS.","aff_pay"),
+ F("av","Where the law requires it, age is verified through Yoti (selfie age estimation or ID); members can also verify voluntarily for a verified badge.","aff_av"),
+ F("join","Sign-up is free; the homepage states adults 18+ only and discreet billing.","aff_home"),
+ ],
+ pros=[("Neutral-sounding billing descriptor","descriptor"),("Auto-renew can be paused, not only cancelled","renew"),("Many payment methods","pay")],
+ cons=[("Prices only visible on the order page","gold"),("We could not verify free features, refunds or account deletion from official pages","")],
+ signals=dict(V1=None,V2=None,V3=["gold"],V4=["gold"],Q1=None,Q2=None,Q3=None,Q4=None,S1=None,S2=["descriptor"],S3=["av"],S4=None,T1=["renew"],T2=None,T3=["renew"],E1=["join"],E2=None,E3=["join"],C1=None,C2=None))
+
+plat(id="feeld",name="Feeld",category="dating",home="https://feeld.co/",mono="Fe",
+ tagline="App for open-minded and non-monogamous dating, free to use with a Majestic upgrade.",
+ best_for="Singles and couples exploring open or non-traditional relationships who want privacy features.",
+ facts=[
+ F("free","Feeld is free to download and use; Majestic is the only paid membership.","fe_help"),
+ F("iap","US App Store: Majestic Membership $29.99 for 30 days, $49.99 for 90 days, $149.99 for 1 year; single Ping $2.99.","fe_as","app_store"),
+ F("majestic","Majestic adds unlimited likes, seeing who liked you, incognito mode and more.","fe_help"),
+ F("privacy","Chat images cannot be screenshotted; incognito hides your profile in the feed; photo timers and view-once videos are available.","fe_home"),
+ F("adfree","Feeld says it is always ad-free.","fe_home"),
+ F("delete","Accounts can be deleted in the app under Settings > App Settings; deleting does not cancel a Majestic subscription bought through an app store.","fe_delete"),
+ F("scale","The homepage claims \"14M+ people\" (self-reported).","fe_home"),
+ F("app","iOS app by Feeld Ltd, rated 18+ in the US App Store.","fe_as","app_store"),
+ ],
+ pros=[("Core features are free","free"),("Screenshot protection, incognito and photo timers","privacy"),("Ad-free","adfree")],
+ cons=[("Majestic is pricey on a 30-day basis","iap"),("Deleting the account doesn't cancel Majestic","delete")],
+ signals=dict(V1=["iap"],V2=["free"],V3=["iap"],V4=["iap"],Q1=["free"],Q2=["majestic"],Q3=["privacy"],Q4=["free"],S1=["delete"],S2=None,S3=None,S4=["privacy"],T1=["delete"],T2=None,T3=None,E1=None,E2=["app"],E3=["free"],C1=["majestic"],C2=["scale"]))
+
+CRIT=[("value","Value & pricing",25,["V1","V2","V3","V4"]),("quality","Product quality",20,["Q1","Q2","Q3","Q4"]),
+ ("safety","Safety & privacy",20,["S1","S2","S3","S4"]),("trust","Trust & support",15,["T1","T2","T3"]),
+ ("ease","Ease of use",10,["E1","E2","E3"]),("community","Community & activity",10,["C1","C2"])]
+SIG={"V1":"Prices visible before signing up (official page or app store)","V2":"Ongoing free use without paying","V3":"Monthly or pay-as-you-go option","V4":"Longer plan, bundle or bulk discount",
+ "S1":"Documented self-serve account deletion or deactivation","S2":"Discreet billing descriptor documented","S3":"Age assurance beyond a checkbox documented or observed","S4":"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",
+ "T1":"Documented self-serve cancellation","T2":"Documented refund window or refund route","T3":"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",
+ "E1":"Works in a web browser","E2":"Official iOS app","E3":"Free account creation",
+ "C1":"Documented discovery or community feature","C2":"Publishes a size figure (self-reported)"}
+QSIG={"ai":{"Q1":"Voice features","Q2":"Image or selfie generation","Q3":"Long-term memory features","Q4":"Character customization"},
+ "fan":{"Q1":"Tiers or multi-month bundles","Q2":"Free trials or promos with clear terms","Q3":"Purchased content stays accessible","Q4":"Payment options beyond cards"},
+ "cam":{"Q1":"Free viewing documented","Q2":"Paid private or interactive shows","Q3":"Membership with extra features","Q4":"Purchasable recorded content"},
+ "dating":{"Q1":"Meaningful free features","Q2":"Matching tools (e.g. see who liked you)","Q3":"Private photo controls","Q4":"Inclusive relationship options"}}
+# dating Q4 evidence
+P[[p["id"] for p in P].index("ashley-madison")]["facts"].append(F("inclusive","The site addresses singles, open relationships, polyamory and ethical non-monogamy as well as married members.","am_home"))
+P[[p["id"] for p in P].index("ashley-madison")]["signals"]["Q4"]=["inclusive"]
+SH={'candy-ai': ('€9.99 first month, then €13.99/mo (EUR display)', '5 messages in total', '"EverAI"'), 'replika': ('$7.99–$14.99 monthly items (US App Store)', 'Free Use tier', 'Not documented'), 'nomi': ('$15.99/mo Standard (US App Store)', '50 messages per day', 'Not documented'), 'kindroid': ('$15.99/mo (US App Store); web usually cheaper', 'No ongoing free tier', 'Not documented'), 'onlyfans': ('Creator-set: $4.99–$50/mo, or free pages', 'Free creator pages exist', '"OnlyFans", "OF" or "OnlyFans.com"'), 'fansly': ('Creator-set, charged in USD', 'Free following', 'Not documented'), 'fanvue': ('Creator-set, billed in local currency', 'Creator trials with 24h reminder', '"FANVUE" or "SHIFT HOLDINGS LTD"'), 'loyalfans': ('Creator-set; 30-day access per subscription', 'Free posts; card needed for trials', 'Not documented'), 'stripchat': ('Tokens; prices shown in your account, vary by country', 'Free to watch', 'Paymentico or another provider'), 'chaturbate': ('Supporter $19.95/mo; tokens bought separately', 'Not confirmed in official help', 'Not documented'), 'livejasmin': ('Credits; Premium from a 27.99-credit purchase', 'Free Chat area', '"JWSbill.com" or "CCbill.com"'), 'ashley-madison': ('Credit packages, $14.99–$249.99 (US App Store)', 'Daily Winks and Private Key requests', 'Discreet descriptor'), 'adultfriendfinder': ('Gold for 1, 3 or 12 months; price at checkout', 'Free sign-up', '"FFNHelp.com*FRIENDF"'), 'feeld': ('Majestic $29.99 per 30 days (US App Store)', 'Core features free', 'Not documented')}
+for p in P: p["price_short"],p["free_short"],p["billing_short"]=SH[p["id"]]
+def r05(x): return round(x*2)/2
+rows=[]
+for p in P:
+    fids={f["id"] for f in p["facts"]}
+    br={}; total=0; met_all=0; n_all=0
+    for key,label,w,sigs in CRIT:
+        met=sum(1 for s in sigs if p["signals"].get(s))
+        for s in sigs:
+            ev=p["signals"].get(s)
+            if ev: assert all(e in fids for e in ev),(p["id"],s,ev)
+            name=QSIG[p["category"]][s] if s.startswith("Q") else SIG[s]
+            rows.append([p["id"],p["category"],key,s,name,1 if ev else 0,";".join(ev or []),"; ".join(next(f["source"] for f in p["facts"] if f["id"]==e) for e in (ev or []))])
+        sc=r05(1+9*met/len(sigs)); br[key]=sc; total+=sc*w; met_all+=met; n_all+=len(sigs)
+    p["breakdown"]=br; p["score"]=round(total/100,1); p["signals_met"]=met_all; p["signals_total"]=n_all
+    for c in p["cons"]+p["pros"]:
+        for e in c[1].split(","):
+            if e: assert e in fids,(p["id"],e)
+    p["pros"]=[{"text":t,"facts":[x for x in e.split(",") if x]} for t,e in p["pros"]]
+    p["cons"]=[{"text":t,"facts":[x for x in e.split(",") if x]} for t,e in p["cons"]]
+    p["facts_file"]=f"src/data/facts/{p['id']}.json"
+    json.dump({"platform":p["id"],"name":p["name"],"checked":D,"facts":p["facts"]},open(f"{OUT}/src/data/facts/{p['id']}.json","w"),indent=2,ensure_ascii=False)
+platforms=[{k:v for k,v in p.items() if k not in ("facts",)} for p in P]
+for pl,p in zip(platforms,P): pl["fact_index"]={f["id"]:{"text":f["text"],"source":f["source"]} for f in p["facts"]}
+json.dump({"checked":D,"criteria":[{"key":k,"label":l,"weight":w,"signals":[{"id":s,"label":SIG.get(s)} for s in sg]} for k,l,w,sg in CRIT],"quality_signals":QSIG,"platforms":platforms},open(f"{OUT}/src/data/platforms.json","w"),indent=2,ensure_ascii=False)
+with open(f"{OUT}/docs/scoring-inputs.csv","w",newline="") as f:
+    w=csv.writer(f); w.writerow(["platform","category","criterion","signal","signal_label","met","evidence_fact_ids","evidence_sources"]); w.writerows(rows)
+with open(f"{OUT}/docs/facts.csv","w",newline="") as f:
+    w=csv.writer(f); w.writerow(["platform","fact_id","fact","source_url","source_type","checked"])
+    for p in P:
+        for x in p["facts"]: w.writerow([p["id"],x["id"],x["text"],x["source"],x["source_type"],x["checked"]])
+aff={"_readme":"Single source of truth for outbound partner links. Every CTA renders as /go/<id>/ with rel=\"sponsored nofollow noopener\". While url is TODO, /go/<id>/ redirects to the platform's plain homepage (no tracking). Replace url with the affiliate link once the program is approved and set status to active.",
+ "links":{p["id"]:{"name":p["name"],"go":f"https://hushpicks.com/go/{p['id']}/","url":"TODO","fallback":p["home"],"network":"TODO","status":"todo","subid_param":"TODO"} for p in P}}
+_ap=f"{OUT}/src/data/affiliates.json"
+if os.path.exists(_ap):  # keep real affiliate URLs already entered by hand
+    _old=json.load(open(_ap)).get("links",{})
+    for k,v in aff["links"].items():
+        if k in _old: v.update({x:_old[k][x] for x in ("url","network","status","subid_param") if x in _old[k]})
+json.dump(aff,open(_ap,"w"),indent=2,ensure_ascii=False)
+for c in ["ai","fan","cam","dating"]:
+    print(c,[(p["name"],p["score"],p["breakdown"],f'{p["signals_met"]}/{p["signals_total"]}') for p in sorted(P,key=lambda x:-x["score"]) if p["category"]==c])
+print("facts:",sum(len(p["facts"]) for p in P))

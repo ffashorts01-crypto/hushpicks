@@ -1,0 +1,26 @@
+---
+import { CATS } from '../lib/data';
+const path = Astro.url.pathname;
+const items = [
+  ...Object.values(CATS).map((c) => ({ href: c.hub, label: c.name })),
+  { href: '/how-we-rate/', label: 'How we rate' },
+];
+---
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="HushPicks home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2F2E7A"/><path d="M10 9v14M22 9v14M10 16h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="25.5" cy="6.5" r="3" fill="#E9A36F"/></svg>
+      <span>HushPicks</span>
+    </a>
+    <nav class="main" aria-label="Main">
+      {items.map((i) => <a href={i.href} aria-current={path === i.href ? 'page' : undefined}>{i.label}</a>)}
+      <span class="badge-18" title="Adults only">18+</span>
+    </nav>
+    <details class="menu">
+      <summary class="menu-btn" aria-label="Open menu">Menu</summary>
+      <nav class="menu-panel" aria-label="Mobile">
+        {items.map((i) => <a href={i.href}>{i.label}</a>)}
+      </nav>
+    </details>
+  </div>
+</header>

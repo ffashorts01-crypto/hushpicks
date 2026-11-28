@@ -1,0 +1,281 @@
+platform,category,criterion,signal,signal_label,met,evidence_fact_ids,evidence_sources
+candy-ai,ai,value,V1,Prices visible before signing up (official page or app store),1,price,https://candy.ai/subscriptions
+candy-ai,ai,value,V2,Ongoing free use without paying,0,,
+candy-ai,ai,value,V3,Monthly or pay-as-you-go option,1,price,https://candy.ai/subscriptions
+candy-ai,ai,value,V4,"Longer plan, bundle or bulk discount",1,price,https://candy.ai/subscriptions
+candy-ai,ai,quality,Q1,Voice features,1,tokens,https://everai.zendesk.com/hc/en-us/articles/44107152413721-What-can-I-do-with-tokens
+candy-ai,ai,quality,Q2,Image or selfie generation,1,tokens,https://everai.zendesk.com/hc/en-us/articles/44107152413721-What-can-I-do-with-tokens
+candy-ai,ai,quality,Q3,Long-term memory features,1,plus,https://everai.zendesk.com/hc/en-us/articles/55659274151961-What-is-Premium-Plus
+candy-ai,ai,quality,Q4,Character customization,1,free,https://everai.zendesk.com/hc/en-us/articles/44221410602649-What-can-I-do-as-a-free-user
+candy-ai,ai,safety,S1,Documented self-serve account deletion or deactivation,1,delete,https://everai.zendesk.com/hc/en-us/articles/44221693958169-How-can-I-delete-my-account-with-you
+candy-ai,ai,safety,S2,Discreet billing descriptor documented,1,billing,https://everai.zendesk.com/hc/en-us/articles/37774302428057-What-s-the-charge-in-the-billing-statement
+candy-ai,ai,safety,S3,Age assurance beyond a checkbox documented or observed,0,,
+candy-ai,ai,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",0,,
+candy-ai,ai,trust,T1,Documented self-serve cancellation,1,cancel,https://everai.zendesk.com/hc/en-us/articles/63174958446617-Does-Canceling-My-Subscription-Automatically-Give-Me-a-Refund
+candy-ai,ai,trust,T2,Documented refund window or refund route,1,refund,https://everai.zendesk.com/hc/en-us/articles/31412767929881-Am-I-eligible-for-a-refund
+candy-ai,ai,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",0,,
+candy-ai,ai,ease,E1,Works in a web browser,1,price,https://candy.ai/subscriptions
+candy-ai,ai,ease,E2,Official iOS app,0,,
+candy-ai,ai,ease,E3,Free account creation,1,free,https://everai.zendesk.com/hc/en-us/articles/44221410602649-What-can-I-do-as-a-free-user
+candy-ai,ai,community,C1,Documented discovery or community feature,0,,
+candy-ai,ai,community,C2,Publishes a size figure (self-reported),1,scale,https://candy.ai/subscriptions
+replika,ai,value,V1,Prices visible before signing up (official page or app store),1,iap,https://apps.apple.com/us/app/replika-ai-companion-chat/id1158555867
+replika,ai,value,V2,Ongoing free use without paying,1,plans,https://help.replika.com/hc/en-us/articles/39551043419149-Choosing-a-Subscription
+replika,ai,value,V3,Monthly or pay-as-you-go option,1,iap,https://apps.apple.com/us/app/replika-ai-companion-chat/id1158555867
+replika,ai,value,V4,"Longer plan, bundle or bulk discount",1,iap,https://apps.apple.com/us/app/replika-ai-companion-chat/id1158555867
+replika,ai,quality,Q1,Voice features,1,pro,https://help.replika.com/hc/en-us/articles/39551043419149-Choosing-a-Subscription
+replika,ai,quality,Q2,Image or selfie generation,1,pro,https://help.replika.com/hc/en-us/articles/39551043419149-Choosing-a-Subscription
+replika,ai,quality,Q3,Long-term memory features,1,ultra,https://help.replika.com/hc/en-us/articles/37292892831885-What-is-Replika-Ultra
+replika,ai,quality,Q4,Character customization,1,app,https://apps.apple.com/us/app/replika-ai-companion-chat/id1158555867
+replika,ai,safety,S1,Documented self-serve account deletion or deactivation,1,delete,https://help.replika.com/hc/en-us/articles/115001095932-How-do-I-delete-my-account
+replika,ai,safety,S2,Discreet billing descriptor documented,0,,
+replika,ai,safety,S3,Age assurance beyond a checkbox documented or observed,0,,
+replika,ai,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",1,retention,https://replika.com/legal/privacy/en
+replika,ai,trust,T1,Documented self-serve cancellation,1,refund,https://help.replika.com/hc/en-us/articles/39551043419149-Choosing-a-Subscription
+replika,ai,trust,T2,Documented refund window or refund route,0,,
+replika,ai,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",0,,
+replika,ai,ease,E1,Works in a web browser,1,delete,https://help.replika.com/hc/en-us/articles/115001095932-How-do-I-delete-my-account
+replika,ai,ease,E2,Official iOS app,1,app,https://apps.apple.com/us/app/replika-ai-companion-chat/id1158555867
+replika,ai,ease,E3,Free account creation,1,plans,https://help.replika.com/hc/en-us/articles/39551043419149-Choosing-a-Subscription
+replika,ai,community,C1,Documented discovery or community feature,0,,
+replika,ai,community,C2,Publishes a size figure (self-reported),0,,
+nomi,ai,value,V1,Prices visible before signing up (official page or app store),1,iap,https://apps.apple.com/us/app/nomi-ai-companion-with-a-soul/id6450270929
+nomi,ai,value,V2,Ongoing free use without paying,1,free,https://wiki.nomi.ai/Does_Nomi_offer_refunds%3F
+nomi,ai,value,V3,Monthly or pay-as-you-go option,1,iap,https://apps.apple.com/us/app/nomi-ai-companion-with-a-soul/id6450270929
+nomi,ai,value,V4,"Longer plan, bundle or bulk discount",1,iap,https://apps.apple.com/us/app/nomi-ai-companion-with-a-soul/id6450270929
+nomi,ai,quality,Q1,Voice features,1,features,https://apps.apple.com/us/app/nomi-ai-companion-with-a-soul/id6450270929
+nomi,ai,quality,Q2,Image or selfie generation,1,features,https://apps.apple.com/us/app/nomi-ai-companion-with-a-soul/id6450270929
+nomi,ai,quality,Q3,Long-term memory features,1,features,https://apps.apple.com/us/app/nomi-ai-companion-with-a-soul/id6450270929
+nomi,ai,quality,Q4,Character customization,1,features,https://apps.apple.com/us/app/nomi-ai-companion-with-a-soul/id6450270929
+nomi,ai,safety,S1,Documented self-serve account deletion or deactivation,0,,
+nomi,ai,safety,S2,Discreet billing descriptor documented,0,,
+nomi,ai,safety,S3,Age assurance beyond a checkbox documented or observed,0,,
+nomi,ai,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",0,,
+nomi,ai,trust,T1,Documented self-serve cancellation,1,cancel,https://nomi.ai/cancellation-policy/
+nomi,ai,trust,T2,Documented refund window or refund route,0,,
+nomi,ai,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",0,,
+nomi,ai,ease,E1,Works in a web browser,1,cancel,https://nomi.ai/cancellation-policy/
+nomi,ai,ease,E2,Official iOS app,1,app,https://apps.apple.com/us/app/nomi-ai-companion-with-a-soul/id6450270929
+nomi,ai,ease,E3,Free account creation,1,free,https://wiki.nomi.ai/Does_Nomi_offer_refunds%3F
+nomi,ai,community,C1,Documented discovery or community feature,0,,
+nomi,ai,community,C2,Publishes a size figure (self-reported),0,,
+kindroid,ai,value,V1,Prices visible before signing up (official page or app store),1,iap,https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161
+kindroid,ai,value,V2,Ongoing free use without paying,0,,
+kindroid,ai,value,V3,Monthly or pay-as-you-go option,1,iap,https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161
+kindroid,ai,value,V4,"Longer plan, bundle or bulk discount",1,iap,https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161
+kindroid,ai,quality,Q1,Voice features,1,features,https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161
+kindroid,ai,quality,Q2,Image or selfie generation,1,features,https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161
+kindroid,ai,quality,Q3,Long-term memory features,1,features,https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161
+kindroid,ai,quality,Q4,Character customization,1,features,https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161
+kindroid,ai,safety,S1,Documented self-serve account deletion or deactivation,1,export,https://kindroid.ai/v2/docs/subscriptions/
+kindroid,ai,safety,S2,Discreet billing descriptor documented,0,,
+kindroid,ai,safety,S3,Age assurance beyond a checkbox documented or observed,0,,
+kindroid,ai,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",0,,
+kindroid,ai,trust,T1,Documented self-serve cancellation,1,cancel,https://kindroid.ai/v2/docs/subscriptions/
+kindroid,ai,trust,T2,Documented refund window or refund route,0,,
+kindroid,ai,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",1,trial,https://kindroid.ai/v2/docs/subscriptions/
+kindroid,ai,ease,E1,Works in a web browser,1,cancel,https://kindroid.ai/v2/docs/subscriptions/
+kindroid,ai,ease,E2,Official iOS app,1,app,https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161
+kindroid,ai,ease,E3,Free account creation,1,nofree,https://kindroid.ai/v2/docs/subscriptions/
+kindroid,ai,community,C1,Documented discovery or community feature,0,,
+kindroid,ai,community,C2,Publishes a size figure (self-reported),0,,
+onlyfans,fan,value,V1,Prices visible before signing up (official page or app store),1,price,https://onlyfans.com/help/196/217/218
+onlyfans,fan,value,V2,Ongoing free use without paying,1,price,https://onlyfans.com/help/196/217/218
+onlyfans,fan,value,V3,Monthly or pay-as-you-go option,1,price,https://onlyfans.com/help/196/217/218
+onlyfans,fan,value,V4,"Longer plan, bundle or bulk discount",1,price,https://onlyfans.com/help/196/217/218
+onlyfans,fan,quality,Q1,Tiers or multi-month bundles,1,price,https://onlyfans.com/help/196/217/218
+onlyfans,fan,quality,Q2,Free trials or promos with clear terms,1,trials,https://onlyfans.com/help/258/263/268
+onlyfans,fan,quality,Q3,Purchased content stays accessible,0,,
+onlyfans,fan,quality,Q4,Payment options beyond cards,0,,
+onlyfans,fan,safety,S1,Documented self-serve account deletion or deactivation,1,delete,https://onlyfans.com/help/258/259/262
+onlyfans,fan,safety,S2,Discreet billing descriptor documented,0,,
+onlyfans,fan,safety,S3,Age assurance beyond a checkbox documented or observed,1,age,https://onlyfans.com/help/258/259/261
+onlyfans,fan,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",0,,
+onlyfans,fan,trust,T1,Documented self-serve cancellation,1,cancel,https://onlyfans.com/help/258/263/267
+onlyfans,fan,trust,T2,Documented refund window or refund route,0,,
+onlyfans,fan,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",1,trials,https://onlyfans.com/help/258/263/268
+onlyfans,fan,ease,E1,Works in a web browser,1,delete,https://onlyfans.com/help/258/259/262
+onlyfans,fan,ease,E2,Official iOS app,0,,
+onlyfans,fan,ease,E3,Free account creation,0,,
+onlyfans,fan,community,C1,Documented discovery or community feature,0,,
+onlyfans,fan,community,C2,Publishes a size figure (self-reported),0,,
+fansly,fan,value,V1,Prices visible before signing up (official page or app store),0,,
+fansly,fan,value,V2,Ongoing free use without paying,1,follow,https://help.fansly.com/en/articles/12313819-difference-between-following-and-subscribing
+fansly,fan,value,V3,Monthly or pay-as-you-go option,1,follow,https://help.fansly.com/en/articles/12313819-difference-between-following-and-subscribing
+fansly,fan,value,V4,"Longer plan, bundle or bulk discount",0,,
+fansly,fan,quality,Q1,Tiers or multi-month bundles,1,tiers,https://help.fansly.com/en/articles/12314338-changing-subscription-tiers
+fansly,fan,quality,Q2,Free trials or promos with clear terms,1,follow,https://help.fansly.com/en/articles/12313819-difference-between-following-and-subscribing
+fansly,fan,quality,Q3,Purchased content stays accessible,1,collection,https://help.fansly.com/en/articles/10544527-downloading-media-on-fansly
+fansly,fan,quality,Q4,Payment options beyond cards,0,,
+fansly,fan,safety,S1,Documented self-serve account deletion or deactivation,0,,
+fansly,fan,safety,S2,Discreet billing descriptor documented,0,,
+fansly,fan,safety,S3,Age assurance beyond a checkbox documented or observed,1,av,https://help.fansly.com/en/articles/11845000-global-age-verification-requirement
+fansly,fan,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",0,,
+fansly,fan,trust,T1,Documented self-serve cancellation,1,renew,https://help.fansly.com/en/articles/12314286-what-is-auto-renew
+fansly,fan,trust,T2,Documented refund window or refund route,0,,
+fansly,fan,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",0,,
+fansly,fan,ease,E1,Works in a web browser,1,follow,https://help.fansly.com/en/articles/12313819-difference-between-following-and-subscribing
+fansly,fan,ease,E2,Official iOS app,0,,
+fansly,fan,ease,E3,Free account creation,1,follow,https://help.fansly.com/en/articles/12313819-difference-between-following-and-subscribing
+fansly,fan,community,C1,Documented discovery or community feature,1,fyp,https://help.fansly.com/en/articles/12845175-how-can-i-find-new-content
+fansly,fan,community,C2,Publishes a size figure (self-reported),0,,
+fanvue,fan,value,V1,Prices visible before signing up (official page or app store),0,,
+fanvue,fan,value,V2,Ongoing free use without paying,0,,
+fanvue,fan,value,V3,Monthly or pay-as-you-go option,1,cycle,https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work
+fanvue,fan,value,V4,"Longer plan, bundle or bulk discount",1,bundles,https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work
+fanvue,fan,quality,Q1,Tiers or multi-month bundles,1,bundles,https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work
+fanvue,fan,quality,Q2,Free trials or promos with clear terms,1,reminder,https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work
+fanvue,fan,quality,Q3,Purchased content stays accessible,1,ppv,https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work
+fanvue,fan,quality,Q4,Payment options beyond cards,1,pay,https://help.fanvue.com/en/articles/7860539-payment-methods-on-fanvue
+fanvue,fan,safety,S1,Documented self-serve account deletion or deactivation,0,,
+fanvue,fan,safety,S2,Discreet billing descriptor documented,0,,
+fanvue,fan,safety,S3,Age assurance beyond a checkbox documented or observed,0,,
+fanvue,fan,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",0,,
+fanvue,fan,trust,T1,Documented self-serve cancellation,1,cycle,https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work
+fanvue,fan,trust,T2,Documented refund window or refund route,0,,
+fanvue,fan,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",1,reminder;pricechange,https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work; https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work
+fanvue,fan,ease,E1,Works in a web browser,1,join,https://www.fanvue.com/
+fanvue,fan,ease,E2,Official iOS app,0,,
+fanvue,fan,ease,E3,Free account creation,1,join,https://www.fanvue.com/
+fanvue,fan,community,C1,Documented discovery or community feature,0,,
+fanvue,fan,community,C2,Publishes a size figure (self-reported),0,,
+loyalfans,fan,value,V1,Prices visible before signing up (official page or app store),0,,
+loyalfans,fan,value,V2,Ongoing free use without paying,1,sub,https://loyalfans.zendesk.com/hc/en-us/articles/9455788025244-What-do-you-get-with-a-subscription
+loyalfans,fan,value,V3,Monthly or pay-as-you-go option,1,sub,https://loyalfans.zendesk.com/hc/en-us/articles/9455788025244-What-do-you-get-with-a-subscription
+loyalfans,fan,value,V4,"Longer plan, bundle or bulk discount",1,bundles,https://loyalfans.zendesk.com/hc/en-us/articles/9455895732380-Free-Trials-Discounted-Subscriptions-and-Bundles
+loyalfans,fan,quality,Q1,Tiers or multi-month bundles,1,bundles,https://loyalfans.zendesk.com/hc/en-us/articles/9455895732380-Free-Trials-Discounted-Subscriptions-and-Bundles
+loyalfans,fan,quality,Q2,Free trials or promos with clear terms,1,trials,https://loyalfans.zendesk.com/hc/en-us/articles/9455895732380-Free-Trials-Discounted-Subscriptions-and-Bundles
+loyalfans,fan,quality,Q3,Purchased content stays accessible,1,store,https://loyalfans.zendesk.com/hc/en-us/articles/9455997880348-Video-Store-Streaming-Downloads-and-Discounts
+loyalfans,fan,quality,Q4,Payment options beyond cards,0,,
+loyalfans,fan,safety,S1,Documented self-serve account deletion or deactivation,0,,
+loyalfans,fan,safety,S2,Discreet billing descriptor documented,0,,
+loyalfans,fan,safety,S3,Age assurance beyond a checkbox documented or observed,1,av,https://www.loyalfans.com/
+loyalfans,fan,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",1,av,https://www.loyalfans.com/
+loyalfans,fan,trust,T1,Documented self-serve cancellation,1,cancel,https://loyalfans.zendesk.com/hc/en-us/articles/9455677313820-How-to-cancel-a-subscription
+loyalfans,fan,trust,T2,Documented refund window or refund route,0,,
+loyalfans,fan,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",0,,
+loyalfans,fan,ease,E1,Works in a web browser,1,signup,https://loyalfans.zendesk.com/hc/en-us/articles/9454876274204-How-to-sign-up-for-LoyalFans-com
+loyalfans,fan,ease,E2,Official iOS app,0,,
+loyalfans,fan,ease,E3,Free account creation,1,signup,https://loyalfans.zendesk.com/hc/en-us/articles/9454876274204-How-to-sign-up-for-LoyalFans-com
+loyalfans,fan,community,C1,Documented discovery or community feature,1,store,https://loyalfans.zendesk.com/hc/en-us/articles/9455997880348-Video-Store-Streaming-Downloads-and-Discounts
+loyalfans,fan,community,C2,Publishes a size figure (self-reported),0,,
+stripchat,cam,value,V1,Prices visible before signing up (official page or app store),0,,
+stripchat,cam,value,V2,Ongoing free use without paying,1,free,https://support.stripchat.com/hc/en-us/articles/4410728046481-What-is-Stripchat-and-is-it-free-to-use
+stripchat,cam,value,V3,Monthly or pay-as-you-go option,1,tokens,https://support.stripchat.com/hc/en-us/articles/4410728004113-What-are-Stripchat-tokens-and-why-do-I-need-them
+stripchat,cam,value,V4,"Longer plan, bundle or bulk discount",1,ultimate;cost,https://support.stripchat.com/hc/en-us/articles/4410734551057-What-is-Ultimate-subscription-and-how-can-I-become-an-Ultimate-member; https://support.stripchat.com/hc/en-us/articles/4410727942545-How-much-does-a-token-cost
+stripchat,cam,quality,Q1,Free viewing documented,1,free,https://support.stripchat.com/hc/en-us/articles/4410728046481-What-is-Stripchat-and-is-it-free-to-use
+stripchat,cam,quality,Q2,Paid private or interactive shows,1,tokens,https://support.stripchat.com/hc/en-us/articles/4410728004113-What-are-Stripchat-tokens-and-why-do-I-need-them
+stripchat,cam,quality,Q3,Membership with extra features,1,ultimate,https://support.stripchat.com/hc/en-us/articles/4410734551057-What-is-Ultimate-subscription-and-how-can-I-become-an-Ultimate-member
+stripchat,cam,quality,Q4,Purchasable recorded content,1,tokens,https://support.stripchat.com/hc/en-us/articles/4410728004113-What-are-Stripchat-tokens-and-why-do-I-need-them
+stripchat,cam,safety,S1,Documented self-serve account deletion or deactivation,1,deactivate,https://support.stripchat.com/hc/en-us/articles/4410727951505-How-to-delete-Stripchat-account-permanently
+stripchat,cam,safety,S2,Discreet billing descriptor documented,1,descriptor,https://support.stripchat.com/hc/en-us/articles/51423609884433-Why-does-Paymentico-appear-on-my-bank-statement
+stripchat,cam,safety,S3,Age assurance beyond a checkbox documented or observed,0,,
+stripchat,cam,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",1,ultimate;twofa,https://support.stripchat.com/hc/en-us/articles/4410734551057-What-is-Ultimate-subscription-and-how-can-I-become-an-Ultimate-member; https://support.stripchat.com/hc/en-us/articles/4410727918481-Two-factor-authentication-how-to-set-it-up
+stripchat,cam,trust,T1,Documented self-serve cancellation,1,deactivate,https://support.stripchat.com/hc/en-us/articles/4410727951505-How-to-delete-Stripchat-account-permanently
+stripchat,cam,trust,T2,Documented refund window or refund route,1,refund,https://support.stripchat.com/hc/en-us/articles/12809525558417-Tokens-Refund-Policy
+stripchat,cam,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",0,,
+stripchat,cam,ease,E1,Works in a web browser,1,free,https://support.stripchat.com/hc/en-us/articles/4410728046481-What-is-Stripchat-and-is-it-free-to-use
+stripchat,cam,ease,E2,Official iOS app,0,,
+stripchat,cam,ease,E3,Free account creation,1,free,https://support.stripchat.com/hc/en-us/articles/4410728046481-What-is-Stripchat-and-is-it-free-to-use
+stripchat,cam,community,C1,Documented discovery or community feature,0,,
+stripchat,cam,community,C2,Publishes a size figure (self-reported),0,,
+chaturbate,cam,value,V1,Prices visible before signing up (official page or app store),1,supporter;pay,https://support.chaturbate.com/hc/en-us/articles/360038443751-What-is-a-supporter-membership; https://support.chaturbate.com/hc/en-us/articles/360036511091-How-do-I-buy-tokens
+chaturbate,cam,value,V2,Ongoing free use without paying,0,,
+chaturbate,cam,value,V3,Monthly or pay-as-you-go option,1,pay,https://support.chaturbate.com/hc/en-us/articles/360036511091-How-do-I-buy-tokens
+chaturbate,cam,value,V4,"Longer plan, bundle or bulk discount",0,,
+chaturbate,cam,quality,Q1,Free viewing documented,0,,
+chaturbate,cam,quality,Q2,Paid private or interactive shows,1,supporter,https://support.chaturbate.com/hc/en-us/articles/360038443751-What-is-a-supporter-membership
+chaturbate,cam,quality,Q3,Membership with extra features,1,supporter,https://support.chaturbate.com/hc/en-us/articles/360038443751-What-is-a-supporter-membership
+chaturbate,cam,quality,Q4,Purchasable recorded content,0,,
+chaturbate,cam,safety,S1,Documented self-serve account deletion or deactivation,1,deactivate,https://support.chaturbate.com/hc/en-us/articles/360036103452-How-do-I-deactivate-my-account
+chaturbate,cam,safety,S2,Discreet billing descriptor documented,0,,
+chaturbate,cam,safety,S3,Age assurance beyond a checkbox documented or observed,1,av,https://chaturbate.com/
+chaturbate,cam,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",1,supporter,https://support.chaturbate.com/hc/en-us/articles/360038443751-What-is-a-supporter-membership
+chaturbate,cam,trust,T1,Documented self-serve cancellation,1,cancel,https://support.chaturbate.com/hc/en-us/articles/360036468611-How-do-I-cancel-my-supporter-membership
+chaturbate,cam,trust,T2,Documented refund window or refund route,1,refund,https://support.chaturbate.com/hc/en-us/articles/360034119311-How-do-I-get-a-refund
+chaturbate,cam,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",0,,
+chaturbate,cam,ease,E1,Works in a web browser,1,av,https://chaturbate.com/
+chaturbate,cam,ease,E2,Official iOS app,0,,
+chaturbate,cam,ease,E3,Free account creation,0,,
+chaturbate,cam,community,C1,Documented discovery or community feature,0,,
+chaturbate,cam,community,C2,Publishes a size figure (self-reported),0,,
+livejasmin,cam,value,V1,Prices visible before signing up (official page or app store),0,,
+livejasmin,cam,value,V2,Ongoing free use without paying,1,basic,https://www.livejasmin.com/en/faq
+livejasmin,cam,value,V3,Monthly or pay-as-you-go option,1,premium,https://www.livejasmin.com/en/faq
+livejasmin,cam,value,V4,"Longer plan, bundle or bulk discount",0,,
+livejasmin,cam,quality,Q1,Free viewing documented,1,basic,https://www.livejasmin.com/en/faq
+livejasmin,cam,quality,Q2,Paid private or interactive shows,1,persecond,https://www.livejasmin.com/en/faq
+livejasmin,cam,quality,Q3,Membership with extra features,1,pro,https://www.livejasmin.com/en/faq
+livejasmin,cam,quality,Q4,Purchasable recorded content,1,content,https://www.livejasmin.com/en/faq
+livejasmin,cam,safety,S1,Documented self-serve account deletion or deactivation,1,forget,https://www.livejasmin.com/en/faq
+livejasmin,cam,safety,S2,Discreet billing descriptor documented,1,descriptor,https://www.livejasmin.com/en/faq
+livejasmin,cam,safety,S3,Age assurance beyond a checkbox documented or observed,1,av,https://www.livejasmin.com/
+livejasmin,cam,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",0,,
+livejasmin,cam,trust,T1,Documented self-serve cancellation,1,pro,https://www.livejasmin.com/en/faq
+livejasmin,cam,trust,T2,Documented refund window or refund route,0,,
+livejasmin,cam,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",0,,
+livejasmin,cam,ease,E1,Works in a web browser,1,basic,https://www.livejasmin.com/en/faq
+livejasmin,cam,ease,E2,Official iOS app,0,,
+livejasmin,cam,ease,E3,Free account creation,1,basic,https://www.livejasmin.com/en/faq
+livejasmin,cam,community,C1,Documented discovery or community feature,0,,
+livejasmin,cam,community,C2,Publishes a size figure (self-reported),0,,
+ashley-madison,dating,value,V1,Prices visible before signing up (official page or app store),1,iap,https://apps.apple.com/us/app/ashley-madison-discreet-dating/id359478823
+ashley-madison,dating,value,V2,Ongoing free use without paying,1,freeperks,https://help.ashleymadison.com/en/articles/271991-discounts-free-trials
+ashley-madison,dating,value,V3,Monthly or pay-as-you-go option,1,iap,https://apps.apple.com/us/app/ashley-madison-discreet-dating/id359478823
+ashley-madison,dating,value,V4,"Longer plan, bundle or bulk discount",1,iap,https://apps.apple.com/us/app/ashley-madison-discreet-dating/id359478823
+ashley-madison,dating,quality,Q1,Meaningful free features,1,freeperks,https://help.ashleymadison.com/en/articles/271991-discounts-free-trials
+ashley-madison,dating,quality,Q2,Matching tools (e.g. see who liked you),0,,
+ashley-madison,dating,quality,Q3,Private photo controls,1,privacy,https://www.ashleymadison.com/
+ashley-madison,dating,quality,Q4,Inclusive relationship options,1,inclusive,https://www.ashleymadison.com/
+ashley-madison,dating,safety,S1,Documented self-serve account deletion or deactivation,1,deactivation,https://help.ashleymadison.com/en/articles/271998-your-account
+ashley-madison,dating,safety,S2,Discreet billing descriptor documented,1,descriptor,https://help.ashleymadison.com/en/articles/262516-billing-payments
+ashley-madison,dating,safety,S3,Age assurance beyond a checkbox documented or observed,0,,
+ashley-madison,dating,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",1,privacy,https://www.ashleymadison.com/
+ashley-madison,dating,trust,T1,Documented self-serve cancellation,1,refunds,https://help.ashleymadison.com/en/articles/271996-refunds
+ashley-madison,dating,trust,T2,Documented refund window or refund route,1,refunds,https://help.ashleymadison.com/en/articles/271996-refunds
+ashley-madison,dating,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",0,,
+ashley-madison,dating,ease,E1,Works in a web browser,1,pay,https://help.ashleymadison.com/en/articles/262516-billing-payments
+ashley-madison,dating,ease,E2,Official iOS app,1,iap,https://apps.apple.com/us/app/ashley-madison-discreet-dating/id359478823
+ashley-madison,dating,ease,E3,Free account creation,1,freeperks,https://help.ashleymadison.com/en/articles/271991-discounts-free-trials
+ashley-madison,dating,community,C1,Documented discovery or community feature,1,freeperks,https://help.ashleymadison.com/en/articles/271991-discounts-free-trials
+ashley-madison,dating,community,C2,Publishes a size figure (self-reported),0,,
+adultfriendfinder,dating,value,V1,Prices visible before signing up (official page or app store),0,,
+adultfriendfinder,dating,value,V2,Ongoing free use without paying,0,,
+adultfriendfinder,dating,value,V3,Monthly or pay-as-you-go option,1,gold,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587413511828-How-do-I-upgrade-my-membership
+adultfriendfinder,dating,value,V4,"Longer plan, bundle or bulk discount",1,gold,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587413511828-How-do-I-upgrade-my-membership
+adultfriendfinder,dating,quality,Q1,Meaningful free features,0,,
+adultfriendfinder,dating,quality,Q2,Matching tools (e.g. see who liked you),0,,
+adultfriendfinder,dating,quality,Q3,Private photo controls,0,,
+adultfriendfinder,dating,quality,Q4,Inclusive relationship options,0,,
+adultfriendfinder,dating,safety,S1,Documented self-serve account deletion or deactivation,0,,
+adultfriendfinder,dating,safety,S2,Discreet billing descriptor documented,1,descriptor,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587306714260-What-shows-on-my-bill-when-I-upgrade
+adultfriendfinder,dating,safety,S3,Age assurance beyond a checkbox documented or observed,1,av,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45814846072852-Age-Verification
+adultfriendfinder,dating,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",0,,
+adultfriendfinder,dating,trust,T1,Documented self-serve cancellation,1,renew,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587472858004-What-is-Auto-Renew-and-how-do-I-turn-it-on-off
+adultfriendfinder,dating,trust,T2,Documented refund window or refund route,0,,
+adultfriendfinder,dating,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",1,renew,https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587472858004-What-is-Auto-Renew-and-how-do-I-turn-it-on-off
+adultfriendfinder,dating,ease,E1,Works in a web browser,1,join,https://adultfriendfinder.com/
+adultfriendfinder,dating,ease,E2,Official iOS app,0,,
+adultfriendfinder,dating,ease,E3,Free account creation,1,join,https://adultfriendfinder.com/
+adultfriendfinder,dating,community,C1,Documented discovery or community feature,0,,
+adultfriendfinder,dating,community,C2,Publishes a size figure (self-reported),0,,
+feeld,dating,value,V1,Prices visible before signing up (official page or app store),1,iap,https://apps.apple.com/us/app/feeld-open-curious-dating/id887914690
+feeld,dating,value,V2,Ongoing free use without paying,1,free,https://support.feeld.co/hc/en-gb/articles/9406793654556-Majestic-membership-explained
+feeld,dating,value,V3,Monthly or pay-as-you-go option,1,iap,https://apps.apple.com/us/app/feeld-open-curious-dating/id887914690
+feeld,dating,value,V4,"Longer plan, bundle or bulk discount",1,iap,https://apps.apple.com/us/app/feeld-open-curious-dating/id887914690
+feeld,dating,quality,Q1,Meaningful free features,1,free,https://support.feeld.co/hc/en-gb/articles/9406793654556-Majestic-membership-explained
+feeld,dating,quality,Q2,Matching tools (e.g. see who liked you),1,majestic,https://support.feeld.co/hc/en-gb/articles/9406793654556-Majestic-membership-explained
+feeld,dating,quality,Q3,Private photo controls,1,privacy,https://feeld.co/
+feeld,dating,quality,Q4,Inclusive relationship options,1,free,https://support.feeld.co/hc/en-gb/articles/9406793654556-Majestic-membership-explained
+feeld,dating,safety,S1,Documented self-serve account deletion or deactivation,1,delete,https://support.feeld.co/hc/en-gb/articles/9406766899484-Delete-your-account
+feeld,dating,safety,S2,Discreet billing descriptor documented,0,,
+feeld,dating,safety,S3,Age assurance beyond a checkbox documented or observed,0,,
+feeld,dating,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",1,privacy,https://feeld.co/
+feeld,dating,trust,T1,Documented self-serve cancellation,1,delete,https://support.feeld.co/hc/en-gb/articles/9406766899484-Delete-your-account
+feeld,dating,trust,T2,Documented refund window or refund route,0,,
+feeld,dating,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",0,,
+feeld,dating,ease,E1,Works in a web browser,0,,
+feeld,dating,ease,E2,Official iOS app,1,app,https://apps.apple.com/us/app/feeld-open-curious-dating/id887914690
+feeld,dating,ease,E3,Free account creation,1,free,https://support.feeld.co/hc/en-gb/articles/9406793654556-Majestic-membership-explained
+feeld,dating,community,C1,Documented discovery or community feature,1,majestic,https://support.feeld.co/hc/en-gb/articles/9406793654556-Majestic-membership-explained
+feeld,dating,community,C2,Publishes a size figure (self-reported),1,scale,https://feeld.co/

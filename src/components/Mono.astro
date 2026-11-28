@@ -1,0 +1,6 @@
+---
+import { CATS, type Platform, type Cat } from '../lib/data';
+interface Props { p: Platform }
+const { p } = Astro.props;
+---
+<span class="mono" style={`background:${CATS[p.category as Cat].color}`} aria-hidden="true">{p.mono}</span>

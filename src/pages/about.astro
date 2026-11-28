@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, abs } from '../lib/data';
+const jsonld = [{ '@type': 'AboutPage', name: 'About HushPicks', url: abs('/about/'), publisher: { '@id': SITE.url + '/#org' } }];
+---
+<Base title="About HushPicks: Who We Are and How We Work" description="HushPicks is an independent, research-based guide to adult platforms. Learn who writes our reviews, how we stay independent and how we are funded." crumbs={[{ name: 'About', href: '/about/' }]} jsonld={jsonld}>
+  <div class="wrap prose" style="padding-bottom:40px">
+    <h1>About HushPicks</h1>
+    <p class="lead muted" style="font-size:1.1rem">HushPicks helps adults compare AI companions, fan platforms, cam sites and adult dating services before they spend money or share personal data.</p>
+    <h2>Who writes our reviews</h2>
+    <p>All content is written and maintained by the {SITE.author}. We publish as a team rather than under invented personas.</p>
+    <h2>How we work</h2>
+    <p>Our reviews are research-based: we collect facts from each platform's official pages and app store listings, record the source and date for each one, and score platforms with a published checklist. We do not claim to have used the services we cover. Read the details in <a href="/how-we-rate/">How we rate</a>.</p>
+    <h2>Independence and funding</h2>
+    <p>We earn money through partner (affiliate) links, which are always marked "Ad". Partners do not see our reviews before publication and cannot pay for a better score or position. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+    <h2>What we don't publish</h2>
+    <p>No explicit images, no images of real people and no content involving anyone under 18. Our pages describe services; they do not host or link to adult content directly.</p>
+    <h2>Corrections</h2>
+    <p>Spotted an outdated price or a mistake? Please <a href="/contact/">contact us</a>. We re-check reported facts and note significant changes.</p>
+  </div>
+</Base>

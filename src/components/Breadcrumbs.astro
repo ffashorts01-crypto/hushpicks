@@ -1,0 +1,8 @@
+---
+interface Props { crumbs: { name: string; href: string }[] }
+const { crumbs } = Astro.props;
+const all = [{ name: 'Home', href: '/' }, ...crumbs];
+---
+<nav class="crumbs wrap" aria-label="Breadcrumb">
+  {all.map((c, i) => i < all.length - 1 ? <><a href={c.href}>{c.name}</a><i aria-hidden="true">›</i></> : <span aria-current="page">{c.name}</span>)}
+</nav>

@@ -1,0 +1,131 @@
+{
+  "_readme": "Single source of truth for outbound partner links. Every CTA renders as /go/<id>/ with rel=\"sponsored nofollow noopener\". While url is TODO, /go/<id>/ redirects to the platform's plain homepage (no tracking). Replace url with the affiliate link once the program is approved and set status to active.",
+  "links": {
+    "candy-ai": {
+      "name": "Candy AI",
+      "go": "https://hushpicks.com/go/candy-ai/",
+      "url": "TODO",
+      "fallback": "https://candy.ai/",
+      "network": "TODO",
+      "status": "todo",
+      "subid_param": "TODO"
+    },
+    "replika": {
+      "name": "Replika",
+      "go": "https://hushpicks.com/go/replika/",
+      "url": "TODO",
+      "fallback": "https://replika.com/",
+      "network": "TODO",
+      "status": "todo",
+      "subid_param": "TODO"
+    },
+    "nomi": {
+      "name": "Nomi",
+      "go": "https://hushpicks.com/go/nomi/",
+      "url": "TODO",
+      "fallback": "https://nomi.ai/",
+      "network": "TODO",
+      "status": "todo",
+      "subid_param": "TODO"
+    },
+    "kindroid": {
+      "name": "Kindroid",
+      "go": "https://hushpicks.com/go/kindroid/",
+      "url": "TODO",
+      "fallback": "https://kindroid.ai/",
+      "network": "TODO",
+      "status": "todo",
+      "subid_param": "TODO"
+    },
+    "onlyfans": {
+      "name": "OnlyFans",
+      "go": "https://hushpicks.com/go/onlyfans/",
+      "url": "TODO",
+      "fallback": "https://onlyfans.com/",
+      "network": "TODO",
+      "status": "todo",
+      "subid_param": "TODO"
+    },
+    "fansly": {
+      "name": "Fansly",
+      "go": "https://hushpicks.com/go/fansly/",
+      "url": "TODO",
+      "fallback": "https://fansly.com/",
+      "network": "TODO",
+      "status": "todo",
+      "subid_param": "TODO"
+    },
+    "fanvue": {
+      "name": "Fanvue",
+      "go": "https://hushpicks.com/go/fanvue/",
+      "url": "TODO",
+      "fallback": "https://www.fanvue.com/",
+      "network": "TODO",
+      "status": "todo",
+      "subid_param": "TODO"
+    },
+    "loyalfans": {
+      "name": "LoyalFans",
+      "go": "https://hushpicks.com/go/loyalfans/",
+      "url": "TODO",
+      "fallback": "https://www.loyalfans.com/",
+      "network": "TODO",
+      "status": "todo",
+      "subid_param": "TODO"
+    },
+    "stripchat": {
+      "name": "Stripchat",
+      "go": "https://hushpicks.com/go/stripchat/",
+      "url": "TODO",
+      "fallback": "https://stripchat.com/",
+      "network": "TODO",
+      "status": "todo",
+      "subid_param": "TODO"
+    },
+    "chaturbate": {
+      "name": "Chaturbate",
+      "go": "https://hushpicks.com/go/chaturbate/",
+      "url": "TODO",
+      "fallback": "https://chaturbate.com/",
+      "network": "TODO",
+      "status": "todo",
+      "subid_param": "TODO"
+    },
+    "livejasmin": {
+      "name": "LiveJasmin",
+      "go": "https://hushpicks.com/go/livejasmin/",
+      "url": "TODO",
+      "fallback": "https://www.livejasmin.com/",
+      "network": "TODO",
+      "status": "todo",
+      "subid_param": "TODO"
+    },
+    "ashley-madison": {
+      "name": "Ashley Madison",
+      "go": "https://hushpicks.com/go/ashley-madison/",
+      "url": "TODO",
+      "fallback": "https://www.ashleymadison.com/",
+      "network": "TODO",
+      "status": "todo",
+      "subid_param": "TODO"
+    },
+    "adultfriendfinder": {
+      "name": "AdultFriendFinder",
+      "go": "https://hushpicks.com/go/adultfriendfinder/",
+      "url": "TODO",
+      "fallback": "https://adultfriendfinder.com/",
+      "network": "TODO",
+      "status": "todo",
+      "subid_param": "TODO"
+    },
+    "feeld": {
+      "name": "Feeld",
+      "go": "https://hushpicks.com/go/feeld/",
+      "url": "TODO",
+      "fallback": "https://feeld.co/",
+      "network": "TODO",
+      "status": "todo",
+      "subid_param": "TODO"
+    }
+  }
+}

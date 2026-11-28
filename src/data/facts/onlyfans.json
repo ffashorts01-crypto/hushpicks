@@ -1,0 +1,56 @@
+{
+  "platform": "onlyfans",
+  "name": "OnlyFans",
+  "checked": "2026-11-28",
+  "facts": [
+    {
+      "id": "price",
+      "text": "Creators can set a subscription price between $4.99 and $50 per month, or run a free account; multi-month bundles can cost up to $250.",
+      "source": "https://onlyfans.com/help/196/217/218",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "usd",
+      "text": "Prices are shown and charged in USD; payment providers may add conversion fees. A valid payment card is required to pay.",
+      "source": "https://onlyfans.com/help/258/272/275",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "statement",
+      "text": "Card statements show \"OnlyFans\", \"OF\" or \"OnlyFans.com\".",
+      "source": "https://onlyfans.com/help/258/272/276",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "cancel",
+      "text": "All subscriptions are non-refundable; you can unsubscribe on the Following page and keep access until the period ends.",
+      "source": "https://onlyfans.com/help/258/263/267",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "trials",
+      "text": "Creator free trials do not auto-renew; discounted subscriptions renew at full price unless auto-renew is turned off.",
+      "source": "https://onlyfans.com/help/258/263/268",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "age",
+      "text": "You must provide information to confirm age and identity before opening an account.",
+      "source": "https://onlyfans.com/help/258/259/261",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "delete",
+      "text": "Fan accounts can be deleted in Settings; deletion cannot be undone.",
+      "source": "https://onlyfans.com/help/258/259/262",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    }
+  ]
+}

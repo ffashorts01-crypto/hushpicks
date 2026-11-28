@@ -1,0 +1,49 @@
+{
+  "platform": "adultfriendfinder",
+  "name": "AdultFriendFinder",
+  "checked": "2026-11-28",
+  "facts": [
+    {
+      "id": "gold",
+      "text": "There are three starter Gold packages: 1 month, 3 months and 12 months; prices are shown on the order page.",
+      "source": "https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587413511828-How-do-I-upgrade-my-membership",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "descriptor",
+      "text": "Orders are billed as \"FFNHelp.com*FRIENDF\".",
+      "source": "https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587306714260-What-shows-on-my-bill-when-I-upgrade",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "renew",
+      "text": "Auto-renew can be paused for 1, 2 or 3 months or cancelled in Billing History & Credit Card Info.",
+      "source": "https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587472858004-What-is-Auto-Renew-and-how-do-I-turn-it-on-off",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "pay",
+      "text": "Payment options include credit cards (Visa, Mastercard, Discover), checking account (US), direct debit, gift cards, cash/check/money order and SMS.",
+      "source": "https://adultfriendfinder.zendesk.com/hc/en-us/articles/45814641957908-Payment-Options",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "av",
+      "text": "Where the law requires it, age is verified through Yoti (selfie age estimation or ID); members can also verify voluntarily for a verified badge.",
+      "source": "https://adultfriendfinder.zendesk.com/hc/en-us/articles/45814846072852-Age-Verification",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "join",
+      "text": "Sign-up is free; the homepage states adults 18+ only and discreet billing.",
+      "source": "https://adultfriendfinder.com/",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+---
+interface Props { enabled: boolean }
+const { enabled } = Astro.props;
+---
+<div class="cookie" role="dialog" aria-labelledby="ck-title" data-consent-enabled={enabled ? '1' : '0'}>
+  <strong id="ck-title">Privacy choices</strong>
+  <p class="small muted" style="margin:.4em 0 0">We use one essential cookie to remember your age confirmation. Page-view statistics come from Cloudflare Web Analytics, which sets no cookies. {enabled ? 'With your permission we also count clicks on partner links (Umami, no cookies, no personal profile).' : 'No optional analytics are active right now.'} <a href="/privacy/">Details</a></p>
+  <div class="row">
+    {enabled && <button class="btn btn-cta" type="button" data-consent="all">Allow click statistics</button>}
+    <button class="btn btn-ghost" type="button" data-consent="essential">{enabled ? 'Essential only' : 'Close'}</button>
+  </div>
+</div>
+<script is:inline>
+(function(){
+  var box=document.querySelector('.cookie');if(!box)return;
+  var enabled=box.getAttribute('data-consent-enabled')==='1';
+  function get(){try{return localStorage.getItem('hp_consent')}catch(e){return null}}
+  function loadUmami(){var b=document.body,src=b.getAttribute('data-umami-src'),id=b.getAttribute('data-umami-id');if(!src||!id||document.getElementById('umami'))return;var s=document.createElement('script');s.id='umami';s.defer=true;s.src=src;s.setAttribute('data-website-id',id);s.setAttribute('data-do-not-track','true');document.head.appendChild(s)}
+  function apply(){if(enabled&&get()==='all')loadUmami()}
+  function maybeShow(){if(enabled&&!get()&&!document.documentElement.classList.contains('gate-on'))box.classList.add('on')}
+  box.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-consent');if(!v)return;try{localStorage.setItem('hp_consent',v)}catch(err){}box.classList.remove('on');apply()});
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-open-consent]'))box.classList.add('on')});
+  document.addEventListener('hp:age-ok',maybeShow);
+  apply();maybeShow();
+})();
+</script>

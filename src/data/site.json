@@ -1,0 +1,11 @@
+{
+  "name": "HushPicks",
+  "url": "https://hushpicks.com",
+  "author": "HushPicks Editorial Team",
+  "contactEmail": "TODO",
+  "lastChecked": "2026-11-28",
+  "analytics": {
+    "cloudflareWebAnalyticsToken": "",
+    "umami": { "enabled": false, "websiteId": "", "src": "https://cloud.umami.is/script.js" }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "platform": "livejasmin",
+  "name": "LiveJasmin",
+  "checked": "2026-11-28",
+  "facts": [
+    {
+      "id": "basic",
+      "text": "Basic membership includes unlimited chat in the Free Chat area.",
+      "source": "https://www.livejasmin.com/en/faq",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "premium",
+      "text": "Buying at least 27.99 credits makes you a Premium member with private chat, offline messages and Surprises.",
+      "source": "https://www.livejasmin.com/en/faq",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "persecond",
+      "text": "Private chat uses per-second billing.",
+      "source": "https://www.livejasmin.com/en/faq",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "smartbuy",
+      "text": "SmartBuy can automatically top up credits when the balance falls to 7 credits (default package 27.99); it can be switched off in settings.",
+      "source": "https://www.livejasmin.com/en/faq",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "pro",
+      "text": "Pro Membership has a 30-day free trial, after which it is charged every 30 days unless cancelled; it can be cancelled at any time.",
+      "source": "https://www.livejasmin.com/en/faq",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "descriptor",
+      "text": "Transactions appear as JWSbill.com or CCbill.com depending on the payment provider.",
+      "source": "https://www.livejasmin.com/en/faq",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "forget",
+      "text": "Members can delete their data via Privacy Settings > \"Forget My Data\".",
+      "source": "https://www.livejasmin.com/en/faq",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "content",
+      "text": "Purchased premium photos and videos stay accessible for 90 days.",
+      "source": "https://www.livejasmin.com/en/faq",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "av",
+      "text": "Visitors from Germany are told local law requires age verification (observed from Germany).",
+      "source": "https://www.livejasmin.com/",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+---
+import Mono from './Mono.astro';
+import ScoreBars from './ScoreBars.astro';
+import CtaButton from './CtaButton.astro';
+import { facts, fact, fmtDate, DATA, type Platform } from '../lib/data';
+interface Props { p: Platform; rank?: number; label?: string }
+const { p, rank, label } = Astro.props;
+const fl = facts(p);
+---
+<article class="pcard" id={p.id}>
+  <div class="head">
+    <span class="rankn">{rank ? `#${rank}` : label}</span>
+    <Mono p={p} />
+    <div class="grow">
+      <h3>{p.name}</h3>
+      <p class="small muted" style="margin:0">{p.tagline}</p>
+    </div>
+    <span class="score-tag" title="Research-based score"><b>{p.score.toFixed(1)}</b><span>/10</span></span>
+  </div>
+  <p style="margin:0"><strong>Best for:</strong> {p.best_for}</p>
+  <div class="split">
+    <div>
+      <dl class="kv">
+        <dt>Price</dt><dd>{p.price_short}</dd>
+        <dt>Free option</dt><dd>{p.free_short}</dd>
+        <dt>On your statement</dt><dd>{p.billing_short}</dd>
+      </dl>
+      <div class="pc" style="margin-top:14px">
+        <div class="pro"><strong>Pros</strong><ul>{p.pros.map((x) => <li>{x.text}</li>)}</ul></div>
+        <div class="con"><strong>Cons</strong><ul>{p.cons.map((x) => <li>{x.text}</li>)}</ul></div>
+      </div>
+    </div>
+    <div>
+      <ScoreBars p={p} />
+      <p class="small muted" style="margin:10px 0 0">{p.signals_met} of {p.signals_total} checklist items confirmed from official sources. Items we couldn't confirm count as not met. <a href="/how-we-rate/">How we rate</a></p>
+      <div class="cta-col" style="margin-top:12px"><CtaButton id={p.id} name={p.name} slot="card" /></div>
+    </div>
+  </div>
+  <details class="facts-src">
+    <summary>Verified facts and sources ({fl.length})</summary>
+    <ul>{fl.map((f) => <li>{f.text} <a href={f.source} rel="nofollow noopener" target="_blank">source</a></li>)}</ul>
+    <p class="small muted" style="margin:6px 0 0">All checked on {fmtDate(DATA.checked)}. App Store prices are US listings; prices differ by country and change over time.</p>
+  </details>
+</article>

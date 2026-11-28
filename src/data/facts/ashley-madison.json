@@ -1,0 +1,77 @@
+{
+  "platform": "ashley-madison",
+  "name": "Ashley Madison",
+  "checked": "2026-11-28",
+  "facts": [
+    {
+      "id": "credits",
+      "text": "Ashley Madison has no free trials; new members are offered an Introductory Package of 100 credits.",
+      "source": "https://help.ashleymadison.com/en/articles/271991-discounts-free-trials",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "freeperks",
+      "text": "Free daily Winks, free daily Private Key requests, unlimited Favorites and access to Discover are included for members.",
+      "source": "https://help.ashleymadison.com/en/articles/271991-discounts-free-trials",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "iap",
+      "text": "US App Store in-app purchases include an Introductory Package ($71.99 / $84.99), Premium Package ($104.99 / $120.99), Elite Package ($149.99–$197.99), Ultimate Package ($249.99), a 50 Credit Promo ($14.99) and Ashley Madison Preferred ($32.99).",
+      "source": "https://apps.apple.com/us/app/ashley-madison-discreet-dating/id359478823",
+      "source_type": "app_store",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "descriptor",
+      "text": "Card charges use a discreet descriptor that does not mention Ashley Madison; Apple Pay, Google Pay or iTunes may show the name, and banks can override it.",
+      "source": "https://help.ashleymadison.com/en/articles/262516-billing-payments",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "pay",
+      "text": "Accepted: major credit cards (including prepaid), PayPal, Google Pay (US) and money orders (US/Canada); third-party cards are not allowed.",
+      "source": "https://help.ashleymadison.com/en/articles/262516-billing-payments",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "refunds",
+      "text": "Purchases are generally final; there are no refunds for unused subscription time, but cooling-off rights apply where local law provides them.",
+      "source": "https://help.ashleymadison.com/en/articles/271996-refunds",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "deactivation",
+      "text": "Members can choose temporary deactivation or full deletion; deactivated data is kept for 12 months for reactivation.",
+      "source": "https://help.ashleymadison.com/en/articles/271998-your-account",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "privacy",
+      "text": "The site lists photo encryption, permission-based private image sharing, a stealth mode on iOS and anonymous billing.",
+      "source": "https://www.ashleymadison.com/",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "operator",
+      "text": "Operated by Ruby Life Inc.; the site says it has been running since 2002.",
+      "source": "https://www.ashleymadison.com/",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "inclusive",
+      "text": "The site addresses singles, open relationships, polyamory and ethical non-monogamy as well as married members.",
+      "source": "https://www.ashleymadison.com/",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    }
+  ]
+}

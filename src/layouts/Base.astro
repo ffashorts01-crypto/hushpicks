@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/fraunces/wght.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import AgeGate from '../components/AgeGate.astro';
+import Consent from '../components/Consent.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE, abs } from '../lib/data';
+
+interface Crumb { name: string; href: string }
+interface Props { title: string; description: string; crumbs?: Crumb[]; jsonld?: object[]; noindex?: boolean; stickyCta?: boolean }
+const { title, description, crumbs = [], jsonld = [], noindex = false } = Astro.props;
+const canonical = abs(Astro.url.pathname);
+const org = { '@type': 'Organization', '@id': SITE.url + '/#org', name: SITE.name, url: SITE.url + '/', logo: SITE.url + '/logo.png' };
+const graph: object[] = [org, ...jsonld];
+if (crumbs.length) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Home', href: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.href) })),
+  });
+}
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+const cfToken = SITE.analytics.cloudflareWebAnalyticsToken;
+const umami = SITE.analytics.umami;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#2F2E7A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <script is:inline>(function(){var d=document.documentElement,ok=false;try{ok=document.cookie.indexOf('hp_age=1')>-1||localStorage.getItem('hp_age')==='1'}catch(e){}if(!ok)d.classList.add('gate-on')})();</script>
+  <script type="application/ld+json" set:html={ld} />
+  {cfToken && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>}
+</head>
+<body data-umami-src={umami.enabled && umami.websiteId ? umami.src : undefined} data-umami-id={umami.enabled && umami.websiteId ? umami.websiteId : undefined}>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="disclosure-bar"><div class="wrap"><span>We earn commissions from some links on this site. Rankings follow our published methodology, not payouts.</span> <a href="/affiliate-disclosure/">How we make money</a></div></div>
+  <Header />
+  {crumbs.length > 0 && <Breadcrumbs crumbs={crumbs} />}
+  <main id="main"><slot /></main>
+  <Footer />
+  <AgeGate />
+  <Consent enabled={Boolean(umami.enabled && umami.websiteId)} />
+</body>
+</html>

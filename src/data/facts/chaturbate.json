@@ -1,0 +1,56 @@
+{
+  "platform": "chaturbate",
+  "name": "Chaturbate",
+  "checked": "2026-11-28",
+  "facts": [
+    {
+      "id": "supporter",
+      "text": "Supporter membership costs $19.95/month and adds an ad-free interface, private messages, anonymous tipping, room previews and a one-time bonus of 200 tokens.",
+      "source": "https://support.chaturbate.com/hc/en-us/articles/360038443751-What-is-a-supporter-membership",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "pay",
+      "text": "Tokens can be bought by Visa, Mastercard or Discover card, cryptocurrency (minimum 250 tokens), wire transfer (minimum $250, credited at $0.08 per token) or certified check/money order (minimum $160).",
+      "source": "https://support.chaturbate.com/hc/en-us/articles/360036511091-How-do-I-buy-tokens",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "vat",
+      "text": "Depending on region, VAT may be included in the token price shown.",
+      "source": "https://support.chaturbate.com/hc/en-us/articles/54134890355988-Do-token-prices-include-VAT-Why-is-my-token-price-higher",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "refund",
+      "text": "Billing questions and refunds go to a billing support phone line; refunds related to a broadcaster interaction go through a support ticket. Tips are voluntary.",
+      "source": "https://support.chaturbate.com/hc/en-us/articles/360034119311-How-do-I-get-a-refund",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "deactivate",
+      "text": "Accounts can be disabled from a link on the home page; accounts disabled for more than 120 days cannot be reactivated.",
+      "source": "https://support.chaturbate.com/hc/en-us/articles/360036103452-How-do-I-deactivate-my-account",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "cancel",
+      "text": "Supporter memberships are managed in My Profile > Memberships, with an email confirming the end date.",
+      "source": "https://support.chaturbate.com/hc/en-us/articles/360036468611-How-do-I-cancel-my-supporter-membership",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "av",
+      "text": "Visitors from Germany are asked to verify their age (face scan or AgeKey) before entering (observed from Germany).",
+      "source": "https://chaturbate.com/",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    }
+  ]
+}

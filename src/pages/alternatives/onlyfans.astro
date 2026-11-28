@@ -1,0 +1,30 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import { byCat } from '../../lib/data';
+import PlatformCard from '../../components/PlatformCard.astro';
+const of = byCat('fan').find((p) => p.id === 'onlyfans')!;
+const alts = byCat('fan').filter((p) => p.id !== 'onlyfans');
+---
+<ListPage cat="fan" crumbName="OnlyFans alternatives" list={alts}
+  title="OnlyFans Alternatives for Fans (2026): Fansly, Fanvue, LoyalFans Compared"
+  description="Fan-side comparison of OnlyFans alternatives: Fansly, Fanvue and LoyalFans on renewals, trials, billing names, currency and payment options. Sourced and dated."
+  h1="OnlyFans alternatives for fans: Fansly, Fanvue and LoyalFans compared"
+  lead="If your favourite creators also post elsewhere, or you want different billing and renewal rules, these are the main alternatives to OnlyFans, compared from the subscriber's side.">
+  <Fragment slot="intro">
+    <section class="prose" style="margin-bottom:8px">
+      <h2>How OnlyFans works for fans, for comparison</h2>
+      <p>On OnlyFans, creators set a subscription price between $4.99 and $50 a month or run a free page, and prices are charged in USD. Subscriptions are non-refundable, statements show "OnlyFans", "OF" or "OnlyFans.com", and creator free trials do not auto-renew. You need to confirm your age and identity before opening an account. In our ratings OnlyFans scores {of.score.toFixed(1)}/10; its full breakdown and sources are below, followed by the alternatives.</p>
+    </section>
+    <PlatformCard p={of} label="Baseline" />
+  </Fragment>
+  <h2>Which alternative fits you</h2>
+  <ul>
+    <li><strong>You want predictable renewals:</strong> Fanvue sends a reminder 24 hours before a free trial converts and asks you to opt in before a price rise.</li>
+    <li><strong>You like discovering new creators:</strong> Fansly has a personalised For You Page, and following is free.</li>
+    <li><strong>You want to buy individual videos:</strong> LoyalFans has a video store, and some clips can be downloaded.</li>
+  </ul>
+  <h2>Questions people ask</h2>
+  <details><summary>Which alternative bills in my own currency?</summary><p>Fanvue bills in your local currency. Fansly, like OnlyFans, charges in USD.</p></details>
+  <details><summary>Can I cancel any time?</summary><p>Yes on all three: Fansly lets you switch off auto-renew per subscription, Fanvue shows renewal dates in Settings > Payments &amp; Subscriptions, and LoyalFans lets you cancel from your subscribed list.</p></details>
+  <details><summary>Are there extra fees?</summary><p>Fansly may apply an inactive status charge after 12 months without activity. Banks may add conversion fees for USD charges.</p></details>
+</ListPage>

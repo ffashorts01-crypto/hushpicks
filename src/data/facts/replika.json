@@ -1,0 +1,63 @@
+{
+  "platform": "replika",
+  "name": "Replika",
+  "checked": "2026-11-28",
+  "facts": [
+    {
+      "id": "plans",
+      "text": "Replika offers Free Use plus three paid programs: Pro, Ultra and Platinum. Prices are shown in the app and the relevant store.",
+      "source": "https://help.replika.com/hc/en-us/articles/39551043419149-Choosing-a-Subscription",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "iap",
+      "text": "The US App Store lists in-app price points of $7.99 and $14.99 (monthly items), $49.99 and $69.99 (annual items) and \"Replika Platinum\" at $89.99; Apple does not label which item belongs to which tier.",
+      "source": "https://apps.apple.com/us/app/replika-ai-companion-chat/id1158555867",
+      "source_type": "app_store",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "pro",
+      "text": "Pro unlocks relationship status, premium activities, selfies, image generation, voice messaging, background calls, daily gems and premium voices.",
+      "source": "https://help.replika.com/hc/en-us/articles/39551043419149-Choosing-a-Subscription",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "ultra",
+      "text": "Ultra adds smarter replies, self-reflections and the ability to save memories and see which are used; it is sold as an annual plan.",
+      "source": "https://help.replika.com/hc/en-us/articles/37292892831885-What-is-Replika-Ultra",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "refund",
+      "text": "No refunds for partial-month periods; subscriptions can be changed or cancelled only through the marketplace where they were bought.",
+      "source": "https://help.replika.com/hc/en-us/articles/39551043419149-Choosing-a-Subscription",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "delete",
+      "text": "Accounts can be deleted in the app or at my.replika.com; deletion is permanent.",
+      "source": "https://help.replika.com/hc/en-us/articles/115001095932-How-do-I-delete-my-account",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "retention",
+      "text": "While an account is open, text history is kept for 24 months and photos, videos and voice messages for 12 months; profile data is deleted within 60 days after the account is deleted.",
+      "source": "https://replika.com/legal/privacy/en",
+      "source_type": "official",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "app",
+      "text": "Official iOS app by Luka, Inc., rated 18+ in the US App Store; avatar customization and image generation are listed features.",
+      "source": "https://apps.apple.com/us/app/replika-ai-companion-chat/id1158555867",
+      "source_type": "app_store",
+      "checked": "2026-11-28"
+    }
+  ]
+}
