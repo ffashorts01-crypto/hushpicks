@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import Src from '../../components/Src.astro';
+import Figure from '../../components/Figure.astro';
+import PlatformCard from '../../components/PlatformCard.astro';
+import { CATS, SITE, DATA, byId, abs, detailUrl, fmtDate, maxChecked } from '../../lib/data';
+const am = byId('ashley-madison');
+const af = byId('adultfriendfinder');
+const url = Astro.url.pathname;
+const checked = maxChecked(['ashley-madison', 'adultfriendfinder']);
+const h1 = 'AdultFriendFinder vs Ashley Madison: free features, cost and privacy';
+const rows: [string, string, [string, string][], string, [string, string][]][] = [
+  ['Joining', 'Free; standard membership stays free', [['adultfriendfinder', 'free']], 'Free; no free trial', [['ashley-madison', 'credits']]],
+  ['Free features', 'Blogs, interest groups, member stories, contests, live model shows and chats', [['adultfriendfinder', 'free']], 'Daily Winks and Private Key requests, Favorites, Discover', [['ashley-madison', 'freeperks']]],
+  ['How you pay', 'Gold membership: 1, 3 or 12 months', [['adultfriendfinder', 'gold']], 'Credit packages; 100-credit introductory package', [['ashley-madison', 'credits'], ['ashley-madison', 'creditsuse']]],
+  ['Published prices', 'Shown on the order page', [['adultfriendfinder', 'gold']], 'US App Store: $41.99–$120.99 packages', [['ashley-madison', 'iap']]],
+  ['Auto-renew / top-up', 'Auto-renew can be paused 1–3 months or cancelled', [['adultfriendfinder', 'renew']], 'Auto-Credit Top-Up at 12 credits; Priority Messages on by default', [['ashley-madison', 'topup'], ['ashley-madison', 'priority']]],
+  ['Payment methods', 'Cards, US checking, direct debit, gift cards, cash/check/money order, SMS', [['adultfriendfinder', 'pay']], 'Cards (prepaid too), PayPal, Google Pay (US), money orders', [['ashley-madison', 'pay']]],
+  ['Bank statement', '"FFNHelp.com*FRIENDF"', [['adultfriendfinder', 'descriptor']], 'Discreet descriptor without the name (cards)', [['ashley-madison', 'descriptor']]],
+  ['Refunds', 'No refund policy found on the help pages we checked', [], 'Generally final; cooling-off rights where the law gives them', [['ashley-madison', 'refunds']]],
+  ['Age checks', 'Yoti selfie or ID where required; optional verified badge', [['adultfriendfinder', 'av']], 'Not documented in the sources we checked', []],
+  ['Privacy controls', 'Profile visibility to guests and search engines, hidden profile views', [['adultfriendfinder', 'privacy']], 'Photo encryption, Private Keys, iOS stealth mode', [['ashley-madison', 'privacy']]],
+  ['Leaving', 'Hide profile or delete with your password', [['adultfriendfinder', 'close']], 'Deactivate (kept 12 months) or delete', [['ashley-madison', 'deactivation']]],
+];
+const jsonld = [{ '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+  about: [am, af].map((p) => ({ '@type': 'WebApplication', name: p.name, url: (p as any).home, applicationCategory: 'SocialNetworkingApplication' })),
+  mainEntity: { '@type': 'ItemList', numberOfItems: 2, itemListElement: [am, af].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrl(p)) })) } }];
+const crit = DATA.criteria.map((c) => `${c.label} ${(am.breakdown as Record<string, number>)[c.key].toFixed(1)} vs ${(af.breakdown as Record<string, number>)[c.key].toFixed(1)}`).join(', ');
+---
+<Base title="AdultFriendFinder vs Ashley Madison (2026): Compared" description="AdultFriendFinder vs Ashley Madison: free features, Gold vs credits, payment methods, billing names, refunds, age checks and privacy, from official pages."
+  crumbs={[{ name: CATS.dating.name, href: CATS.dating.hub }, { name: 'AdultFriendFinder vs Ashley Madison', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">Adult dating · comparison</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">AdultFriendFinder is a large, explicit-friendly community with a free standard membership and paid Gold upgrades. Ashley Madison is a discreet dating site that charges per conversation with credits. Here is how they compare, using only what each site documents.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span>By the {SITE.author}</span><span>·</span><span>Facts checked {fmtDate(checked)}</span><span>·</span><a href="/how-we-rate/">How we rate</a></div>
+        <p class="disc">Research-based comparison: we did not use either site ourselves. Each row links to the official source.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Short answer</h2>
+      <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="verdict"><strong>Pick Ashley Madison if…</strong><p class="small">discretion matters most: a billing descriptor without the name, private photo keys and stealth mode, and you are fine paying credits per conversation. Score: {am.score.toFixed(1)}/10.</p></div>
+        <div class="verdict"><strong>Pick AdultFriendFinder if…</strong><p class="small">you want a lot for free (groups, blogs, live shows), a membership you can pause, and many ways to pay. Score: {af.score.toFixed(1)}/10.</p></div>
+      </div>
+    </section>
+    <Figure src="/img/charts/vs-ashley-madison-adultfriendfinder.svg" height={360} alt={`Bar chart comparing scores by criterion, Ashley Madison vs AdultFriendFinder: ${crit}. Overall ${am.score.toFixed(1)} vs ${af.score.toFixed(1)}.`} />
+    <section style="margin-bottom:28px"><h2>Side by side</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">AdultFriendFinder vs Ashley Madison</caption>
+        <thead><tr><th scope="col">Topic</th><th scope="col">AdultFriendFinder</th><th scope="col">Ashley Madison</th></tr></thead>
+        <tbody>{rows.map(([t, a, as, b, bs]) => <tr><th scope="row">{t}</th><td>{a}{as.map(([p, f]) => <Src p={p} f={f} />)}</td><td>{b}{bs.map(([p, f]) => <Src p={p} f={f} />)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">"Not documented" or "not found" means we did not find it on the official pages we checked; it may still exist. Unconfirmed items count as not met in our scores.</p>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>What you get for free</h2>
+      <p>AdultFriendFinder says its standard membership is free and always will be, with blogs, interest groups, member stories, contests and live model shows and chats; paid upgrades unlock full access.<Src p="adultfriendfinder" f="free" /> On Ashley Madison, joining is free and you get daily Winks and Private Key requests, unlimited Favorites and Discover, but there is no free trial and messaging needs credits.<Src p="ashley-madison" f="freeperks" /><Src p="ashley-madison" f="credits" /></p>
+      <h2>How you pay</h2>
+      <p>AdultFriendFinder sells Gold memberships for 1, 3 or 12 months, with prices shown on the order page.<Src p="adultfriendfinder" f="gold" /> Auto-renew can be paused for 1, 2 or 3 months or cancelled.<Src p="adultfriendfinder" f="renew" /> Ashley Madison sells credit packages instead. After a first message, follow-ups to the same member are free unless sent as Priority Messages, which are on by default.<Src p="ashley-madison" f="creditsuse" /><Src p="ashley-madison" f="priority" /> See <a href="/guides/ashley-madison-cost/">how much Ashley Madison costs</a>.</p>
+      <h2>Billing and privacy</h2>
+      <p>AdultFriendFinder orders are billed as "FFNHelp.com*FRIENDF".<Src p="adultfriendfinder" f="descriptor" /> Ashley Madison card charges use a descriptor without its name, although Apple Pay, Google Pay or iTunes may show it.<Src p="ashley-madison" f="descriptor" /> AdultFriendFinder lets you control your profile's visibility to guests and search engines and whether others see that you viewed them.<Src p="adultfriendfinder" f="privacy" /> Ashley Madison lists photo encryption, permission-based private photos and an iOS stealth mode.<Src p="ashley-madison" f="privacy" /></p>
+    </div>
+    <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Scores and sources</h2><PlatformCard p={am} /><PlatformCard p={af} /></section>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Questions people ask</h2>
+      <details><summary>Which is cheaper, AdultFriendFinder or Ashley Madison?</summary><p>They charge differently. AdultFriendFinder sells Gold memberships (price shown at checkout); Ashley Madison sells credit packages, from $41.99 in the US App Store on 29 November 2026.</p></details>
+      <details><summary>Which is more discreet?</summary><p>Ashley Madison's card descriptor leaves out its name, and it offers private photo keys and stealth mode. AdultFriendFinder's descriptor is "FFNHelp.com*FRIENDF".</p></details>
+      <details><summary>Can I use either for free?</summary><p>Yes, to a point. AdultFriendFinder's standard membership is free with community features; Ashley Madison gives free daily Winks and Private Key requests but charges credits to message.</p></details>
+      <p class="small muted">More: <a href="/reviews/ashley-madison/">Ashley Madison review</a> · <a href={CATS.dating.list}>{CATS.dating.listName.toLowerCase()}</a> · <a href={CATS.dating.hub}>adult dating overview</a>.</p>
+    </section>
+  </div>
+</Base>

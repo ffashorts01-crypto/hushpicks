@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import Src from '../../components/Src.astro';
+import Figure from '../../components/Figure.astro';
+import PlatformCard from '../../components/PlatformCard.astro';
+import { CATS, SITE, DATA, byId, abs, detailUrl, fmtDate, maxChecked } from '../../lib/data';
+const sc = byId('stripchat');
+const cb = byId('chaturbate');
+const url = Astro.url.pathname;
+const checked = maxChecked(['stripchat', 'chaturbate']);
+const h1 = 'Stripchat vs Chaturbate: free access, tokens, memberships and privacy';
+const rows: [string, string, [string, string][], string, [string, string][]][] = [
+  ['Free to watch', 'Yes, in any browser; tokens optional', [['stripchat', 'free']], 'Not confirmed in the official help pages we checked', []],
+  ['Token prices', 'Shown in your account; vary by country, payment method and offers', [['stripchat', 'cost'], ['stripchat', 'packages']], 'Card prices at checkout; wire rate $0.08 per token (min. $250)', [['chaturbate', 'pay']]],
+  ['VAT', 'Not documented', [], 'May be included in the shown price, by region', [['chaturbate', 'vat']]],
+  ['Payment methods', 'Cards, PayPal, paysafecard, Alipay/UPI, Sofort, mobile billing, gift cards, crypto (by country)', [['stripchat', 'paymethods']], 'Visa, Mastercard, Discover, crypto, wire, check or money order', [['chaturbate', 'pay']]],
+  ['Membership', 'Ultimate (monthly or annual); no tokens included; price shown in account', [['stripchat', 'ultimate']], 'Supporter $19.95 a month with a one-time 200-token bonus', [['chaturbate', 'supporter']]],
+  ['Anonymous tipping', 'With Ultimate', [['stripchat', 'ultimate']], 'With Supporter', [['chaturbate', 'supporter']]],
+  ['Free tokens', 'Hourly giveaway: 50 tokens to 10 verified users', [['stripchat', 'giveaway']], 'One-time 200 tokens with Supporter', [['chaturbate', 'supporter']]],
+  ['Shows', 'Private, Exclusive Private, Spy and Group shows', [['stripchat', 'tokens']], 'Ticket shows paid by tipping', [['chaturbate', 'tickets']]],
+  ['Refunds', 'Request within 48 hours; long Private shows not fully refundable', [['stripchat', 'refund']], 'Billing phone line or support ticket', [['chaturbate', 'refund']]],
+  ['Bank statement', 'Paymentico or another payment provider', [['stripchat', 'descriptor']], 'Not documented', []],
+  ['Account security', 'Two-factor authentication', [['stripchat', 'twofa']], 'Not documented in the sources we checked', []],
+  ['Leaving', 'Deactivate in Settings; deletion is separate', [['stripchat', 'deactivate']], 'Disable from the home page; no return after 120 days', [['chaturbate', 'deactivate']]],
+];
+const jsonld = [{ '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+  about: [sc, cb].map((p) => ({ '@type': 'WebApplication', name: p.name, url: (p as any).home, applicationCategory: 'EntertainmentApplication' })),
+  mainEntity: { '@type': 'ItemList', numberOfItems: 2, itemListElement: [sc, cb].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrl(p)) })) } }];
+const crit = DATA.criteria.map((c) => `${c.label} ${(sc.breakdown as Record<string, number>)[c.key].toFixed(1)} vs ${(cb.breakdown as Record<string, number>)[c.key].toFixed(1)}`).join(', ');
+---
+<Base title="Stripchat vs Chaturbate (2026): Tokens, Prices, Privacy" description="Stripchat vs Chaturbate compared from their help centers: free access, token payments, Ultimate vs Supporter, refunds, billing names and account security."
+  crumbs={[{ name: CATS.cam.name, href: CATS.cam.hub }, { name: 'Stripchat vs Chaturbate', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">Cam sites · comparison</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">Stripchat and Chaturbate both run on tokens and both sell an optional membership. The differences are in what they publish about prices, refunds, billing names and privacy. Here they are side by side, using only each site's own pages.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span>By the {SITE.author}</span><span>·</span><span>Facts checked {fmtDate(checked)}</span><span>·</span><a href="/how-we-rate/">How we rate</a></div>
+        <p class="disc">Research-based comparison: we did not use either site ourselves. Each row links to the official source.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Short answer</h2>
+      <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="verdict"><strong>Pick Stripchat if…</strong><p class="small">you want to watch free in a browser, use two-factor authentication, see a neutral payment-provider name on your statement and get a clear 48-hour refund window. Score: {sc.score.toFixed(1)}/10.</p></div>
+        <div class="verdict"><strong>Pick Chaturbate if…</strong><p class="small">you want a membership with a published price ($19.95 a month) and the option to pay by wire, check or money order as well as card or crypto. Score: {cb.score.toFixed(1)}/10.</p></div>
+      </div>
+    </section>
+    <Figure src="/img/charts/vs-stripchat-chaturbate.svg" height={360} alt={`Bar chart comparing scores by criterion, Stripchat vs Chaturbate: ${crit}. Overall ${sc.score.toFixed(1)} vs ${cb.score.toFixed(1)}.`} />
+    <section style="margin-bottom:28px"><h2>Side by side</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Stripchat vs Chaturbate</caption>
+        <thead><tr><th scope="col">Topic</th><th scope="col">Stripchat</th><th scope="col">Chaturbate</th></tr></thead>
+        <tbody>{rows.map(([t, a, as, b, bs]) => <tr><th scope="row">{t}</th><td>{a}{as.map(([p, f]) => <Src p={p} f={f} />)}</td><td>{b}{bs.map(([p, f]) => <Src p={p} f={f} />)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">"Not documented" means we did not find it on the official pages we checked; it may still exist. Unconfirmed items count as not met in our scores.</p>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>Tokens and what they cost</h2>
+      <p>Neither site publishes a full card price list. Stripchat shows packages after you click the plus button in your account, and prices depend on your country, payment method and personal offers.<Src p="stripchat" f="cost" /><Src p="stripchat" f="packages" /> Chaturbate publishes one rate: wire transfers are credited at $0.08 per token, with a $250 minimum. Crypto purchases start at 250 tokens and checks or money orders at $160.<Src p="chaturbate" f="pay" /> Depending on your region, Chaturbate's shown price may include VAT.<Src p="chaturbate" f="vat" /></p>
+      <Figure src="/img/charts/how-cam-tokens-work.svg" height={242} alt="Diagram of how paying on a cam site works in four steps: watch free on Stripchat with age checks in some countries; buy tokens by card, crypto or other methods with prices varying by country; spend on tips, ticket shows, private or group shows; report problems fast, as Stripchat needs refund requests within 48 hours." />
+      <h2>Memberships: Ultimate vs Supporter</h2>
+      <p>Stripchat Ultimate adds invisible mode, anonymous tips, unlimited private messages and stream previews; it is monthly or annual (the annual plan includes 2 free months) and does not include tokens.<Src p="stripchat" f="ultimate" /> Chaturbate Supporter costs $19.95 a month and adds an ad-free interface, private messages, anonymous tipping, room previews and a one-time 200-token bonus.<Src p="chaturbate" f="supporter" /></p>
+      <h2>Refunds and privacy</h2>
+      <p>Stripchat requires refund requests within 48 hours of the problem, and Private shows longer than 5 minutes are not fully refundable.<Src p="stripchat" f="refund" /> Chaturbate sends billing and refund questions to a phone line, and broadcaster-related refunds through a ticket.<Src p="chaturbate" f="refund" /> On your statement, Stripchat charges may show Paymentico or another provider rather than Stripchat.<Src p="stripchat" f="descriptor" /> We did not find Chaturbate's card descriptor documented.</p>
+    </div>
+    <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Scores and sources</h2><PlatformCard p={sc} /><PlatformCard p={cb} /></section>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Questions people ask</h2>
+      <details><summary>Is Stripchat or Chaturbate cheaper?</summary><p>Neither publishes a full card price list, so a direct price comparison is not possible from official sources. Chaturbate's published wire rate is $0.08 per token; Stripchat's prices vary by country and payment method.</p></details>
+      <details><summary>Which is more private?</summary><p>Stripchat documents two-factor authentication, a neutral payment-provider name on statements and invisible mode with Ultimate. Chaturbate documents anonymous tipping with Supporter.</p></details>
+      <details><summary>Are both free?</summary><p>Stripchat says it is free to use in any browser. Chaturbate's help pages we checked did not state this directly.</p></details>
+      <p class="small muted">More: <a href="/reviews/stripchat/">Stripchat review</a> · <a href="/reviews/chaturbate/">Chaturbate review</a> · <a href={CATS.cam.list}>{CATS.cam.listName.toLowerCase()}</a>.</p>
+    </section>
+  </div>
+</Base>
