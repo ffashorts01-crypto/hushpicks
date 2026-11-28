@@ -1,7 +1,7 @@
 {
   "platform": "fanvue",
   "name": "Fanvue",
-  "checked": "2026-11-28",
+  "checked": "2026-11-29",
   "facts": [
     {
       "id": "cycle",
@@ -72,6 +72,76 @@
       "source": "https://www.fanvue.com/",
       "source_type": "official",
       "checked": "2026-11-28"
+    },
+    {
+      "id": "refund",
+      "text": "Payments are generally non-refundable, but Fanvue reviews cases such as double charges, content you could not access, content clearly different from its description or an undelivered custom request, and replies within 5 business days.",
+      "source": "https://help.fanvue.com/en/articles/7860540-can-i-get-a-refund",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "norefund",
+      "text": "Not refundable: renewals you did not cancel in time, trials that converted, tips, pay-per-view you accessed, and subscriptions to creators whose AI label was visible when you subscribed.",
+      "source": "https://help.fanvue.com/en/articles/7860540-can-i-get-a-refund",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "chargeback",
+      "text": "Fanvue says raising a chargeback with your bank leads to the account being banned.",
+      "source": "https://help.fanvue.com/en/articles/7860540-can-i-get-a-refund",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "cancel",
+      "text": "Cancel in Settings > Payments & Subscriptions > Manage My Subscriptions, by the day before renewal; access continues to the end of the paid period.",
+      "source": "https://help.fanvue.com/en/articles/7860541-how-do-i-cancel-a-subscription",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "anon",
+      "text": "Fans get a random username and display name and never need a real name or photo; creators cannot see your email, card details or purchase history.",
+      "source": "https://help.fanvue.com/en/articles/7860544-can-i-be-an-anonymous-fan-on-fanvue",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "aitag",
+      "text": "Every AI creator must show an AI tag in their bio, and every creator account, AI ones included, is tied to a verified person.",
+      "source": "https://help.fanvue.com/en/articles/14290142-how-do-i-know-if-a-creator-is-ai",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "delete",
+      "text": "Fan accounts can be deleted in Settings > Account; active subscriptions end immediately and you have 30 days to request a copy of your data.",
+      "source": "https://help.fanvue.com/en/articles/14186002-how-to-edit-or-delete-my-fan-account",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "av",
+      "text": "Age checks use an Ondato selfie (sometimes an ID) when you first view adult content in places that require it, currently including the UK, France, Germany, Italy, Ireland, Australia and some US states; Fanvue keeps only the result and date.",
+      "source": "https://help.fanvue.com/en/articles/14184584-age-verification-on-fanvue",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "vat",
+      "text": "VAT or sales tax is added depending on where you live and shown before you pay; Fanvue's UK example turns a $10.00 price into $12.04 with a $0.20 transaction fee and 20% VAT.",
+      "source": "https://help.fanvue.com/en/articles/7860519-vat-for-fans-what-it-is-and-when-you-pay-it",
+      "source_type": "official",
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "twofa",
+      "text": "Optional two-factor authentication with an authenticator app.",
+      "source": "https://help.fanvue.com/en/articles/17505253-two-factor-authentication-2fa",
+      "source_type": "official",
+      "checked": "2026-11-29"
     }
   ]
 }

@@ -130,3 +130,7 @@ table.cmp thead th{background:#F4F1EA;font-weight:650}table.cmp td.num{font:700 
 .soon{color:var(--muted);font-size:.9rem}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 section.block{content-visibility:auto;contain-intrinsic-size:auto 900px}footer.site{content-visibility:auto;contain-intrinsic-size:auto 500px}
+a.src{font-size:.72em;vertical-align:super;margin-left:2px;color:var(--muted);text-decoration:none;border-bottom:1px dotted currentColor}
+.checklist{width:100%;border-collapse:collapse;font-size:.92rem}.checklist th,.checklist td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}.checklist .y{color:#1d7a46;font-weight:700}.checklist .n{color:var(--muted)}
+.qf{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}.qf dt{font-weight:600}.qf dd{margin:0}
+.content section{margin-bottom:34px}

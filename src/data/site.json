@@ -3,9 +3,13 @@
   "url": "https://hushpicks.com",
   "author": "HushPicks Editorial Team",
   "contactEmail": "TODO",
-  "lastChecked": "2026-11-28",
+  "lastChecked": "2026-11-29",
   "analytics": {
     "cloudflareWebAnalyticsToken": "",
-    "umami": { "enabled": false, "websiteId": "", "src": "https://cloud.umami.is/script.js" }
+    "umami": {
+      "enabled": false,
+      "websiteId": "",
+      "src": "https://cloud.umami.is/script.js"
+    }
   }
 }

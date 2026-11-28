@@ -23,3 +23,34 @@ export const fact = (p: Platform, id: string) => (p.fact_index as Record<string,
 export const facts = (p: Platform) => Object.entries(p.fact_index as Record<string, { text: string; source: string }>).map(([id, f]) => ({ id, ...f }));
 export const abs = (path: string) => new URL(path, SITE.url).href;
 export const fmtDate = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+// Published review pages; links and ItemList URLs point here when a review exists.
+export const REVIEWS: Record<string, string> = {
+  'candy-ai': '/reviews/candy-ai/',
+  stripchat: '/reviews/stripchat/',
+  fanvue: '/reviews/fanvue/',
+};
+export const reviewUrl = (id: string): string | undefined => REVIEWS[id];
+// Where a platform's details live: its review if published, otherwise its card on the category list.
+export const detailUrl = (p: Platform): string => REVIEWS[p.id] ?? `${CATS[p.category as Cat].list}#${p.id}`;
+// Extra guides per category, shown on hubs.
+export const GUIDES: Record<Cat, { href: string; title: string; blurb: string }[]> = {
+  ai: [
+    { href: '/best/free-ai-girlfriend-apps/', title: 'Free AI girlfriend apps', blurb: 'What each app lets you do without paying.' },
+    { href: '/reviews/candy-ai/', title: 'Candy AI review', blurb: 'Prices, tokens, refunds and privacy, with sources.' },
+    { href: '/alternatives/candy-ai/', title: 'Candy AI alternatives', blurb: 'Replika, Kindroid and Nomi compared with Candy AI.' },
+  ],
+  fan: [
+    { href: '/compare/fansly-vs-onlyfans/', title: 'Fansly vs OnlyFans', blurb: 'Billing, renewals, refunds and privacy side by side.' },
+    { href: '/reviews/fanvue/', title: 'Fanvue review', blurb: 'Renewals, refunds, AI creators and privacy for fans.' },
+  ],
+  cam: [{ href: '/reviews/stripchat/', title: 'Stripchat review', blurb: 'Free access, tokens, Ultimate and privacy.' }],
+  dating: [],
+};
+export const pfact = (pid: string, fid: string) => {
+  const p = byId(pid);
+  const f = (p.fact_index as Record<string, { text: string; source: string; checked: string }>)[fid];
+  if (!f) throw new Error(`Unknown fact ${pid}.${fid}`);
+  return f;
+};
+export const maxChecked = (ids: string[]) => ids.map((id) => (byId(id) as any).checked as string).sort().at(-1)!;

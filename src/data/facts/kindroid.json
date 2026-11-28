@@ -26,7 +26,7 @@
     },
     {
       "id": "nofree",
-      "text": "There is no ongoing free tier: each person gets one new-account preview, after which the account becomes read-only until subscribing.",
+      "text": "There is no ongoing free tier: each person gets one new-account preview (50 messages, or 15 in some regions, 5 selfies, 5,000 audio credits and up to 2 Kindroids), after which the account becomes read-only until subscribing.",
       "source": "https://kindroid.ai/v2/docs/subscriptions/",
       "source_type": "official",
       "checked": "2026-11-28"

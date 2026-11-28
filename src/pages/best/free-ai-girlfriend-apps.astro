@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import Src from '../../components/Src.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import { CATS, SITE, byId, abs, detailUrl, fmtDate, maxChecked } from '../../lib/data';
+const order = ['nomi', 'replika', 'kindroid', 'candy-ai'];
+const ps = order.map((id) => byId(id));
+const url = Astro.url.pathname;
+const checked = maxChecked(order);
+const h1 = 'Free AI girlfriend apps: what you really get without paying';
+const free: Record<string, { allowance: string; kind: string; after: string }> = {
+  nomi: { allowance: '50 messages a day', kind: 'Ongoing', after: 'Upgrade for more; after a downgrade, group chats, video, voice messages and calls become read-only' },
+  replika: { allowance: '"Free Use" plan; limits not published', kind: 'Ongoing', after: 'Selfies, image generation, voice messages and premium voices need Pro' },
+  kindroid: { allowance: 'One preview: 50 messages (15 in some regions), 5 selfies, up to 2 Kindroids', kind: 'One-time', after: 'Account turns read-only until you subscribe' },
+  'candy-ai': { allowance: '5 messages in total, 1 custom character, 1 image', kind: 'One-time', after: 'Premium needed to keep chatting' },
+};
+const jsonld = [{ '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+  mainEntity: { '@type': 'ItemList', numberOfItems: ps.length, itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrl(p)) })) } }];
+---
+<Base title="Free AI Girlfriend Apps (2026): Real Free Limits Compared" description="What Nomi, Replika, Kindroid and Candy AI let you do for free: daily message limits, one-time previews, what gets locked and how trials convert. Sourced."
+  crumbs={[{ name: CATS.ai.name, href: CATS.ai.hub }, { name: 'Free AI girlfriend apps', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">AI Companions · free plans compared</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">"Free" means very different things across AI companion apps: a daily allowance, a one-time preview, or a handful of messages. We compared the free plans only, ordered by how much you can do without paying.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span>By the {SITE.author}</span><span>·</span><span>Facts checked {fmtDate(checked)}</span><span>·</span><a href="/how-we-rate/">How we rate</a></div>
+        <p class="disc">Research-based: we did not test these apps. Free limits come from each app's own documentation, linked next to every fact. For the overall ranking including paid plans, see <a href="/best/ai-girlfriend-apps/">the best AI girlfriend apps</a>.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Free plans at a glance</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Free plans of AI companion apps</caption>
+        <thead><tr><th scope="col">App</th><th scope="col">Free allowance</th><th scope="col">Type</th><th scope="col">After the free part</th><th scope="col">Overall score</th></tr></thead>
+        <tbody>{ps.map((p) => <tr><th scope="row"><a href={`#${p.id}`}>{p.name}</a></th><td>{free[p.id].allowance}</td><td>{free[p.id].kind}</td><td>{free[p.id].after}</td><td>{p.score.toFixed(1)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">Order reflects the free allowance only. The overall score covers paid plans, privacy and trust too; see <a href="/how-we-rate/">how we rate</a>.</p>
+    </section>
+
+    <div class="prose" style="padding-bottom:36px">
+      <section id="nomi"><h2>1. Nomi: the most usable free plan</h2>
+        <p>Nomi's own wiki describes a free plan with no end date and 50 messages per day.<Src p="nomi" f="free" /> That makes it the only app here you can keep using daily without paying. If you later subscribe and then downgrade, one-on-one chats continue, while group chats, video creation, voice messages and calls become read-only.<Src p="nomi" f="downgrade" /></p>
+        <p>Paid plans in the US App Store start at $9.99 a month (Launch Plan); the Standard Plan is $15.99 a month.<Src p="nomi" f="iap" /> Payments are non-refundable except at Nomi's discretion.<Src p="nomi" f="refund" /></p>
+        <p><a href={detailUrl(byId('nomi'))}>Nomi details and score ({byId('nomi').score.toFixed(1)}/10)</a></p>
+      </section>
+      <section id="replika"><h2>2. Replika: free chat, paid extras</h2>
+        <p>Replika has a "Free Use" plan alongside three paid programs, Pro, Ultra and Platinum.<Src p="replika" f="plans" /> Replika does not publish message limits for the free plan, so we cannot quote one. What it does say is what Pro unlocks: relationship status, premium activities, selfies, image generation, voice messaging, background calls, daily gems and premium voices.<Src p="replika" f="pro" /> None of those are part of the free plan.</p>
+        <p>Paid subscriptions are bought and cancelled through the store you used, and partial months are not refunded.<Src p="replika" f="refund" /></p>
+        <p><a href={detailUrl(byId('replika'))}>Replika details and score ({byId('replika').score.toFixed(1)}/10)</a></p>
+      </section>
+      <section id="kindroid"><h2>3. Kindroid: a one-time preview</h2>
+        <p>Kindroid has no ongoing free tier. Each person gets one new-account preview: 50 messages (15 in some regions), 5 selfies, 5,000 audio credits and up to 2 Kindroids. After that, the account becomes read-only until you subscribe.<Src p="kindroid" f="nofree" /> Read-only accounts can still view, export and delete their content.<Src p="kindroid" f="export" /></p>
+        <p>New users can also get a 3-day trial, but it needs a payment method and turns into a paid subscription unless you cancel; Kindroid emails a reminder one day before.<Src p="kindroid" f="trial" /></p>
+        <p><a href={detailUrl(byId('kindroid'))}>Kindroid details and score ({byId('kindroid').score.toFixed(1)}/10)</a></p>
+      </section>
+      <section id="candy-ai"><h2>4. Candy AI: enough to look around</h2>
+        <p>Free Candy AI users can send up to 5 messages in total across all characters, create one custom character and generate one image.<Src p="candy-ai" f="free" /> Premium adds unlimited chat and 100 tokens a month.<Src p="candy-ai" f="paid" /> Its overall score reflects the paid plan, not the free one.</p>
+        <p><a href="/reviews/candy-ai/">Read our Candy AI review ({byId('candy-ai').score.toFixed(1)}/10)</a> or see <a href="/alternatives/candy-ai/">Candy AI alternatives</a>.</p>
+      </section>
+      <section><h2>Tips before you sign up for a free plan</h2>
+        <ul>
+          <li><strong>Watch for trials that need a card.</strong> Kindroid's trial converts automatically unless you cancel.</li>
+          <li><strong>Cancel where you paid.</strong> Replika and Nomi subscriptions bought in an app store are cancelled in that store; deleting the app does not cancel.<Src p="replika" f="refund" /><Src p="nomi" f="cancel" /></li>
+          <li><strong>Keep personal details out of chats.</strong> Read each app's deletion rules first; Replika, for example, keeps text history for 24 months while an account is open.<Src p="replika" f="retention" /></li>
+        </ul>
+      </section>
+      <section><h2>Questions people ask</h2>
+        <details><summary>Is there a completely free AI girlfriend app?</summary><p>Of the four apps we compared, Nomi (50 messages a day) and Replika (Free Use plan) have ongoing free plans. Kindroid and Candy AI only offer a one-time taste.</p></details>
+        <details><summary>Which free plan gives the most messages?</summary><p>Nomi, with 50 messages per day and no end date. Kindroid's preview gives up to 50 messages once; Candy AI gives 5 in total. Replika does not publish a number.</p></details>
+        <details><summary>Do free plans include photos or voice?</summary><p>Mostly not. Kindroid's preview includes 5 selfies and audio credits, Candy AI's free plan one image; on Replika, selfies and voice need Pro.</p></details>
+      </section>
+      <p class="small muted">All four apps are for adults only. Ratings and sources for every app: <a href="/best/ai-girlfriend-apps/">best AI girlfriend apps</a> · <a href="/ai-companions/">AI companions overview</a>.</p>
+      <div class="cta-row" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">{ps.map((p) => <CtaButton id={p.id} name={p.name} slot="free-list" />)}</div>
+    </div>
+  </div>
+</Base>

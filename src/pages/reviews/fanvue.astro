@@ -1,0 +1,65 @@
+---
+import ReviewPage from '../../components/ReviewPage.astro';
+import Src from '../../components/Src.astro';
+const P = 'fanvue';
+---
+<ReviewPage id={P} published="2026-11-29" appCategory="SocialNetworkingApplication"
+  offers={{ price: '0', priceCurrency: 'USD', note: 'Free to join; creators set their own subscription and content prices.' }}
+  title="Fanvue Review (2026): Renewals, Refunds, Privacy for Fans"
+  description="Fanvue reviewed for fans from its own help center: how subscriptions renew, VAT and fees, refund rules, AI creator labels, billing name and privacy."
+  h1="Fanvue review for fans (2026): renewals, refunds, AI creators and privacy"
+  lead="Fanvue is a subscription platform where fans pay creators, including openly labelled AI creators. Here is what its help center says about billing, renewals, refunds and your privacy as a fan."
+  skipIf="you want to pay with PayPal or expect refunds on renewals you forgot to cancel."
+  quick={[
+    { label: 'Joining', value: 'Free; 18+ only' },
+    { label: 'Prices', value: 'Set by each creator; billed in your local currency' },
+    { label: 'Extra charges', value: 'VAT or sales tax and a transaction fee, shown before you pay' },
+    { label: 'Renewal', value: '30-day cycles; trial reminder 24 hours before it converts' },
+    { label: 'On your statement', value: '"FANVUE" or "SHIFT HOLDINGS LTD", never the creator name' },
+    { label: 'Payment', value: 'Visa, Mastercard, Apple Pay, Google Pay, PIX, Wallet credits; no PayPal' },
+    { label: 'Refunds', value: 'Case review for problems; renewals, tips and converted trials excluded' },
+    { label: 'AI creators', value: 'Must carry an AI tag in their bio' },
+  ]}
+  toc={[{ id: 'quick', label: 'Quick facts' }, { id: 'proscons', label: 'Pros and cons' }, { id: 'costs', label: 'What you pay' }, { id: 'renewals', label: 'Renewals and cancelling' }, { id: 'refunds', label: 'Refunds' }, { id: 'ai', label: 'AI creators' }, { id: 'privacy', label: 'Privacy and safety' }, { id: 'faq', label: 'FAQ' }]}>
+
+  <section id="costs"><h2>What you pay</h2>
+    <p>Joining Fanvue is free and limited to adults.<Src p={P} f="join" /> Each creator sets their own prices, so there is no single Fanvue price. Some creators offer 3, 6 or 12-month bundles paid upfront at a discount.<Src p={P} f="bundles" /></p>
+    <p>You are billed in your local currency.<Src p={P} f="currency" /> On top of the creator's price, VAT or sales tax is added depending on where you live, and it is shown before you pay. Fanvue's own UK example turns a $10.00 price into $12.04: a $0.20 transaction fee plus 20% VAT.<Src p={P} f="vat" /></p>
+    <p><strong>Payment methods.</strong> Visa and Mastercard (credit or debit), Apple Pay, Google Pay, PIX in Brazil and Wallet credits, which you can top up by card, Apple Pay or crypto. PayPal, Discover and bank transfers are not accepted.<Src p={P} f="pay" /></p>
+    <p>Pay-per-view purchases stay accessible after a subscription ends unless the creator deletes them.<Src p={P} f="ppv" /></p>
+  </section>
+
+  <section id="renewals"><h2>Renewals and cancelling</h2>
+    <p>Subscriptions bill in 30-day cycles and renew automatically unless you cancel. The subscribe pop-up shows the price, renewal cycle and any trial or discount terms, and your renewal and trial end dates are listed under Settings &gt; Payments &amp; Subscriptions &gt; Manage My Subscriptions.<Src p={P} f="cycle" /></p>
+    <p>Two rules protect fans from surprise charges: Fanvue emails you 24 hours before a free trial converts into a paid subscription,<Src p={P} f="reminder" /> and if a creator raises the price you either opt in to the new price or your auto-renewal is switched off.<Src p={P} f="pricechange" /></p>
+    <p>To cancel, use the same Manage My Subscriptions page no later than the day before renewal. You keep access until the end of the paid period.<Src p={P} f="cancel" /></p>
+  </section>
+
+  <section id="refunds"><h2>Refunds</h2>
+    <p>Payments are generally non-refundable, but Fanvue reviews cases such as double charges, content you could not access, content clearly different from its description, or a custom request that was never delivered, and replies within 5 business days.<Src p={P} f="refund" /></p>
+    <p>Not refundable: renewals you did not cancel in time, trials that converted, tips, pay-per-view you already accessed, and subscriptions to creators whose AI label was visible when you subscribed.<Src p={P} f="norefund" /> Fanvue also says that raising a chargeback with your bank leads to the account being banned, so contact support first.<Src p={P} f="chargeback" /></p>
+  </section>
+
+  <section id="ai"><h2>AI creators</h2>
+    <p>Fanvue openly welcomes AI creators.<Src p={P} f="ai" /> Every AI creator must show an AI tag in their bio, and every creator account, AI ones included, is tied to a verified person.<Src p={P} f="aitag" /> Check the bio before subscribing: once the label was visible, you cannot get a refund on the grounds that the creator is AI.<Src p={P} f="norefund" /> If you are mainly interested in AI chat, a dedicated <a href="/ai-companions/">AI companion app</a> may suit you better.</p>
+  </section>
+
+  <section id="privacy"><h2>Privacy and safety</h2>
+    <ul>
+      <li><strong>Anonymous by default.</strong> Fans get a random username and display name and never need a real name or photo. Creators cannot see your email, card details or purchase history.<Src p={P} f="anon" /></li>
+      <li><strong>Statement name.</strong> Charges appear as "FANVUE" or "SHIFT HOLDINGS LTD", with no creator name.<Src p={P} f="statement" /></li>
+      <li><strong>Age checks.</strong> Where the law requires it (currently including the UK, France, Germany, Italy, Ireland, Australia and some US states), an Ondato selfie, sometimes with ID, is needed when you first view adult content. Fanvue keeps only the result and the date.<Src p={P} f="av" /></li>
+      <li><strong>Two-factor authentication</strong> with an authenticator app is optional.<Src p={P} f="twofa" /></li>
+      <li><strong>Deleting your account.</strong> Go to Settings &gt; Account. Active subscriptions end immediately, and you have 30 days to request a copy of your data.<Src p={P} f="delete" /></li>
+    </ul>
+    <p>Fanvue scores low on community and activity in our method because we found no documented discovery feature and no published size figure for it.</p>
+  </section>
+
+  <section id="faq"><h2>Questions people ask</h2>
+    <details><summary>Is Fanvue free to join?</summary><p>Yes. You pay only for the creators you subscribe to and the content or tips you buy.</p></details>
+    <details><summary>What shows on my bank statement?</summary><p>"FANVUE" or "SHIFT HOLDINGS LTD", without the creator's name.</p></details>
+    <details><summary>Why did I pay more than the listed price?</summary><p>VAT or sales tax and a transaction fee are added depending on where you live; they are shown before you pay.</p></details>
+    <details><summary>Can I use PayPal on Fanvue?</summary><p>No. Fanvue accepts Visa, Mastercard, Apple Pay, Google Pay, PIX and Wallet credits.</p></details>
+    <details><summary>How is Fanvue different from OnlyFans?</summary><p>For fans, the main differences are local-currency billing, the trial reminder and price-rise opt-in, and AI creator labels. See our <a href="/alternatives/onlyfans/">OnlyFans alternatives</a> comparison.</p></details>
+  </section>
+</ReviewPage>

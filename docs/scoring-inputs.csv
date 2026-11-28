@@ -102,17 +102,17 @@ onlyfans,fan,community,C2,Publishes a size figure (self-reported),0,,
 fansly,fan,value,V1,Prices visible before signing up (official page or app store),0,,
 fansly,fan,value,V2,Ongoing free use without paying,1,follow,https://help.fansly.com/en/articles/12313819-difference-between-following-and-subscribing
 fansly,fan,value,V3,Monthly or pay-as-you-go option,1,follow,https://help.fansly.com/en/articles/12313819-difference-between-following-and-subscribing
-fansly,fan,value,V4,"Longer plan, bundle or bulk discount",0,,
+fansly,fan,value,V4,"Longer plan, bundle or bulk discount",1,deals,https://help.fansly.com/en/articles/12314521-special-subscription-deals
 fansly,fan,quality,Q1,Tiers or multi-month bundles,1,tiers,https://help.fansly.com/en/articles/12314338-changing-subscription-tiers
-fansly,fan,quality,Q2,Free trials or promos with clear terms,1,follow,https://help.fansly.com/en/articles/12313819-difference-between-following-and-subscribing
+fansly,fan,quality,Q2,Free trials or promos with clear terms,1,deals,https://help.fansly.com/en/articles/12314521-special-subscription-deals
 fansly,fan,quality,Q3,Purchased content stays accessible,1,collection,https://help.fansly.com/en/articles/10544527-downloading-media-on-fansly
 fansly,fan,quality,Q4,Payment options beyond cards,0,,
 fansly,fan,safety,S1,Documented self-serve account deletion or deactivation,0,,
 fansly,fan,safety,S2,Discreet billing descriptor documented,0,,
 fansly,fan,safety,S3,Age assurance beyond a checkbox documented or observed,1,av,https://help.fansly.com/en/articles/11845000-global-age-verification-requirement
-fansly,fan,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",0,,
+fansly,fan,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",1,nostore,https://help.fansly.com/en/articles/10544579-is-my-account-information-secure
 fansly,fan,trust,T1,Documented self-serve cancellation,1,renew,https://help.fansly.com/en/articles/12314286-what-is-auto-renew
-fansly,fan,trust,T2,Documented refund window or refund route,0,,
+fansly,fan,trust,T2,Documented refund window or refund route,1,refund,https://help.fansly.com/en/articles/10544590-requesting-a-refund
 fansly,fan,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",0,,
 fansly,fan,ease,E1,Works in a web browser,1,follow,https://help.fansly.com/en/articles/12313819-difference-between-following-and-subscribing
 fansly,fan,ease,E2,Official iOS app,0,,
@@ -127,12 +127,12 @@ fanvue,fan,quality,Q1,Tiers or multi-month bundles,1,bundles,https://help.fanvue
 fanvue,fan,quality,Q2,Free trials or promos with clear terms,1,reminder,https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work
 fanvue,fan,quality,Q3,Purchased content stays accessible,1,ppv,https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work
 fanvue,fan,quality,Q4,Payment options beyond cards,1,pay,https://help.fanvue.com/en/articles/7860539-payment-methods-on-fanvue
-fanvue,fan,safety,S1,Documented self-serve account deletion or deactivation,0,,
+fanvue,fan,safety,S1,Documented self-serve account deletion or deactivation,1,delete,https://help.fanvue.com/en/articles/14186002-how-to-edit-or-delete-my-fan-account
 fanvue,fan,safety,S2,Discreet billing descriptor documented,0,,
-fanvue,fan,safety,S3,Age assurance beyond a checkbox documented or observed,0,,
-fanvue,fan,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",0,,
-fanvue,fan,trust,T1,Documented self-serve cancellation,1,cycle,https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work
-fanvue,fan,trust,T2,Documented refund window or refund route,0,,
+fanvue,fan,safety,S3,Age assurance beyond a checkbox documented or observed,1,av,https://help.fanvue.com/en/articles/14184584-age-verification-on-fanvue
+fanvue,fan,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",1,anon;twofa,https://help.fanvue.com/en/articles/7860544-can-i-be-an-anonymous-fan-on-fanvue; https://help.fanvue.com/en/articles/17505253-two-factor-authentication-2fa
+fanvue,fan,trust,T1,Documented self-serve cancellation,1,cancel,https://help.fanvue.com/en/articles/7860541-how-do-i-cancel-a-subscription
+fanvue,fan,trust,T2,Documented refund window or refund route,1,refund,https://help.fanvue.com/en/articles/7860540-can-i-get-a-refund
 fanvue,fan,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",1,reminder;pricechange,https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work; https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work
 fanvue,fan,ease,E1,Works in a web browser,1,join,https://www.fanvue.com/
 fanvue,fan,ease,E2,Official iOS app,0,,
@@ -169,14 +169,14 @@ stripchat,cam,quality,Q3,Membership with extra features,1,ultimate,https://suppo
 stripchat,cam,quality,Q4,Purchasable recorded content,1,tokens,https://support.stripchat.com/hc/en-us/articles/4410728004113-What-are-Stripchat-tokens-and-why-do-I-need-them
 stripchat,cam,safety,S1,Documented self-serve account deletion or deactivation,1,deactivate,https://support.stripchat.com/hc/en-us/articles/4410727951505-How-to-delete-Stripchat-account-permanently
 stripchat,cam,safety,S2,Discreet billing descriptor documented,1,descriptor,https://support.stripchat.com/hc/en-us/articles/51423609884433-Why-does-Paymentico-appear-on-my-bank-statement
-stripchat,cam,safety,S3,Age assurance beyond a checkbox documented or observed,0,,
+stripchat,cam,safety,S3,Age assurance beyond a checkbox documented or observed,1,av,https://support.stripchat.com/hc/en-us/articles/52485210391185-How-to-complete-age-verification
 stripchat,cam,safety,S4,"Extra privacy controls documented (e.g. incognito, anonymous tips, 2FA, retention limits)",1,ultimate;twofa,https://support.stripchat.com/hc/en-us/articles/4410734551057-What-is-Ultimate-subscription-and-how-can-I-become-an-Ultimate-member; https://support.stripchat.com/hc/en-us/articles/4410727918481-Two-factor-authentication-how-to-set-it-up
 stripchat,cam,trust,T1,Documented self-serve cancellation,1,deactivate,https://support.stripchat.com/hc/en-us/articles/4410727951505-How-to-delete-Stripchat-account-permanently
 stripchat,cam,trust,T2,Documented refund window or refund route,1,refund,https://support.stripchat.com/hc/en-us/articles/12809525558417-Tokens-Refund-Policy
 stripchat,cam,trust,T3,"Renewal safeguards (trial reminders, non-renewing trials, price-change opt-in)",0,,
 stripchat,cam,ease,E1,Works in a web browser,1,free,https://support.stripchat.com/hc/en-us/articles/4410728046481-What-is-Stripchat-and-is-it-free-to-use
 stripchat,cam,ease,E2,Official iOS app,0,,
-stripchat,cam,ease,E3,Free account creation,1,free,https://support.stripchat.com/hc/en-us/articles/4410728046481-What-is-Stripchat-and-is-it-free-to-use
+stripchat,cam,ease,E3,Free account creation,1,signup,https://support.stripchat.com/hc/en-us/articles/4410734571537-How-can-I-create-a-user-account
 stripchat,cam,community,C1,Documented discovery or community feature,0,,
 stripchat,cam,community,C2,Publishes a size figure (self-reported),0,,
 chaturbate,cam,value,V1,Prices visible before signing up (official page or app store),1,supporter;pay,https://support.chaturbate.com/hc/en-us/articles/360038443751-What-is-a-supporter-membership; https://support.chaturbate.com/hc/en-us/articles/360036511091-How-do-I-buy-tokens

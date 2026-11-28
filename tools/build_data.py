@@ -89,7 +89,8 @@ U={ # source URLs
  "fe_delete":"https://support.feeld.co/hc/en-gb/articles/9406766899484-Delete-your-account",
  "fe_home":"https://feeld.co/",
 }
-def F(fid, text, src, kind="official"): return {"id":fid,"text":text,"source":U[src],"source_type":kind,"checked":D}
+D2="2026-11-29"
+def F(fid, text, src, kind="official", d=None): return {"id":fid,"text":text,"source":U[src],"source_type":kind,"checked":d or D}
 P=[]
 def plat(**k): P.append(k)
 
@@ -349,7 +350,121 @@ QSIG={"ai":{"Q1":"Voice features","Q2":"Image or selfie generation","Q3":"Long-t
 # dating Q4 evidence
 P[[p["id"] for p in P].index("ashley-madison")]["facts"].append(F("inclusive","The site addresses singles, open relationships, polyamory and ethical non-monogamy as well as married members.","am_home"))
 P[[p["id"] for p in P].index("ashley-madison")]["signals"]["Q4"]=["inclusive"]
-SH={'candy-ai': ('€9.99 first month, then €13.99/mo (EUR display)', '5 messages in total', '"EverAI"'), 'replika': ('$7.99–$14.99 monthly items (US App Store)', 'Free Use tier', 'Not documented'), 'nomi': ('$15.99/mo Standard (US App Store)', '50 messages per day', 'Not documented'), 'kindroid': ('$15.99/mo (US App Store); web usually cheaper', 'No ongoing free tier', 'Not documented'), 'onlyfans': ('Creator-set: $4.99–$50/mo, or free pages', 'Free creator pages exist', '"OnlyFans", "OF" or "OnlyFans.com"'), 'fansly': ('Creator-set, charged in USD', 'Free following', 'Not documented'), 'fanvue': ('Creator-set, billed in local currency', 'Creator trials with 24h reminder', '"FANVUE" or "SHIFT HOLDINGS LTD"'), 'loyalfans': ('Creator-set; 30-day access per subscription', 'Free posts; card needed for trials', 'Not documented'), 'stripchat': ('Tokens; prices shown in your account, vary by country', 'Free to watch', 'Paymentico or another provider'), 'chaturbate': ('Supporter $19.95/mo; tokens bought separately', 'Not confirmed in official help', 'Not documented'), 'livejasmin': ('Credits; Premium from a 27.99-credit purchase', 'Free Chat area', '"JWSbill.com" or "CCbill.com"'), 'ashley-madison': ('Credit packages, $14.99–$249.99 (US App Store)', 'Daily Winks and Private Key requests', 'Discreet descriptor'), 'adultfriendfinder': ('Gold for 1, 3 or 12 months; price at checkout', 'Free sign-up', '"FFNHelp.com*FRIENDF"'), 'feeld': ('Majestic $29.99 per 30 days (US App Store)', 'Core features free', 'Not documented')}
+
+# ---- Re-verification and additions, 2026-11-29 (raw2/) ----
+U.update({
+ "candy_terms":"https://candy.ai/terms-of-service",
+ "candy_cancel_how":"https://everai.zendesk.com/hc/en-us/articles/31412787067289-How-do-I-cancel-my-subscription",
+ "candy_pause":"https://everai.zendesk.com/hc/en-us/articles/58410808564633-Can-I-pause-my-subscription",
+ "candy_afterfree":"https://everai.zendesk.com/hc/en-us/articles/61543100180121-Do-I-lose-my-content-and-tokens-after-I-cancel-my-subscription-and-my-account-goes-back-to-the-Free-service",
+ "candy_runout":"https://everai.zendesk.com/hc/en-us/articles/44222011761305-What-if-I-run-out-of-tokens-before-the-end-of-the-month",
+ "candy_proactive":"https://everai.zendesk.com/hc/en-us/articles/61541831061145-Why-does-my-AI-proactively-send-photos-voice-notes-and-videos-even-if-I-didn-t-request-them",
+ "candy_persona":"https://everai.zendesk.com/hc/en-us/articles/64284894876313-What-is-Create-Your-Persona",
+ "candy_recover":"https://everai.zendesk.com/hc/en-us/articles/59631283142041-Can-I-recover-accidentally-deleted-conversations",
+ "candy_delmedia":"https://everai.zendesk.com/hc/en-us/articles/64284254089497-How-can-I-delete-images-and-videos-I-generated",
+ "candy_delcharge":"https://everai.zendesk.com/hc/en-us/articles/48427415348761-I-ve-deleted-my-account-Why-do-you-keep-on-charging-me",
+ "candy_lang":"https://everai.zendesk.com/hc/en-us/articles/59118716494233-Can-Candy-ai-be-used-in-Japanese-or-French",
+ "sc_av":"https://support.stripchat.com/hc/en-us/articles/52485210391185-How-to-complete-age-verification",
+ "sc_buy":"https://support.stripchat.com/hc/en-us/articles/4410727944977-How-to-buy-Stripchat-tokens-purchase-guide",
+ "sc_giveaway":"https://support.stripchat.com/hc/en-us/articles/4410727906577-I-did-not-receive-free-tokens-token-giveaway-when-I-signed-up",
+ "sc_pchat":"https://support.stripchat.com/hc/en-us/articles/53400881352209-How-does-Private-chat-with-models-work",
+ "sc_vr":"https://support.stripchat.com/hc/en-us/articles/15270406972945-How-to-enjoy-VR-on-our-platform",
+ "sc_ultpromo":"https://support.stripchat.com/hc/en-us/articles/4410734480913-Ultimate-Subscription-Promotion",
+ "sc_disc":"https://support.stripchat.com/hc/en-us/articles/50548484955793-Do-you-offer-token-discounts",
+ "sc_signup":"https://support.stripchat.com/hc/en-us/articles/4410734571537-How-can-I-create-a-user-account",
+ "fv_refund":"https://help.fanvue.com/en/articles/7860540-can-i-get-a-refund",
+ "fv_cancel":"https://help.fanvue.com/en/articles/7860541-how-do-i-cancel-a-subscription",
+ "fv_anon":"https://help.fanvue.com/en/articles/7860544-can-i-be-an-anonymous-fan-on-fanvue",
+ "fv_aidetect":"https://help.fanvue.com/en/articles/14290142-how-do-i-know-if-a-creator-is-ai",
+ "fv_delete":"https://help.fanvue.com/en/articles/14186002-how-to-edit-or-delete-my-fan-account",
+ "fv_av":"https://help.fanvue.com/en/articles/14184584-age-verification-on-fanvue",
+ "fv_vat":"https://help.fanvue.com/en/articles/7860519-vat-for-fans-what-it-is-and-when-you-pay-it",
+ "fv_2fa":"https://help.fanvue.com/en/articles/17505253-two-factor-authentication-2fa",
+ "fs_refund":"https://help.fansly.com/en/articles/10544590-requesting-a-refund",
+ "fs_dispute":"https://help.fansly.com/en/articles/12314588-disputing-a-transaction",
+ "fs_deals":"https://help.fansly.com/en/articles/12314521-special-subscription-deals",
+ "fs_secure":"https://help.fansly.com/en/articles/10544579-is-my-account-information-secure",
+ "fs_length":"https://help.fansly.com/en/articles/12314425-how-long-does-a-subscription-last",
+ "fs_purchased":"https://help.fansly.com/en/articles/12314594-my-purchased-content",
+})
+def PL(pid): return P[[x["id"] for x in P].index(pid)]
+def addf(pid, *fs): PL(pid)["facts"].extend(fs)
+def setf(pid, fid, text): next(f for f in PL(pid)["facts"] if f["id"]==fid)["text"]=text
+def sig(pid, **kw): PL(pid)["signals"].update(kw)
+
+addf("candy-ai",
+ F("operator","Candy AI is operated by EverAI Limited, registered in Malta under company number C107181.","candy_terms",d=D2),
+ F("cancelhow","You cancel under My Profile > Settings > Unsubscribe.","candy_cancel_how",d=D2),
+ F("nopause","Subscriptions cannot be paused, only cancelled.","candy_pause",d=D2),
+ F("euwithdraw","EU and UK residents may withdraw within 14 days of the first purchase; the refund is reduced in proportion to what was already used, and the right does not apply to renewals.","candy_terms",d=D2),
+ F("tokenrefund","Separately bought token packages can be refunded only within 24 hours, only if unused and only for card payments.","candy_terms",d=D2),
+ F("tokensterms","The Terms of Service say unused tokens expire when a cancelled subscription ends and do not carry over to a new subscription.","candy_terms",d=D2),
+ F("tokenshelp","A help-center article says cancelling does not delete your token balance, which stays on the account but is hidden while you are on the free plan.","candy_afterfree",d=D2),
+ F("topup","Extra tokens can be bought at any time from the tokens page.","candy_runout",d=D2),
+ F("proactive","Characters in \"Realistic\" chat mode can send photos, voice notes and videos without being asked; this can be switched off in the chat.","candy_proactive",d=D2),
+ F("persona","\"Create Your Persona\" lets you describe yourself so characters refer to you consistently.","candy_persona",d=D2),
+ F("norecover","Deleted conversations cannot be recovered.","candy_recover",d=D2),
+ F("delmedia","Generated images and videos can be deleted one by one from the Collection.","candy_delmedia",d=D2),
+ F("delcancel","Deleting the account before the renewal date also cancels an active subscription.","candy_delcharge",d=D2),
+ F("langs","The site officially supports English and French.","candy_lang",d=D2),
+)
+setf("candy-ai","price","Premium shown in EUR on 29 Nov 2026 (viewed from Germany): 12 months at €3.99/month, 3 months at €8.99/month, or 1 month at €9.99 for the first month, then €13.99/month.")
+PL("candy-ai")["cons"]=[("Free tier is only 5 messages in total","free"),("Images, voice and video draw on a limited token allowance","paid,tokens"),("Terms and help center disagree on whether unused tokens survive cancellation","tokensterms,tokenshelp"),("No official iOS app found in the US App Store","")]
+
+addf("stripchat",
+ F("av","Where local law requires it, explicit content stays blurred until you verify your age by video selfie, ID or another method through a partner; Stripchat says it receives only the pass result.","sc_av",d=D2),
+ F("paymethods","Depending on country, tokens can be bought by card, PayPal, paysafecard, Alipay/UPI, Sofort, mobile billing, gift cards or cryptocurrency.","sc_buy",d=D2),
+ F("packages","Package sizes depend on your location and personal offers, and prices can vary by payment method.","sc_buy",d=D2),
+ F("giveaway","Every hour 50 free tokens go to 10 users with a verified email who join the giveaway; prizes must be claimed within 10 minutes.","sc_giveaway",d=D2),
+ F("pchat","Private chat is available during a Private show; with Ultimate you can message any model at any time.","sc_pchat",d=D2),
+ F("vr","VR streams run in a headset's own browser at vr.stripchat.com; Meta Quest headsets and Apple Vision Pro are among the recommended devices.","sc_vr",d=D2),
+ F("ultpromo","Some card-paid token packages include 7 free days of Ultimate for users who never had it.","sc_ultpromo",d=D2),
+ F("nocoupons","Stripchat does not issue discount coupons; eligible discounts appear in your account and seasonal promotions are announced by email.","sc_disc",d=D2),
+ F("signup","Creating an account is free; a single-use password is emailed at sign-up.","sc_signup",d=D2),
+ F("tiprefund","Tips are refunded only if there was a clear agreement on the request and amount, and Spy shows are not covered by the refund policy.","sc_refund",d=D2),
+)
+sig("stripchat", S3=["av"], E3=["signup"], Q4=["tokens"], C1=None)
+
+addf("fanvue",
+ F("refund","Payments are generally non-refundable, but Fanvue reviews cases such as double charges, content you could not access, content clearly different from its description or an undelivered custom request, and replies within 5 business days.","fv_refund",d=D2),
+ F("norefund","Not refundable: renewals you did not cancel in time, trials that converted, tips, pay-per-view you accessed, and subscriptions to creators whose AI label was visible when you subscribed.","fv_refund",d=D2),
+ F("chargeback","Fanvue says raising a chargeback with your bank leads to the account being banned.","fv_refund",d=D2),
+ F("cancel","Cancel in Settings > Payments & Subscriptions > Manage My Subscriptions, by the day before renewal; access continues to the end of the paid period.","fv_cancel",d=D2),
+ F("anon","Fans get a random username and display name and never need a real name or photo; creators cannot see your email, card details or purchase history.","fv_anon",d=D2),
+ F("aitag","Every AI creator must show an AI tag in their bio, and every creator account, AI ones included, is tied to a verified person.","fv_aidetect",d=D2),
+ F("delete","Fan accounts can be deleted in Settings > Account; active subscriptions end immediately and you have 30 days to request a copy of your data.","fv_delete",d=D2),
+ F("av","Age checks use an Ondato selfie (sometimes an ID) when you first view adult content in places that require it, currently including the UK, France, Germany, Italy, Ireland, Australia and some US states; Fanvue keeps only the result and date.","fv_av",d=D2),
+ F("vat","VAT or sales tax is added depending on where you live and shown before you pay; Fanvue's UK example turns a $10.00 price into $12.04 with a $0.20 transaction fee and 20% VAT.","fv_vat",d=D2),
+ F("twofa","Optional two-factor authentication with an authenticator app.","fv_2fa",d=D2),
+)
+sig("fanvue", S1=["delete"], S3=["av"], S4=["anon","twofa"], T1=["cancel"], T2=["refund"])
+PL("fanvue")["pros"]=[("Price never goes up without your agreement","pricechange"),("Reminder 24 hours before a trial converts","reminder"),("Anonymous fan profiles, optional 2FA","anon,twofa"),("Billed in local currency, several payment options","currency,pay")]
+PL("fanvue")["cons"]=[("Mostly non-refundable; refunds are case-by-case","refund,norefund"),("Transaction fee and VAT can be added on top of the creator's price","vat"),("No PayPal","pay"),("AI creators sit alongside human creators; check the AI tag","aitag")]
+
+setf("fansly","inactive","An inactive status fee of $5 a month can be taken from the Fansly Wallet (not your card) after a long period without use, until the wallet is empty or you log in again.")
+setf("fansly","av","Age verification through Ondato (live selfie, sometimes ID) is required in the UK, Australia, Brazil and Germany and in several US states; Fansly receives only the confirmation.")
+addf("fansly",
+ F("refund","Purchases are generally final; a subscription may be refunded to your Fansly balance if a creator fails to deliver promised content and blocks you, and other cases can be sent to support for case-by-case review.","fs_refund",d=D2),
+ F("dispute","To dispute a charge, email support with the transaction ID, date, amount and evidence; Fansly reviews each case.","fs_dispute",d=D2),
+ F("deals","Creators can offer first-month promotions, private discount codes and multi-month plans paid upfront; promotions show the regular price that follows.","fs_deals",d=D2),
+ F("nostore","Fansly says your payment details are not stored on Fansly and payments go through third-party processors; 2FA with an authenticator app is available.","fs_secure",d=D2),
+ F("length","Most subscriptions run from calendar day to calendar day; the end date is shown at checkout and on your Subscriptions page.","fs_length",d=D2),
+ F("tipcontent","Media bought directly stays in your Purchases collection; content received in return for a tip may not stay available.","fs_purchased",d=D2),
+)
+sig("fansly", V4=["deals"], Q2=["deals"], S4=["nostore"], T2=["refund"])
+PL("fansly")["cons"]=[("Possible $5 monthly inactive fee taken from your wallet","inactive"),("Switching tiers forfeits remaining time","tiers"),("USD only","usd"),("Most purchases are final","refund")]
+
+setf("kindroid","nofree","There is no ongoing free tier: each person gets one new-account preview (50 messages, or 15 in some regions, 5 selfies, 5,000 audio credits and up to 2 Kindroids), after which the account becomes read-only until subscribing.")
+
+# Facts whose source page was re-read on 2026-11-29 get that check date.
+import glob
+_today={l.split("URL: ",1)[1].strip() for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"raw2","*.txt")) for l in open(f).read().splitlines()[:1] if l.startswith("URL: ")}
+for _p in P:
+    for _f in _p["facts"]:
+        if _f["source"] in _today: _f["checked"]=D2
+    _p["checked"]=max(_f["checked"] for _f in _p["facts"])
+
+SH={'candy-ai': ('€9.99 first month, then €13.99/mo (EUR display)', '5 messages in total', '"EverAI"'), 'replika': ('$7.99–$14.99 monthly items (US App Store)', 'Free Use tier', 'Not documented'), 'nomi': ('$15.99/mo Standard (US App Store)', '50 messages per day', 'Not documented'), 'kindroid': ('$15.99/mo (US App Store); web usually cheaper', 'One-time preview, then read-only', 'Not documented'), 'onlyfans': ('Creator-set: $4.99–$50/mo, or free pages', 'Free creator pages exist', '"OnlyFans", "OF" or "OnlyFans.com"'), 'fansly': ('Creator-set, charged in USD', 'Free following', 'Not documented'), 'fanvue': ('Creator-set, billed in local currency', 'Creator trials with 24h reminder', '"FANVUE" or "SHIFT HOLDINGS LTD"'), 'loyalfans': ('Creator-set; 30-day access per subscription', 'Free posts; card needed for trials', 'Not documented'), 'stripchat': ('Tokens; prices shown in your account, vary by country', 'Free to watch', 'Paymentico or another provider'), 'chaturbate': ('Supporter $19.95/mo; tokens bought separately', 'Not confirmed in official help', 'Not documented'), 'livejasmin': ('Credits; Premium from a 27.99-credit purchase', 'Free Chat area', '"JWSbill.com" or "CCbill.com"'), 'ashley-madison': ('Credit packages, $14.99–$249.99 (US App Store)', 'Daily Winks and Private Key requests', 'Discreet descriptor'), 'adultfriendfinder': ('Gold for 1, 3 or 12 months; price at checkout', 'Free sign-up', '"FFNHelp.com*FRIENDF"'), 'feeld': ('Majestic $29.99 per 30 days (US App Store)', 'Core features free', 'Not documented')}
 for p in P: p["price_short"],p["free_short"],p["billing_short"]=SH[p["id"]]
 def r05(x): return round(x*2)/2
 rows=[]
@@ -371,10 +486,10 @@ for p in P:
     p["pros"]=[{"text":t,"facts":[x for x in e.split(",") if x]} for t,e in p["pros"]]
     p["cons"]=[{"text":t,"facts":[x for x in e.split(",") if x]} for t,e in p["cons"]]
     p["facts_file"]=f"src/data/facts/{p['id']}.json"
-    json.dump({"platform":p["id"],"name":p["name"],"checked":D,"facts":p["facts"]},open(f"{OUT}/src/data/facts/{p['id']}.json","w"),indent=2,ensure_ascii=False)
+    json.dump({"platform":p["id"],"name":p["name"],"checked":p["checked"],"facts":p["facts"]},open(f"{OUT}/src/data/facts/{p['id']}.json","w"),indent=2,ensure_ascii=False)
 platforms=[{k:v for k,v in p.items() if k not in ("facts",)} for p in P]
-for pl,p in zip(platforms,P): pl["fact_index"]={f["id"]:{"text":f["text"],"source":f["source"]} for f in p["facts"]}
-json.dump({"checked":D,"criteria":[{"key":k,"label":l,"weight":w,"signals":[{"id":s,"label":SIG.get(s)} for s in sg]} for k,l,w,sg in CRIT],"quality_signals":QSIG,"platforms":platforms},open(f"{OUT}/src/data/platforms.json","w"),indent=2,ensure_ascii=False)
+for pl,p in zip(platforms,P): pl["fact_index"]={f["id"]:{"text":f["text"],"source":f["source"],"checked":f["checked"]} for f in p["facts"]}
+json.dump({"checked":max(p["checked"] for p in P),"checked_full":D,"criteria":[{"key":k,"label":l,"weight":w,"signals":[{"id":s,"label":SIG.get(s)} for s in sg]} for k,l,w,sg in CRIT],"quality_signals":QSIG,"platforms":platforms},open(f"{OUT}/src/data/platforms.json","w"),indent=2,ensure_ascii=False)
 with open(f"{OUT}/docs/scoring-inputs.csv","w",newline="") as f:
     w=csv.writer(f); w.writerow(["platform","category","criterion","signal","signal_label","met","evidence_fact_ids","evidence_sources"]); w.writerows(rows)
 with open(f"{OUT}/docs/facts.csv","w",newline="") as f:

@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Mono from './Mono.astro';
+import ScoreBars from './ScoreBars.astro';
+import CtaButton from './CtaButton.astro';
+import { CATS, DATA, SITE, byCat, byId, abs, detailUrl, facts, fmtDate, type Cat } from '../lib/data';
+interface QF { label: string; value: string }
+interface Toc { id: string; label: string }
+interface Props {
+  id: string; title: string; description: string; h1: string; lead: string; skipIf: string;
+  quick: QF[]; toc: Toc[]; appCategory: string; offers?: { price: string; priceCurrency: string; note?: string }; published: string;
+}
+const { id, title, description, h1, lead, skipIf, quick, toc, appCategory, offers, published } = Astro.props;
+const p = byId(id) as any;
+const c = CATS[p.category as Cat];
+const url = Astro.url.pathname;
+const checked: string = p.checked;
+const qs = (DATA.quality_signals as Record<string, Record<string, string>>)[p.category];
+const rows = DATA.criteria.flatMap((cr) => cr.signals.map((s) => ({ crit: cr.label, id: s.id, label: s.id.startsWith('Q') ? qs[s.id] : s.label, ev: (p.signals as Record<string, string[] | null>)[s.id] })));
+const fi = p.fact_index as Record<string, { text: string; source: string; checked: string }>;
+const alts = byCat(p.category as Cat).filter((x) => x.id !== id);
+const itemReviewed: Record<string, unknown> = { '@type': 'WebApplication', name: p.name, url: p.home, applicationCategory: appCategory, operatingSystem: 'Web browser' };
+if (offers) itemReviewed.offers = { '@type': 'Offer', price: offers.price, priceCurrency: offers.priceCurrency, ...(offers.note ? { description: offers.note } : {}) };
+const jsonld = [{
+  '@type': 'Review', name: h1, url: abs(url), datePublished: published, dateModified: checked, inLanguage: 'en',
+  author: { '@type': 'Organization', name: SITE.author, url: SITE.url + '/about/' }, publisher: { '@id': SITE.url + '/#org' },
+  itemReviewed, reviewRating: { '@type': 'Rating', ratingValue: p.score, bestRating: 10, worstRating: 1 },
+  reviewBody: description,
+}];
+---
+<Base title={title} description={description} crumbs={[{ name: c.name, href: c.hub }, { name: `${p.name} review`, href: url }]} jsonld={jsonld} ogType="article">
+  <div class="wrap has-sticky">
+    <div class="rev-head">
+      <div>
+        <p class="eyebrow">{c.name} · research-based review</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">{lead}</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span>By the <a href="/about/">{SITE.author}</a></span><span>·</span><span>Published {fmtDate(published)}</span><span>·</span><span>Facts checked {fmtDate(checked)}</span></div>
+        <p class="disc">Research-based review: we did not use {p.name} ourselves. Everything below comes from {p.name}'s own pages and policies, linked as "source" next to each fact. <a href="/how-we-rate/">How we rate</a>.</p>
+      </div>
+      <aside class="verdict" aria-label="Verdict">
+        <div class="top"><div class="ring" style={`--p:${p.score * 10}`}><div>{p.score.toFixed(1)}</div></div><div><strong>Our score: {p.score.toFixed(1)} / 10</strong><div class="muted small">{p.signals_met} of {p.signals_total} checklist items confirmed</div></div></div>
+        <p class="small" style="margin-bottom:12px"><strong>Best for:</strong> {p.best_for} <strong>Skip if:</strong> {skipIf}</p>
+        <CtaButton id={p.id} name={p.name} slot="review-top" full />
+      </aside>
+    </div>
+    <div class="layout">
+      <nav class="toc" aria-label="On this page">{toc.map((t) => <a href={`#${t.id}`}>{t.label}</a>)}<a href="#score">Score breakdown</a><a href="#sources">All sources</a><a href="#alternatives">Alternatives</a></nav>
+      <div class="content prose">
+        <section id="quick"><h2>Quick facts</h2><dl class="qf">{quick.map((q) => <><dt>{q.label}</dt><dd set:html={q.value} /></>)}</dl></section>
+        <section id="proscons"><h2>Pros and cons</h2>
+          <div class="pc"><div class="pro"><strong>Pros</strong><ul>{p.pros.map((x: any) => <li>{x.text}</li>)}</ul></div><div class="con"><strong>Cons</strong><ul>{p.cons.map((x: any) => <li>{x.text}</li>)}</ul></div></div>
+        </section>
+        <slot />
+        <section id="score"><h2>Score breakdown</h2>
+          <p>{p.name} scores <strong>{p.score.toFixed(1)}/10</strong> under our <a href="/how-we-rate/">published method</a>: each criterion is scored from how many of its checklist items an official source confirms, and anything we could not confirm counts as not met.</p>
+          <ScoreBars p={p} />
+          <div class="tbl-wrap" style="margin-top:16px"><table class="checklist"><caption class="sr-only">Checklist items for {p.name}</caption>
+            <thead><tr><th scope="col">Criterion</th><th scope="col">Checklist item</th><th scope="col">Confirmed?</th></tr></thead>
+            <tbody>{rows.map((r) => <tr><td>{r.crit}</td><td>{r.label}</td><td>{r.ev ? <span class="y">Yes</span> : <span class="n">Not confirmed</span>}{r.ev && r.ev.map((e) => <> <a class="src" href={fi[e].source} rel="nofollow noopener" target="_blank">source</a></>)}</td></tr>)}</tbody>
+          </table></div>
+        </section>
+        <section id="sources"><h2>All sources</h2>
+          <details class="facts-src" open><summary>{Object.keys(fi).length} facts with sources</summary>
+            <ul>{facts(p).map((f: any) => <li>{f.text} <a href={f.source} rel="nofollow noopener" target="_blank">source</a> <span class="small muted">(checked {fmtDate(f.checked)})</span></li>)}</ul>
+          </details>
+          <p class="small muted">Prices and policies change. Confirm on {p.name}'s site before paying. Found something outdated? <a href="/contact/">Tell us</a>.</p>
+        </section>
+        <section id="alternatives"><h2>Alternatives to {p.name}</h2>
+          <div class="alt-grid">{alts.map((a) => <div class="alt"><div style="display:flex;gap:10px;align-items:center"><Mono p={a} /><div><strong>{a.name}</strong><div class="small muted">{a.score.toFixed(1)} / 10</div></div></div><a class="btn btn-ghost" href={detailUrl(a)}>{detailUrl(a).startsWith('/reviews/') ? 'Read review' : 'Details and sources'}</a></div>)}</div>
+          <p style="margin-top:14px">Compare all {c.name.toLowerCase()} on <a href={c.list}>{c.listName.toLowerCase()}</a> or start from the <a href={c.hub}>{c.name.toLowerCase()} overview</a>.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div class="sticky-cta"><div><strong>{p.name} · {p.score.toFixed(1)}/10</strong><small>Ad · 18+ · we may earn a commission</small></div><a class="btn btn-cta" href={`/go/${p.id}/`} rel="sponsored nofollow noopener" target="_blank" data-umami-event="outbound-click" data-umami-event-platform={p.id} data-umami-event-slot="review-sticky" data-umami-event-page={url}>Visit site</a></div>
+</Base>

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import RankRow from './RankRow.astro';
-import { CATS, DATA, byCat, abs, fmtDate, type Cat } from '../lib/data';
+import { CATS, DATA, GUIDES, byCat, abs, detailUrl, fmtDate, type Cat } from '../lib/data';
 interface Props { cat: Cat; title: string; description: string; h1: string; lead: string }
 const { cat, title, description, h1, lead } = Astro.props;
 const c = CATS[cat];
@@ -9,11 +9,11 @@ const list = byCat(cat);
 const q = (DATA.quality_signals as Record<string, Record<string, string>>)[cat];
 const jsonld = [{ '@type': 'CollectionPage', name: h1, url: abs(c.hub), about: c.name, dateModified: DATA.checked, publisher: { '@id': 'https://hushpicks.com/#org' },
   mainEntity: { '@type': 'ItemList', itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: list.length,
-    itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(`${c.list}#${p.id}`) })) } }];
+    itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrl(p)) })) } }];
 ---
 <Base title={title} description={description} crumbs={[{ name: c.name, href: c.hub }]} jsonld={jsonld}>
   <section class="hero" style="padding-top:16px"><div class="wrap">
-    <p class="eyebrow">{c.name} · updated {fmtDate(DATA.checked)}</p>
+    <p class="eyebrow">{c.name} · facts checked {fmtDate(list.map((p) => (p as any).checked).sort().at(-1))}</p>
     <h1>{h1}</h1>
     <p class="lead">{lead}</p>
   </div></section>
@@ -30,6 +30,7 @@ const jsonld = [{ '@type': 'CollectionPage', name: h1, url: abs(c.hub), about: c
     <h2>Keep reading</h2>
     <div class="hub-links">
       <a class="card" href={c.list}><strong>{c.listName}</strong><span class="small muted">Ranked list with prices, pros and cons, and every source.</span></a>
+      {GUIDES[cat].map((g) => <a class="card" href={g.href}><strong>{g.title}</strong><span class="small muted">{g.blurb}</span></a>)}
       <a class="card" href="/how-we-rate/"><strong>How we rate</strong><span class="small muted">Criteria, weights and the full scoring checklist.</span></a>
     </div>
   </div></section>

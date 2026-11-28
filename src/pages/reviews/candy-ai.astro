@@ -1,0 +1,64 @@
+---
+import ReviewPage from '../../components/ReviewPage.astro';
+import Src from '../../components/Src.astro';
+const P = 'candy-ai';
+---
+<ReviewPage id={P} published="2026-11-29" appCategory="EntertainmentApplication"
+  offers={{ price: '9.99', priceCurrency: 'EUR', note: 'First month of Premium as shown from Germany on 29 Nov 2026; then €13.99/month.' }}
+  title="Candy AI Review (2026): Prices, Tokens, Refunds, Privacy"
+  description="Candy AI reviewed from its own pricing, help center and terms: what Premium costs, how tokens work, the 5-message free tier, refunds and data deletion."
+  h1="Candy AI review (2026): what you pay, what tokens cover and how to leave"
+  lead="Candy AI is an AI companion site built around characters you chat with, plus images, voice and video paid for with tokens. Here is what its own pages say about cost, limits, refunds and your data."
+  skipIf="you want a usable free plan or an iPhone app."
+  quick={[
+    { label: 'Operator', value: 'EverAI Limited, Malta (company no. C107181)' },
+    { label: 'Price', value: 'Premium from €3.99/month on a 12-month plan; monthly €9.99 for the first month, then €13.99 (EUR display, viewed from Germany)' },
+    { label: 'Free plan', value: '5 messages in total, 1 custom character, 1 image' },
+    { label: 'Included with Premium', value: 'Unlimited chat and 100 tokens a month' },
+    { label: 'On your statement', value: '"EverAI"' },
+    { label: 'Refunds', value: 'Within 24 hours, card payments only, 20 tokens or fewer used; 14-day withdrawal right for EU/UK first purchases' },
+    { label: 'Delete account', value: 'Yes, in Settings ("Danger Zone")' },
+    { label: 'Apps', value: 'Web; we found no official iOS app in the US App Store' },
+  ]}
+  toc={[{ id: 'quick', label: 'Quick facts' }, { id: 'proscons', label: 'Pros and cons' }, { id: 'pricing', label: 'Pricing and plans' }, { id: 'tokens', label: 'Tokens' }, { id: 'free', label: 'Free plan' }, { id: 'privacy', label: 'Privacy and billing' }, { id: 'cancel', label: 'Cancel and refunds' }, { id: 'faq', label: 'FAQ' }]}>
+
+  <section id="pricing"><h2>Pricing and plans</h2>
+    <p>Candy AI sells one main subscription, Premium, in three lengths. Viewed from Germany on 29 November 2026, the subscription page listed 12 months at €3.99 a month, 3 months at €8.99 a month, and 1 month at €9.99 for the first month, then €13.99 a month.<Src p={P} f="price" /> Prices can differ by country and currency, so treat these as an example rather than your price.</p>
+    <p>Premium includes unlimited text chat and 100 tokens a month. Yearly subscribers also receive their 100 tokens month by month, not all at once.<Src p={P} f="paid" /></p>
+    <p>A higher tier, <strong>Premium Plus</strong>, lists 330 tokens a month, 20 memory slots, 5 chat clones, and 10% bonus tokens on top-ups for quarterly and yearly plans.<Src p={P} f="plus" /> We did not find its price on a public page, so we do not quote one.</p>
+    <div class="note">Yearly plans look cheapest per month, but refunds are only possible within 24 hours of payment (see below). If you are unsure, start with the monthly plan.</div>
+  </section>
+
+  <section id="tokens"><h2>What tokens pay for</h2>
+    <p>Chat is unlimited on Premium, but almost everything visual or audio uses tokens: generating images and videos, creating a custom AI character, listening to voice messages, voice calls (in beta) and private content packs.<Src p={P} f="tokens" /> When the monthly allowance runs out you can buy more tokens at any time.<Src p={P} f="topup" /></p>
+    <p>One point is unclear in Candy AI's own documentation. Its Terms of Service say unused tokens expire when a cancelled subscription ends and do not carry over to a new subscription,<Src p={P} f="tokensterms" /> while a help-center article says your token balance stays on the account, hidden, after you return to the free plan.<Src p={P} f="tokenshelp" /> Because the Terms are the binding document, plan to use your tokens before a cancelled subscription runs out.</p>
+    <p>Some characters use a "Realistic" chat mode in which they send photos, voice notes and videos without being asked. You can switch this off in the chat.<Src p={P} f="proactive" /> A "Create Your Persona" feature lets you describe yourself so characters refer to you consistently.<Src p={P} f="persona" /></p>
+  </section>
+
+  <section id="free"><h2>What the free plan includes</h2>
+    <p>Very little. Free users can send up to 5 messages in total across all characters, create one custom character and generate one image.<Src p={P} f="free" /> That is enough to see the interface, not to judge the conversations. If you want to try AI companions without paying, our guide to <a href="/best/free-ai-girlfriend-apps/">free AI girlfriend apps</a> compares the free allowances of Candy AI, Nomi, Replika and Kindroid.</p>
+  </section>
+
+  <section id="privacy"><h2>Privacy, billing and safety</h2>
+    <ul>
+      <li><strong>Statement name.</strong> Card statements show "EverAI", not "Candy AI".<Src p={P} f="billing" /></li>
+      <li><strong>Payment methods.</strong> Credit and debit cards, cryptocurrency, Apple Pay, Google Pay and bank transfer (Volt, Pix) are accepted for subscriptions and tokens.<Src p={P} f="pay" /></li>
+      <li><strong>Deleting data.</strong> You can delete your account in Settings under "Danger Zone"; Candy AI says it keeps some data for legally required periods.<Src p={P} f="delete" /> Generated images and videos can be deleted one by one from your Collection,<Src p={P} f="delmedia" /> and deleted conversations cannot be recovered.<Src p={P} f="norecover" /></li>
+      <li><strong>Who runs it.</strong> The Terms name EverAI Limited, registered in Malta under number C107181.<Src p={P} f="operator" /></li>
+    </ul>
+    <p>We could not find public documentation of an age-verification process, of two-factor authentication, or of an official iOS app, so those checklist items count as not met in our score.</p>
+  </section>
+
+  <section id="cancel"><h2>How to cancel, and refunds</h2>
+    <p>To cancel, go to My Profile, then Settings, and click Unsubscribe at the bottom.<Src p={P} f="cancelhow" /> Subscriptions cannot be paused.<Src p={P} f="nopause" /> Premium stays active until the end of the period you paid for, and cancelling does not trigger a refund: that is a separate request.<Src p={P} f="cancel" /> Deleting your account before the renewal date also cancels the subscription.<Src p={P} f="delcancel" /></p>
+    <p><strong>Refund rules.</strong> You can generally ask for a refund within 24 hours of a payment if you have used 20 tokens or fewer, and only card payments qualify.<Src p={P} f="refund" /> Token packages bought separately are only refundable within 24 hours, by card, and if unused.<Src p={P} f="tokenrefund" /> If you live in the EU or UK, the Terms also give a 14-day right to withdraw from your first purchase, minus a share for what you already used; it does not cover renewals.<Src p={P} f="euwithdraw" /></p>
+  </section>
+
+  <section id="faq"><h2>Questions people ask</h2>
+    <details><summary>Is Candy AI free?</summary><p>Only to try. The free plan allows 5 messages in total, one custom character and one image.</p></details>
+    <details><summary>How much is Candy AI per month?</summary><p>Shown from Germany on 29 November 2026: €13.99 a month after a €9.99 first month, €8.99 a month on a 3-month plan or €3.99 a month on a 12-month plan. Your price may differ by country.</p></details>
+    <details><summary>What will my bank statement say?</summary><p>"EverAI".</p></details>
+    <details><summary>Can I get my money back?</summary><p>Within 24 hours of a card payment and if you used 20 tokens or fewer. EU and UK residents also have a 14-day withdrawal right on the first purchase, reduced by what was used.</p></details>
+    <details><summary>Is there a Candy AI app?</summary><p>We found no official Candy AI app in the US App Store; the service runs in a web browser.</p></details>
+  </section>
+</ReviewPage>

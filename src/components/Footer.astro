@@ -10,6 +10,12 @@ import { CATS, SITE, fmtDate } from '../lib/data';
       </div>
       <div><h2>Categories</h2><ul>{Object.values(CATS).map((c) => <li><a href={c.hub}>{c.name}</a></li>)}</ul></div>
       <div><h2>Guides</h2><ul>{Object.values(CATS).map((c) => <li><a href={c.list}>{c.listName}</a></li>)}</ul></div>
+      <div><h2>Reviews</h2><ul>
+        <li><a href="/reviews/candy-ai/">Candy AI review</a></li>
+        <li><a href="/reviews/stripchat/">Stripchat review</a></li>
+        <li><a href="/reviews/fanvue/">Fanvue review</a></li>
+        <li><a href="/compare/fansly-vs-onlyfans/">Fansly vs OnlyFans</a></li>
+      </ul></div>
       <div><h2>About</h2><ul>
         <li><a href="/about/">About us</a></li>
         <li><a href="/how-we-rate/">How we rate</a></li>

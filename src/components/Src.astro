@@ -1,0 +1,7 @@
+---
+import { pfact } from '../lib/data';
+interface Props { p: string; f: string }
+const { p, f } = Astro.props;
+const fact = pfact(p, f);
+---
+<a class="src" href={fact.source} rel="nofollow noopener" target="_blank" title={`Source, checked ${fact.checked}`}>source</a>

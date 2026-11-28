@@ -1,10 +1,9 @@
 ---
 import Mono from './Mono.astro';
 import CtaButton from './CtaButton.astro';
-import { CATS, type Platform, type Cat } from '../lib/data';
+import { detailUrl, reviewUrl, type Platform } from '../lib/data';
 interface Props { p: Platform; rank: number; slot: string }
 const { p, rank, slot } = Astro.props;
-const c = CATS[p.category as Cat];
 ---
 <div class="rank">
   <span class="n">{rank}</span>
@@ -16,6 +15,6 @@ const c = CATS[p.category as Cat];
   </ul>
   <div class="actions">
     <CtaButton id={p.id} name={p.name} slot={slot} />
-    <a class="btn btn-ghost" href={`${c.list}#${p.id}`}>Details and sources</a>
+    <a class="btn btn-ghost" href={detailUrl(p)}>{reviewUrl(p.id) ? `${p.name} review` : 'Details and sources'}</a>
   </div>
 </div>

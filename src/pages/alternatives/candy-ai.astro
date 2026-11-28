@@ -1,0 +1,34 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import PlatformCard from '../../components/PlatformCard.astro';
+import Src from '../../components/Src.astro';
+import { byCat, byId } from '../../lib/data';
+const candy = byId('candy-ai');
+const alts = byCat('ai').filter((p) => p.id !== 'candy-ai');
+---
+<ListPage cat="ai" crumbName="Candy AI alternatives" list={alts}
+  title="Candy AI Alternatives (2026): Replika, Kindroid, Nomi"
+  description="Candy AI alternatives compared on free plans, prices, refunds, data deletion and app availability: Replika, Kindroid and Nomi, with sources and dates."
+  h1="Candy AI alternatives: Replika, Kindroid and Nomi compared"
+  lead="Looking for something other than Candy AI? Maybe you want a real free plan, an iPhone app or different refund rules. Here is how the main alternatives differ, from each app's own documentation.">
+  <Fragment slot="intro">
+    <section class="prose" style="margin-bottom:8px">
+      <h2>Candy AI, for comparison</h2>
+      <p>Candy AI's free plan allows 5 messages in total.<Src p="candy-ai" f="free" /> Premium was shown from Germany at €13.99 a month after a €9.99 first month, or less per month on 3- and 12-month plans,<Src p="candy-ai" f="price" /> and images, video and voice cost tokens on top.<Src p="candy-ai" f="tokens" /> Refunds are possible within 24 hours of a card payment if you used 20 tokens or fewer.<Src p="candy-ai" f="refund" /> It runs in a browser; we found no official iOS app. It scores {candy.score.toFixed(1)}/10 in our ratings. Full details are in our <a href="/reviews/candy-ai/">Candy AI review</a>.</p>
+    </section>
+    <PlatformCard p={candy} label="Baseline" />
+  </Fragment>
+  <h2>Which alternative fits you</h2>
+  <ul>
+    <li><strong>You want to chat for free every day:</strong> Nomi's free plan has 50 messages per day with no end date.<Src p="nomi" f="free" /> Replika also has a Free Use plan, without published limits.<Src p="replika" f="plans" /></li>
+    <li><strong>You want an iPhone app:</strong> Replika, Kindroid and Nomi all have official iOS apps rated 18+ in the US App Store.<Src p="replika" f="app" /><Src p="kindroid" f="app" /><Src p="nomi" f="app" /></li>
+    <li><strong>You want deep customization and will pay from day one:</strong> Kindroid offers a one-time preview only, then a subscription from $15.99 a month in the US App Store.<Src p="kindroid" f="nofree" /><Src p="kindroid" f="iap" /></li>
+    <li><strong>You want long-term memory:</strong> Nomi's App Store description lists short- and long-term memory,<Src p="nomi" f="features" /> and Replika Ultra lets you save memories and see which are used.<Src p="replika" f="ultra" /></li>
+  </ul>
+  <h2>Refunds compared</h2>
+  <p>Candy AI is the only one of the four with a stated refund window (24 hours, card only, 20 tokens or fewer). Replika does not refund partial months,<Src p="replika" f="refund" /> Nomi refunds only at its discretion,<Src p="nomi" f="refund" /> and Kindroid treats sales as generally final, considering refunds case by case.<Src p="kindroid" f="refund" /></p>
+  <h2>Questions people ask</h2>
+  <details><summary>What is the best free alternative to Candy AI?</summary><p>For ongoing free use, Nomi (50 messages a day). See our <a href="/best/free-ai-girlfriend-apps/">free AI girlfriend apps</a> comparison for every free plan.</p></details>
+  <details><summary>Is there a Candy AI alternative with an app?</summary><p>Yes: Replika, Kindroid and Nomi all have official iOS apps rated 18+.</p></details>
+  <details><summary>Which alternative scores highest?</summary><p>In our ratings, {alts[0].name} scores {alts[0].score.toFixed(1)}/10, ahead of {alts.slice(1).map((p) => `${p.name} (${p.score.toFixed(1)})`).join(' and ')}. Candy AI itself scores {candy.score.toFixed(1)}.</p></details>
+</ListPage>

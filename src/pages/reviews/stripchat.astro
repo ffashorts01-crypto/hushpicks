@@ -1,0 +1,62 @@
+---
+import ReviewPage from '../../components/ReviewPage.astro';
+import Src from '../../components/Src.astro';
+const P = 'stripchat';
+---
+<ReviewPage id={P} published="2026-11-29" appCategory="EntertainmentApplication"
+  offers={{ price: '0', priceCurrency: 'USD', note: 'Free to use in a browser; tokens and Ultimate membership are optional purchases.' }}
+  title="Stripchat Review (2026): Free Access, Tokens, Ultimate"
+  description="Stripchat reviewed from its own help center: what is free, how tokens and Ultimate work, refund limits, billing names, age checks and privacy options."
+  h1="Stripchat review (2026): free access, tokens, Ultimate and privacy"
+  lead="Stripchat is a live cam site you can watch for free, paying with tokens only when you tip or join a show. Here is what its help center says about prices, refunds, billing and privacy."
+  skipIf="you expect fixed, published token prices or easy refunds after a show."
+  quick={[
+    { label: 'Price to watch', value: 'Free in any browser; tokens optional' },
+    { label: 'Tokens buy', value: 'Tips, Private, Exclusive Private, Spy and Group shows, model albums' },
+    { label: 'Token prices', value: 'Shown in your account; depend on country and payment method' },
+    { label: 'Membership', value: 'Ultimate (monthly or annual): invisible mode, anonymous tips, unlimited messages; no tokens included' },
+    { label: 'On your statement', value: 'Paymentico or another payment provider' },
+    { label: 'Refunds', value: 'Requests within 48 hours of the problem; limited for long Private shows' },
+    { label: 'Security', value: 'Two-factor authentication available' },
+    { label: 'Age checks', value: 'Where the law requires it, via a partner (selfie or ID)' },
+  ]}
+  toc={[{ id: 'quick', label: 'Quick facts' }, { id: 'proscons', label: 'Pros and cons' }, { id: 'free', label: 'What is free' }, { id: 'tokens', label: 'Tokens and prices' }, { id: 'ultimate', label: 'Ultimate membership' }, { id: 'privacy', label: 'Privacy and billing' }, { id: 'refunds', label: 'Refunds' }, { id: 'faq', label: 'FAQ' }]}>
+
+  <section id="free"><h2>What you get for free</h2>
+    <p>Stripchat describes itself as free to use in any browser, with tokens as an optional extra.<Src p={P} f="free" /> Creating an account is free, and a single-use password is emailed to you at sign-up.<Src p={P} f="signup" /> Every hour, 50 free tokens go to 10 users with a verified email who join the giveaway; prizes have to be claimed within 10 minutes.<Src p={P} f="giveaway" /></p>
+    <p>Where local law requires it, explicit streams stay blurred until you verify your age by video selfie, ID or another method through a verification partner. Stripchat says it receives only the pass result, not your documents.<Src p={P} f="av" /></p>
+  </section>
+
+  <section id="tokens"><h2>Tokens and what they cost</h2>
+    <p>Tokens pay for tips and for Private, Exclusive Private, Spy and Group shows, plus model albums.<Src p={P} f="tokens" /> Stripchat does not publish a price list: package sizes and prices depend on your country, your payment method and personal offers, and you see them after clicking the plus button in your account. Larger packages carry bigger discounts.<Src p={P} f="cost" /><Src p={P} f="packages" /> Because we did not create an account, we do not quote token prices.</p>
+    <p>Stripchat does not issue discount coupons; eligible discounts appear in your account, and seasonal promotions are announced by email.<Src p={P} f="nocoupons" /></p>
+    <p><strong>Payment methods.</strong> Depending on your country, you can pay by card, PayPal, paysafecard, Alipay or UPI, Sofort, mobile billing, gift cards or cryptocurrency.<Src p={P} f="paymethods" /> Visa, Mastercard, Maestro, Discover, Diners Club and JCB are accepted, including prepaid and virtual cards.<Src p={P} f="cards" /></p>
+  </section>
+
+  <section id="ultimate"><h2>Ultimate membership</h2>
+    <p>Ultimate is Stripchat's paid membership. It adds invisible mode, anonymous tips, unlimited private messages and stream previews. You can pay monthly or annually; the annual plan includes 2 free months. It does not include tokens.<Src p={P} f="ultimate" /> Without Ultimate, private chat with a model is available during a Private show; with Ultimate you can message any model at any time.<Src p={P} f="pchat" /></p>
+    <p>Some card-paid token packages include 7 free days of Ultimate for users who have never had it.<Src p={P} f="ultpromo" /> The Ultimate price is shown only inside the account, so we do not quote it.</p>
+    <p>Stripchat also streams in VR: shows run in a headset's own browser at vr.stripchat.com, with Meta Quest headsets and Apple Vision Pro among the recommended devices.<Src p={P} f="vr" /></p>
+  </section>
+
+  <section id="privacy"><h2>Privacy, billing and account safety</h2>
+    <ul>
+      <li><strong>Statement name.</strong> Card charges may appear under Paymentico or another payment provider rather than "Stripchat".<Src p={P} f="descriptor" /></li>
+      <li><strong>Invisible mode.</strong> Ultimate adds an invisible mode and anonymous tips.<Src p={P} f="ultimate" /></li>
+      <li><strong>Two-factor authentication</strong> is available for user accounts.<Src p={P} f="twofa" /></li>
+      <li><strong>Leaving.</strong> You can deactivate your account in Settings and Privacy; permanent deletion is a separate process.<Src p={P} f="deactivate" /></li>
+    </ul>
+  </section>
+
+  <section id="refunds"><h2>Refunds</h2>
+    <p>Refund requests must reach Stripchat within 48 hours of the disputed event, and Private shows longer than 5 minutes are not fully refundable.<Src p={P} f="refund" /> Tips are refunded only if there was a clear agreement about what you asked for and the amount, and Spy shows are not covered by the refund policy.<Src p={P} f="tiprefund" /> If something goes wrong, report it the same day.</p>
+  </section>
+
+  <section id="faq"><h2>Questions people ask</h2>
+    <details><summary>Is Stripchat free?</summary><p>Watching is free in a browser. You pay only if you buy tokens for tips and shows, or subscribe to Ultimate.</p></details>
+    <details><summary>How much are Stripchat tokens?</summary><p>Stripchat shows token packages inside your account, and prices vary by country and payment method, so there is no single public price.</p></details>
+    <details><summary>What will my bank statement say?</summary><p>Charges may appear under Paymentico or another payment provider rather than Stripchat.</p></details>
+    <details><summary>Does Ultimate include tokens?</summary><p>No. Ultimate adds features such as invisible mode, anonymous tips and unlimited messages, but tokens are bought separately.</p></details>
+    <details><summary>Can I get a refund?</summary><p>Only if you report the problem within 48 hours. Private shows over 5 minutes are not fully refundable, Spy shows are not covered, and tips only in limited cases.</p></details>
+  </section>
+</ReviewPage>

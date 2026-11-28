@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import Src from '../../components/Src.astro';
+import PlatformCard from '../../components/PlatformCard.astro';
+import { CATS, SITE, byId, abs, detailUrl, fmtDate, maxChecked } from '../../lib/data';
+const fs = byId('fansly');
+const of = byId('onlyfans');
+const url = Astro.url.pathname;
+const checked = maxChecked(['fansly', 'onlyfans']);
+const h1 = 'Fansly vs OnlyFans for fans: billing, renewals, refunds and privacy';
+const rows: [string, string, [string, string][], string, [string, string][]][] = [
+  ['Following', 'Free to follow; subscribing is paid', [['fansly', 'follow']], 'Creators run paid or free accounts', [['onlyfans', 'price']]],
+  ['Subscription prices', 'Set by each creator; multiple tiers possible', [['fansly', 'follow'], ['fansly', 'tiers']], '$4.99 to $50 a month, or free; bundles up to $250', [['onlyfans', 'price']]],
+  ['Currency', 'USD', [['fansly', 'usd']], 'USD; provider conversion fees possible', [['onlyfans', 'usd']]],
+  ['Discounts', 'First-month promos, private codes, multi-month plans', [['fansly', 'deals']], 'Discounted subscriptions renew at full price unless auto-renew is off', [['onlyfans', 'trials']]],
+  ['Auto-renew', 'On by default; switch off per subscription', [['fansly', 'renew']], 'Free trials do not auto-renew; paid ones do unless switched off', [['onlyfans', 'trials']]],
+  ['Refunds', 'Generally final; some cases refunded to Fansly balance or reviewed by support', [['fansly', 'refund']], 'All subscriptions non-refundable', [['onlyfans', 'cancel']]],
+  ['Age verification', 'Ondato selfie (sometimes ID) in the UK, Australia, Brazil, Germany and several US states', [['fansly', 'av']], 'Age and identity confirmed before opening an account', [['onlyfans', 'age']]],
+  ['Bank statement', 'Not documented', [], '"OnlyFans", "OF" or "OnlyFans.com"', [['onlyfans', 'statement']]],
+  ['Account security', 'Payment details not stored on Fansly; 2FA with an authenticator app', [['fansly', 'nostore']], 'Not documented in the sources we checked', []],
+  ['Inactive fee', '$5 a month from the Fansly Wallet after long inactivity (not your card)', [['fansly', 'inactive']], 'None documented', []],
+  ['Discovery', 'Personalised For You Page', [['fansly', 'fyp']], 'Not documented in the sources we checked', []],
+  ['Delete account', 'Not documented in the sources we checked', [], 'In Settings; cannot be undone', [['onlyfans', 'delete']]],
+];
+const jsonld = [{ '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+  about: [fs, of].map((p) => ({ '@type': 'WebApplication', name: p.name, url: (p as any).home, applicationCategory: 'SocialNetworkingApplication' })),
+  mainEntity: { '@type': 'ItemList', numberOfItems: 2, itemListElement: [fs, of].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrl(p)) })) } }];
+---
+<Base title="Fansly vs OnlyFans (2026): Which Is Better for Fans?" description="Fansly vs OnlyFans for subscribers: prices, currency, renewals, refunds, age checks, fees and privacy side by side, from each platform's help pages."
+  crumbs={[{ name: CATS.fan.name, href: CATS.fan.hub }, { name: 'Fansly vs OnlyFans', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">Fan Platforms · comparison</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">Many creators post on both platforms, so the choice often comes down to how you pay and what happens when something goes wrong. Here is how Fansly and OnlyFans compare for fans, using only what each platform documents.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span>By the {SITE.author}</span><span>·</span><span>Facts checked {fmtDate(checked)}</span><span>·</span><a href="/how-we-rate/">How we rate</a></div>
+        <p class="disc">Research-based comparison: we did not use either platform ourselves. Each row links to the official source.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Short answer</h2>
+      <div class="grid-2" style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="verdict"><strong>Pick Fansly if…</strong><p class="small">you like finding new creators through a feed, want tiered subscriptions and first-month deals, and value a documented refund route for undelivered content. Score: {fs.score.toFixed(1)}/10.</p></div>
+        <div class="verdict"><strong>Pick OnlyFans if…</strong><p class="small">your creators are only there, you want free trials that never auto-renew, and you want account deletion documented in Settings. Score: {of.score.toFixed(1)}/10.</p></div>
+      </div>
+    </section>
+    <section style="margin-bottom:28px"><h2>Side by side</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Fansly vs OnlyFans for fans</caption>
+        <thead><tr><th scope="col">Topic</th><th scope="col">Fansly</th><th scope="col">OnlyFans</th></tr></thead>
+        <tbody>{rows.map(([t, a, as, b, bs]) => <tr><th scope="row">{t}</th><td>{a}{as.map(([p, f]) => <Src p={p} f={f} />)}</td><td>{b}{bs.map(([p, f]) => <Src p={p} f={f} />)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">"Not documented" means we did not find it on the official pages we checked; it may still exist. Unconfirmed items count as not met in our scores.</p>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>Prices and renewals</h2>
+      <p>On both platforms creators set the price, and both charge in US dollars.<Src p="fansly" f="usd" /><Src p="onlyfans" f="usd" /> OnlyFans documents a range of $4.99 to $50 a month, plus free accounts and bundles up to $250.<Src p="onlyfans" f="price" /> Fansly lets creators offer several tiers; switching tier starts the new one at full price and you lose the time left on the old one.<Src p="fansly" f="tiers" /></p>
+      <p>Renewals work differently. On OnlyFans, a creator's free trial does not renew on its own, but a discounted subscription renews at the full price unless you turn auto-renew off.<Src p="onlyfans" f="trials" /> On Fansly, auto-renew is on by default and can be switched off per subscription; access continues to the end of the period either way.<Src p="fansly" f="renew" /> Fansly promotions show the regular price that follows.<Src p="fansly" f="deals" /></p>
+      <h2>Refunds and disputes</h2>
+      <p>OnlyFans says all subscriptions are non-refundable.<Src p="onlyfans" f="cancel" /> Fansly purchases are generally final too, but a subscription may be refunded to your Fansly balance if a creator fails to deliver promised content and blocks you, and other cases can go to support for review.<Src p="fansly" f="refund" /> To dispute a charge, Fansly asks you to email support with the transaction ID, date, amount and evidence.<Src p="fansly" f="dispute" /></p>
+      <h2>Privacy and fees</h2>
+      <p>OnlyFans states that card statements show "OnlyFans", "OF" or "OnlyFans.com".<Src p="onlyfans" f="statement" /> We could not find Fansly's statement name documented. Fansly says your payment details are not stored on Fansly and offers 2FA with an authenticator app.<Src p="fansly" f="nostore" /> One Fansly-specific cost: after a long period without use, a $5 monthly inactive status fee can be taken from your Fansly Wallet balance, not your card.<Src p="fansly" f="inactive" /></p>
+      <h2>What you keep</h2>
+      <p>On Fansly, media you buy cannot be downloaded but stays viewable in your Media Collection;<Src p="fansly" f="collection" /> content you received in return for a tip may not stay available.<Src p="fansly" f="tipcontent" /></p>
+    </div>
+    <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Scores and sources</h2><PlatformCard p={fs} /><PlatformCard p={of} /></section>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Questions people ask</h2>
+      <details><summary>Is Fansly cheaper than OnlyFans?</summary><p>Not by design: on both, each creator sets the price. Fansly creators can offer first-month promotions and multi-month plans; OnlyFans creators can offer free trials and bundles.</p></details>
+      <details><summary>Which is more discreet on a bank statement?</summary><p>OnlyFans documents that charges show "OnlyFans", "OF" or "OnlyFans.com". Fansly does not document its statement name.</p></details>
+      <details><summary>Can I get a refund on either?</summary><p>OnlyFans subscriptions are non-refundable. Fansly is generally final but documents refunds to your balance when a creator fails to deliver and blocks you.</p></details>
+      <p class="small muted">More options: <a href="/alternatives/onlyfans/">OnlyFans alternatives</a> · <a href="/reviews/fanvue/">Fanvue review</a> · <a href={CATS.fan.list}>{CATS.fan.listName.toLowerCase()}</a>.</p>
+    </section>
+  </div>
+</Base>
