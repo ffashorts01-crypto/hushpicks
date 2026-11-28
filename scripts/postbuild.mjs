@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const dist = 'dist';
 const aff = JSON.parse(fs.readFileSync('src/data/affiliates.json', 'utf8'));
-const lines = ['# Generated from src/data/affiliates.json — do not edit by hand.'];
+const lines = ['# Generated from src/data/affiliates.json — do not edit by hand.', '/404 / 301'];
 for (const [id, l] of Object.entries(aff.links)) {
   const target = l.status === 'active' && l.url && l.url !== 'TODO' ? l.url : l.fallback;
   lines.push(`/go/${id}/ ${target} 302`, `/go/${id} ${target} 302`);
@@ -23,7 +23,10 @@ for (const file of pages) {
   if (!t || !d) errors.push(`${rel}: missing title/description`);
   if (titles.has(t)) errors.push(`${rel}: duplicate title with ${titles.get(t)}`); titles.set(t, rel);
   if (descs.has(d)) errors.push(`${rel}: duplicate description with ${descs.get(d)}`); descs.set(d, rel);
-  if (!html.includes('rel="canonical"')) errors.push(`${rel}: no canonical`);
+  const noidx = html.includes('content="noindex');
+  if (!noidx && !html.includes('rel="canonical"')) errors.push(`${rel}: no canonical`);
+  if (!noidx && t && t.replace(/&amp;/g,'&').length > 60) errors.push(`${rel}: title ${t.length} > 60`);
+  if (!noidx && d && d.replace(/&amp;/g,'&').length > 155) errors.push(`${rel}: description ${d.length} > 155`);
   const h1 = (html.match(/<h1[\s>]/g) || []).length; if (h1 !== 1) errors.push(`${rel}: ${h1} h1 elements`);
   for (const m of html.matchAll(/<a [^>]*href="([^"]+)"[^>]*>/g)) {
     const tag = m[0], href = m[1];

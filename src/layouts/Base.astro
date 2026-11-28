@@ -10,8 +10,9 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE, abs } from '../lib/data';
 
 interface Crumb { name: string; href: string }
-interface Props { title: string; description: string; crumbs?: Crumb[]; jsonld?: object[]; noindex?: boolean; stickyCta?: boolean }
-const { title, description, crumbs = [], jsonld = [], noindex = false } = Astro.props;
+interface Props { title: string; description: string; crumbs?: Crumb[]; jsonld?: object[]; noindex?: boolean; stickyCta?: boolean; ogType?: string }
+const { title, description, crumbs = [], jsonld = [], noindex = false, ogType = 'website' } = Astro.props;
+const ogImage = SITE.url + '/og-default.png';
 const canonical = abs(Astro.url.pathname);
 const org = { '@type': 'Organization', '@id': SITE.url + '/#org', name: SITE.name, url: SITE.url + '/', logo: SITE.url + '/logo.png' };
 const graph: object[] = [org, ...jsonld];
@@ -32,14 +33,17 @@ const umami = SITE.analytics.umami;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
-  {noindex && <meta name="robots" content="noindex, follow" />}
-  <meta property="og:type" content="website" />
+  {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+  <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content={SITE.name} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:url" content={canonical} />
-  <meta name="twitter:card" content="summary" />
+  {!noindex && <meta property="og:url" content={canonical} />}
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="HushPicks: adult platforms rated on facts you can check" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#2F2E7A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />

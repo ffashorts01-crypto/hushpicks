@@ -1,6 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import fs from 'node:fs';
+
+const LASTMOD = JSON.parse(fs.readFileSync(new URL('./src/data/lastmod.json', import.meta.url), 'utf8'));
 
 // Static output only — no adapter needed. Deploy target: Cloudflare (Pages or Workers static assets).
 export default defineConfig({
@@ -13,7 +16,11 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/go/') && !page.endsWith('/404/'),
-      i18n: { defaultLocale: 'en', locales: { en: 'en-US' } },
+      serialize(item) {
+        const path = new URL(item.url).pathname;
+        item.lastmod = LASTMOD[path] ?? LASTMOD.default;
+        return item;
+      },
     }),
   ],
 });

@@ -6,8 +6,8 @@ const cats = Object.keys(CATS) as Cat[];
 const q = DATA.quality_signals as Record<string, Record<string, string>>;
 const jsonld = [{ '@type': 'AboutPage', name: 'How HushPicks rates platforms', url: abs('/how-we-rate/'), dateModified: DATA.checked, publisher: { '@id': SITE.url + '/#org' } }];
 ---
-<Base title="How We Rate: HushPicks Review Methodology, Criteria and Weights"
-  description="How HushPicks scores adult platforms: six weighted criteria, a 20-item evidence checklist, research-based sourcing and no pay-for-placement. Full scoring inputs included."
+<Base title="How We Rate: HushPicks Review Methodology"
+  description="How HushPicks scores adult platforms: six weighted criteria, a 20-item evidence checklist, research-based sourcing and no pay-for-placement."
   crumbs={[{ name: 'How we rate', href: '/how-we-rate/' }]} jsonld={jsonld}>
   <div class="wrap prose" style="padding-bottom:40px">
     <p class="eyebrow">Methodology · last updated {fmtDate(DATA.checked)}</p>
