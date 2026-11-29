@@ -1,0 +1,79 @@
+{
+  "path": "compare/candy-ai-vs-replika",
+  "type": "compare",
+  "cat": "ai",
+  "platforms": [
+    "candy-ai",
+    "replika"
+  ],
+  "crumb": "Candy AI vs Replika",
+  "keyword": "candy ai vs replika",
+  "published": "2026-11-29",
+  "checked": "2026-11-29",
+  "title": "Candy AI vs Replika: Price, Billing & Privacy (2026)",
+  "description": "Compare Candy AI and Replika on pricing, free access, billing transparency, and data retention. See which AI companion suits your budget and privacy needs.",
+  "h1": "Candy AI vs Replika: Side-by-Side Comparison of Costs and Features",
+  "lead": "Candy AI and Replika both offer free tiers with paid upgrades for deeper interaction, but their billing models and data policies differ significantly. Candy AI uses a token-based system with card billing, while Replika relies on app store subscriptions with fixed monthly or annual fees.",
+  "card": "Neutral Candy AI vs Replika: pricing, refunds, account deletion.",
+  "sections": [
+    {
+      "h2": "Pricing and Free Access",
+      "body": [
+        "Candy AI offers a free tier that allows users to send up to 5 messages in total across all characters, create one custom character, and generate one image.[[candy-ai.free]] Paid plans start at €9.99 for the first month, then €13.99 per month, with discounts for longer commitments such as €3.99 per month for a 12-month plan.[[candy-ai.price]] Premium subscriptions include unlimited chat and 100 tokens per month, while Premium Plus offers 330 tokens, 20 memory slots, and 5 chat clones.[[candy-ai.paid]][[candy-ai.plus]] Tokens are required for image and video generation, voice calls, and accessing private content packs.[[candy-ai.tokens]]",
+        "Replika offers a Free Use tier alongside three paid programs: Pro, Ultra, and Platinum.[[replika.plans]] The US App Store lists monthly items at $7.99 and $14.99, annual items at $49.99 and $69.99, and a Platinum option at $89.99, though Apple does not specify which price corresponds to which tier.[[replika.iap]] Replika Pro unlocks features like relationship status settings, premium activities, selfies, and voice messaging.[[replika.pro]] Ultra adds smarter replies and the ability to save and review memories, while Platinum details are not explicitly broken down in the sources we checked beyond the price point.[[replika.ultra]]"
+      ]
+    },
+    {
+      "h2": "Billing and Payment Methods",
+      "body": [
+        "Candy AI accepts credit and debit cards, cryptocurrency, Apple Pay, Google Pay, and bank transfers via Volt or Pix.[[candy-ai.pay]] Charges on card statements appear as \"EverAI,\" which is the operating company registered in Malta.[[candy-ai.billing]][[candy-ai.operator]] Subscriptions cannot be paused, only cancelled, and cancelling stops future renewals while keeping Premium active until the end of the billing period.[[candy-ai.nopause]][[candy-ai.cancel]] Users can cancel via My Profile > Settings > Unsubscribe.[[candy-ai.cancelhow]]",
+        "Replika manages subscriptions through the marketplace where they were purchased, such as the Apple App Store or Google Play.[[replika.refund]] Changes or cancellations must be handled through these third-party platforms, not directly within Replika’s interface.[[replika.refund]] The sources we checked do not document specific payment methods for direct web purchases or how charges appear on bank statements for Replika."
+      ]
+    },
+    {
+      "h2": "Refunds and Cancellation Policies",
+      "body": [
+        "Candy AI allows refund requests within 24 hours of payment if no more than 20 tokens have been used, and only for card payments.[[candy-ai.refund]] EU and UK residents have a 14-day withdrawal right from the first purchase, though the refund amount is reduced proportionally based on usage.[[candy-ai.euwithdraw]] Unused token packages can also be refunded within 24 hours if they remain unused and were bought with a card.[[candy-ai.tokenrefund]] However, unused tokens expire when a subscription is cancelled and do not carry over to a new subscription.[[candy-ai.tokensterms]] A help-center article notes that cancelling does not delete the token balance, which remains hidden on the account while on the free plan.[[candy-ai.tokenshelp]]",
+        "Replika does not offer refunds for partial-month periods.[[replika.refund]] Since subscriptions are managed by app stores, refund eligibility depends on Apple or Google’s respective policies, which are not detailed in the sources we checked for Replika specifically."
+      ]
+    },
+    {
+      "h2": "Privacy and Data Retention",
+      "body": [
+        "Candy AI allows account deletion through the Settings \"Danger Zone,\" though some data is retained for legally mandated periods.[[candy-ai.delete]] Deleting the account before the renewal date also cancels any active subscription.[[candy-ai.delcancel]] Generated images and videos can be deleted individually from the Collection, but deleted conversations cannot be recovered.[[candy-ai.delmedia]][[candy-ai.norecover]] The site supports English and French.[[candy-ai.langs]]",
+        "Replika permits account deletion via the app or at my.replika.com, stating that deletion is permanent.[[replika.delete]] While an account is open, text history is retained for 24 months, and photos, videos, and voice messages are kept for 12 months.[[replika.retention]] Profile data is deleted within 60 days after the account is deleted.[[replika.retention]] The sources we checked do not specify if Replika retains data for legal purposes beyond this timeframe."
+      ]
+    },
+    {
+      "h2": "Key Features and User Experience",
+      "body": [
+        "Candy AI features a \"Create Your Persona\" tool that lets users describe themselves so characters can refer to them consistently.[[candy-ai.persona]] In \"Realistic\" chat mode, characters can send photos, voice notes, and videos without being prompted, although this can be switched off in chat settings.[[candy-ai.proactive]] The platform claims to be trusted by 50 million users, a self-reported figure.[[candy-ai.scale]]",
+        "Replika Pro enables users to set relationship statuses, such as Romantic Partner, and unblurs romantic selfies.[[replika.prodetail]] It also includes voice messages, background calls, roleplay in voice, AR calls, and premium voices.[[replika.prodetail]] The official iOS app is rated 18+ and lists avatar customization and image generation as key features.[[replika.app]]"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which service is cheaper, Candy AI or Replika?",
+      "a": "Candy AI’s monthly plan starts at €9.99 for the first month then €13.99, with annual plans averaging €3.99 per month.[[candy-ai.price]] Replika’s US App Store prices range from $7.99 to $14.99 monthly, with annual options around $49.99 to $69.99.[[replika.iap]]"
+    },
+    {
+      "q": "Can I get a refund if I cancel Candy AI or Replika?",
+      "a": "Candy AI offers refunds within 24 hours for card payments if under 20 tokens are used, and EU/UK users have a 14-day withdrawal right.[[candy-ai.refund]][[candy-ai.euwithdraw]] Replika does not provide refunds for partial months, and cancellations are handled through app stores.[[replika.refund]]"
+    },
+    {
+      "q": "How do I delete my account on these platforms?",
+      "a": "Candy AI accounts are deleted in Settings under \"Danger Zone,\" which also cancels subscriptions.[[candy-ai.delete]][[candy-ai.delcancel]] Replika accounts can be deleted in the app or at my.replika.com, with profile data removed within 60 days.[[replika.delete]][[replika.retention]]"
+    },
+    {
+      "q": "Do Candy AI and Replika have free versions?",
+      "a": "Yes, Candy AI allows 5 total messages, one custom character, and one image generation for free.[[candy-ai.free]] Replika offers a Free Use tier, though specific limits are not documented in the sources we checked.[[replika.plans]]"
+    }
+  ],
+  "cta": [
+    "candy-ai",
+    "replika"
+  ],
+  "model": "qwen3.7-plus",
+  "generated": "2026-11-29T00:41:34.202Z"
+}

@@ -1,0 +1,745 @@
+[
+ {
+  "path": "compare/candy-ai-vs-replika",
+  "type": "compare",
+  "cat": "ai",
+  "platforms": [
+   "candy-ai",
+   "replika"
+  ],
+  "keyword": "candy ai vs replika",
+  "crumb": "Candy AI vs Replika",
+  "angle": "Side-by-side comparison of Candy AI and Replika: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
+  "volume_tier": "3"
+ },
+ {
+  "path": "alternatives/replika",
+  "type": "alternatives",
+  "cat": "ai",
+  "platforms": [
+   "replika",
+   "candy-ai",
+   "nomi",
+   "kindroid"
+  ],
+  "keyword": "replika alternatives",
+  "crumb": "Replika alternatives",
+  "angle": "Alternatives to Replika within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
+  "volume_tier": "1"
+ },
+ {
+  "path": "compare/onlyfans-vs-fanvue",
+  "type": "compare",
+  "cat": "fan",
+  "platforms": [
+   "onlyfans",
+   "fanvue"
+  ],
+  "keyword": "onlyfans vs fanvue",
+  "crumb": "OnlyFans vs Fanvue",
+  "angle": "Side-by-side comparison of OnlyFans and Fanvue: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
+  "volume_tier": "2"
+ },
+ {
+  "path": "alternatives/fansly",
+  "type": "alternatives",
+  "cat": "fan",
+  "platforms": [
+   "fansly",
+   "onlyfans",
+   "fanvue",
+   "loyalfans"
+  ],
+  "keyword": "fansly alternatives",
+  "crumb": "Fansly alternatives",
+  "angle": "Alternatives to Fansly within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
+  "volume_tier": "1"
+ },
+ {
+  "path": "compare/chaturbate-vs-livejasmin",
+  "type": "compare",
+  "cat": "cam",
+  "platforms": [
+   "chaturbate",
+   "livejasmin"
+  ],
+  "keyword": "chaturbate vs livejasmin",
+  "crumb": "Chaturbate vs LiveJasmin",
+  "angle": "Side-by-side comparison of Chaturbate and LiveJasmin: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
+  "volume_tier": "1"
+ },
+ {
+  "path": "alternatives/chaturbate",
+  "type": "alternatives",
+  "cat": "cam",
+  "platforms": [
+   "chaturbate",
+   "stripchat",
+   "livejasmin"
+  ],
+  "keyword": "chaturbate alternatives",
+  "crumb": "Chaturbate alternatives",
+  "angle": "Alternatives to Chaturbate within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
+  "volume_tier": "1"
+ },
+ {
+  "path": "alternatives/ashley-madison",
+  "type": "alternatives",
+  "cat": "dating",
+  "platforms": [
+   "ashley-madison",
+   "adultfriendfinder",
+   "feeld"
+  ],
+  "keyword": "ashley madison alternatives",
+  "crumb": "Ashley Madison alternatives",
+  "angle": "Alternatives to Ashley Madison within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
+  "volume_tier": "1"
+ },
+ {
+  "path": "alternatives/adultfriendfinder",
+  "type": "alternatives",
+  "cat": "dating",
+  "platforms": [
+   "adultfriendfinder",
+   "ashley-madison",
+   "feeld"
+  ],
+  "keyword": "adultfriendfinder alternatives",
+  "crumb": "AdultFriendFinder alternatives",
+  "angle": "Alternatives to AdultFriendFinder within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
+  "volume_tier": "1"
+ },
+ {
+  "path": "compare/feeld-vs-ashley-madison",
+  "type": "compare",
+  "cat": "dating",
+  "platforms": [
+   "feeld",
+   "ashley-madison"
+  ],
+  "keyword": "feeld vs ashley madison",
+  "crumb": "Feeld vs Ashley Madison",
+  "angle": "Side-by-side comparison of Feeld and Ashley Madison: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
+  "volume_tier": null
+ },
+ {
+  "path": "guides/stripchat-token-prices",
+  "type": "guide",
+  "cat": "cam",
+  "platforms": [
+   "stripchat"
+  ],
+  "keyword": "stripchat token prices",
+  "crumb": "Stripchat token prices",
+  "angle": "How Stripchat tokens are priced and bought: what the sources say about token cost, packages, payment methods, refunds and what is free. Do not state a price unless a fact gives it.",
+  "volume_tier": "2"
+ },
+ {
+  "path": "guides/are-ai-girlfriends-safe",
+  "type": "guide",
+  "cat": "ai",
+  "platforms": [
+   "candy-ai",
+   "replika",
+   "nomi",
+   "kindroid"
+  ],
+  "keyword": "are ai girlfriends safe",
+  "crumb": "Are AI girlfriend apps safe?",
+  "angle": "What to check before paying for an AI girlfriend app, using documented facts only: billing and statement names, cancellation, refunds, data deletion, export, privacy statements. Do not give medical, legal or psychological advice and do not declare any app \"safe\" or \"unsafe\".",
+  "volume_tier": "3"
+ },
+ {
+  "path": "guides/are-cam-sites-safe",
+  "type": "guide",
+  "cat": "cam",
+  "platforms": [
+   "stripchat",
+   "chaturbate",
+   "livejasmin"
+  ],
+  "keyword": "are cam sites safe",
+  "crumb": "Are cam sites safe?",
+  "angle": "What to check before paying on a cam site, using documented facts only: statement descriptors, age verification, refunds, deactivation, two-factor authentication. Do not declare any site safe or unsafe.",
+  "volume_tier": "2"
+ },
+ {
+  "path": "guides/are-hookup-sites-safe",
+  "type": "guide",
+  "cat": "dating",
+  "platforms": [
+   "ashley-madison",
+   "adultfriendfinder",
+   "feeld"
+  ],
+  "keyword": "are hookup sites safe",
+  "crumb": "Are hookup sites safe?",
+  "angle": "What to check before paying on a hookup site, using documented facts only: discreet billing, credits, refunds, deactivation/deletion, privacy statements. Do not declare any site safe or unsafe.",
+  "volume_tier": "2"
+ },
+ {
+  "path": "compare/candy-ai-vs-kindroid",
+  "type": "compare",
+  "cat": "ai",
+  "platforms": [
+   "candy-ai",
+   "kindroid"
+  ],
+  "keyword": "candy ai vs kindroid",
+  "crumb": "Candy AI vs Kindroid",
+  "angle": "Side-by-side comparison of Candy AI and Kindroid: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
+  "volume_tier": "3"
+ },
+ {
+  "path": "compare/candy-ai-vs-nomi",
+  "type": "compare",
+  "cat": "ai",
+  "platforms": [
+   "candy-ai",
+   "nomi"
+  ],
+  "keyword": "candy ai vs nomi",
+  "crumb": "Candy AI vs Nomi",
+  "angle": "Side-by-side comparison of Candy AI and Nomi: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
+  "volume_tier": "3"
+ },
+ {
+  "path": "compare/replika-vs-kindroid",
+  "type": "compare",
+  "cat": "ai",
+  "platforms": [
+   "replika",
+   "kindroid"
+  ],
+  "keyword": "replika vs kindroid",
+  "crumb": "Replika vs Kindroid",
+  "angle": "Side-by-side comparison of Replika and Kindroid: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
+  "volume_tier": "3"
+ },
+ {
+  "path": "alternatives/kindroid",
+  "type": "alternatives",
+  "cat": "ai",
+  "platforms": [
+   "kindroid",
+   "candy-ai",
+   "replika",
+   "nomi"
+  ],
+  "keyword": "kindroid alternatives",
+  "crumb": "Kindroid alternatives",
+  "angle": "Alternatives to Kindroid within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
+  "volume_tier": "2"
+ },
+ {
+  "path": "alternatives/nomi",
+  "type": "alternatives",
+  "cat": "ai",
+  "platforms": [
+   "nomi",
+   "candy-ai",
+   "replika",
+   "kindroid"
+  ],
+  "keyword": "nomi alternatives",
+  "crumb": "Nomi alternatives",
+  "angle": "Alternatives to Nomi within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
+  "volume_tier": null
+ },
+ {
+  "path": "alternatives/stripchat",
+  "type": "alternatives",
+  "cat": "cam",
+  "platforms": [
+   "stripchat",
+   "chaturbate",
+   "livejasmin"
+  ],
+  "keyword": "stripchat alternatives",
+  "crumb": "Stripchat alternatives",
+  "angle": "Alternatives to Stripchat within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
+  "volume_tier": "1"
+ },
+ {
+  "path": "alternatives/fanvue",
+  "type": "alternatives",
+  "cat": "fan",
+  "platforms": [
+   "fanvue",
+   "onlyfans",
+   "fansly",
+   "loyalfans"
+  ],
+  "keyword": "fanvue alternatives",
+  "crumb": "Fanvue alternatives",
+  "angle": "Alternatives to Fanvue within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
+  "volume_tier": "2"
+ },
+ {
+  "path": "alternatives/feeld",
+  "type": "alternatives",
+  "cat": "dating",
+  "platforms": [
+   "feeld",
+   "ashley-madison",
+   "adultfriendfinder"
+  ],
+  "keyword": "feeld alternatives",
+  "crumb": "Feeld alternatives",
+  "angle": "Alternatives to Feeld within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
+  "volume_tier": "2"
+ },
+ {
+  "path": "alternatives/livejasmin",
+  "type": "alternatives",
+  "cat": "cam",
+  "platforms": [
+   "livejasmin",
+   "stripchat",
+   "chaturbate"
+  ],
+  "keyword": "livejasmin alternatives",
+  "crumb": "LiveJasmin alternatives",
+  "angle": "Alternatives to LiveJasmin within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
+  "volume_tier": "1"
+ },
+ {
+  "path": "compare/fanvue-vs-fansly",
+  "type": "compare",
+  "cat": "fan",
+  "platforms": [
+   "fanvue",
+   "fansly"
+  ],
+  "keyword": "fanvue vs fansly",
+  "crumb": "Fanvue vs Fansly",
+  "angle": "Side-by-side comparison of Fanvue and Fansly: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
+  "volume_tier": null
+ },
+ {
+  "path": "compare/onlyfans-vs-loyalfans",
+  "type": "compare",
+  "cat": "fan",
+  "platforms": [
+   "onlyfans",
+   "loyalfans"
+  ],
+  "keyword": "onlyfans vs loyalfans",
+  "crumb": "OnlyFans vs LoyalFans",
+  "angle": "Side-by-side comparison of OnlyFans and LoyalFans: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
+  "volume_tier": null
+ },
+ {
+  "path": "compare/stripchat-vs-livejasmin",
+  "type": "compare",
+  "cat": "cam",
+  "platforms": [
+   "stripchat",
+   "livejasmin"
+  ],
+  "keyword": "stripchat vs livejasmin",
+  "crumb": "Stripchat vs LiveJasmin",
+  "angle": "Side-by-side comparison of Stripchat and LiveJasmin: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
+  "volume_tier": "1"
+ },
+ {
+  "path": "compare/feeld-vs-adultfriendfinder",
+  "type": "compare",
+  "cat": "dating",
+  "platforms": [
+   "feeld",
+   "adultfriendfinder"
+  ],
+  "keyword": "feeld vs adultfriendfinder",
+  "crumb": "Feeld vs AdultFriendFinder",
+  "angle": "Side-by-side comparison of Feeld and AdultFriendFinder: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
+  "volume_tier": null
+ },
+ {
+  "path": "guides/how-to-cancel-candy-ai",
+  "type": "guide",
+  "cat": "ai",
+  "platforms": [
+   "candy-ai"
+  ],
+  "keyword": "candy ai cancel subscription",
+  "crumb": "How to cancel Candy AI",
+  "angle": "Step-by-step how to cancel Candy AI (or leave it) exactly as the sources document, including renewal timing, what happens after cancelling and what is not refunded.",
+  "volume_tier": "3"
+ },
+ {
+  "path": "guides/how-to-cancel-fanvue",
+  "type": "guide",
+  "cat": "fan",
+  "platforms": [
+   "fanvue"
+  ],
+  "keyword": "fanvue cancel subscription",
+  "crumb": "How to cancel Fanvue",
+  "angle": "Step-by-step how to cancel Fanvue (or leave it) exactly as the sources document, including renewal timing, what happens after cancelling and what is not refunded.",
+  "volume_tier": null
+ },
+ {
+  "path": "guides/candy-ai-refund-policy",
+  "type": "guide",
+  "cat": "ai",
+  "platforms": [
+   "candy-ai"
+  ],
+  "keyword": "candy ai refund",
+  "crumb": "Candy AI refund policy",
+  "angle": "What the sources say about refunds for Candy AI: what is refundable, what is not, deadlines and how to ask, plus chargeback warnings if documented.",
+  "volume_tier": "3"
+ },
+ {
+  "path": "guides/stripchat-refund-policy",
+  "type": "guide",
+  "cat": "cam",
+  "platforms": [
+   "stripchat"
+  ],
+  "keyword": "stripchat refund",
+  "crumb": "Stripchat refund policy",
+  "angle": "What the sources say about refunds for Stripchat: what is refundable, what is not, deadlines and how to ask, plus chargeback warnings if documented.",
+  "volume_tier": "2"
+ },
+ {
+  "path": "guides/fanvue-refund-policy",
+  "type": "guide",
+  "cat": "fan",
+  "platforms": [
+   "fanvue"
+  ],
+  "keyword": "fanvue refund",
+  "crumb": "Fanvue refund policy",
+  "angle": "What the sources say about refunds for Fanvue: what is refundable, what is not, deadlines and how to ask, plus chargeback warnings if documented.",
+  "volume_tier": null
+ },
+ {
+  "path": "guides/fanvue-pricing",
+  "type": "guide",
+  "cat": "fan",
+  "platforms": [
+   "fanvue"
+  ],
+  "keyword": "fanvue pricing",
+  "crumb": "Fanvue pricing",
+  "angle": "What Fanvue costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
+  "volume_tier": "2"
+ },
+ {
+  "path": "guides/stripchat-pricing",
+  "type": "guide",
+  "cat": "cam",
+  "platforms": [
+   "stripchat"
+  ],
+  "keyword": "stripchat pricing",
+  "crumb": "Stripchat pricing",
+  "angle": "What Stripchat costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
+  "volume_tier": "2"
+ },
+ {
+  "path": "reviews/nomi",
+  "type": "review",
+  "cat": "ai",
+  "platforms": [
+   "nomi"
+  ],
+  "keyword": "nomi review",
+  "crumb": "Nomi review",
+  "angle": "A review of Nomi for people deciding whether to pay: what it costs, what is free, how billing/cancellation/refunds work, privacy and who it suits. Use every relevant fact.",
+  "volume_tier": "2"
+ },
+ {
+  "path": "reviews/kindroid",
+  "type": "review",
+  "cat": "ai",
+  "platforms": [
+   "kindroid"
+  ],
+  "keyword": "kindroid review",
+  "crumb": "Kindroid review",
+  "angle": "A review of Kindroid for people deciding whether to pay: what it costs, what is free, how billing/cancellation/refunds work, privacy and who it suits. Use every relevant fact.",
+  "volume_tier": "2"
+ },
+ {
+  "path": "reviews/feeld",
+  "type": "review",
+  "cat": "dating",
+  "platforms": [
+   "feeld"
+  ],
+  "keyword": "feeld review",
+  "crumb": "Feeld review",
+  "angle": "A review of Feeld for people deciding whether to pay: what it costs, what is free, how billing/cancellation/refunds work, privacy and who it suits. Use every relevant fact.",
+  "volume_tier": "2"
+ },
+ {
+  "path": "reviews/adultfriendfinder",
+  "type": "review",
+  "cat": "dating",
+  "platforms": [
+   "adultfriendfinder"
+  ],
+  "keyword": "adultfriendfinder review",
+  "crumb": "AdultFriendFinder review",
+  "angle": "A review of AdultFriendFinder for people deciding whether to pay: what it costs, what is free, how billing/cancellation/refunds work, privacy and who it suits. Use every relevant fact.",
+  "volume_tier": "1"
+ },
+ {
+  "path": "reviews/livejasmin",
+  "type": "review",
+  "cat": "cam",
+  "platforms": [
+   "livejasmin"
+  ],
+  "keyword": "livejasmin review",
+  "crumb": "LiveJasmin review",
+  "angle": "A review of LiveJasmin for people deciding whether to pay: what it costs, what is free, how billing/cancellation/refunds work, privacy and who it suits. Use every relevant fact.",
+  "volume_tier": "1"
+ },
+ {
+  "path": "compare/replika-vs-nomi",
+  "type": "compare",
+  "cat": "ai",
+  "platforms": [
+   "replika",
+   "nomi"
+  ],
+  "keyword": "replika vs nomi",
+  "crumb": "Replika vs Nomi",
+  "angle": "Side-by-side comparison of Replika and Nomi: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
+  "volume_tier": "3"
+ },
+ {
+  "path": "compare/kindroid-vs-nomi",
+  "type": "compare",
+  "cat": "ai",
+  "platforms": [
+   "kindroid",
+   "nomi"
+  ],
+  "keyword": "kindroid vs nomi",
+  "crumb": "Kindroid vs Nomi",
+  "angle": "Side-by-side comparison of Kindroid and Nomi: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
+  "volume_tier": "3"
+ },
+ {
+  "path": "reviews/loyalfans",
+  "type": "review",
+  "cat": "fan",
+  "platforms": [
+   "loyalfans"
+  ],
+  "keyword": "loyalfans review",
+  "crumb": "LoyalFans review",
+  "angle": "A review of LoyalFans for people deciding whether to pay: what it costs, what is free, how billing/cancellation/refunds work, privacy and who it suits. Use every relevant fact.",
+  "volume_tier": null
+ },
+ {
+  "path": "guides/onlyfans-billing-privacy",
+  "type": "guide",
+  "cat": "fan",
+  "platforms": [
+   "onlyfans"
+  ],
+  "keyword": "how does onlyfans appear on bank statement",
+  "crumb": "OnlyFans on your bank statement",
+  "angle": "What appears on a bank statement for OnlyFans, how billing works and what privacy tools the sources document. Only documented facts.",
+  "volume_tier": "3"
+ },
+ {
+  "path": "guides/how-to-cancel-replika",
+  "type": "guide",
+  "cat": "ai",
+  "platforms": [
+   "replika"
+  ],
+  "keyword": "replika cancel subscription",
+  "crumb": "How to cancel Replika",
+  "angle": "Step-by-step how to cancel Replika (or leave it) exactly as the sources document, including renewal timing, what happens after cancelling and what is not refunded.",
+  "volume_tier": "3"
+ },
+ {
+  "path": "guides/how-to-cancel-onlyfans",
+  "type": "guide",
+  "cat": "fan",
+  "platforms": [
+   "onlyfans"
+  ],
+  "keyword": "how to cancel onlyfans",
+  "crumb": "How to cancel OnlyFans",
+  "angle": "Step-by-step how to cancel OnlyFans (or leave it) exactly as the sources document, including renewal timing, what happens after cancelling and what is not refunded.",
+  "volume_tier": null
+ },
+ {
+  "path": "guides/how-to-cancel-nomi",
+  "type": "guide",
+  "cat": "ai",
+  "platforms": [
+   "nomi"
+  ],
+  "keyword": "nomi cancel subscription",
+  "crumb": "How to cancel Nomi",
+  "angle": "Step-by-step how to cancel Nomi (or leave it) exactly as the sources document, including renewal timing, what happens after cancelling and what is not refunded.",
+  "volume_tier": null
+ },
+ {
+  "path": "guides/how-to-cancel-kindroid",
+  "type": "guide",
+  "cat": "ai",
+  "platforms": [
+   "kindroid"
+  ],
+  "keyword": "kindroid cancel subscription",
+  "crumb": "How to cancel Kindroid",
+  "angle": "Step-by-step how to cancel Kindroid (or leave it) exactly as the sources document, including renewal timing, what happens after cancelling and what is not refunded.",
+  "volume_tier": null
+ },
+ {
+  "path": "guides/replika-refund-policy",
+  "type": "guide",
+  "cat": "ai",
+  "platforms": [
+   "replika"
+  ],
+  "keyword": "replika refund",
+  "crumb": "Replika refund policy",
+  "angle": "What the sources say about refunds for Replika: what is refundable, what is not, deadlines and how to ask, plus chargeback warnings if documented.",
+  "volume_tier": "3"
+ },
+ {
+  "path": "guides/onlyfans-refund-policy",
+  "type": "guide",
+  "cat": "fan",
+  "platforms": [
+   "onlyfans"
+  ],
+  "keyword": "onlyfans refund",
+  "crumb": "OnlyFans refund policy",
+  "angle": "What the sources say about refunds for OnlyFans: what is refundable, what is not, deadlines and how to ask, plus chargeback warnings if documented.",
+  "volume_tier": "3"
+ },
+ {
+  "path": "guides/fansly-refund-policy",
+  "type": "guide",
+  "cat": "fan",
+  "platforms": [
+   "fansly"
+  ],
+  "keyword": "fansly refund",
+  "crumb": "Fansly refund policy",
+  "angle": "What the sources say about refunds for Fansly: what is refundable, what is not, deadlines and how to ask, plus chargeback warnings if documented.",
+  "volume_tier": null
+ },
+ {
+  "path": "guides/ashley-madison-refund-policy",
+  "type": "guide",
+  "cat": "dating",
+  "platforms": [
+   "ashley-madison"
+  ],
+  "keyword": "ashley madison refund",
+  "crumb": "Ashley Madison refund policy",
+  "angle": "What the sources say about refunds for Ashley Madison: what is refundable, what is not, deadlines and how to ask, plus chargeback warnings if documented.",
+  "volume_tier": null
+ },
+ {
+  "path": "guides/feeld-pricing",
+  "type": "guide",
+  "cat": "dating",
+  "platforms": [
+   "feeld"
+  ],
+  "keyword": "feeld pricing",
+  "crumb": "Feeld pricing",
+  "angle": "What Feeld costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
+  "volume_tier": "2"
+ },
+ {
+  "path": "guides/kindroid-pricing",
+  "type": "guide",
+  "cat": "ai",
+  "platforms": [
+   "kindroid"
+  ],
+  "keyword": "kindroid pricing",
+  "crumb": "Kindroid pricing",
+  "angle": "What Kindroid costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
+  "volume_tier": "2"
+ },
+ {
+  "path": "guides/nomi-pricing",
+  "type": "guide",
+  "cat": "ai",
+  "platforms": [
+   "nomi"
+  ],
+  "keyword": "nomi pricing",
+  "crumb": "Nomi pricing",
+  "angle": "What Nomi costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
+  "volume_tier": null
+ },
+ {
+  "path": "guides/livejasmin-pricing",
+  "type": "guide",
+  "cat": "cam",
+  "platforms": [
+   "livejasmin"
+  ],
+  "keyword": "livejasmin pricing",
+  "crumb": "LiveJasmin pricing",
+  "angle": "What LiveJasmin costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
+  "volume_tier": "1"
+ },
+ {
+  "path": "guides/adultfriendfinder-pricing",
+  "type": "guide",
+  "cat": "dating",
+  "platforms": [
+   "adultfriendfinder"
+  ],
+  "keyword": "adultfriendfinder cost",
+  "crumb": "AdultFriendFinder pricing",
+  "angle": "What AdultFriendFinder costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
+  "volume_tier": "1"
+ },
+ {
+  "path": "guides/chaturbate-pricing",
+  "type": "guide",
+  "cat": "cam",
+  "platforms": [
+   "chaturbate"
+  ],
+  "keyword": "chaturbate cost",
+  "crumb": "Chaturbate pricing",
+  "angle": "What Chaturbate costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
+  "volume_tier": "2"
+ },
+ {
+  "path": "guides/fansly-pricing",
+  "type": "guide",
+  "cat": "fan",
+  "platforms": [
+   "fansly"
+  ],
+  "keyword": "fansly pricing",
+  "crumb": "Fansly pricing",
+  "angle": "What Fansly costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
+  "volume_tier": "2"
+ },
+ {
+  "path": "guides/is-onlyfans-free",
+  "type": "guide",
+  "cat": "fan",
+  "platforms": [
+   "onlyfans"
+  ],
+  "keyword": "is onlyfans free",
+  "crumb": "Is OnlyFans free?",
+  "angle": "Is OnlyFans free for fans: joining, free accounts/trials, subscription prices, tips, limits. Only documented facts.",
+  "volume_tier": null
+ }
+]

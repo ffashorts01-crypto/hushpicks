@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaButton from './CtaButton.astro';
+import { CATS, SITE, abs, fmtDate, byId, detailUrl, byCat, GUIDES, type AutoArticle } from '../lib/data';
+import { renderInline, blocks, citedFacts, plain } from '../lib/article';
+interface Props { a: AutoArticle }
+const { a } = Astro.props;
+const c = CATS[a.cat];
+const url = `/${a.path}/`;
+const TYPE = { review: 'review', compare: 'comparison', alternatives: 'alternatives', guide: 'guide' } as const;
+const plats = a.platforms.map((id) => byId(id));
+const all = [...a.sections.flatMap((s) => s.body), ...a.faq.flatMap((f) => [f.a])];
+const used = citedFacts(all).map(([p, f]) => ({ p, f, name: byId(p).name, ...(byId(p).fact_index as any)[f] as { text: string; source: string; checked: string } }));
+const related = [
+  ...plats.map((p) => ({ href: detailUrl(p), label: p.name + (detailUrl(p).startsWith('/reviews/') ? ' review' : ' in our ranking') })),
+  { href: c.list, label: c.listName }, { href: c.hub, label: c.name + ' overview' }, { href: '/how-we-rate/', label: 'How we rate' },
+].filter((r, i, arr) => r.href !== url && arr.findIndex((x) => x.href === r.href) === i);
+const more = GUIDES[a.cat].filter((g) => g.href !== url).slice(-3).map((g) => ({ href: g.href, label: g.title }));
+const rel = [...related, ...more].filter((r, i, arr) => arr.findIndex((x) => x.href === r.href) === i);
+const jsonld = [{ '@type': 'Article', headline: a.h1, url: abs(url), datePublished: a.published, dateModified: a.checked, inLanguage: 'en',
+  author: { '@type': 'Organization', name: SITE.author, url: SITE.url + '/about/' }, publisher: { '@id': SITE.url + '/#org' }, image: abs('/og-default.png') }];
+---
+<Base title={a.title} description={a.description} crumbs={[{ name: c.name, href: c.hub }, { name: a.crumb, href: url }]} jsonld={jsonld} ogType="article">
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">{c.name} · {TYPE[a.type]}</p>
+        <h1>{a.h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem" set:html={renderInline(a.lead)}></p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span>By the <a href="/about/">{SITE.author}</a></span><span>·</span><span>Published {fmtDate(a.published)}</span><span>·</span><span>Facts checked {fmtDate(a.checked)}</span></div>
+        <p class="disc">Research-based article: we did not test these services ourselves. Everything below comes from each platform's own pricing pages, help center, policies and US App Store listing, linked as "source". Prices and rules change and can differ by country. Buttons marked "Ad" are partner links and may earn us a commission; this never changes our scores.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:24px"><h2>At a glance</h2>
+      <div class="tbl-wrap stack"><table class="cmp">
+        <caption class="sr-only">{a.h1}</caption>
+        <thead><tr><th scope="col">Platform</th><th scope="col">Score</th><th scope="col">Price</th><th scope="col">Free option</th><th scope="col">Statement shows</th></tr></thead>
+        <tbody>{plats.map((p) => (<tr>
+          <td data-l="Platform"><a href={detailUrl(p).split('#')[0]}>{p.name}</a></td><td data-l="Score" class="num">{p.score.toFixed(1)}</td>
+          <td data-l="Price">{p.price_short}</td><td data-l="Free option">{p.free_short}</td><td data-l="Statement shows">{p.billing_short}</td></tr>))}</tbody>
+      </table></div>
+    </section>
+    <div class="prose" style="padding-bottom:12px">
+      {a.sections.map((s) => (<>
+        <h2>{s.h2}</h2>
+        {blocks(s.body).map((b) => b.kind === 'p' ? <p set:html={renderInline(b.text)}></p> : <ul>{b.items.map((i) => <li set:html={renderInline(i)}></li>)}</ul>)}
+      </>))}
+      {a.faq.length > 0 && <h2>Questions people ask</h2>}
+      {a.faq.map((f) => <details><summary>{f.q}</summary><p set:html={renderInline(f.a)}></p></details>)}
+      <h2>Where to go next</h2>
+      <p>Official sites, via our partner links (they may earn us a commission at no cost to you):</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">{a.cta.map((id) => <span><CtaButton id={id} name={byId(id).name} slot="article-end" /></span>)}</div>
+    </div>
+    <section class="prose" style="padding-bottom:36px">
+      <h2 id="sources">Sources</h2>
+      <ul>{used.map((u) => <li>{u.name}: {u.text} <a href={u.source} rel="nofollow noopener" target="_blank">source</a> <span class="small muted">(checked {fmtDate(u.checked)})</span></li>)}</ul>
+      <h2>Keep reading</h2>
+      <ul>{rel.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul>
+    </section>
+  </div>
+</Base>

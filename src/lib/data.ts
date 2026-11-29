@@ -25,7 +25,14 @@ export const abs = (path: string) => new URL(path, SITE.url).href;
 export const fmtDate = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 // Published review pages; links and ItemList URLs point here when a review exists.
-export const REVIEWS: Record<string, string> = {
+// Auto-generated articles (pipeline/run.mjs) live in src/data/auto/*.json.
+export type AutoArticle = {
+  path: string; type: 'review' | 'compare' | 'alternatives' | 'guide'; cat: Cat; platforms: string[]; crumb: string; published: string; checked: string;
+  title: string; description: string; h1: string; lead: string; card: string; sections: { h2: string; body: string[] }[]; faq: { q: string; a: string }[]; cta: string[];
+};
+const autoMods = import.meta.glob('../data/auto/*.json', { eager: true, import: 'default' });
+export const AUTO: AutoArticle[] = (Object.values(autoMods) as AutoArticle[]).sort((a, b) => a.published.localeCompare(b.published) || a.path.localeCompare(b.path));
+const MANUAL_REVIEWS: Record<string, string> = {
   'candy-ai': '/reviews/candy-ai/',
   stripchat: '/reviews/stripchat/',
   fanvue: '/reviews/fanvue/',
@@ -35,6 +42,7 @@ export const REVIEWS: Record<string, string> = {
   'ashley-madison': '/reviews/ashley-madison/',
   chaturbate: '/reviews/chaturbate/',
 };
+export const REVIEWS: Record<string, string> = { ...MANUAL_REVIEWS, ...Object.fromEntries(AUTO.filter((a) => a.type === 'review').map((a) => [a.platforms[0], `/${a.path}/`])) };
 export const reviewUrl = (id: string): string | undefined => REVIEWS[id];
 // Where a platform's details live: its review if published, otherwise its card on the category list.
 export const detailUrl = (p: Platform): string => REVIEWS[p.id] ?? `${CATS[p.category as Cat].list}#${p.id}`;
@@ -67,6 +75,7 @@ export const GUIDES: Record<Cat, { href: string; title: string; blurb: string }[
     { href: '/compare/adultfriendfinder-vs-ashley-madison/', title: 'AdultFriendFinder vs Ashley Madison', blurb: 'Free features, payments, privacy and billing compared.' },
   ],
 };
+for (const a of AUTO) GUIDES[a.cat].push({ href: `/${a.path}/`, title: a.crumb, blurb: a.card });
 export const pfact = (pid: string, fid: string) => {
   const p = byId(pid);
   const f = (p.fact_index as Record<string, { text: string; source: string; checked: string }>)[fid];

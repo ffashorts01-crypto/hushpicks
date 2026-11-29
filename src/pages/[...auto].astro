@@ -1,0 +1,8 @@
+---
+// Renders auto-generated articles from src/data/auto/*.json at /<path>/ (static pages take precedence).
+import ArticlePage from '../components/ArticlePage.astro';
+import { AUTO } from '../lib/data';
+export function getStaticPaths() { return AUTO.map((a) => ({ params: { auto: a.path }, props: { a } })); }
+const { a } = Astro.props;
+---
+<ArticlePage a={a} />
