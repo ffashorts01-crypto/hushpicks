@@ -5,6 +5,7 @@ const lang = localeFromPath(path);
 const cats = CATS_L[lang];
 const items = [
   ...Object.values(cats).map((c) => ({ href: c.hub, label: c.name })),
+  { href: locPath('/tools/token-calculator/', lang), label: t(lang, 'tokenCalc') },
   { href: locPath('/how-we-rate/', lang), label: t(lang, 'howWeRate') },
 ];
 const home = locPath('/', lang);

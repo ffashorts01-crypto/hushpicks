@@ -1,0 +1,384 @@
+---
+import prices from '../data/token_prices.json';
+import type { Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const platforms = prices.platforms.filter((p) => p.enabled);
+const payload = {
+  checked: prices.checked,
+  platforms: platforms.map((p) => {
+    const rec = p as typeof p & {
+      review_de?: string | null;
+      rates?: { id: string; perToken: number; minPurchase?: number; label_en: string; label_de: string }[];
+    };
+    return {
+      id: rec.id,
+      name: rec.name,
+      affiliate: rec.affiliate,
+      review: de ? (rec.review_de || rec.review) : rec.review,
+      packagesKind: rec.packagesKind,
+      packagesKindNote: de ? rec.packagesKindNote_de : rec.packagesKindNote_en,
+      packages: rec.packages.map((pk) => {
+        const pack = pk as typeof pk & { perTokenOfficial?: number; label_en?: string; label_de?: string };
+        return {
+          id: pack.id,
+          tokens: pack.tokens,
+          price: pack.price,
+          perTokenOfficial: pack.perTokenOfficial ?? null,
+          label: pack.label_en ? (de ? pack.label_de : pack.label_en) : null,
+        };
+      }),
+      rates: (rec.rates || []).map((r) => ({
+        id: r.id,
+        perToken: r.perToken,
+        minPurchase: r.minPurchase ?? null,
+        label: de ? r.label_de : r.label_en,
+      })),
+    };
+  }),
+};
+const copy = de
+  ? {
+      platform: 'Plattform',
+      mode: 'Rechnung',
+      toUsd: 'Tokens in US-Dollar',
+      toTok: 'US-Dollar in Tokens',
+      amountTok: 'Anzahl Tokens',
+      amountUsd: 'Betrag in USD',
+      rate: 'Welchen Preis pro Token verwenden?',
+      calc: 'Berechnen',
+      result: 'Ergebnis',
+      perTok: 'pro Token',
+      pack: 'Paket',
+      price: 'Preis',
+      best: 'Günstigster Preis pro Token',
+      officialPer: 'Offizielle Angabe',
+      tipTitle: 'Trinkgeld oder Private Show',
+      tipLead: 'Models setzen die Token-Preise selbst. Trag die Token-Zahl ein, die in der Room-Ansicht steht.',
+      tipAmt: 'Trinkgeld in Tokens',
+      showRate: 'Tokens pro Minute',
+      minutes: 'Minuten',
+      tipOut: 'Kosten des Trinkgelds',
+      showOut: 'Kosten der Show',
+      range: 'Spanne über die offiziellen Pakete',
+      cheapest: 'größtes Paket',
+      dearest: 'kleinstes Paket',
+      wireWarn: 'Überweisungen beginnen laut Hilfe erst ab {min} USD.',
+      sources: 'Quellen, geprüft am {date}',
+      visitReview: 'Zum Test',
+      noCta: 'Für diese Plattform haben wir noch keinen Partnerlink.',
+      note: 'Hinweis',
+    }
+  : {
+      platform: 'Platform',
+      mode: 'Convert',
+      toUsd: 'Tokens to US dollars',
+      toTok: 'US dollars to tokens',
+      amountTok: 'Number of tokens',
+      amountUsd: 'Amount in USD',
+      rate: 'Which price per token should we use?',
+      calc: 'Calculate',
+      result: 'Result',
+      perTok: 'per token',
+      pack: 'Package',
+      price: 'Price',
+      best: 'Lowest price per token',
+      officialPer: 'Official figure',
+      tipTitle: 'Tip or private show',
+      tipLead: 'Performers set their own token rates. Enter the token amounts shown in the room.',
+      tipAmt: 'Tip in tokens',
+      showRate: 'Tokens per minute',
+      minutes: 'Minutes',
+      tipOut: 'Cost of the tip',
+      showOut: 'Cost of the show',
+      range: 'Range across the official packages',
+      cheapest: 'largest pack',
+      dearest: 'smallest pack',
+      wireWarn: 'Wire transfers start at {min} USD, according to official help.',
+      sources: 'Sources, checked {date}',
+      visitReview: 'Read the review',
+      noCta: 'We do not have a partner link for this platform yet.',
+      note: 'Note',
+    };
+---
+<div class="tc" id="token-calculator" data-lang={lang}>
+  <script type="application/json" id="tc-data" set:html={JSON.stringify(payload).replace(/</g, '\\u003c')} />
+  <form class="tc-form" id="tc-form" action="#token-calculator">
+    <div class="tc-row">
+      <label for="tc-platform">{copy.platform}</label>
+      <select id="tc-platform" name="platform">
+        {platforms.map((p) => <option value={p.id}>{p.name}</option>)}
+      </select>
+    </div>
+    <fieldset class="tc-mode">
+      <legend>{copy.mode}</legend>
+      <label><input type="radio" name="mode" value="toUsd" checked /> {copy.toUsd}</label>
+      <label><input type="radio" name="mode" value="toTok" /> {copy.toTok}</label>
+    </fieldset>
+    <div class="tc-row" data-for="toUsd">
+      <label for="tc-tokens">{copy.amountTok}</label>
+      <input id="tc-tokens" name="tokens" type="number" inputmode="decimal" min="0" step="any" value="200" />
+    </div>
+    <div class="tc-row" data-for="toTok" hidden>
+      <label for="tc-usd">{copy.amountUsd}</label>
+      <input id="tc-usd" name="usd" type="number" inputmode="decimal" min="0" step="any" value="20.99" />
+    </div>
+    <div class="tc-row">
+      <label for="tc-rate">{copy.rate}</label>
+      <select id="tc-rate" name="rate"></select>
+    </div>
+    <p class="tc-note small muted" id="tc-pack-note"></p>
+    <div class="tc-result" id="tc-result" aria-live="polite"></div>
+  </form>
+
+  <div class="tc-table-wrap">
+    <table class="tc-table" id="tc-table">
+      <thead>
+        <tr>
+          <th>{copy.pack}</th>
+          <th>{copy.price}</th>
+          <th>{copy.perTok}</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <section class="tc-spend" aria-labelledby="tc-spend-h">
+    <h3 id="tc-spend-h">{copy.tipTitle}</h3>
+    <p class="small muted">{copy.tipLead}</p>
+    <div class="tc-grid">
+      <div class="tc-row">
+        <label for="tc-tip">{copy.tipAmt}</label>
+        <input id="tc-tip" type="number" inputmode="decimal" min="0" step="any" value="50" />
+      </div>
+      <div class="tc-row">
+        <label for="tc-tpm">{copy.showRate}</label>
+        <input id="tc-tpm" type="number" inputmode="decimal" min="0" step="any" value="30" />
+      </div>
+      <div class="tc-row">
+        <label for="tc-min">{copy.minutes}</label>
+        <input id="tc-min" type="number" inputmode="decimal" min="0" step="any" value="10" />
+      </div>
+    </div>
+    <div class="tc-result" id="tc-spend-result" aria-live="polite"></div>
+  </section>
+
+</div>
+
+<script is:inline>
+(function () {
+  var root = document.getElementById('token-calculator');
+  if (!root) return;
+  var dataEl = document.getElementById('tc-data');
+  var data = JSON.parse(dataEl.textContent);
+  var de = root.getAttribute('data-lang') === 'de';
+  var form = document.getElementById('tc-form');
+  var platformSel = document.getElementById('tc-platform');
+  var rateSel = document.getElementById('tc-rate');
+  var tokensInp = document.getElementById('tc-tokens');
+  var usdInp = document.getElementById('tc-usd');
+  var result = document.getElementById('tc-result');
+  var tableBody = document.querySelector('#tc-table tbody');
+  var packNote = document.getElementById('tc-pack-note');
+  var spendResult = document.getElementById('tc-spend-result');
+  var copy = {
+    perTok: de ? 'pro Token' : 'per token',
+    best: de ? 'Günstigster Preis pro Token' : 'Lowest price per token',
+    officialPer: de ? 'Offizielle Angabe' : 'Official figure',
+    result: de ? 'Ergebnis' : 'Result',
+    tokens: de ? 'Tokens' : 'tokens',
+    wireWarn: de ? 'Überweisungen beginnen laut Hilfe erst ab {min} USD.' : 'Wire transfers start at {min} USD, according to official help.',
+    tipOut: de ? 'Kosten des Trinkgelds' : 'Cost of the tip',
+    showOut: de ? 'Kosten der Show' : 'Cost of the show',
+    range: de ? 'Spanne über die offiziellen Pakete' : 'Range across the official packages',
+    cheapest: de ? 'größtes Paket' : 'largest pack',
+    dearest: de ? 'kleinstes Paket' : 'smallest pack',
+    min: de ? 'Mindestbetrag' : 'minimum',
+    note: de ? 'Hinweis' : 'Note'
+  };
+
+  function platform() {
+    for (var i = 0; i < data.platforms.length; i++) {
+      if (data.platforms[i].id === platformSel.value) return data.platforms[i];
+    }
+    return data.platforms[0];
+  }
+  function perToken(p, rateId) {
+    var r, i;
+    for (i = 0; i < (p.rates || []).length; i++) {
+      if (p.rates[i].id === rateId) return p.rates[i].perToken;
+    }
+    for (i = 0; i < p.packages.length; i++) {
+      if (p.packages[i].id === rateId) {
+        r = p.packages[i];
+        return r.price / r.tokens;
+      }
+    }
+    if (p.packages[0]) return p.packages[0].price / p.packages[0].tokens;
+    return NaN;
+  }
+  function rateMeta(p, rateId) {
+    var i;
+    for (i = 0; i < (p.rates || []).length; i++) if (p.rates[i].id === rateId) return p.rates[i];
+    return null;
+  }
+  function packRange(p) {
+    if (!p.packages.length) return null;
+    var rates = p.packages.map(function (pk) { return { pk: pk, r: pk.price / pk.tokens }; });
+    rates.sort(function (a, b) { return a.r - b.r; });
+    return { low: rates[0], high: rates[rates.length - 1] };
+  }
+  function money(n) {
+    if (!isFinite(n)) return '—';
+    var opts = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+    return (de ? Number(n).toLocaleString('de-DE', opts) : Number(n).toLocaleString('en-US', opts)) + ' USD';
+  }
+  function unit(n) {
+    if (!isFinite(n)) return '—';
+    var opts = { minimumFractionDigits: 4, maximumFractionDigits: 4 };
+    return (de ? Number(n).toLocaleString('de-DE', opts) : Number(n).toLocaleString('en-US', opts)) + ' USD';
+  }
+  function qty(n) {
+    if (!isFinite(n)) return '—';
+    var rounded = Math.round(n * 100) / 100;
+    return de ? rounded.toLocaleString('de-DE') : rounded.toLocaleString('en-US');
+  }
+  function fillRates() {
+    var p = platform();
+    var html = '';
+    p.packages.forEach(function (pk) {
+      var label = pk.label || ((de ? '' : '') + qty(pk.tokens) + ' × ' + money(pk.price));
+      if (!pk.label) label = qty(pk.tokens) + ' ' + copy.tokens + ' · ' + money(pk.price);
+      else label = pk.label + ' · ' + money(pk.price) + ' / ' + qty(pk.tokens);
+      html += '<option value="' + pk.id + '">' + label + '</option>';
+    });
+    (p.rates || []).forEach(function (r) {
+      html += '<option value="' + r.id + '">' + r.label + '</option>';
+    });
+    rateSel.innerHTML = html;
+    packNote.textContent = p.packagesKindNote || '';
+  }
+  function fillTable() {
+    var p = platform();
+    var selected = rateSel.value;
+    var range = packRange(p);
+    var html = '';
+    p.packages.forEach(function (pk) {
+      var r = pk.price / pk.tokens;
+      var isBest = range && pk.id === range.low.pk.id && p.packages.length > 1;
+      var sel = pk.id === selected ? ' class="is-sel"' : '';
+      html += '<tr' + sel + '><td>' + qty(pk.tokens) + (pk.label ? ' <span class="tc-sub">' + pk.label + '</span>' : '') +
+        (isBest ? ' <span class="tc-badge">' + copy.best + '</span>' : '') +
+        '</td><td>' + money(pk.price) + '</td><td>' + unit(r) +
+        (pk.perTokenOfficial != null ? ' <span class="tc-sub">' + copy.officialPer + ' ' + unit(pk.perTokenOfficial) + '</span>' : '') +
+        '</td></tr>';
+    });
+    (p.rates || []).forEach(function (r) {
+      var sel = r.id === selected ? ' class="is-sel"' : '';
+      html += '<tr' + sel + '><td colspan="2">' + r.label + '</td><td>' + unit(r.perToken) + '</td></tr>';
+    });
+    tableBody.innerHTML = html;
+  }
+  function convert() {
+    var p = platform();
+    var mode = (form.querySelector('input[name="mode"]:checked') || {}).value || 'toUsd';
+    var rate = perToken(p, rateSel.value);
+    var meta = rateMeta(p, rateSel.value);
+    var html = '';
+    if (mode === 'toUsd') {
+      var tok = parseFloat(tokensInp.value);
+      var usd = tok * rate;
+      html = '<p class="tc-out"><span class="tc-k">' + copy.result + '</span> ' + qty(tok) + ' ' + copy.tokens + ' → <strong>' + money(usd) + '</strong></p>';
+      html += '<p class="small muted">' + unit(rate) + ' ' + copy.perTok + '</p>';
+    } else {
+      var usd2 = parseFloat(usdInp.value);
+      var tok2 = usd2 / rate;
+      html = '<p class="tc-out"><span class="tc-k">' + copy.result + '</span> ' + money(usd2) + ' → <strong>' + qty(tok2) + ' ' + copy.tokens + '</strong></p>';
+      html += '<p class="small muted">' + unit(rate) + ' ' + copy.perTok + '</p>';
+    }
+    if (meta && meta.minPurchase) {
+      var spend = mode === 'toUsd' ? parseFloat(tokensInp.value) * rate : parseFloat(usdInp.value);
+      if (isFinite(spend) && spend < meta.minPurchase) {
+        html += '<p class="tc-warn small">' + copy.wireWarn.replace('{min}', String(meta.minPurchase)) + '</p>';
+      }
+    }
+    result.innerHTML = html;
+  }
+  function spend() {
+    var p = platform();
+    var rate = perToken(p, rateSel.value);
+    var tip = parseFloat(document.getElementById('tc-tip').value) || 0;
+    var tpm = parseFloat(document.getElementById('tc-tpm').value) || 0;
+    var mins = parseFloat(document.getElementById('tc-min').value) || 0;
+    var showTok = tpm * mins;
+    var html = '<p class="tc-out">' + copy.tipOut + ': <strong>' + money(tip * rate) + '</strong> <span class="small muted">(' + qty(tip) + ' ' + copy.tokens + ')</span></p>';
+    html += '<p class="tc-out">' + copy.showOut + ': <strong>' + money(showTok * rate) + '</strong> <span class="small muted">(' + qty(showTok) + ' ' + copy.tokens + ')</span></p>';
+    var range = packRange(p);
+    if (range && p.packages.length > 1) {
+      var totalTok = tip + showTok;
+      html += '<p class="small muted">' + copy.range + ': ' + money(totalTok * range.low.r) + ' (' + copy.cheapest + ') – ' + money(totalTok * range.high.r) + ' (' + copy.dearest + ').</p>';
+    }
+    spendResult.innerHTML = html;
+  }
+  function toggleMode() {
+    var mode = (form.querySelector('input[name="mode"]:checked') || {}).value || 'toUsd';
+    form.querySelectorAll('[data-for]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-for') !== mode;
+    });
+  }
+  function onPlatform() {
+    fillRates();
+    fillTable();
+    convert();
+    spend();
+  }
+  form.addEventListener('input', function () {
+    toggleMode();
+    fillTable();
+    convert();
+    spend();
+  });
+  form.addEventListener('submit', function (e) { e.preventDefault(); convert(); spend(); });
+  document.getElementById('tc-tip').addEventListener('input', spend);
+  document.getElementById('tc-tpm').addEventListener('input', spend);
+  document.getElementById('tc-min').addEventListener('input', spend);
+  onPlatform();
+  toggleMode();
+})();
+</script>
+
+<style>
+  .tc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin:0 0 28px}
+  .tc-form,.tc-spend{display:grid;gap:14px}
+  .tc-row{display:grid;gap:6px}
+  .tc-row label,.tc-mode legend{font-weight:650;font-size:.92rem}
+  .tc select,.tc input[type=number]{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font:400 16px var(--font);background:#fff;width:100%;color:var(--ink)}
+  .tc select:focus,.tc input[type=number]:focus{border-color:var(--brand);outline:3px solid #8E8CF0;outline-offset:1px}
+  .tc-mode{border:0;padding:0;margin:0;display:grid;gap:8px}
+  .tc-mode label{display:flex;gap:8px;align-items:center;font-weight:500;min-height:44px}
+  .tc-mode input{width:18px;height:18px;accent-color:var(--brand)}
+  .tc-note{margin:0}
+  .tc-result{background:var(--brand-soft);border-radius:12px;padding:14px 16px}
+  .tc-out{margin:0 0 .35em}.tc-out:last-child{margin:0}
+  .tc-k{display:block;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin-bottom:4px}
+  .tc-warn{color:var(--warn);margin:.4em 0 0}
+  .tc-table-wrap{overflow-x:auto;margin:20px 0 8px;-webkit-overflow-scrolling:touch}
+  .tc-table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:280px}
+  .tc-table th,.tc-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tc-table th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .tc-table tr.is-sel{background:var(--brand-soft)}
+  .tc-sub{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
+  .tc-badge{display:inline-block;margin-left:6px;background:var(--ok);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;vertical-align:middle}
+  .tc-spend{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+  .tc-spend h3{margin:0}
+  .tc-grid{display:grid;gap:12px}
+  @media(min-width:640px){
+    .tc{padding:22px 24px}
+    .tc-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  .tc-cta{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>

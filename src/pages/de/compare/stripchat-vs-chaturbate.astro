@@ -26,7 +26,7 @@ const rows: [string, string, [string, string][], string, [string, string][]][] =
   ['Verlassen', 'In den Einstellungen deaktivieren; Löschen ist ein eigener Vorgang', [['stripchat', 'deactivate']], 'Von der Startseite deaktivieren; nach 120 Tagen keine Rückkehr', [['chaturbate', 'deactivate']]],
 ];
 const faqs = [
-  { q: 'Ist Stripchat oder Chaturbate günstiger?', a: 'Keine der beiden Seiten veröffentlicht eine vollständige Kartenpreisliste, deshalb ist ein direkter Preisvergleich aus offiziellen Quellen nicht möglich. Der veröffentlichte Überweisungskurs von Chaturbate liegt bei 0,08 USD pro Token; die Preise von Stripchat unterscheiden sich nach Land und Zahlungsmethode.' },
+  { q: 'Ist Stripchat oder Chaturbate günstiger?', a: 'Chaturbate veröffentlicht keine vollständige Karten-Paketliste, setzt 200 Tokens aber mit 20,99 USD an und rechnet Überweisungen mit 0,08 USD pro Token. Stripchat veröffentlicht eine offizielle Beispieltabelle, schreibt aber, dass Live-Preise von Land und Zahlungsmethode abhängen. Unser Token-Rechner rechnet diese offiziellen Angaben nebeneinander um.' },
   { q: 'Welche Seite ist privater?', a: 'Stripchat dokumentiert Zwei-Faktor-Authentifizierung, einen neutralen Zahlungsdienstleister auf dem Kontoauszug und unsichtbaren Modus mit Ultimate. Chaturbate dokumentiert anonyme Trinkgelder mit Supporter.' },
   { q: 'Sind beide kostenlos?', a: 'Stripchat sagt, es sei in jedem Browser kostenlos nutzbar. In Deutschland ist vor dem Token-Kauf eine Altersprüfung nötig. Die von uns geprüften Hilfeseiten von Chaturbate sagen das nicht direkt.' },
 ];
@@ -77,7 +77,7 @@ const crit = DATA.criteria.map((c) => `${criteriaLabel(c.key, lang)} ${(sc.break
     <section class="prose" style="padding-bottom:36px">
       <h2>Häufige Fragen</h2>
       {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
-      <p class="small muted">Mehr: <a href="/de/reviews/stripchat/">Stripchat-Test</a> · <a href="/de/reviews/chaturbate/">Chaturbate-Test</a> · <a href={CATS_L[lang].cam.list}>{CATS_L[lang].cam.listName}</a>.</p>
+      <p class="small muted">Mehr: <a href="/de/tools/token-rechner/">Token-Rechner</a> · <a href="/de/reviews/stripchat/">Stripchat-Test</a> · <a href="/de/reviews/chaturbate/">Chaturbate-Test</a> · <a href={CATS_L[lang].cam.list}>{CATS_L[lang].cam.listName}</a>.</p>
     </section>
   </div>
 </Base>

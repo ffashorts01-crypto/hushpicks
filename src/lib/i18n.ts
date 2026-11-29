@@ -42,19 +42,29 @@ export const LOCALIZED = new Set<string>([
   '/compare/stripchat-vs-chaturbate/',
   '/compare/candy-ai-vs-replika/',
   '/compare/adultfriendfinder-vs-ashley-madison/',
+  '/tools/token-calculator/',
 ]);
 
 export function localeFromPath(pathname: string): Lang {
   return pathname === '/de' || pathname === '/de/' || pathname.startsWith('/de/') ? 'de' : 'en';
 }
 
+const DE_SLUG: Record<string, string> = {
+  '/tools/token-calculator/': '/de/tools/token-rechner/',
+};
+const EN_FROM_DE_SLUG: Record<string, string> = Object.fromEntries(
+  Object.entries(DE_SLUG).map(([en, de]) => [de, en]),
+);
+
 export function enPath(pathname: string): string {
+  if (EN_FROM_DE_SLUG[pathname]) return EN_FROM_DE_SLUG[pathname];
   if (pathname === '/de' || pathname === '/de/') return '/';
   if (pathname.startsWith('/de/')) return pathname.slice(3);
   return pathname;
 }
 
 export function dePath(en: string): string {
+  if (DE_SLUG[en]) return DE_SLUG[en];
   return en === '/' ? '/de/' : '/de' + en;
 }
 
@@ -182,6 +192,7 @@ export const GUIDES_L: Record<Lang, Record<Cat, { href: string; title: string; b
       { href: '/de/guides/how-much-does-onlyfans-cost/', title: 'OnlyFans-Kosten', blurb: 'Abo-Spanne, Trinkgeld, Limits, Steuer und Bundles.' },
     ],
     cam: [
+      { href: '/de/tools/token-rechner/', title: 'Token-Rechner', blurb: 'Tokens von Chaturbate, Stripchat und CamSoda in US-Dollar umrechnen.' },
       { href: '/de/reviews/stripchat/', title: 'Stripchat-Test', blurb: 'Kostenloses Zuschauen, Tokens, Ultimate und Datenschutz.' },
       { href: '/de/reviews/chaturbate/', title: 'Chaturbate-Test', blurb: 'Supporter-Mitgliedschaft, Token-Zahlung, Rückerstattung und Altersprüfung.' },
       { href: '/de/compare/stripchat-vs-chaturbate/', title: 'Stripchat vs Chaturbate', blurb: 'Tokens, Mitgliedschaften, Erstattung und Buchungstexte.' },
@@ -206,6 +217,7 @@ export const UI = {
     openMenu: 'Open menu',
     menu: 'Menu',
     howWeRate: 'How we rate',
+    tokenCalc: 'Token calculator',
     langNav: 'Language',
     footerAbout: 'Research-based reviews and comparisons of adult platforms: AI companions, fan platforms, cam sites and adult dating. Written by the {author}. Facts last checked {date}.',
     footerCats: 'Categories',
@@ -327,6 +339,7 @@ export const UI = {
     openMenu: 'Menü öffnen',
     menu: 'Menü',
     howWeRate: 'So bewerten wir',
+    tokenCalc: 'Token-Rechner',
     langNav: 'Sprache',
     footerAbout: 'Recherchebasierte Tests und Vergleiche von Plattformen für Erwachsene: KI-Begleiter, Fan-Plattformen, Cam-Seiten und Erotik-Dating. Verfasst vom {author}. Fakten zuletzt geprüft am {date}.',
     footerCats: 'Kategorien',

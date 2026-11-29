@@ -26,7 +26,7 @@ const reviews = lang === 'de'
         <p>{t(lang, 'footerAbout', { author: SITE.author, date: fmtDateL(SITE.lastChecked, lang) })}</p>
       </div>
       <div><h2>{t(lang, 'footerCats')}</h2><ul>{cats.map((c) => <li><a href={c.hub}>{c.name}</a></li>)}</ul></div>
-      <div><h2>{t(lang, 'footerGuides')}</h2><ul>{cats.map((c) => <li><a href={c.list}>{c.listName}</a></li>)}</ul></div>
+      <div><h2>{t(lang, 'footerGuides')}</h2><ul><li><a href={locPath('/tools/token-calculator/', lang)}>{t(lang, 'tokenCalc')}</a></li>{cats.map((c) => <li><a href={c.list}>{c.listName}</a></li>)}</ul></div>
       <div><h2>{t(lang, 'footerReviews')}</h2><ul>
         {reviews.map((r) => <li><a href={r.href}>{r.label}</a></li>)}
       </ul></div>

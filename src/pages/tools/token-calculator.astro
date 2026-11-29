@@ -1,0 +1,150 @@
+---
+import Base from '../../layouts/Base.astro';
+import TokenCalculator from '../../components/TokenCalculator.astro';
+import CtaButton from '../../components/CtaButton.astro';
+import { SITE, abs } from '../../lib/data';
+import { locPath, fmtDateL } from '../../lib/i18n';
+import prices from '../../data/token_prices.json';
+
+const lang = 'en' as const;
+const path = '/tools/token-calculator/';
+const title = 'Chaturbate Token Price Calculator (2026): USD Rates Compared';
+const description = 'Convert Chaturbate, Stripchat and CamSoda tokens to US dollars. Official help-page prices checked 29 November 2026, plus a tip and private-show cost block.';
+const h1 = 'Token price calculator: what cam-site tokens cost in USD';
+const checked = prices.checked;
+const faqs = [
+  {
+    q: 'How much is a Chaturbate token?',
+    a: 'Chaturbate’s official help values 200 tokens at $20.99, or about $0.105 each. Wire transfers are credited at $0.08 per token with a $250 minimum. The full card-package list is shown at checkout, not on the public help pages, and VAT may be included in the price you see.',
+  },
+  {
+    q: 'How much is a Stripchat token?',
+    a: 'It depends on the package. In Stripchat’s official example table, 200 tokens cost $20.99 ($0.1049 each) and 12,570 tokens cost $999.99 ($0.0795 each). Live packages and prices depend on your country and payment method. Models are paid a fixed $0.05 per token.',
+  },
+  {
+    q: 'Why is the price per token lower in bigger packages?',
+    a: 'Both Stripchat and CamSoda publish lower unit prices on larger packs. You pay more cash up front and receive more tokens, so each tip or paid minute costs less in dollars. A large pack is only cheaper if you will actually spend those tokens.',
+  },
+  {
+    q: 'Can I convert dollars back into tokens?',
+    a: 'Yes. Choose “US dollars to tokens”, pick a package or the Chaturbate wire rate, and enter an amount. The result is a conversion from official figures, not a checkout quote.',
+  },
+  {
+    q: 'Do these prices include VAT?',
+    a: 'Sometimes. Chaturbate says VAT may be included depending on your region and that the price can update after you enter billing details, with the final figure shown before you pay. Always confirm the total at checkout.',
+  },
+  {
+    q: 'Why are BongaCams and LiveJasmin missing?',
+    a: 'We only list platforms whose purchase prices we could verify on official pages today. BongaCams’ prices page and FAQ were blocked or age-gated from this check, and LiveJasmin’s FAQ confirms credit package sizes but not dollar or euro prices.',
+  },
+  {
+    q: 'How much does a tip or a private show cost?',
+    a: 'Performers set those rates in tokens. Enter a tip amount, or tokens per minute and a duration, and the calculator converts them at the official package rate you selected. We do not invent a typical private-show price.',
+  },
+];
+const jsonld = [
+  {
+    '@type': 'WebPage',
+    name: h1,
+    url: abs(path),
+    datePublished: '2026-11-29',
+    dateModified: checked,
+    inLanguage: 'en',
+    description,
+    author: { '@type': 'Organization', name: SITE.author, url: SITE.url + '/about/' },
+    publisher: { '@id': SITE.url + '/#org' },
+    image: abs('/og-default.png'),
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+<Base title={title} description={description} lang={lang}
+  crumbs={[{ name: 'Cam sites', href: '/cam-sites/' }, { name: 'Token calculator', href: path }]}
+  jsonld={jsonld}>
+  <article class="wrap">
+    <header class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">Cam sites · prices checked {fmtDateL(checked, lang)}</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">Enter a token amount or a dollar amount and see what it costs at official rates from Chaturbate, Stripchat and CamSoda. Figures were read from the platforms’ own help pages on 29 November 2026. Checkout is still the final price.</p>
+        <p class="disc">This page contains affiliate links, marked as sponsored. Rankings and what we include are not based on commissions. We did not pay for tokens to produce these numbers.</p>
+      </div>
+    </header>
+
+    <TokenCalculator lang={lang} />
+
+    <div class="tc-cta-row">
+      <div>
+        <CtaButton id="chaturbate" name="Chaturbate" slot="token-calc-cb" />
+      </div>
+      <div>
+        <CtaButton id="stripchat" name="Stripchat" slot="token-calc-sc" />
+      </div>
+    </div>
+
+    <div class="prose" style="padding-bottom:36px">
+      <h2 id="how-tokens-work">How cam-site tokens work</h2>
+      <p>On a typical cam site you can watch public rooms without paying. Tokens (or, on some sites, credits) are a private currency you buy from the platform and then spend. Tips go to a performer as a gift. Private, exclusive, group or ticket shows are priced in tokens, usually per minute or as a flat ticket. Albums, paid messages and other extras are also billed in tokens.</p>
+      <p>You almost never buy a single token at a public list price. You buy a package, and the site credits your balance. The dollar cost of a 50-token tip or a ten-minute paid show therefore depends on which package those tokens came from. That is why a calculator has to show a price per token for each pack, not one universal rate.</p>
+      <p>Two more rules are easy to miss. First, the performer often receives a fixed amount per token — $0.05 on Stripchat and on CamSoda, according to their help pages — while you may have paid more or less than that to buy the token. Second, the figure at checkout can differ from a help-page example because of your country, payment method, VAT or a personal offer. Use this page to plan a budget; confirm the total before you pay.</p>
+      <p>For how the sites differ on memberships, refunds and billing names, see our <a href="/reviews/chaturbate/">Chaturbate review</a>, <a href="/reviews/stripchat/">Stripchat review</a> and the <a href="/compare/stripchat-vs-chaturbate/">Stripchat vs Chaturbate</a> comparison. The <a href="/cam-sites/">cam sites hub</a> and the <a href="/best/cam-sites/">ranked list of cam sites</a> collect the same official facts.</p>
+
+      <h2 id="why-packs-differ">Why the price per token differs between packages</h2>
+      <p>Larger packages are cheaper per token because the platform is selling a bigger prepaid balance. In Stripchat’s official example table the unit price falls from $0.1049 in the 200-token pack to $0.0795 in the 12,570-token pack. CamSoda’s published list moves from $0.100 for 100 tokens to $0.081 for 3,100 tokens. The discount is real only if you will spend the tokens. Unused balance is still money you have already paid.</p>
+      <p>Chaturbate is more cautious in public. Its help pages do not print a full card-package table. They do state that 200 tokens are worth $20.99 (in the description of the Supporter membership bonus) and that wire transfers are credited at $0.08 per token, with a $250 minimum — so $1,000 buys 12,500 tokens. Cryptocurrency is described as the best rate, with a 250-token minimum, but no public rate is listed, so we do not invent one. Card packs appear after you log in, and VAT may already be included in the number you see.</p>
+
+      <h2 id="what-we-checked">What we could verify today — and what we left out</h2>
+      <p>Every number in the calculator comes from an official help article or table that we opened on 29 November 2026. Where a platform did not publish a purchase price we could read today, we left it out rather than copy a third-party checkout report.</p>
+      <p><strong>BongaCams</strong> does publish a prices page and a user FAQ, but both were blocked or stood behind an age-confirmation wall from this check, so we do not show BongaCams packs. <strong>LiveJasmin</strong> uses credits, not tokens. Its official FAQ confirms useful credit amounts — Premium starts at a 27.99-credit purchase, SmartBuy defaults to that pack, a Peek costs 1.99 credits and a Snapshot costs 0.5 credits — but it does not list dollar or euro package prices, so LiveJasmin is not in the converter.</p>
+      <p>CamSoda is included because its helpdesk publishes a current package table in US dollars. We do not yet have a partner programme with CamSoda, so there is no sponsored button for it on this page; the official source is linked below.</p>
+
+      <h2 id="faq">Questions people ask</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+
+      <h2 id="sources">Sources</h2>
+      <p>Prices last checked {fmtDateL(checked, lang)}. We will refresh the figures in the monthly price update.</p>
+      {prices.platforms.filter((p) => p.enabled).map((p) => (
+        <div>
+          <h3>{p.name}</h3>
+          <ul>
+            {p.sources.map((s) => (
+              <li>
+                <a href={s.url} rel="nofollow noopener" target="_blank">{s.title}</a>
+                {' '}— {s.note_en} Checked {fmtDateL(s.checked, lang)}.
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <h3>Not included</h3>
+      <ul>
+        {prices.excluded.map((e) => <li><strong>{e.name}.</strong> {e.reason_en}</li>)}
+      </ul>
+
+      <h2>Keep reading</h2>
+      <ul>
+        <li><a href="/reviews/chaturbate/">Chaturbate review</a></li>
+        <li><a href="/reviews/stripchat/">Stripchat review</a></li>
+        <li><a href="/compare/stripchat-vs-chaturbate/">Stripchat vs Chaturbate</a></li>
+        <li><a href="/best/cam-sites/">Best cam sites</a></li>
+        <li><a href="/cam-sites/">Cam sites compared</a></li>
+      </ul>
+    </div>
+  </article>
+</Base>
+<style>
+  .tc-cta-row{display:grid;gap:12px;margin:0 0 28px}
+  @media(min-width:640px){.tc-cta-row{grid-template-columns:1fr 1fr;align-items:start}}
+</style>
