@@ -41,3 +41,6 @@ npm run build
 CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... npx wrangler pages deploy dist --project-name hushpicks
 ```
 Then attach custom domain `hushpicks.com` (and `www`) in the Pages project.
+
+## Automatic articles (GitHub Actions + Qwen)
+See `SETUP_RU.md`. `pipeline/queue.json` (built by `tools/build_queue.py`) → `pipeline/run.mjs` (Qwen draft from verified facts, guards, LLM audit, build) → `pipeline/publish.mjs` (Pages deploy, IndexNow, live check). Articles are stored as `src/data/auto/*.json` and rendered by `src/pages/[...auto].astro`. Workflow: `.github/workflows/article.yml` (Mon/Wed/Fri 07:00 UTC).
