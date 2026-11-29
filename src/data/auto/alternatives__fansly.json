@@ -1,0 +1,227 @@
+{
+  "path": "alternatives/fansly",
+  "type": "alternatives",
+  "cat": "fan",
+  "platforms": [
+    "fansly",
+    "onlyfans",
+    "fanvue",
+    "loyalfans"
+  ],
+  "crumb": "Fansly alternatives",
+  "keyword": "fansly alternatives",
+  "published": "2026-11-29",
+  "checked": "2026-11-29",
+  "title": "Fansly Alternatives: Price, Privacy & Refunds (2026)",
+  "description": "Compare Fansly alternatives like OnlyFans and Fanvue. We analyze pricing, refunds, billing discretion, and privacy to help you choose.",
+  "h1": "Best Fansly Alternatives: A Neutral Comparison of Pricing and Privacy",
+  "lead": "Users seeking fansly alternatives often look for different billing structures, refund options, or privacy controls. This guide compares Fansly with OnlyFans, Fanvue, and LoyalFans based on documented facts regarding cost, auto-renewal, and data handling.",
+  "card": "Compare Fansly alternatives on price, refunds, and privacy settings.",
+  "sections": [
+    {
+      "h2": "Why Users Look for Fansly Alternatives",
+      "body": [
+        "Fansly operates on a creator-set pricing model where all transactions are processed in USD.[[fansly.usd]] Subscriptions auto-renew by default, and users must manually disable this feature for each subscription to stop future charges.[[fansly.renew]] While following creators is free, accessing specific content requires paid subscriptions that renew automatically unless switched off.[[fansly.follow]]",
+        "Refunds on Fansly are generally not provided, but a subscription may be refunded to your Fansly balance if a creator fails to deliver promised content and blocks you.[[fansly.refund]] Other cases can be sent to support for case-by-case review.[[fansly.refund]] Additionally, an inactive status fee of $5 per month may be deducted from the Fansly Wallet if the account remains unused for a long period.[[fansly.inactive]]",
+        "Privacy measures include age verification via Ondato in certain regions, such as the UK, Australia, Brazil, Germany, and several US states.[[fansly.av]] Fansly states that payment details are not stored on its platform and are handled by third-party processors.[[fansly.nostore]]"
+      ]
+    },
+    {
+      "h2": "OnlyFans: Pricing and Billing Discretion",
+      "body": [
+        "OnlyFans allows creators to set subscription prices between $4.99 and $50 per month, or offer free accounts.[[onlyfans.price]] Multi-month bundles can cost up to $250.[[onlyfans.price]] All prices are shown and charged in USD, though payment providers may add conversion fees.[[onlyfans.usd]] A valid payment card is required to subscribe, even to free creator pages.[[onlyfans.subscribe]]",
+        "Billing statements display \"OnlyFans\", \"OF\", or \"OnlyFans.com\".[[onlyfans.statement]] Subscriptions renew automatically unless the user switches off auto-renew, the payment is declined, or the creator raises the price.[[onlyfans.renew]] Free trials do not auto-renew, but discounted subscriptions will renew at full price unless auto-renew is disabled.[[onlyfans.trials]]",
+        "Refunds are strictly non-refundable for subscriptions, tips, streams, and paid messages unless the Terms of Service were violated.[[onlyfans.refund]] Users can delete their fan accounts in Settings, but this action cannot be undone.[[onlyfans.delete]] Age and identity confirmation is required before opening an account.[[onlyfans.age]] For more details, see our [OnlyFans review](/reviews/onlyfans/)."
+      ]
+    },
+    {
+      "h2": "Fanvue: Local Currency and AI Transparency",
+      "body": [
+        "Fanvue bills fans in their local currency, which differs from the USD-only model of Fansly and OnlyFans.[[fanvue.currency]] Accepted payment methods include Visa, Mastercard, Apple Pay, Google Pay, PIX, and Wallet credits, but PayPal and Discover are not accepted.[[fanvue.pay]] Charges appear as \"FANVUE\" or \"SHIFT HOLDINGS LTD\" on statements, with no creator name visible.[[fanvue.statement]]",
+        "Subscriptions bill in 30-day cycles and renew automatically unless cancelled by the day before renewal.[[fanvue.cycle]] Fanvue sends an email reminder 24 hours before a free trial converts to a paid subscription.[[fanvue.reminder]] If a creator changes their price, fans must opt in to the new rate, or auto-renewal is turned off.[[fanvue.pricechange]]",
+        "Privacy features include random usernames and display names for fans, who never need to provide a real name or photo.[[fanvue.anon]] Creators cannot see fan email addresses, card details, or purchase history.[[fanvue.anon]] The platform requires AI creators to label their bios with an AI tag, and every creator account is tied to a verified person.[[fanvue.aitag]] Age checks use Ondato selfie verification in regions like the UK, France, Germany, and Australia.[[fanvue.av]] Read our [Fanvue review](/reviews/fanvue/) for more information."
+      ]
+    },
+    {
+      "h2": "LoyalFans: Bundle Options and Trial Requirements",
+      "body": [
+        "LoyalFans offers free fan account creation with an 18+ confirmation.[[loyalfans.signup]] Subscriptions provide 30 days of access to a creator's timeline, including both subscriber-only and free posts.[[loyalfans.sub]] Creators may offer 3, 6, or 12-month bundles that renew for the same length unless cancelled.[[loyalfans.bundles]]",
+        "Free trials require a registered card, and a 10-cent test charge is made and refunded.[[loyalfans.trials]] Active subscriptions can be cancelled from the subscribed list or the creator's timeline.[[loyalfans.cancel]] The platform also features a video store where clips can be streamed or downloaded, depending on creator settings.[[loyalfans.store]]",
+        "Age verification is required for visitors in Germany, though LoyalFans states it does not collect or store identifying information during this process.[[loyalfans.av]]"
+      ]
+    },
+    {
+      "h2": "Comparison of Refund Policies",
+      "body": [
+        "Refund policies vary significantly across these platforms. On Fansly, purchases are generally final, but refunds may be issued if a creator fails to deliver content and blocks the user.[[fansly.refund]] OnlyFans states that subscriptions, tips, and paid content are non-refundable unless Terms of Service are violated.[[onlyfans.refund]]",
+        "Fanvue reviews cases such as double charges, inaccessible content, or undelivered custom requests, responding within five business days.[[fanvue.refund]] However, renewals not cancelled in time, converted trials, tips, and accessed pay-per-view content are not refundable.[[fanvue.norefund]] Raising a chargeback with a bank on Fanvue leads to an account ban.[[fanvue.chargeback]]",
+        "LoyalFans documentation does not specify a general refund policy in the sources we checked. Users should review terms at checkout. For more on costs, see our guide on [how much OnlyFans costs](/guides/how-much-does-onlyfans-cost/)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which alternative bills in local currency?",
+      "a": "Fanvue bills fans in their local currency, while Fansly and OnlyFans process all transactions in USD.[[fanvue.currency]][[fansly.usd]][[onlyfans.usd]]"
+    },
+    {
+      "q": "Do I need a credit card for free trials?",
+      "a": "Yes, LoyalFans requires a registered card for free trials and makes a 10-cent test charge.[[loyalfans.trials]] OnlyFans also requires a valid payment card to subscribe to free creator accounts.[[onlyfans.subscribe]]"
+    },
+    {
+      "q": "How discreet are the billing statements?",
+      "a": "OnlyFans statements show \"OnlyFans\", \"OF\", or \"OnlyFans.com\".[[onlyfans.statement]] Fanvue charges appear as \"FANVUE\" or \"SHIFT HOLDINGS LTD\" with no creator name.[[fanvue.statement]] Fansly uses third-party processors, but the specific statement descriptor is not documented in the sources we checked."
+    },
+    {
+      "q": "Can I remain anonymous on these platforms?",
+      "a": "Fanvue allows fans to use random usernames and display names without providing a real name or photo.[[fanvue.anon]] OnlyFans requires age and identity confirmation before opening an account.[[onlyfans.age]] Fansly requires age verification in specific regions, but not universally for all users at sign-up.[[fansly.av]]"
+    }
+  ],
+  "cta": [
+    "fansly",
+    "onlyfans",
+    "fanvue"
+  ],
+  "model": "qwen3.7-plus",
+  "generated": "2026-11-29T16:21:13.649Z",
+  "locales": {
+    "de": {
+      "keyword": "fansly alternative",
+      "crumb": "Fansly Alternativen",
+      "title": "Fansly Alternative 2026: Preis, Datenschutz & Erstattung",
+      "description": "Vergleiche Fansly Alternativen wie OnlyFans und Fanvue. Wir analysieren Kosten, Erstattungen, diskrete Abrechnung und Datenschutz für deine Entscheidung.",
+      "h1": "Beste Fansly Alternative: Neutraler Vergleich von Preisen und Datenschutz",
+      "lead": "Nutzer, die eine fansly alternative suchen, achten oft auf andere Abrechnungsstrukturen, Erstattungsoptionen oder Datenschutzeinstellungen. Dieser Guide vergleicht Fansly mit OnlyFans, Fanvue und LoyalFans basierend auf dokumentierten Fakten zu Kosten, automatischer Verlängerung und Datenhandling.",
+      "card": "Vergleiche Fansly Alternativen bei Preis, Erstattung und Privatsphäre-Einstellungen.",
+      "sections": [
+        {
+          "h2": "Warum Nutzer nach einer Fansly Alternative suchen",
+          "body": [
+            "Fansly nutzt ein preismodell, das von den Creators festgelegt wird, wobei alle Transaktionen in USD abgewickelt werden.[[fansly.usd]] Abonnements verlängern sich standardmäßig automatisch, und Nutzer müssen diese Funktion für jedes Abo manuell deaktivieren, um zukünftige Belastungen zu stoppen.[[fansly.renew]] Das Folgen von Creators ist zwar kostenlos, aber der Zugriff auf spezifische Inhalte erfordert bezahlte Abonnements, die sich automatisch erneuern, sofern sie nicht abgeschaltet werden.[[fansly.follow]]",
+            "Erstattungen werden auf Fansly generell nicht gewährt, aber ein Abo kann auf dein Fansly-Guthaben erstattet werden, wenn ein Creator versprochene Inhalte nicht liefert und dich blockiert.[[fansly.refund]] Andere Fälle können zur Einzelfallprüfung an den Support gesendet werden.[[fansly.refund]] Zudem kann eine Inaktivitätsgebühr von 5 $ pro Monat vom Fansly-Wallet abgezogen werden, wenn das Konto lange nicht genutzt wird.[[fansly.inactive]]",
+            "Zu den Datenschutzmaßnahmen gehört die Altersverifizierung via Ondato in bestimmten Regionen wie Großbritannien, Australien, Brasilien, Deutschland und mehreren US-Bundesstaaten.[[fansly.av]] Fansly gibt an, dass Zahlungsdetails nicht auf seiner Plattform gespeichert, sondern von Drittanbietern verarbeitet werden.[[fansly.nostore]]"
+          ]
+        },
+        {
+          "h2": "OnlyFans: Preise und diskrete Abrechnung",
+          "body": [
+            "OnlyFans erlaubt Creators, Abopreise zwischen 4.99 $ und 50 $ pro Monat festzulegen oder kostenlose Konten anzubieten.[[onlyfans.price]] Mehrmonats-Bundles können bis zu 250 $ kosten.[[onlyfans.price]] Alle Preise werden in USD angezeigt und berechnet, obwohl Zahlungsanbieter Umrechnungsgebühren hinzufügen können.[[onlyfans.usd]] Eine gültige Zahlungskarte ist erforderlich, um ein Abo abzuschließen, sogar für kostenlose Creator-Seiten.[[onlyfans.subscribe]]",
+            "Auf Kontoauszügen erscheinen \"OnlyFans\", \"OF\" oder \"OnlyFans.com\".[[onlyfans.statement]] Abonnements verlängern sich automatisch, es sei denn, der Nutzer schaltet die automatische Verlängerung aus, die Zahlung wird abgelehnt oder der Creator erhöht den Preis.[[onlyfans.renew]] Kostenlose Testphasen verlängern sich nicht automatisch, aber rabattierte Abonnements werden zum Vollpreis verlängert, wenn die automatische Verlängerung nicht deaktiviert ist.[[onlyfans.trials]]",
+            "Erstattungen sind für Abonnements, Trinkgelder, Streams und bezahlte Nachrichten strikt ausgeschlossen, es sei denn, die Nutzungsbedingungen wurden verletzt.[[onlyfans.refund]] Nutzer können ihre Fan-Konten in den Einstellungen löschen, aber diese Aktion kann nicht rückgängig gemacht werden.[[onlyfans.delete]] Vor der Kontoeröffnung sind Alters- und Identitätsbestätigung erforderlich.[[onlyfans.age]] Weitere Details findest du in unserem [OnlyFans Review](/de/reviews/onlyfans/)."
+          ]
+        },
+        {
+          "h2": "Fanvue: Lokale Währung und KI-Transparenz",
+          "body": [
+            "Fanvue berechnet Fans in ihrer lokalen Währung, was sich vom USD-only-Modell von Fansly und OnlyFans unterscheidet.[[fanvue.currency]] Akzeptierte Zahlungsmethoden umfassen Visa, Mastercard, Apple Pay, Google Pay, PIX und Wallet-Guthaben, aber PayPal und Discover werden nicht akzeptiert.[[fanvue.pay]] Belastungen erscheinen als \"FANVUE\" oder \"SHIFT HOLDINGS LTD\" auf den Auszügen, wobei kein Creator-Name sichtbar ist.[[fanvue.statement]]",
+            "Abonnements werden in 30-Tage-Zyklen abgerechnet und verlängern sich automatisch, es sei denn, sie werden bis zum Tag vor der Verlängerung gekündigt.[[fanvue.cycle]] Fanvue sendet 24 Stunden vor dem Übergang einer kostenlosen Testphase in ein bezahltes Abo eine E-Mail-Erinnerung.[[fanvue.reminder]] Wenn ein Creator seinen Preis ändert, müssen Fans dem neuen Tarif zustimmen, sonst wird die automatische Verlängerung ausgeschaltet.[[fanvue.pricechange]]",
+            "Datenschutzfunktionen umfassen zufällige Benutzer- und Anzeigenamen für Fans, die nie ihren echten Namen oder ein Foto angeben müssen.[[fanvue.anon]] Creators können keine E-Mail-Adressen, Kartendetails oder Kaufhistorie der Fans sehen.[[fanvue.anon]] Die Plattform verlangt von KI-Creators, ihre Bios mit einem KI-Tag zu kennzeichnen, und jedes Creator-Konto ist mit einer verifizierten Person verknüpft.[[fanvue.aitag]] Altersprüfungen nutzen die Ondato-Selfie-Verifizierung in Regionen wie Großbritannien, Frankreich, Deutschland und Australien.[[fanvue.av]] Lies unseren [Fanvue Review](/de/reviews/fanvue/) für weitere Informationen."
+          ]
+        },
+        {
+          "h2": "LoyalFans: Bundle-Optionen und Testanforderungen",
+          "body": [
+            "LoyalFans bietet die kostenlose Erstellung eines Fan-Kontos mit einer 18+-Bestätigung an.[[loyalfans.signup]] Abonnements bieten 30 Tage Zugriff auf die Timeline eines Creators, einschließlich sowohl subscriber-only als auch kostenloser Posts.[[loyalfans.sub]] Creators können 3-, 6- oder 12-Monats-Bundles anbieten, die sich für die gleiche Laufzeit verlängern, es sei denn, sie werden gekündigt.[[loyalfans.bundles]]",
+            "Kostenlose Testphasen erfordern eine registrierte Karte, wobei eine Testbelastung von 10 Cent vorgenommen und erstattet wird.[[loyalfans.trials]] Aktive Abonnements können über die Liste der abonnierten Seiten oder die Timeline des Creators gekündigt werden.[[loyalfans.cancel]] Die Plattform verfügt zudem über einen Video-Store, in dem Clips je nach Creator-Einstellungen gestreamt oder heruntergeladen werden können.[[loyalfans.store]]",
+            "In Deutschland ist eine Altersverifizierung für Besucher erforderlich, wobei LoyalFans angibt, während dieses Prozesses keine identifizierenden Informationen zu sammeln oder zu speichern.[[loyalfans.av]]"
+          ]
+        },
+        {
+          "h2": "Vergleich der Erstattungsrichtlinien",
+          "body": [
+            "Die Erstattungsrichtlinien variieren erheblich zwischen diesen Plattformen. Auf Fansly sind Käufe generell endgültig, aber Erstattungen können gewährt werden, wenn ein Creator Inhalte nicht liefert und den Nutzer blockiert.[[fansly.refund]] OnlyFans gibt an, dass Abonnements, Trinkgelder und bezahlte Inhalte nicht erstattungsfähig sind, es sei denn, die Nutzungsbedingungen wurden verletzt.[[onlyfans.refund]]",
+            "Fanvue prüft Fälle wie Doppelbelastungen, unzugängliche Inhalte oder nicht gelieferte Custom-Requests und antwortet innerhalb von fünf Werktagen.[[fanvue.refund]] Allerdings sind nicht rechtzeitig gekündigte Verlängerungen, umgewandelte Testphasen, Trinkgelder und aufgerufene Pay-per-View-Inhalte nicht erstattungsfähig.[[fanvue.norefund]] Das Einreichen eines Chargebacks bei der Bank führt auf Fanvue zur Kontosperrung.[[fanvue.chargeback]]",
+            "Nutzer sollten die Bedingungen beim Checkout prüfen."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Welche Alternative rechnet in lokaler Währung ab?",
+          "a": "Fanvue berechnet Fans in ihrer lokalen Währung, während Fansly und OnlyFans alle Transaktionen in USD abwickeln.[[fanvue.currency]][[fansly.usd]][[onlyfans.usd]]"
+        },
+        {
+          "q": "Brauche ich eine Kreditkarte für kostenlose Testphasen?",
+          "a": "Ja, LoyalFans erfordert eine registrierte Karte für kostenlose Testphasen und nimmt eine Testbelastung von 10 Cent vor.[[loyalfans.trials]] OnlyFans erfordert ebenfalls eine gültige Zahlungskarte, um kostenlose Creator-Konten zu abonnieren.[[onlyfans.subscribe]]"
+        },
+        {
+          "q": "Wie diskret sind die Abrechnungen auf dem Kontoauszug?",
+          "a": "OnlyFans-Auszüge zeigen \"OnlyFans\", \"OF\" oder \"OnlyFans.com\".[[onlyfans.statement]] Fanvue-Belastungen erscheinen als \"FANVUE\" oder \"SHIFT HOLDINGS LTD\" ohne Creator-Namen.[[fanvue.statement]] Fansly nutzt Drittanbieter-Prozessoren, aber der genaue Abrechnungstext ist in den von uns geprüften Quellen nicht dokumentiert."
+        },
+        {
+          "q": "Kann ich auf diesen Plattformen anonym bleiben?",
+          "a": "Fanvue erlaubt Fans, zufällige Benutzer- und Anzeigenamen zu verwenden, ohne einen echten Namen oder ein Foto anzugeben.[[fanvue.anon]] OnlyFans erfordert vor der Kontoeröffnung eine Alters- und Identitätsbestätigung.[[onlyfans.age]] Fansly erfordert eine Altersverifizierung in bestimmten Regionen, aber nicht universell für alle Nutzer bei der Anmeldung.[[fansly.av]]"
+        }
+      ]
+    },
+    "ru": {
+      "keyword": "аналоги fansly",
+      "crumb": "Аналоги Fansly",
+      "title": "Аналоги Fansly: цены, приватность и возвраты (2026)",
+      "description": "Сравнение аналогов Fansly: OnlyFans, Fanvue и LoyalFans. Разбираем тарифы, политику возвратов и конфиденциальность платежей для осознанного выбора.",
+      "h1": "Лучшие аналоги Fansly: нейтральное сравнение цен и приватности",
+      "lead": "Пользователи, ищущие аналоги Fansly, часто обращают внимание на структуру биллинга, условия возврата средств или настройки конфиденциальности. В этом руководстве мы сравниваем Fansly с OnlyFans, Fanvue и LoyalFans, опираясь на факты о стоимости, автопродлении подписок и обработке данных.",
+      "card": "Сравните аналоги Fansly по ценам, условиям возвратов и настройкам приватности.",
+      "sections": [
+        {
+          "h2": "Почему пользователи ищут аналоги Fansly",
+          "body": [
+            "Fansly работает по модели, где цены устанавливают создатели контента, а все транзакции проходят в долларах США.[[fansly.usd]] Подписки продлеваются автоматически по умолчанию, и пользователям нужно вручную отключать эту функцию для каждой подписки, чтобы избежать будущих списаний.[[fansly.renew]] Хотя отслеживание авторов бесплатно, доступ к конкретному контенту требует платной подписки, которая возобновляется автоматически, если её не отключить.[[fansly.follow]]",
+            "Возврат средств на Fansly обычно не предусмотрен, но стоимость подписки может быть возвращена на баланс платформы, если автор не предоставил обещанный контент и заблокировал пользователя.[[fansly.refund]] Другие случаи рассматриваются службой поддержки в индивидуальном порядке.[[fansly.refund]] Кроме того, с кошелька Fansly может списываться комиссия за неактивность в размере $5 в месяц, если аккаунт долго не используется.[[fansly.inactive]]",
+            "Меры конфиденциальности включают проверку возраста через сервис Ondato в определенных регионах, таких как Великобритания, Австралия, Бразилия, Германия и несколько штатов США.[[fansly.av]] Fansly заявляет, что платежные данные не хранятся на их платформе и обрабатываются сторонними процессинговыми компаниями.[[fansly.nostore]]"
+          ]
+        },
+        {
+          "h2": "OnlyFans: цены и конфиденциальность платежей",
+          "body": [
+            "OnlyFans позволяет авторам устанавливать цену подписки от $4.99 до $50 в месяц или предлагать бесплатные аккаунты.[[onlyfans.price]] Пакеты на несколько месяцев могут стоить до $250.[[onlyfans.price]] Все цены отображаются и списываются в долларах США, хотя платежные провайдеры могут взимать комиссию за конвертацию.[[onlyfans.usd]] Для подписки, даже на бесплатные страницы авторов, требуется действующая платежная карта.[[onlyfans.subscribe]]",
+            "В выписках по счету отображается «OnlyFans», «OF» или «OnlyFans.com».[[onlyfans.statement]] Подписки продлеваются автоматически, если пользователь не отключит автопродление, платеж не пройдет или автор не повысит цену.[[onlyfans.renew]] Бесплатные пробные периоды не продлеваются автоматически, но подписки со скидкой будут возобновляться по полной цене, если не отключить автопродление.[[onlyfans.trials]]",
+            "Возврат средств за подписки, чаевые, трансляции и платные сообщения строго не производится, если только не были нарушены Условия использования.[[onlyfans.refund]] Пользователи могут удалить свои аккаунты фанатов в настройках, но это действие необратимо.[[onlyfans.delete]] Для открытия аккаунта требуется подтверждение возраста и личности.[[onlyfans.age]] Подробнее читайте в нашем [обзоре OnlyFans](/ru/reviews/onlyfans/)."
+          ]
+        },
+        {
+          "h2": "Fanvue: локальная валюта и прозрачность ИИ",
+          "body": [
+            "Fanvue выставляет счета фанатам в их локальной валюте, что отличает его от модели Fansly и OnlyFans, работающих только с долларами США.[[fanvue.currency]] Принимаются Visa, Mastercard, Apple Pay, Google Pay, PIX и средства с внутреннего кошелька, но PayPal и Discover не поддерживаются.[[fanvue.pay]] В выписках платежи отображаются как «FANVUE» или «SHIFT HOLDINGS LTD», имя автора не указывается.[[fanvue.statement]]",
+            "Подписки оплачиваются циклами по 30 дней и продлеваются автоматически, если не отменены до дня продления.[[fanvue.cycle]] Fanvue отправляет напоминание по электронной почте за 24 часа до окончания бесплатного пробного периода и его перехода в платную подписку.[[fanvue.reminder]] Если автор меняет цену, фанаты должны согласиться с новой ставкой, иначе автопродление отключается.[[fanvue.pricechange]]",
+            "Функции конфиденциальности включают возможность использования случайных имен пользователей и отображаемых имен; фанатам не нужно указывать реальное имя или фото.[[fanvue.anon]] Авторы не видят адреса электронной почты, данные карт или историю покупок фанатов.[[fanvue.anon]] Платформа требует, чтобы авторы-ИИ маркировали свои биографии тегом AI, и каждый аккаунт привязан к верифицированному человеку.[[fanvue.aitag]] Проверка возраста использует верификацию по селфи через Ondato в таких регионах, как Великобритания, Франция, Германия и Австралия.[[fanvue.av]] Больше информации в нашем [обзоре Fanvue](/ru/reviews/fanvue/)."
+          ]
+        },
+        {
+          "h2": "LoyalFans: пакеты подписок и требования к пробным периодам",
+          "body": [
+            "LoyalFans предлагает бесплатную регистрацию аккаунта фаната с подтверждением возраста 18+.[[loyalfans.signup]] Подписки дают доступ к ленте автора на 30 дней, включая посты только для подписчиков и бесплатные публикации.[[loyalfans.sub]] Авторы могут предлагать пакеты на 3, 6 или 12 месяцев, которые продлеваются на тот же срок, если не отменить подписку.[[loyalfans.bundles]]",
+            "Для бесплатных пробных периодов требуется зарегистрированная карта, при этом осуществляется тестовое списание 10 центов, которое затем возвращается.[[loyalfans.trials]] Активные подписки можно отменить через список подписок или в ленте автора.[[loyalfans.cancel]] На платформе также есть видеотека, где клипы можно смотреть онлайн или скачивать в зависимости от настроек автора.[[loyalfans.store]]",
+            "Проверка возраста требуется для посетителей из Германии, хотя LoyalFans заявляет, что не собирает и не хранит идентифицирующую информацию в ходе этого процесса.[[loyalfans.av]]"
+          ]
+        },
+        {
+          "h2": "Сравнение политик возврата средств",
+          "body": [
+            "Политики возврата средств значительно различаются на этих платформах. На Fansly покупки обычно окончательны, но возврат возможен, если автор не предоставил контент и заблокировал пользователя.[[fansly.refund]] OnlyFans указывает, что подписки, чаевые и платный контент не подлежат возврату, за исключением случаев нарушения Условий использования.[[onlyfans.refund]]",
+            "Fanvue рассматривает такие случаи, как двойные списания, недоступный контент или невыполненные индивидуальные заказы, отвечая в течение пяти рабочих дней.[[fanvue.refund]] Однако вовремя не отмененные продления, активированные пробные периоды, чаевые и просмотренный контент по принципу pay-per-view возврату не подлежат.[[fanvue.norefund]] Инициирование чарджбэка через банк на Fanvue приводит к блокировке аккаунта.[[fanvue.chargeback]]",
+            "Документация LoyalFans не содержит общей политики возвратов в источниках, которые мы проверили. Пользователям следует изучать условия при оформлении заказа."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Какой аналог выставляет счета в локальной валюте?",
+          "a": "Fanvue выставляет счета фанатам в их локальной валюте, тогда как Fansly и OnlyFans проводят все транзакции в долларах США.[[fanvue.currency]][[fansly.usd]][[onlyfans.usd]]"
+        },
+        {
+          "q": "Нужна ли кредитная карта для бесплатных пробных периодов?",
+          "a": "Да, LoyalFans требует зарегистрированную карту для бесплатных пробных периодов и делает тестовое списание 10 центов.[[loyalfans.trials]] OnlyFans также требует действующую платежную карту для подписки на бесплатные аккаунты авторов.[[onlyfans.subscribe]]"
+        },
+        {
+          "q": "Насколько конфиденциальны выписки по счетам?",
+          "a": "В выписках OnlyFans отображается «OnlyFans», «OF» или «OnlyFans.com».[[onlyfans.statement]] Платежи Fanvue появляются как «FANVUE» или «SHIFT HOLDINGS LTD» без имени автора.[[fanvue.statement]] Fansly использует сторонние процессоры, но конкретное наименование в выписке не документировано в источниках, которые мы проверили."
+        },
+        {
+          "q": "Можно ли оставаться анонимным на этих платформах?",
+          "a": "Fanvue позволяет фанатам использовать случайные имена пользователей и отображаемые имена без предоставления реального имени или фото.[[fanvue.anon]] OnlyFans требует подтверждения возраста и личности перед открытием аккаунта.[[onlyfans.age]] Fansly требует проверки возраста в определенных регионах, но не универсально для всех пользователей при регистрации.[[fansly.av]]"
+        }
+      ]
+    }
+  }
+}

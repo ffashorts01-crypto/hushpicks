@@ -1,5 +1,5 @@
 ---
-// Renders auto-generated articles from src/data/auto/*.json at /<path>/ (static pages take precedence).
+// Renders auto-generated articles from src/data/auto/*.json at /<path>/ (static pages take precedence). DE/RU counterparts: src/pages/de/[...auto].astro and src/pages/ru/[...auto].astro.
 import ArticlePage from '../components/ArticlePage.astro';
 import { AUTO } from '../lib/data';
 export function getStaticPaths() { return AUTO.map((a) => ({ params: { auto: a.path }, props: { a } })); }

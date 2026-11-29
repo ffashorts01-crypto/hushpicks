@@ -14,6 +14,21 @@
       "status": "published",
       "title": "Replika Alternatives (2026): Candy AI, Nomi & Kindroid",
       "cost_usd": 0.0284
+    },
+    {
+      "ts": "2026-11-29T16:27:56.826Z",
+      "path": "alternatives/fansly",
+      "status": "published",
+      "title": "Fansly Alternatives: Price, Privacy & Refunds (2026)",
+      "locales": [
+        "de",
+        "ru"
+      ],
+      "loc_cost_usd": {
+        "de": 0.0172,
+        "ru": 0.0314
+      },
+      "cost_usd": 0.095
     }
   ]
 }

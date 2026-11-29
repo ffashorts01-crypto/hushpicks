@@ -1,8 +1,8 @@
 name: article
-# One new article per run, daily. Schedule is UTC. Manual run: Actions -> article -> Run workflow (optional topic path, e.g. reviews/nomi).
+# One new article per run, daily, in EN plus localized DE and RU. Schedule is UTC. Manual run: Actions -> article -> Run workflow (optional topic path, e.g. reviews/nomi).
 on:
   schedule:
-    - cron: '0 7 * * *'   # daily 07:00 UTC (08:00 Berlin in winter, 09:00 in summer) = one article a day
+    - cron: '0 7 * * *'   # daily 07:00 UTC (08:00 Berlin in winter, 09:00 in summer) = one article a day, EN + DE + RU
   workflow_dispatch:
     inputs:
       topic:
@@ -25,7 +25,7 @@ jobs:
           DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          LLM_RUN_BUDGET_USD: ${{ vars.LLM_RUN_BUDGET_USD || '0.5' }}
+          LLM_RUN_BUDGET_USD: ${{ vars.LLM_RUN_BUDGET_USD || '1.0' }}
           TOPIC: ${{ github.event.inputs.topic }}
         run: |
           if [ -n "$TOPIC" ]; then ./pipeline/run.sh --topic "$TOPIC"; else ./pipeline/run.sh; fi

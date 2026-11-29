@@ -10,7 +10,9 @@
   "keyword": "candy ai vs replika",
   "crumb": "Candy AI vs Replika",
   "angle": "Side-by-side comparison of Candy AI and Replika: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
-  "volume_tier": "3"
+  "volume_tier": "3",
+  "de_keyword": "candy ai vs replika",
+  "ru_keyword": "candy ai или replika"
  },
  {
   "path": "alternatives/replika",
@@ -25,20 +27,9 @@
   "keyword": "replika alternatives",
   "crumb": "Replika alternatives",
   "angle": "Alternatives to Replika within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
-  "volume_tier": "1"
- },
- {
-  "path": "compare/onlyfans-vs-fanvue",
-  "type": "compare",
-  "cat": "fan",
-  "platforms": [
-   "onlyfans",
-   "fanvue"
-  ],
-  "keyword": "onlyfans vs fanvue",
-  "crumb": "OnlyFans vs Fanvue",
-  "angle": "Side-by-side comparison of OnlyFans and Fanvue: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
-  "volume_tier": "2"
+  "volume_tier": "1",
+  "de_keyword": "replika alternative",
+  "ru_keyword": "аналоги replika"
  },
  {
   "path": "alternatives/fansly",
@@ -53,20 +44,9 @@
   "keyword": "fansly alternatives",
   "crumb": "Fansly alternatives",
   "angle": "Alternatives to Fansly within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
-  "volume_tier": "1"
- },
- {
-  "path": "compare/chaturbate-vs-livejasmin",
-  "type": "compare",
-  "cat": "cam",
-  "platforms": [
-   "chaturbate",
-   "livejasmin"
-  ],
-  "keyword": "chaturbate vs livejasmin",
-  "crumb": "Chaturbate vs LiveJasmin",
-  "angle": "Side-by-side comparison of Chaturbate and LiveJasmin: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
-  "volume_tier": "1"
+  "volume_tier": "1",
+  "de_keyword": "fansly alternative",
+  "ru_keyword": "аналоги fansly"
  },
  {
   "path": "alternatives/chaturbate",
@@ -80,7 +60,9 @@
   "keyword": "chaturbate alternatives",
   "crumb": "Chaturbate alternatives",
   "angle": "Alternatives to Chaturbate within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
-  "volume_tier": "1"
+  "volume_tier": "1",
+  "de_keyword": "chaturbate alternativen",
+  "ru_keyword": "аналоги chaturbate"
  },
  {
   "path": "alternatives/ashley-madison",
@@ -94,7 +76,9 @@
   "keyword": "ashley madison alternatives",
   "crumb": "Ashley Madison alternatives",
   "angle": "Alternatives to Ashley Madison within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
-  "volume_tier": "1"
+  "volume_tier": "1",
+  "de_keyword": "ashley madison alternativen",
+  "ru_keyword": "аналоги ashley madison"
  },
  {
   "path": "alternatives/adultfriendfinder",
@@ -108,7 +92,9 @@
   "keyword": "adultfriendfinder alternatives",
   "crumb": "AdultFriendFinder alternatives",
   "angle": "Alternatives to AdultFriendFinder within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
-  "volume_tier": "1"
+  "volume_tier": "1",
+  "de_keyword": "adultfriendfinder alternativen",
+  "ru_keyword": "аналоги adultfriendfinder"
  },
  {
   "path": "compare/feeld-vs-ashley-madison",
@@ -121,7 +107,9 @@
   "keyword": "feeld vs ashley madison",
   "crumb": "Feeld vs Ashley Madison",
   "angle": "Side-by-side comparison of Feeld and Ashley Madison: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
-  "volume_tier": null
+  "volume_tier": null,
+  "de_keyword": "feeld vs ashley madison",
+  "ru_keyword": "feeld или ashley madison"
  },
  {
   "path": "guides/stripchat-token-prices",
@@ -133,7 +121,9 @@
   "keyword": "stripchat token prices",
   "crumb": "Stripchat token prices",
   "angle": "How Stripchat tokens are priced and bought: what the sources say about token cost, packages, payment methods, refunds and what is free. Do not state a price unless a fact gives it.",
-  "volume_tier": "2"
+  "volume_tier": "2",
+  "de_keyword": "stripchat token preise",
+  "ru_keyword": "stripchat токены"
  },
  {
   "path": "guides/are-ai-girlfriends-safe",
@@ -148,7 +138,9 @@
   "keyword": "are ai girlfriends safe",
   "crumb": "Are AI girlfriend apps safe?",
   "angle": "What to check before paying for an AI girlfriend app, using documented facts only: billing and statement names, cancellation, refunds, data deletion, export, privacy statements. Do not give medical, legal or psychological advice and do not declare any app \"safe\" or \"unsafe\".",
-  "volume_tier": "3"
+  "volume_tier": "3",
+  "de_keyword": "ki freundin sicherheit",
+  "ru_keyword": "ии девушка безопасность"
  },
  {
   "path": "guides/are-cam-sites-safe",
@@ -162,7 +154,9 @@
   "keyword": "are cam sites safe",
   "crumb": "Are cam sites safe?",
   "angle": "What to check before paying on a cam site, using documented facts only: statement descriptors, age verification, refunds, deactivation, two-factor authentication. Do not declare any site safe or unsafe.",
-  "volume_tier": "2"
+  "volume_tier": "2",
+  "de_keyword": "cam seiten sicherheit",
+  "ru_keyword": "вебкам сайты безопасность"
  },
  {
   "path": "guides/are-hookup-sites-safe",
@@ -176,7 +170,9 @@
   "keyword": "are hookup sites safe",
   "crumb": "Are hookup sites safe?",
   "angle": "What to check before paying on a hookup site, using documented facts only: discreet billing, credits, refunds, deactivation/deletion, privacy statements. Do not declare any site safe or unsafe.",
-  "volume_tier": "2"
+  "volume_tier": "2",
+  "de_keyword": "hookup seiten sicherheit",
+  "ru_keyword": "сайты знакомств безопасность"
  },
  {
   "path": "compare/candy-ai-vs-kindroid",
@@ -189,20 +185,9 @@
   "keyword": "candy ai vs kindroid",
   "crumb": "Candy AI vs Kindroid",
   "angle": "Side-by-side comparison of Candy AI and Kindroid: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
-  "volume_tier": "3"
- },
- {
-  "path": "compare/candy-ai-vs-nomi",
-  "type": "compare",
-  "cat": "ai",
-  "platforms": [
-   "candy-ai",
-   "nomi"
-  ],
-  "keyword": "candy ai vs nomi",
-  "crumb": "Candy AI vs Nomi",
-  "angle": "Side-by-side comparison of Candy AI and Nomi: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
-  "volume_tier": "3"
+  "volume_tier": "3",
+  "de_keyword": "candy ai vs kindroid",
+  "ru_keyword": "candy ai или kindroid"
  },
  {
   "path": "compare/replika-vs-kindroid",
@@ -215,7 +200,9 @@
   "keyword": "replika vs kindroid",
   "crumb": "Replika vs Kindroid",
   "angle": "Side-by-side comparison of Replika and Kindroid: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
-  "volume_tier": "3"
+  "volume_tier": "3",
+  "de_keyword": "replika vs kindroid",
+  "ru_keyword": "replika или kindroid"
  },
  {
   "path": "alternatives/kindroid",
@@ -230,7 +217,9 @@
   "keyword": "kindroid alternatives",
   "crumb": "Kindroid alternatives",
   "angle": "Alternatives to Kindroid within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
-  "volume_tier": "2"
+  "volume_tier": "2",
+  "de_keyword": "kindroid alternative",
+  "ru_keyword": "аналоги kindroid"
  },
  {
   "path": "alternatives/nomi",
@@ -245,7 +234,9 @@
   "keyword": "nomi alternatives",
   "crumb": "Nomi alternatives",
   "angle": "Alternatives to Nomi within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
-  "volume_tier": null
+  "volume_tier": null,
+  "de_keyword": "nomi alternativen",
+  "ru_keyword": "аналоги nomi"
  },
  {
   "path": "alternatives/stripchat",
@@ -259,7 +250,9 @@
   "keyword": "stripchat alternatives",
   "crumb": "Stripchat alternatives",
   "angle": "Alternatives to Stripchat within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
-  "volume_tier": "1"
+  "volume_tier": "1",
+  "de_keyword": "stripchat alternativen",
+  "ru_keyword": "аналоги stripchat"
  },
  {
   "path": "alternatives/fanvue",
@@ -274,7 +267,9 @@
   "keyword": "fanvue alternatives",
   "crumb": "Fanvue alternatives",
   "angle": "Alternatives to Fanvue within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
-  "volume_tier": "2"
+  "volume_tier": "2",
+  "de_keyword": "fanvue alternative",
+  "ru_keyword": "аналоги fanvue"
  },
  {
   "path": "alternatives/feeld",
@@ -288,7 +283,9 @@
   "keyword": "feeld alternatives",
   "crumb": "Feeld alternatives",
   "angle": "Alternatives to Feeld within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
-  "volume_tier": "2"
+  "volume_tier": "2",
+  "de_keyword": "feeld alternativen",
+  "ru_keyword": "аналоги feeld"
  },
  {
   "path": "alternatives/livejasmin",
@@ -302,7 +299,9 @@
   "keyword": "livejasmin alternatives",
   "crumb": "LiveJasmin alternatives",
   "angle": "Alternatives to LiveJasmin within the same category: why people look elsewhere (only from facts) and which alternative fits which need. Compare on price, free access, refunds and privacy.",
-  "volume_tier": "1"
+  "volume_tier": "1",
+  "de_keyword": "livejasmin alternativen",
+  "ru_keyword": "аналоги livejasmin"
  },
  {
   "path": "compare/fanvue-vs-fansly",
@@ -315,7 +314,9 @@
   "keyword": "fanvue vs fansly",
   "crumb": "Fanvue vs Fansly",
   "angle": "Side-by-side comparison of Fanvue and Fansly: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
-  "volume_tier": null
+  "volume_tier": null,
+  "de_keyword": "fanvue vs fansly",
+  "ru_keyword": "fanvue или fansly"
  },
  {
   "path": "compare/onlyfans-vs-loyalfans",
@@ -328,7 +329,9 @@
   "keyword": "onlyfans vs loyalfans",
   "crumb": "OnlyFans vs LoyalFans",
   "angle": "Side-by-side comparison of OnlyFans and LoyalFans: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
-  "volume_tier": null
+  "volume_tier": null,
+  "de_keyword": "onlyfans vs loyalfans",
+  "ru_keyword": "onlyfans или loyalfans"
  },
  {
   "path": "compare/stripchat-vs-livejasmin",
@@ -341,7 +344,9 @@
   "keyword": "stripchat vs livejasmin",
   "crumb": "Stripchat vs LiveJasmin",
   "angle": "Side-by-side comparison of Stripchat and LiveJasmin: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
-  "volume_tier": "1"
+  "volume_tier": "1",
+  "de_keyword": "stripchat vs livejasmin",
+  "ru_keyword": "stripchat или livejasmin"
  },
  {
   "path": "compare/feeld-vs-adultfriendfinder",
@@ -354,7 +359,9 @@
   "keyword": "feeld vs adultfriendfinder",
   "crumb": "Feeld vs AdultFriendFinder",
   "angle": "Side-by-side comparison of Feeld and AdultFriendFinder: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
-  "volume_tier": null
+  "volume_tier": null,
+  "de_keyword": "feeld vs adultfriendfinder",
+  "ru_keyword": "feeld или adultfriendfinder"
  },
  {
   "path": "guides/how-to-cancel-candy-ai",
@@ -366,7 +373,9 @@
   "keyword": "candy ai cancel subscription",
   "crumb": "How to cancel Candy AI",
   "angle": "Step-by-step how to cancel Candy AI (or leave it) exactly as the sources document, including renewal timing, what happens after cancelling and what is not refunded.",
-  "volume_tier": "3"
+  "volume_tier": "3",
+  "de_keyword": "candy ai kündigen",
+  "ru_keyword": "как отменить candy ai"
  },
  {
   "path": "guides/how-to-cancel-fanvue",
@@ -378,7 +387,9 @@
   "keyword": "fanvue cancel subscription",
   "crumb": "How to cancel Fanvue",
   "angle": "Step-by-step how to cancel Fanvue (or leave it) exactly as the sources document, including renewal timing, what happens after cancelling and what is not refunded.",
-  "volume_tier": null
+  "volume_tier": null,
+  "de_keyword": "fanvue kündigen",
+  "ru_keyword": "как отменить fanvue"
  },
  {
   "path": "guides/candy-ai-refund-policy",
@@ -390,7 +401,9 @@
   "keyword": "candy ai refund",
   "crumb": "Candy AI refund policy",
   "angle": "What the sources say about refunds for Candy AI: what is refundable, what is not, deadlines and how to ask, plus chargeback warnings if documented.",
-  "volume_tier": "3"
+  "volume_tier": "3",
+  "de_keyword": "candy ai rückerstattung",
+  "ru_keyword": "возврат candy ai"
  },
  {
   "path": "guides/stripchat-refund-policy",
@@ -402,7 +415,9 @@
   "keyword": "stripchat refund",
   "crumb": "Stripchat refund policy",
   "angle": "What the sources say about refunds for Stripchat: what is refundable, what is not, deadlines and how to ask, plus chargeback warnings if documented.",
-  "volume_tier": "2"
+  "volume_tier": "2",
+  "de_keyword": "stripchat rückerstattung",
+  "ru_keyword": "возврат stripchat"
  },
  {
   "path": "guides/fanvue-refund-policy",
@@ -414,7 +429,9 @@
   "keyword": "fanvue refund",
   "crumb": "Fanvue refund policy",
   "angle": "What the sources say about refunds for Fanvue: what is refundable, what is not, deadlines and how to ask, plus chargeback warnings if documented.",
-  "volume_tier": null
+  "volume_tier": null,
+  "de_keyword": "fanvue rückerstattung",
+  "ru_keyword": "возврат fanvue"
  },
  {
   "path": "guides/fanvue-pricing",
@@ -426,7 +443,9 @@
   "keyword": "fanvue pricing",
   "crumb": "Fanvue pricing",
   "angle": "What Fanvue costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
-  "volume_tier": "2"
+  "volume_tier": "2",
+  "de_keyword": "fanvue kosten",
+  "ru_keyword": "fanvue цена"
  },
  {
   "path": "guides/stripchat-pricing",
@@ -438,7 +457,9 @@
   "keyword": "stripchat pricing",
   "crumb": "Stripchat pricing",
   "angle": "What Stripchat costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
-  "volume_tier": "2"
+  "volume_tier": "2",
+  "de_keyword": "stripchat kosten",
+  "ru_keyword": "stripchat токены цена"
  },
  {
   "path": "reviews/nomi",
@@ -450,7 +471,9 @@
   "keyword": "nomi review",
   "crumb": "Nomi review",
   "angle": "A review of Nomi for people deciding whether to pay: what it costs, what is free, how billing/cancellation/refunds work, privacy and who it suits. Use every relevant fact.",
-  "volume_tier": "2"
+  "volume_tier": "2",
+  "de_keyword": "nomi test",
+  "ru_keyword": "обзор nomi"
  },
  {
   "path": "reviews/kindroid",
@@ -462,7 +485,9 @@
   "keyword": "kindroid review",
   "crumb": "Kindroid review",
   "angle": "A review of Kindroid for people deciding whether to pay: what it costs, what is free, how billing/cancellation/refunds work, privacy and who it suits. Use every relevant fact.",
-  "volume_tier": "2"
+  "volume_tier": "2",
+  "de_keyword": "kindroid erfahrungen",
+  "ru_keyword": "kindroid обзор"
  },
  {
   "path": "reviews/feeld",
@@ -474,7 +499,9 @@
   "keyword": "feeld review",
   "crumb": "Feeld review",
   "angle": "A review of Feeld for people deciding whether to pay: what it costs, what is free, how billing/cancellation/refunds work, privacy and who it suits. Use every relevant fact.",
-  "volume_tier": "2"
+  "volume_tier": "2",
+  "de_keyword": "feeld test",
+  "ru_keyword": "обзор feeld"
  },
  {
   "path": "reviews/adultfriendfinder",
@@ -486,7 +513,9 @@
   "keyword": "adultfriendfinder review",
   "crumb": "AdultFriendFinder review",
   "angle": "A review of AdultFriendFinder for people deciding whether to pay: what it costs, what is free, how billing/cancellation/refunds work, privacy and who it suits. Use every relevant fact.",
-  "volume_tier": "1"
+  "volume_tier": "1",
+  "de_keyword": "adultfriendfinder test",
+  "ru_keyword": "adultfriendfinder отзывы"
  },
  {
   "path": "reviews/livejasmin",
@@ -498,7 +527,9 @@
   "keyword": "livejasmin review",
   "crumb": "LiveJasmin review",
   "angle": "A review of LiveJasmin for people deciding whether to pay: what it costs, what is free, how billing/cancellation/refunds work, privacy and who it suits. Use every relevant fact.",
-  "volume_tier": "1"
+  "volume_tier": "1",
+  "de_keyword": "livejasmin test",
+  "ru_keyword": "обзор livejasmin"
  },
  {
   "path": "compare/replika-vs-nomi",
@@ -511,7 +542,9 @@
   "keyword": "replika vs nomi",
   "crumb": "Replika vs Nomi",
   "angle": "Side-by-side comparison of Replika and Nomi: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
-  "volume_tier": "3"
+  "volume_tier": "3",
+  "de_keyword": "replika vs nomi",
+  "ru_keyword": "replika или nomi"
  },
  {
   "path": "compare/kindroid-vs-nomi",
@@ -524,7 +557,9 @@
   "keyword": "kindroid vs nomi",
   "crumb": "Kindroid vs Nomi",
   "angle": "Side-by-side comparison of Kindroid and Nomi: price, free access, billing, refunds, privacy, who each suits. Say plainly when a fact exists for one platform but not the other (\"not documented in the sources we checked\").",
-  "volume_tier": "3"
+  "volume_tier": "3",
+  "de_keyword": "kindroid vs nomi",
+  "ru_keyword": "kindroid или nomi"
  },
  {
   "path": "reviews/loyalfans",
@@ -536,7 +571,9 @@
   "keyword": "loyalfans review",
   "crumb": "LoyalFans review",
   "angle": "A review of LoyalFans for people deciding whether to pay: what it costs, what is free, how billing/cancellation/refunds work, privacy and who it suits. Use every relevant fact.",
-  "volume_tier": null
+  "volume_tier": null,
+  "de_keyword": "loyalfans test",
+  "ru_keyword": "loyalfans обзор"
  },
  {
   "path": "guides/onlyfans-billing-privacy",
@@ -548,7 +585,9 @@
   "keyword": "how does onlyfans appear on bank statement",
   "crumb": "OnlyFans on your bank statement",
   "angle": "What appears on a bank statement for OnlyFans, how billing works and what privacy tools the sources document. Only documented facts.",
-  "volume_tier": "3"
+  "volume_tier": "3",
+  "de_keyword": "onlyfans kontoauszug",
+  "ru_keyword": "onlyfans в выписке"
  },
  {
   "path": "guides/how-to-cancel-replika",
@@ -560,7 +599,9 @@
   "keyword": "replika cancel subscription",
   "crumb": "How to cancel Replika",
   "angle": "Step-by-step how to cancel Replika (or leave it) exactly as the sources document, including renewal timing, what happens after cancelling and what is not refunded.",
-  "volume_tier": "3"
+  "volume_tier": "3",
+  "de_keyword": "replika kündigen",
+  "ru_keyword": "как отменить replika"
  },
  {
   "path": "guides/how-to-cancel-onlyfans",
@@ -572,7 +613,9 @@
   "keyword": "how to cancel onlyfans",
   "crumb": "How to cancel OnlyFans",
   "angle": "Step-by-step how to cancel OnlyFans (or leave it) exactly as the sources document, including renewal timing, what happens after cancelling and what is not refunded.",
-  "volume_tier": null
+  "volume_tier": null,
+  "de_keyword": "onlyfans kündigen",
+  "ru_keyword": "как отменить подписку onlyfans"
  },
  {
   "path": "guides/how-to-cancel-nomi",
@@ -584,7 +627,9 @@
   "keyword": "nomi cancel subscription",
   "crumb": "How to cancel Nomi",
   "angle": "Step-by-step how to cancel Nomi (or leave it) exactly as the sources document, including renewal timing, what happens after cancelling and what is not refunded.",
-  "volume_tier": null
+  "volume_tier": null,
+  "de_keyword": "nomi kündigen",
+  "ru_keyword": "как отменить nomi"
  },
  {
   "path": "guides/how-to-cancel-kindroid",
@@ -596,7 +641,9 @@
   "keyword": "kindroid cancel subscription",
   "crumb": "How to cancel Kindroid",
   "angle": "Step-by-step how to cancel Kindroid (or leave it) exactly as the sources document, including renewal timing, what happens after cancelling and what is not refunded.",
-  "volume_tier": null
+  "volume_tier": null,
+  "de_keyword": "kindroid kündigen",
+  "ru_keyword": "как отменить kindroid"
  },
  {
   "path": "guides/replika-refund-policy",
@@ -608,7 +655,9 @@
   "keyword": "replika refund",
   "crumb": "Replika refund policy",
   "angle": "What the sources say about refunds for Replika: what is refundable, what is not, deadlines and how to ask, plus chargeback warnings if documented.",
-  "volume_tier": "3"
+  "volume_tier": "3",
+  "de_keyword": "replika rückerstattung",
+  "ru_keyword": "возврат replika"
  },
  {
   "path": "guides/onlyfans-refund-policy",
@@ -620,7 +669,9 @@
   "keyword": "onlyfans refund",
   "crumb": "OnlyFans refund policy",
   "angle": "What the sources say about refunds for OnlyFans: what is refundable, what is not, deadlines and how to ask, plus chargeback warnings if documented.",
-  "volume_tier": "3"
+  "volume_tier": "3",
+  "de_keyword": "onlyfans rückerstattung",
+  "ru_keyword": "onlyfans возврат денег"
  },
  {
   "path": "guides/fansly-refund-policy",
@@ -632,7 +683,9 @@
   "keyword": "fansly refund",
   "crumb": "Fansly refund policy",
   "angle": "What the sources say about refunds for Fansly: what is refundable, what is not, deadlines and how to ask, plus chargeback warnings if documented.",
-  "volume_tier": null
+  "volume_tier": null,
+  "de_keyword": "fansly rückerstattung",
+  "ru_keyword": "fansly возврат"
  },
  {
   "path": "guides/ashley-madison-refund-policy",
@@ -644,7 +697,9 @@
   "keyword": "ashley madison refund",
   "crumb": "Ashley Madison refund policy",
   "angle": "What the sources say about refunds for Ashley Madison: what is refundable, what is not, deadlines and how to ask, plus chargeback warnings if documented.",
-  "volume_tier": null
+  "volume_tier": null,
+  "de_keyword": "ashley madison rückerstattung",
+  "ru_keyword": "возврат ashley madison"
  },
  {
   "path": "guides/feeld-pricing",
@@ -656,7 +711,9 @@
   "keyword": "feeld pricing",
   "crumb": "Feeld pricing",
   "angle": "What Feeld costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
-  "volume_tier": "2"
+  "volume_tier": "2",
+  "de_keyword": "feeld kosten",
+  "ru_keyword": "сколько стоит feeld"
  },
  {
   "path": "guides/kindroid-pricing",
@@ -668,7 +725,9 @@
   "keyword": "kindroid pricing",
   "crumb": "Kindroid pricing",
   "angle": "What Kindroid costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
-  "volume_tier": "2"
+  "volume_tier": "2",
+  "de_keyword": "kindroid kosten",
+  "ru_keyword": "сколько стоит kindroid"
  },
  {
   "path": "guides/nomi-pricing",
@@ -680,7 +739,9 @@
   "keyword": "nomi pricing",
   "crumb": "Nomi pricing",
   "angle": "What Nomi costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
-  "volume_tier": null
+  "volume_tier": null,
+  "de_keyword": "nomi ai kostenlos",
+  "ru_keyword": "сколько стоит nomi"
  },
  {
   "path": "guides/livejasmin-pricing",
@@ -692,7 +753,9 @@
   "keyword": "livejasmin pricing",
   "crumb": "LiveJasmin pricing",
   "angle": "What LiveJasmin costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
-  "volume_tier": "1"
+  "volume_tier": "1",
+  "de_keyword": "livejasmin kosten",
+  "ru_keyword": "сколько стоит livejasmin"
  },
  {
   "path": "guides/adultfriendfinder-pricing",
@@ -704,7 +767,9 @@
   "keyword": "adultfriendfinder cost",
   "crumb": "AdultFriendFinder pricing",
   "angle": "What AdultFriendFinder costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
-  "volume_tier": "1"
+  "volume_tier": "1",
+  "de_keyword": "adultfriendfinder kosten",
+  "ru_keyword": "сколько стоит adultfriendfinder"
  },
  {
   "path": "guides/chaturbate-pricing",
@@ -716,7 +781,9 @@
   "keyword": "chaturbate cost",
   "crumb": "Chaturbate pricing",
   "angle": "What Chaturbate costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
-  "volume_tier": "2"
+  "volume_tier": "2",
+  "de_keyword": "chaturbate kosten",
+  "ru_keyword": "сколько стоит токен chaturbate"
  },
  {
   "path": "guides/fansly-pricing",
@@ -728,7 +795,9 @@
   "keyword": "fansly pricing",
   "crumb": "Fansly pricing",
   "angle": "What Fansly costs according to the sources: plans, in-app prices, memberships, tokens/credits, free access and what is not documented. Never state a price that is not in a fact.",
-  "volume_tier": "2"
+  "volume_tier": "2",
+  "de_keyword": "fansly kosten",
+  "ru_keyword": "fansly цена"
  },
  {
   "path": "guides/is-onlyfans-free",
@@ -740,6 +809,8 @@
   "keyword": "is onlyfans free",
   "crumb": "Is OnlyFans free?",
   "angle": "Is OnlyFans free for fans: joining, free accounts/trials, subscription prices, tips, limits. Only documented facts.",
-  "volume_tier": null
+  "volume_tier": null,
+  "de_keyword": "onlyfans kostenlos testen",
+  "ru_keyword": "onlyfans бесплатно"
  }
 ]

@@ -1,0 +1,10 @@
+---
+// Localized auto-generated articles at /ru/<path>/. Static /ru/ pages take precedence.
+import ArticlePage from '../../components/ArticlePage.astro';
+import { AUTO } from '../../lib/data';
+export function getStaticPaths() {
+  return AUTO.filter((a) => a.locales?.ru).map((a) => ({ params: { auto: a.path }, props: { a } }));
+}
+const { a } = Astro.props;
+---
+<ArticlePage a={a} lang="ru" />

@@ -1,10 +1,11 @@
-// Weekly article pipeline: pick next topic -> generate with Qwen from verified facts only -> guards + LLM audit -> write JSON -> build (site checks).
-// Usage: node pipeline/run.mjs [--topic <path>] [--dry] [--no-build]      env: DASHSCOPE_API_KEY, LLM_RUN_BUDGET_USD (default 0.5)
+// Daily article pipeline: pick next topic -> generate EN with Qwen from verified facts only -> localize DE/RU -> guards + LLM audit -> write JSON -> build (site checks).
+// Usage: node pipeline/run.mjs [--topic <path>] [--dry] [--no-build] [--no-locales]      env: DASHSCOPE_API_KEY, LLM_RUN_BUDGET_USD (default 1.0)
 // Exit code 0 = published candidate ready (or nothing to do / safely skipped); output line "RESULT {json}" is parsed by publish.sh.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { ROOT, rd, wr, llm, parseJson, CFG, spend, loadPlatforms, guard, dropUncited, knownPaths, stripMarkup, MARK, BudgetExceeded, ContentFiltered } from './lib.mjs';
+import { localizeArticle, LOCALES } from './localize.mjs';
 
 const args = process.argv.slice(2);
 const flag = (n) => args.includes('--' + n);
@@ -184,24 +185,77 @@ const article = { path: entry.path, type: entry.type, cat, platforms: entry.plat
   title: a.title.trim(), description: a.description.trim(), h1: a.h1.trim(), lead: a.lead.trim(), card: a.card.trim(),
   sections: a.sections.map((s) => ({ h2: s.h2.trim(), body: s.body.map((b) => b.trim()) })), faq: a.faq.map((f) => ({ q: f.q.trim(), a: f.a.trim() })),
   cta: entry.platforms.slice(0, entry.type === 'alternatives' ? 3 : 2), model: CFG.hard, generated: new Date().toISOString() };
-if (flag('dry')) { console.log(JSON.stringify(article, null, 2)); result({ status: 'dry', path: entry.path }); process.exit(0); }
+
+const locOk = [];
+const locCost = {};
+const HUB_L = { de: { ai: '/de/ai-companions/', fan: '/de/fan-platforms/', cam: '/de/cam-sites/', dating: '/de/adult-dating/' }, ru: { ai: '/ru/ai-companions/', fan: '/ru/fan-platforms/', cam: '/ru/cam-sites/', dating: '/ru/adult-dating/' } };
+if (!flag('no-locales')) {
+  // Locale pages for this new article do not exist on disk yet; allow links/hreflang/build to use them.
+  paths.add(`/${entry.path}/`);
+  for (const lang of LOCALES) paths.add(`/${lang}/${entry.path}/`);
+  article.locales = {};
+  for (const lang of LOCALES) {
+    const before = spend.usd;
+    try {
+      const loc = await localizeArticle({ article, entry, lang, platforms, paths });
+      if (loc) { article.locales[lang] = loc; locOk.push(lang); }
+    } catch (e) {
+      const msg = (e instanceof BudgetExceeded || e instanceof ContentFiltered) ? e.message : String(e.message || e);
+      console.log(`::warning::locale ${lang} failed for ${entry.path}: ` + msg.slice(0, 400));
+    }
+    locCost[lang] = +(spend.usd - before).toFixed(4);
+    console.log(`locale ${lang}: ${article.locales[lang] ? 'ok' : 'skipped'} $${locCost[lang]} (run total $${spend.usd.toFixed(4)})`);
+  }
+  if (!locOk.length) delete article.locales;
+}
+
+const urls = { en: `https://hushpicks.com/${entry.path}/` };
+const hubs = { en: `https://hushpicks.com${HUB}` };
+for (const lang of locOk) {
+  urls[lang] = `https://hushpicks.com/${lang}/${entry.path}/`;
+  hubs[lang] = `https://hushpicks.com${HUB_L[lang][cat]}`;
+}
+
+if (flag('dry')) { console.log(JSON.stringify(article, null, 2)); result({ status: 'dry', path: entry.path, url: urls.en, urls, hubs, locales: locOk, loc_cost_usd: locCost, title: article.title }); process.exit(0); }
 
 fs.mkdirSync(path.join(ROOT, 'src/data/auto'), { recursive: true });
 const file = autoFile(entry.path);
-fs.writeFileSync(file, JSON.stringify(article, null, 2) + '\n');
+const writeArticle = () => fs.writeFileSync(file, JSON.stringify(article, null, 2) + '\n');
+writeArticle();
 const lm = rd('src/data/lastmod.json'); const lmBackup = JSON.stringify(lm, null, 2) + '\n';
-lm[`/${entry.path}/`] = TODAY; lm[HUB] = TODAY; wr('src/data/lastmod.json', lm);
+const stampLastmod = () => {
+  lm[`/${entry.path}/`] = TODAY; lm[HUB] = TODAY;
+  for (const lang of locOk) { lm[`/${lang}/${entry.path}/`] = TODAY; lm[HUB_L[lang][cat]] = TODAY; }
+};
+stampLastmod(); wr('src/data/lastmod.json', lm);
+
+function buildOnce() {
+  execSync('npm run build', { cwd: ROOT, stdio: 'pipe', encoding: 'utf8' });
+}
 if (!flag('no-build')) {
-  try { execSync('npm run build', { cwd: ROOT, stdio: 'pipe', encoding: 'utf8' }); console.log('build + site checks: OK'); }
+  try { buildOnce(); console.log('build + site checks: OK'); }
   catch (e) {
-    const msg = String(e.stdout || '').split('\n').filter((l) => /error|broken|title|description|h1|rel|missing|duplicate/i.test(l)).slice(0, 8).join(' | ') || String(e.message).slice(0, 300);
-    fs.unlinkSync(file); fs.writeFileSync(path.join(ROOT, 'src/data/lastmod.json'), lmBackup);
-    state.attempts[entry.path] = (state.attempts[entry.path] || 0) + 1;
-    saveState({ path: entry.path, status: 'skipped', reason: 'build failed: ' + msg.slice(0, 500), attempt: state.attempts[entry.path] });
-    console.log('::warning::build failed for ' + entry.path + ': ' + msg.slice(0, 300));
-    result({ status: 'skipped', path: entry.path, reason: 'build failed: ' + msg.slice(0, 300) });
-    process.exit(0);
+    const msgOf = (err) => String(err.stdout || '').split('\n').filter((l) => /error|broken|title|description|h1|rel|missing|duplicate/i.test(l)).slice(0, 8).join(' | ') || String(err.message).slice(0, 300);
+    let msg = msgOf(e);
+    // If localization broke the build, drop DE/RU and keep the English article.
+    if (article.locales && locOk.length) {
+      console.log('::warning::build failed with locales, retrying English-only: ' + msg.slice(0, 300));
+      delete article.locales;
+      locOk.length = 0;
+      for (const lang of LOCALES) { delete urls[lang]; delete hubs[lang]; delete lm[`/${lang}/${entry.path}/`]; }
+      writeArticle(); wr('src/data/lastmod.json', lm);
+      try { buildOnce(); console.log('build + site checks: OK (en only after locale fallback)'); msg = ''; }
+      catch (e2) { msg = msgOf(e2); }
+    }
+    if (msg) {
+      fs.unlinkSync(file); fs.writeFileSync(path.join(ROOT, 'src/data/lastmod.json'), lmBackup);
+      state.attempts[entry.path] = (state.attempts[entry.path] || 0) + 1;
+      saveState({ path: entry.path, status: 'skipped', reason: 'build failed: ' + msg.slice(0, 500), attempt: state.attempts[entry.path] });
+      console.log('::warning::build failed for ' + entry.path + ': ' + msg.slice(0, 300));
+      result({ status: 'skipped', path: entry.path, reason: 'build failed: ' + msg.slice(0, 300) });
+      process.exit(0);
+    }
   }
 }
-saveState({ path: entry.path, status: 'published', title: article.title });
-result({ status: 'ready', path: entry.path, url: `https://hushpicks.com/${entry.path}/`, hub: `https://hushpicks.com${HUB}`, title: article.title });
+saveState({ path: entry.path, status: 'published', title: article.title, locales: locOk, loc_cost_usd: locCost });
+result({ status: 'ready', path: entry.path, url: urls.en, urls, hubs, locales: locOk, loc_cost_usd: locCost, hub: hubs.en, title: article.title });

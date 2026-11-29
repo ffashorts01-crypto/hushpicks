@@ -11,7 +11,7 @@ export const CFG = {
   base: process.env.LLM_BASE_URL || 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',
   hard: process.env.MODEL_HARD || 'qwen3.7-plus',
   bulk: process.env.MODEL_BULK || 'qwen3.7-flash',
-  runBudget: parseFloat(process.env.LLM_RUN_BUDGET_USD || '0.5'),
+  runBudget: parseFloat(process.env.LLM_RUN_BUDGET_USD || '1.0'),
   // USD per 1M tokens (input, output), international list prices, tiered by request input size (all tokens billed at the tier).
   prices: { 'qwen3.7-flash': [[32000, 0.03, 0.13], [256000, 0.10, 0.40], [1e6, 0.20, 0.80]], 'qwen3.7-plus': [[256000, 0.40, 1.60], [1e6, 1.20, 4.80]] },
 };
@@ -69,8 +69,8 @@ export const MARK = /\[\[([a-z0-9-]+)\.([a-z0-9]+)\]\]/g;
 
 
 const MARK_ONE = /\[\[[a-z0-9-]+\.[a-z0-9]+\]\]/;
-const OKUNCITED = /not documented|sources we checked|we did not find|not (listed|stated|published|confirmed)|see our|read our|more (on|about|details)|check (the|its|your|each)|before (you )?(pay|subscrib)|depends on/i;
-export const splitSentences = (t) => t.split(/(?<=[.!?\]])\s+(?=[A-Z"“*])/);
+const OKUNCITED = /not documented|sources we checked|we did not find|not (listed|stated|published|confirmed)|see our|read our|more (on|about|details)|check (the|its|your|each)|before (you )?(pay|subscrib)|depends on|nicht dokumentiert|in den quellen|die wir (geprüft|geprueft)|siehe unsere|lies (unseren|unsere)|vor dem (bezahl|abonnier)|hängt vom land|hangt vom land|не (указано|документировано|подтверждено)|в источниках,? которые мы проверили|см\. наш|читайте (наш|нашу|наше)|перед (оплатой|подпиской)|зависит от страны/i;
+export const splitSentences = (t) => t.split(/(?<=[.!?…»”"\]])\s+(?=[A-ZÀ-ÖØ-ÝА-ЯЁІЇЄҐ"“«*])/);
 export const sentenceOk = (sn) => MARK_ONE.test(sn) || sn.split(/\s+/).length <= 8 || OKUNCITED.test(sn) || /^\[.*\]\(\/.*\)\.?$/.test(sn.trim());
 // Deterministic repair: drop sentences that state something without a fact marker (keeps the paragraph if at least one sentence survives).
 export function dropUncited(a) {
@@ -101,7 +101,12 @@ export function knownPaths() {
       else if (f.endsWith('.astro') && !f.includes('[')) out.add(f === 'index.astro' ? base : base + f.replace(/\.astro$/, '') + '/');
     }
   })(path.join(ROOT, 'src/pages'), '/');
-  for (const f of fs.readdirSync(path.join(ROOT, 'src/data/auto'))) if (f.endsWith('.json')) out.add('/' + rd('src/data/auto/' + f).path + '/');
+  for (const f of fs.readdirSync(path.join(ROOT, 'src/data/auto'))) if (f.endsWith('.json')) {
+    const a = rd('src/data/auto/' + f);
+    out.add('/' + a.path + '/');
+    if (a.locales?.de) out.add('/de/' + a.path + '/');
+    if (a.locales?.ru) out.add('/ru/' + a.path + '/');
+  }
   for (const p of ['/404/', '/go/']) out.delete(p);
   return out;
 }

@@ -2,13 +2,18 @@
 // Text markup: **bold**, [label](/internal/path/), [[platform.fact]] -> "source" link to the fact's source. Everything else is escaped.
 import { pfact } from './data';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-export function renderInline(text: string): string {
+export function mapMdHrefs(text: string, fn: (href: string) => string): string {
+  return text.replace(/\]\((\/[^)]*)\)/g, (_m, href) => `](${fn(href)})`);
+}
+export function renderInline(text: string, labels?: { source?: string; sourceTitle?: (checked: string) => string }): string {
   let h = esc(text);
   h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   h = h.replace(/\[([^\]]+)\]\((\/[a-z0-9\-/]*)\)/g, '<a href="$2">$1</a>');
+  const src = labels?.source ?? 'source';
   h = h.replace(/\[\[([a-z0-9-]+)\.([a-z0-9]+)\]\]/g, (_m, p, f) => {
     const x = pfact(p, f);
-    return `<a class="src" href="${esc(x.source)}" rel="nofollow noopener" target="_blank" title="Source, checked ${x.checked}">source</a>`;
+    const title = labels?.sourceTitle ? labels.sourceTitle(x.checked) : `Source, checked ${x.checked}`;
+    return `<a class="src" href="${esc(x.source)}" rel="nofollow noopener" target="_blank" title="${esc(title)}">${esc(src)}</a>`;
   });
   return h;
 }

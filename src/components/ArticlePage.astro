@@ -1,61 +1,71 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaButton from './CtaButton.astro';
-import { CATS, SITE, abs, fmtDate, byId, detailUrl, byCat, GUIDES, type AutoArticle } from '../lib/data';
-import { renderInline, blocks, citedFacts, plain } from '../lib/article';
-interface Props { a: AutoArticle }
+import { SITE, byId, type AutoArticle } from '../lib/data';
+import { renderInline, blocks, citedFacts, mapMdHrefs } from '../lib/article';
+import { localeFromPath, CATS_L, locPath, hasLocale, detailUrlL, fmtDateL, t, type Lang } from '../lib/i18n';
+interface Props { a: AutoArticle; lang?: Lang }
 const { a } = Astro.props;
-const c = CATS[a.cat];
-const url = `/${a.path}/`;
-const TYPE = { review: 'review', compare: 'comparison', alternatives: 'alternatives', guide: 'guide' } as const;
+const lang: Lang = Astro.props.lang ?? localeFromPath(Astro.url.pathname);
+const loc = lang !== 'en' && a.locales?.[lang] ? a.locales[lang] : undefined;
+const title = loc?.title ?? a.title;
+const description = loc?.description ?? a.description;
+const h1 = loc?.h1 ?? a.h1;
+const lead = loc?.lead ?? a.lead;
+const crumb = loc?.crumb ?? a.crumb;
+const sections = loc?.sections ?? a.sections;
+const faq = loc?.faq ?? a.faq;
+const hrefs = (text: string) => mapMdHrefs(text, (h) => {
+  if (lang === 'en' || h.startsWith(`/${lang}/`) || h.startsWith('/go/')) return h;
+  return hasLocale(h, lang) ? locPath(h, lang) : h;
+});
+const inline = (text: string) => renderInline(hrefs(text), {
+  source: t(lang, 'source'),
+  sourceTitle: (checked) => t(lang, 'sourceTitle', { date: fmtDateL(checked, lang) }),
+});
+const c = CATS_L[lang][a.cat];
+const url = locPath(`/${a.path}/`, lang);
+const TYPE = { review: t(lang, 'articleTypeReview'), compare: t(lang, 'articleTypeCompare'), alternatives: t(lang, 'articleTypeAlternatives'), guide: t(lang, 'articleTypeGuide') };
 const plats = a.platforms.map((id) => byId(id));
-const all = [...a.sections.flatMap((s) => s.body), ...a.faq.flatMap((f) => [f.a])];
+const all = [...sections.flatMap((s) => s.body), ...faq.flatMap((f) => [f.a])];
 const used = citedFacts(all).map(([p, f]) => ({ p, f, name: byId(p).name, ...(byId(p).fact_index as any)[f] as { text: string; source: string; checked: string } }));
-const related = [
-  ...plats.map((p) => ({ href: detailUrl(p), label: p.name + (detailUrl(p).startsWith('/reviews/') ? ' review' : ' in our ranking') })),
-  { href: c.list, label: c.listName }, { href: c.hub, label: c.name + ' overview' }, { href: '/how-we-rate/', label: 'How we rate' },
-].filter((r, i, arr) => r.href !== url && arr.findIndex((x) => x.href === r.href) === i);
-const more = GUIDES[a.cat].filter((g) => g.href !== url).slice(-3).map((g) => ({ href: g.href, label: g.title }));
-const rel = [...related, ...more].filter((r, i, arr) => arr.findIndex((x) => x.href === r.href) === i);
-const jsonld = [{ '@type': 'Article', headline: a.h1, url: abs(url), datePublished: a.published, dateModified: a.checked, inLanguage: 'en',
-  author: { '@type': 'Organization', name: SITE.author, url: SITE.url + '/about/' }, publisher: { '@id': SITE.url + '/#org' }, image: abs('/og-default.png') }];
+const jsonld = [{ '@type': 'Article', headline: h1, url: SITE.url + url, datePublished: a.published, dateModified: a.checked, inLanguage: lang,
+  author: { '@type': 'Organization', name: SITE.author, url: SITE.url + locPath('/about/', lang) }, publisher: { '@id': SITE.url + '/#org' }, image: SITE.url + '/og-default.png' }];
 ---
-<Base title={a.title} description={a.description} crumbs={[{ name: c.name, href: c.hub }, { name: a.crumb, href: url }]} jsonld={jsonld} ogType="article">
+<Base title={title} description={description} lang={lang} crumbs={[{ name: c.name, href: c.hub }, { name: crumb, href: url }]} jsonld={jsonld} ogType="article">
   <div class="wrap">
     <div class="rev-head" style="grid-template-columns:1fr">
       <div>
         <p class="eyebrow">{c.name} · {TYPE[a.type]}</p>
-        <h1>{a.h1}</h1>
-        <p class="lead muted" style="font-size:1.1rem" set:html={renderInline(a.lead)}></p>
-        <div class="byline"><span class="avatar" aria-hidden="true"></span><span>By the <a href="/about/">{SITE.author}</a></span><span>·</span><span>Published {fmtDate(a.published)}</span><span>·</span><span>Facts checked {fmtDate(a.checked)}</span></div>
-        <p class="disc">Research-based article: we did not test these services ourselves. Everything below comes from each platform's own pricing pages, help center, policies and US App Store listing, linked as "source". Prices and rules change and can differ by country. Buttons marked "Ad" are partner links and may earn us a commission; this never changes our scores.</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem" set:html={inline(lead)}></p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: `<a href="${locPath('/about/', lang)}">${SITE.author}</a>` })}></span><span>·</span><span>{t(lang, 'published', { date: fmtDateL(a.published, lang) })}</span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(a.checked, lang) })}</span></div>
+        <p class="disc">{t(lang, 'articleDisc')}</p>
       </div>
     </div>
-    <section style="margin-bottom:24px"><h2>At a glance</h2>
+    <section style="margin-bottom:24px"><h2>{t(lang, 'atAGlance')}</h2>
       <div class="tbl-wrap stack"><table class="cmp">
-        <caption class="sr-only">{a.h1}</caption>
-        <thead><tr><th scope="col">Platform</th><th scope="col">Score</th><th scope="col">Price</th><th scope="col">Free option</th><th scope="col">Statement shows</th></tr></thead>
+        <caption class="sr-only">{h1}</caption>
+        <thead><tr><th scope="col">{t(lang, 'platform')}</th><th scope="col">{t(lang, 'score')}</th><th scope="col">{t(lang, 'price')}</th><th scope="col">{t(lang, 'freeCol')}</th><th scope="col">{t(lang, 'statementShort')}</th></tr></thead>
         <tbody>{plats.map((p) => (<tr>
-          <td data-l="Platform"><a href={detailUrl(p).split('#')[0]}>{p.name}</a></td><td data-l="Score" class="num">{p.score.toFixed(1)}</td>
-          <td data-l="Price">{p.price_short}</td><td data-l="Free option">{p.free_short}</td><td data-l="Statement shows">{p.billing_short}</td></tr>))}</tbody>
+          <td data-l={t(lang, 'platform')}><a href={detailUrlL(p, lang).split('#')[0]}>{p.name}</a></td><td data-l={t(lang, 'score')} class="num">{p.score.toFixed(1)}</td>
+          <td data-l={t(lang, 'price')}>{p.price_short}</td><td data-l={t(lang, 'freeCol')}>{p.free_short}</td><td data-l={t(lang, 'statementShort')}>{p.billing_short}</td></tr>))}</tbody>
       </table></div>
     </section>
     <div class="prose" style="padding-bottom:12px">
-      {a.sections.map((s) => (<>
+      {sections.map((s) => (<>
         <h2>{s.h2}</h2>
-        {blocks(s.body).map((b) => b.kind === 'p' ? <p set:html={renderInline(b.text)}></p> : <ul>{b.items.map((i) => <li set:html={renderInline(i)}></li>)}</ul>)}
+        {blocks(s.body).map((b) => b.kind === 'p' ? <p set:html={inline(b.text)}></p> : <ul>{b.items.map((i) => <li set:html={inline(i)}></li>)}</ul>)}
       </>))}
-      {a.faq.length > 0 && <h2>Questions people ask</h2>}
-      {a.faq.map((f) => <details><summary>{f.q}</summary><p set:html={renderInline(f.a)}></p></details>)}
-      <h2>Where to go next</h2>
-      <p>Official sites, via our partner links (they may earn us a commission at no cost to you):</p>
+      {faq.length > 0 && <h2>{t(lang, 'questionsAsk')}</h2>}
+      {faq.map((f) => <details><summary>{f.q}</summary><p set:html={inline(f.a)}></p></details>)}
+      <h2>{t(lang, 'whereNext')}</h2>
+      <p>{t(lang, 'officialPartner')}</p>
       <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">{a.cta.map((id) => <span><CtaButton id={id} name={byId(id).name} slot="article-end" /></span>)}</div>
     </div>
     <section class="prose" style="padding-bottom:36px">
-      <h2 id="sources">Sources</h2>
-      <ul>{used.map((u) => <li>{u.name}: {u.text} <a href={u.source} rel="nofollow noopener" target="_blank">source</a> <span class="small muted">(checked {fmtDate(u.checked)})</span></li>)}</ul>
-      <h2>Keep reading</h2>
-      <ul>{rel.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul>
+      <h2 id="sources">{t(lang, 'sources')}</h2>
+      <ul>{used.map((u) => <li>{u.name}: {u.text} <a href={u.source} rel="nofollow noopener" target="_blank">{t(lang, 'source')}</a> <span class="small muted">{t(lang, 'checkedOn', { date: fmtDateL(u.checked, lang) })}</span></li>)}</ul>
     </section>
   </div>
 </Base>
