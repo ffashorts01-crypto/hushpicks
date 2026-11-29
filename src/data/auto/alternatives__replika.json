@@ -1,0 +1,84 @@
+{
+  "path": "alternatives/replika",
+  "type": "alternatives",
+  "cat": "ai",
+  "platforms": [
+    "replika",
+    "candy-ai",
+    "nomi",
+    "kindroid"
+  ],
+  "crumb": "Replika alternatives",
+  "keyword": "replika alternatives",
+  "published": "2026-11-29",
+  "checked": "2026-11-29",
+  "title": "Replika Alternatives (2026): Candy AI, Nomi & Kindroid",
+  "description": "Compare top replika alternatives like Candy AI and Nomi on price, free access, refunds and privacy. Find the best fit for your budget and data needs.",
+  "h1": "Replika Alternatives: Pricing, Free Tiers and Privacy Compared (2026)",
+  "lead": "Users seeking replika alternatives often look for different pricing structures, refund policies or privacy controls. We compare Replika with Candy AI, Nomi and Kindroid based on documented facts about costs, free access limits and account deletion.",
+  "card": "See how Candy AI, Nomi and Kindroid compare to Replika on price, free tiers and data retention.",
+  "sections": [
+    {
+      "h2": "Why users look for Replika alternatives",
+      "body": [
+        "Replika offers a Free Use tier alongside three paid programs: Pro, Ultra and Platinum.[[replika.plans]] The US App Store lists monthly in-app purchase items at $7.99 and $14.99, but Apple does not label which item belongs to which tier.[[replika.iap]] Annual items are listed at $49.99 and $69.99, with Replika Platinum at $89.99.[[replika.iap]]",
+        "A common reason to switch is billing flexibility. Replika states that subscriptions can be changed or cancelled only through the marketplace where they were bought, and it does not refund partial-month periods.[[replika.refund]] Additionally, while an account is open, text history is kept for 24 months and photos, videos and voice messages for 12 months.[[replika.retention]] Profile data is deleted within 60 days after the account is deleted.[[replika.retention]]"
+      ]
+    },
+    {
+      "h2": "Candy AI: Token-based pricing and EU withdrawal rights",
+      "body": [
+        "Premium is shown in EUR, with a one-month option at €9.99 for the first month, then €13.99/month.[[candy-ai.price]] Twelve-month plans cost €3.99/month.[[candy-ai.price]] Paid plans include unlimited chat and 100 tokens per month.[[candy-ai.paid]] Tokens pay for image and video generation, voice calls and private content packs.[[candy-ai.tokens]]",
+        "Free users can send up to 5 messages in total across all characters.[[candy-ai.free]] Candy AI allows card payments and cryptocurrency.[[candy-ai.pay]] Card statements show the charge as \"EverAI\".[[candy-ai.billing]]",
+        "Refund policies differ by region. EU and UK residents may withdraw within 14 days of the first purchase, though the refund is reduced in proportion to what was used.[[candy-ai.euwithdraw]] For others, refunds can generally be requested within 24 hours if no more than 20 tokens were used and payment was by card.[[candy-ai.refund]] Accounts can be deleted in Settings, and deleting the account before the renewal date also cancels an active subscription.[[candy-ai.delete]][[candy-ai.delcancel]]"
+      ]
+    },
+    {
+      "h2": "Nomi: Daily message limits and non-refundable policy",
+      "body": [
+        "Nomi provides an indefinite free plan with 50 messages per day.[[nomi.free]] The US App Store lists the Standard Plan at $15.99/month.[[nomi.iap]]",
+        "Billing terms are strict. Payments are non-refundable except at Nomi’s discretion, with no refunds for unused time or partial months.[[nomi.refund]] Subscriptions renew automatically and must be cancelled where purchased; deleting the app does not cancel the subscription.[[nomi.cancel]] After downgrading to free, one-on-one chats continue, but group chats and media features become read-only.[[nomi.downgrade]]"
+      ]
+    },
+    {
+      "h2": "Kindroid: Preview mode and case-by-case refunds",
+      "body": [
+        "Kindroid does not have an ongoing free tier. New users get a one-time preview of 50 messages (or 15 in some regions), after which the account becomes read-only until subscribing.[[kindroid.nofree]] Read-only accounts can still view, export and delete their content.[[kindroid.export]] The US App Store lists the subscription at $15.99/month.[[kindroid.iap]] Buying on the web is usually cheaper than through app stores.[[kindroid.checkout]]",
+        "Refunds are considered case by case, but generally all sales are final.[[kindroid.refund]] A 3-day trial requires a payment method and converts to a subscription unless cancelled, with an email reminder sent one day before conversion.[[kindroid.trial]] Web subscriptions are managed at Profile > Billing, while app store subscriptions are handled through the respective store.[[kindroid.cancel]]"
+      ]
+    },
+    {
+      "h2": "Privacy and data retention comparison",
+      "body": [
+        "Data handling varies significantly among these replika alternatives. Replika keeps text history for 24 months and media for 12 months while the account is open.[[replika.retention]] Deletion is permanent and can be done in the app or at my.replika.com.[[replika.delete]]",
+        "Candy AI allows account deletion in the \"Danger Zone\" of Settings, noting that some data is kept for legally mandated periods.[[candy-ai.delete]] Generated images and videos can be deleted one by one from the Collection.[[candy-ai.delmedia]] Deleted conversations cannot be recovered.[[candy-ai.norecover]]",
+        "Kindroid allows read-only accounts to export and delete content even without an active subscription.[[kindroid.export]] Nomi’s documentation does not specify retention periods in the sources we checked."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which Replika alternative has the best free tier?",
+      "a": "Replika offers a Free Use tier with unspecified limits.[[replika.plans]] Nomi offers 50 messages per day indefinitely.[[nomi.free]] Candy AI allows only 5 messages in total for free users.[[candy-ai.free]] Kindroid offers a one-time preview before requiring payment.[[kindroid.nofree]]"
+    },
+    {
+      "q": "Can I get a refund if I cancel my subscription?",
+      "a": "Replika does not refund partial-month periods.[[replika.refund]] Nomi payments are generally non-refundable.[[nomi.refund]] Kindroid considers refunds case by case.[[kindroid.refund]] Candy AI allows refunds within 24 hours for card payments if few tokens are used, and EU/UK users have a 14-day withdrawal right.[[candy-ai.refund]][[candy-ai.euwithdraw]]"
+    },
+    {
+      "q": "How do I delete my account and data?",
+      "a": "Replika accounts can be deleted in the app or online, with profile data removed within 60 days.[[replika.delete]][[replika.retention]] Candy AI accounts are deleted in Settings, and some data is retained for legal reasons.[[candy-ai.delete]] Kindroid allows content export and deletion even in read-only mode.[[kindroid.export]]"
+    },
+    {
+      "q": "What are the monthly costs for these apps?",
+      "a": "Replika monthly items are $7.99 and $14.99 in the US App Store.[[replika.iap]] Nomi Standard is $15.99/month.[[nomi.iap]] Kindroid is $15.99/month in the US App Store.[[kindroid.iap]] Candy AI starts at €9.99 for the first month, then €13.99/month.[[candy-ai.price]]"
+    }
+  ],
+  "cta": [
+    "replika",
+    "candy-ai",
+    "nomi"
+  ],
+  "model": "qwen3.7-plus",
+  "generated": "2026-11-29T13:20:56.444Z"
+}
