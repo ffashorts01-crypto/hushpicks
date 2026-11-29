@@ -1,0 +1,56 @@
+---
+import ReviewPage from '../../../components/ReviewPage.astro';
+import Src from '../../../components/Src.astro';
+const P = 'fansly';
+---
+<ReviewPage id={P} published="2026-11-29" appCategory="SocialNetworkingApplication"
+  title="Fansly-Test 2026: Tarife, Gebühren, Sicherheit"
+  description="Fansly aus Fansicht: kostenloses Folgen, Tarifstufen, Auto-Renew in USD, Inaktivitätsgebühr, Erstattung, Altersprüfung in DE und 2FA, aus dem Hilfecenter."
+  h1="Fansly-Test für Fans: so funktioniert es, und wie sicher ist es?"
+  lead="Fansly ist eine Fan-Abo-Plattform: Folgen ist kostenlos, Creatorinnen und Creator verkaufen Tarifstufen, Aktionen und einzelne Medien. Das sagt das Hilfecenter zu Zahlung, Verlängerung, Erstattung, Gebühren und Datenschutz."
+  skipIf="du regelmäßig Erstattungen, Abrechnung in deiner Währung oder einen Tarifwechsel ohne Verlust der Restlaufzeit willst."
+  quick={[
+    { label: 'Folgen', value: 'Kostenlos; das Abonnieren ist bezahlt und wird von jeder Person festgelegt' },
+    { label: 'Tarife und Aktionen', value: 'Mehrere Stufen, Aktionen im ersten Monat, private Codes, Mehrmonatspläne' },
+    { label: 'Währung', value: 'USD für alle Käufe und Trinkgelder' },
+    { label: 'Auto-Renew', value: 'Standardmäßig an; pro Abo abschaltbar' },
+    { label: 'Inaktivitätsgebühr', value: '5 USD im Monat aus dem Fansly-Wallet nach längerer Nichtnutzung' },
+    { label: 'Rückerstattung', value: 'In der Regel endgültig; manche Fälle auf das Fansly-Guthaben' },
+    { label: 'Altersprüfung', value: 'Ondato-Selfie (manchmal Ausweis) in DE, UK, Australien, Brasilien und mehreren US-Bundesstaaten' },
+    { label: 'Sicherheit', value: 'Kartendaten nicht bei Fansly gespeichert; 2FA verfügbar' },
+  ]}
+  toc={[{ id: 'quick', label: 'Kurzüberblick' }, { id: 'proscons', label: 'Vor- und Nachteile' }, { id: 'how', label: 'So funktioniert Fansly' }, { id: 'pay', label: 'Zahlung und Verlängerung' }, { id: 'fees', label: 'Gebühren und Limits' }, { id: 'safety', label: 'Sicherheit und Datenschutz' }, { id: 'refunds', label: 'Rückerstattung' }, { id: 'faq', label: 'FAQ' }]}>
+
+  <section id="how"><h2>So funktioniert Fansly für Fans</h2>
+    <p>Einer Creatorin oder einem Creator zu folgen ist kostenlos; das Abonnieren ist bezahlt, und jede Person legt Leistungen und Preise selbst fest.<Src p={P} f="follow" /> Eine personalisierte For-You-Seite empfiehlt Accounts über die bereits gefolgten hinaus.<Src p={P} f="fyp" /> Gekaufte Medien lassen sich nicht herunterladen, bleiben aber in deiner Sammlung sichtbar.<Src p={P} f="collection" /> Inhalte, die du für ein Trinkgeld erhältst, können wieder verschwinden.<Src p={P} f="tipcontent" /></p>
+  </section>
+
+  <section id="pay"><h2>Zahlung, Tarifstufen und Verlängerung</h2>
+    <p>Alle Käufe und Trinkgelder werden in US-Dollar angezeigt und abgerechnet.<Src p={P} f="usd" /> Creatorinnen und Creator können mehrere Tarifstufen anbieten. Wechselst du die Stufe, startet die neue zum vollen Preis, und die Restlaufzeit der alten verfällt.<Src p={P} f="tiers" /> Es gibt außerdem Aktionen im ersten Monat, private Rabattcodes und im Voraus bezahlte Mehrmonatspläne; Aktionen zeigen den regulären Preis, der danach gilt.<Src p={P} f="deals" /></p>
+    <p>Auto-Renew ist standardmäßig an und lässt sich pro Abo ausschalten; der Zugang bleibt bis zum Ende des Zeitraums bestehen.<Src p={P} f="renew" /> Die meisten Abos laufen von Kalendertag zu Kalendertag, und das Enddatum siehst du an der Kasse und auf der Seite Subscriptions.<Src p={P} f="length" /></p>
+  </section>
+
+  <section id="fees"><h2>Gebühren, die du kennen solltest</h2>
+    <p>Fansly kann nach längerer Nichtnutzung eine Inaktivitätsgebühr von 5 USD im Monat aus deinem Fansly-Wallet ziehen (nicht von der Karte), bis das Wallet leer ist oder du dich wieder anmeldest.<Src p={P} f="inactive" /> Wenn Geld im Wallet liegt, logge dich gelegentlich ein oder gib es aus.</p>
+  </section>
+
+  <section id="safety"><h2>Sicherheit, Datenschutz und Altersprüfung</h2>
+    <ul>
+      <li><strong>Zahlungen.</strong> Fansly sagt, Zahlungsdaten würden nicht bei Fansly gespeichert; Zahlungen laufen über Drittanbieter. Eine Zwei-Faktor-Authentifizierung mit Authenticator-App ist verfügbar.<Src p={P} f="nostore" /></li>
+      <li><strong>Altersprüfung.</strong> Im Vereinigten Königreich, in Australien, Brasilien und Deutschland sowie in mehreren US-Bundesstaaten prüfst du über Ondato mit einem Live-Selfie, manchmal einem Ausweis; Fansly erhält nur die Bestätigung.<Src p={P} f="av" /></li>
+    </ul>
+    <p>Einen dokumentierten Buchungstext oder eine Selbstbedienung zum Löschen des Kontos haben wir auf den geprüften Seiten nicht gefunden, deshalb gelten diese Punkte in der Bewertung als nicht erfüllt.</p>
+  </section>
+
+  <section id="refunds"><h2>Rückerstattung und Einwände</h2>
+    <p>Käufe sind in der Regel endgültig. Ein Abo kann auf dein Fansly-Guthaben erstattet werden, wenn eine Person zugesagte Inhalte nicht liefert und dich blockiert; andere Fälle kann der Support einzeln prüfen.<Src p={P} f="refund" /> Für einen Einwand schreibst du an den Support mit Transaktions-ID, Datum, Betrag und Belegen.<Src p={P} f="dispute" /></p>
+  </section>
+
+  <section id="faq"><h2>Häufige Fragen</h2>
+    <details><summary>Ist Fansly sicher?</summary><p>Fansly nutzt Zahlungsdienstleister, bietet 2FA und prüft das Alter über Ondato, wo es das Recht verlangt — auch in Deutschland. Achte auf die monatliche Inaktivitätsgebühr von 5 USD auf Wallet-Guthaben.</p></details>
+    <details><summary>Sind Fansly-Preise in USD?</summary><p>Ja. Alle Käufe und Trinkgelder werden in US-Dollar angezeigt und abgerechnet.</p></details>
+    <details><summary>Ist Folgen bei Fansly kostenlos?</summary><p>Ja. Folgen ist kostenlos; du zahlst nur, wenn du abonnierst oder Medien kaufst.</p></details>
+    <details><summary>Bekomme ich bei Fansly eine Rückerstattung?</summary><p>Meist nicht. Die dokumentierte Ausnahme ist eine Person, die zugesagte Inhalte nicht liefert und dich blockiert; andere Fälle prüft der Support.</p></details>
+    <details><summary>Fansly oder OnlyFans?</summary><p>Siehe den Vergleich <a href="/de/compare/fansly-vs-onlyfans/">Fansly vs OnlyFans</a> und den <a href="/de/reviews/onlyfans/">OnlyFans-Test</a>.</p></details>
+  </section>
+</ReviewPage>

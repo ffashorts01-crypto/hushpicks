@@ -1,0 +1,38 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import Src from '../../../components/Src.astro';
+import Figure from '../../../components/Figure.astro';
+const P = 'ashley-madison';
+---
+<GuidePage cat="dating" crumbName="Ashley Madison Kosten" published="2026-11-29"
+  title="Ashley Madison Kosten: Credits und Pakete"
+  description="Ashley-Madison-Kosten 2026: Credits, was gratis ist, App-Store-Pakete, Priority Messages, Auto-Top-up und Erstattung, aus offiziellen Seiten."
+  h1="Was kostet Ashley Madison? Credits, Pakete und was gratis ist"
+  lead="Ashley Madison verlangt für Nachrichten kein Monatsabo. Du kaufst Credit-Pakete und gibst sie für Gespräche aus. Hier, was kostenlos ist, was Credits kostet, was Pakete im US App Store kosten und welche Einstellungen dich unerwartet mehr ausgeben lassen."
+  sources={[[P, 'credits'], [P, 'freeperks'], [P, 'creditsuse'], [P, 'priority'], [P, 'topup'], [P, 'collect'], [P, 'iap'], [P, 'pay'], [P, 'refunds'], [P, 'refunddetail'], [P, 'descriptor']]}
+  related={[{ href: '/de/reviews/ashley-madison/', label: 'Ashley-Madison-Test' }, { href: '/de/compare/adultfriendfinder-vs-ashley-madison/', label: 'AdultFriendFinder vs Ashley Madison' }, { href: '/de/best/hookup-sites/', label: 'Hookup-Seiten im Vergleich' }, { href: '/de/adult-dating/', label: 'Erotik-Dating im Vergleich' }]}>
+  <h2>Die kurze Antwort</h2>
+  <p>Ashley Madison beizutreten ist kostenlos, es gibt aber keinen Gratis-Test, und zum Schreiben brauchst du Credits. Neuen Mitgliedern wird ein Introductory Package mit 100 Credits angeboten.<Src p={P} f="credits" /> Im US App Store lagen die Credit-Pakete am 29. November 2026 zwischen <strong>41,99 und 120,99 USD</strong>; Apple zeigt nicht, wie viele Credits jeweils enthalten sind.<Src p={P} f="iap" /> Web-Preise erscheinen nach der Anmeldung.</p>
+  <Figure src="/img/charts/ashley-madison-app-store-prices.svg" height={340} alt="Balkendiagramm der Ashley-Madison-Artikel im US App Store: Introductory Package von 41,99 bis 93,99 USD, Premium Package von 99,99 bis 120,99 USD, Mobile Access 19,99 USD." caption="Obere In-App-Artikel laut Apple am 29. November 2026. Derselbe Paketname erscheint zu mehreren Preisen." />
+
+  <h2>Was kostenlos ist</h2>
+  <p>Alle Mitglieder erhalten tägliche Gratis-Winks, tägliche Gratis-Private-Key-Anfragen, unbegrenzt Favorites und Zugang zu Discover.<Src p={P} f="freeperks" /></p>
+
+  <h2>Was Credits kostet</h2>
+  <ul>
+    <li><strong>Nachrichten.</strong> Die erste Nachricht an jemanden kostet Credits; danach sind Nicht-Priority-Nachrichten an dieselbe Person kostenlos.<Src p={P} f="creditsuse" /></li>
+    <li><strong>Zusätzliche Winks und Private-Key-Anfragen</strong> über das tägliche Gratis-Kontingent hinaus.<Src p={P} f="creditsuse" /></li>
+    <li><strong>Priority Messages</strong> (bevorzugte Zustellung und Lesebestätigung) kosten Credits und sind standardmäßig an.<Src p={P} f="priority" /></li>
+    <li><strong>Collect Messages</strong> lassen die kontaktierte Person die Credits zahlen, um zu lesen und zu antworten, sofern sie zustimmt.<Src p={P} f="collect" /></li>
+  </ul>
+  <Figure src="/img/charts/how-ashley-madison-credits-work.svg" height={278} alt="Diagramm der Ashley-Madison-Credits in vier Schritten: kostenlos beitreten mit täglichen Winks und Private-Key-Anfragen, ohne Gratis-Test; das Introductory Package mit 100 Credits kaufen; die erste Nachricht kostet Credits, Folge-Nachrichten an dieselbe Person sind kostenlos, außer Priority; Auto-Credit Top-Up füllt bei 12 Credits auf, außer es ist ausgeschaltet." />
+
+  <h2>Zwei Einstellungen zum Prüfen</h2>
+  <p><strong>Auto-Credit Top-Up</strong> füllt die Credits auf, wenn das Guthaben auf 12 oder weniger fällt, mit dem zuletzt gekauften Paket; war das das Introductory Package mit 100 Credits, wird mit dem 200-Credit-Paket aufgefüllt.<Src p={P} f="topup" /> <strong>Priority Messages</strong> sind standardmäßig an.<Src p={P} f="priority" /> Schalte beides aus, wenn du die Ausgaben steuern willst.</p>
+
+  <h2>Zahlung und Kontoauszug</h2>
+  <p>Ashley Madison akzeptiert gängige Kreditkarten (auch Prepaid), PayPal, Google Pay in den USA und Zahlungsanweisungen in den USA und Kanada.<Src p={P} f="pay" /> Kartenbelastungen nutzen einen diskreten Buchungstext ohne den Namen Ashley Madison; Apple Pay, Google Pay oder iTunes können ihn zeigen.<Src p={P} f="descriptor" /></p>
+
+  <h2>Rückerstattung</h2>
+  <p>Käufe sind in der Regel endgültig, ein Widerrufsrecht gilt aber, wo es das lokale Recht vorsieht.<Src p={P} f="refunds" /> App-Store-Käufe werden nur über Apple erstattet, E-Transfers und Zahlungsanweisungen sind nicht erstattungsfähig, und Widerrufs-Erstattungen werden anteilig auf eine Karte oder eine andere erstattungsfähige Methode zurückgezahlt.<Src p={P} f="refunddetail" /></p>
+</GuidePage>

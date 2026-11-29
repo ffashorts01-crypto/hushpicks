@@ -1,0 +1,34 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import Src from '../../../components/Src.astro';
+import Figure from '../../../components/Figure.astro';
+const P = 'candy-ai';
+---
+<GuidePage cat="ai" crumbName="Candy AI Kosten" published="2026-11-29"
+  title="Candy AI Kosten 2026: Tarife, Tokens, Erstattung"
+  description="Candy-AI-Preise: Premium von 3,99–13,99 € im Monat (Anzeige in EUR), Gratis- und Bezahl-Tarife, Tokens, Premium Plus, Erstattung und Kündigen."
+  h1="Candy AI Kosten: Tarife, Tokens und was du wirklich bekommst"
+  lead="Candy AI verkauft ein Premium-Abo in drei Laufzeiten und nutzt Tokens für Bilder, Stimme und Video. Hier die am 29. November 2026 angezeigten Preise, was jeder Tarif enthält, wie Tokens wirken und was nach einer Kündigung passiert."
+  sources={[[P, 'price'], [P, 'free'], [P, 'paid'], [P, 'plus'], [P, 'tokens'], [P, 'topup'], [P, 'tokenrefund'], [P, 'refund'], [P, 'euwithdraw'], [P, 'cancel'], [P, 'cancelhow'], [P, 'nopause'], [P, 'tokensterms'], [P, 'tokenshelp'], [P, 'pay'], [P, 'billing']]}
+  related={[{ href: '/de/reviews/candy-ai/', label: 'Candy-AI-Test' }, { href: '/de/alternatives/candy-ai/', label: 'Candy-AI-Alternativen' }, { href: '/de/compare/candy-ai-vs-replika/', label: 'Candy AI vs Replika' }, { href: '/de/best/free-ai-girlfriend-apps/', label: 'Kostenlose KI-Freundin-Apps' }, { href: '/de/best/ai-girlfriend-apps/', label: 'Beste KI-Freundin-Apps' }]}>
+  <h2>Candy-AI-Preise</h2>
+  <p>Beim Aufruf aus Deutschland am 29. November 2026 zeigte die Aboseite von Candy AI Premium zu <strong>3,99 € im Monat</strong> im 12-Monats-Tarif, <strong>8,99 € im Monat</strong> im 3-Monats-Tarif oder <strong>9,99 € im ersten Monat</strong> im Monatstarif, danach 13,99 € im Monat.<Src p={P} f="price" /> Zu diesen Monatssätzen kosten 12 Monate 47,88 € und 3 Monate 26,97 €. In anderen Ländern und Währungen können die Preise abweichen.</p>
+  <Figure src="/img/charts/candy-ai-prices.svg" height={300} alt="Balkendiagramm der Candy-AI-Premium-Preise pro Monat in Euro: 12-Monats-Tarif 3,99 €, 3-Monats-Tarif 8,99 €, Monatstarif 9,99 € im ersten Monat und danach 13,99 €." caption="Monatspreise, angezeigt in EUR aus Deutschland am 29. November 2026." />
+
+  <h2>Gratis gegen Premium gegen Premium Plus</h2>
+  <ul>
+    <li><strong>Gratis:</strong> insgesamt bis zu 5 Nachrichten an alle Figuren, eine eigene Figur und ein erzeugtes Bild.<Src p={P} f="free" /></li>
+    <li><strong>Premium:</strong> unbegrenzter Chat und 100 Tokens im Monat; Jahresabos erhalten ihre 100 Tokens monatlich, nicht auf einmal.<Src p={P} f="paid" /></li>
+    <li><strong>Premium Plus:</strong> 330 Tokens im Monat, 20 Speicherplätze, 5 Chat-Klone und 10 % Bonus-Tokens auf Aufladungen bei Quartals- und Jahrestarifen.<Src p={P} f="plus" /> Einen Preis für Premium Plus haben wir auf den öffentlichen Seiten nicht gefunden.</li>
+  </ul>
+
+  <h2>Wofür Tokens bezahlen</h2>
+  <p>Tokens bezahlen das Erzeugen von Bildern und Videos, das Anlegen einer eigenen KI, das Anhören von Sprachnachrichten, Sprachanrufe (Beta) und private Inhaltspakete.<Src p={P} f="tokens" /> Zusätzliche Tokens kannst du jederzeit auf der Token-Seite kaufen.<Src p={P} f="topup" /> Separat gekaufte Token-Pakete sind nur innerhalb von 24 Stunden erstattungsfähig, nur wenn ungenutzt und nur bei Kartenzahlung.<Src p={P} f="tokenrefund" /></p>
+
+  <h2>Rückerstattung und Kündigen</h2>
+  <p>Eine Erstattung kannst du in der Regel innerhalb von 24 Stunden nach der Zahlung beantragen, wenn höchstens 20 Tokens verbraucht wurden; nur Kartenzahlungen gelten.<Src p={P} f="refund" /> Einwohnerinnen und Einwohner der EU und des Vereinigten Königreichs können innerhalb von 14 Tagen nach dem Erstkauf widerrufen, die Erstattung wird um den genutzten Anteil gekürzt; das gilt nicht für Verlängerungen.<Src p={P} f="euwithdraw" /></p>
+  <p>Gekündigt wird unter My Profile &gt; Settings &gt; Unsubscribe.<Src p={P} f="cancelhow" /> Abos lassen sich nicht pausieren.<Src p={P} f="nopause" /> Die Kündigung stoppt Verlängerungen, Premium bleibt bis zum Ende des Zeitraums aktiv; eine Erstattung ist ein gesonderter Antrag.<Src p={P} f="cancel" /> Die Quellen von Candy AI widersprechen sich bei Rest-Tokens: Die Nutzungsbedingungen sagen, ungenutzte Tokens verfallen, wenn ein gekündigtes Abo endet,<Src p={P} f="tokensterms" /> ein Hilfeartikel sagt, das Guthaben bleibe auf dem Konto, sei im Gratis-Tarif aber ausgeblendet.<Src p={P} f="tokenshelp" /> Verbrauch deine Tokens vorsichtshalber vor dem Ende des Zeitraums.</p>
+
+  <h2>Zahlung und Kontoauszug</h2>
+  <p>Candy AI akzeptiert Kredit- und Debitkarten, Kryptowährung, Apple Pay, Google Pay und Überweisung (Volt, Pix).<Src p={P} f="pay" /> Auf dem Kontoauszug steht „EverAI“.<Src p={P} f="billing" /></p>
+</GuidePage>

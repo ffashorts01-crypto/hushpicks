@@ -1,0 +1,35 @@
+---
+import ListPage from '../../../components/ListPage.astro';
+import Src from '../../../components/Src.astro';
+import ExtSrc from '../../../components/ExtSrc.astro';
+import Figure from '../../../components/Figure.astro';
+import { byCat } from '../../../lib/data';
+const list = byCat('ai');
+const C = 'character-ai';
+---
+<ListPage cat="ai" crumbName="Character-AI-Alternativen" list={list}
+  title="Character-AI-Alternativen: Speicher, Stimme, Bilder"
+  description="Character-AI-Alternativen für Erwachsene: Candy AI, Replika, Kindroid und Nomi im Vergleich bei Gratis-Nutzung, Speicher, Stimme, Preisen und Erstattung."
+  h1="Character-AI-Alternativen: Begleiter-Apps mit mehr Speicher und weniger Limits"
+  lead="Character.AI ist kostenlos nutzbar, erlaubt aber keine pornografischen Inhalte, und Figuren können ältere Chat-Teile aus dem Blick verlieren. Wenn du eine Begleiter-App für Erwachsene mit Langzeitgedächtnis, Stimme oder Bildern willst, sind das die von uns bewerteten Alternativen, verglichen anhand ihrer eigenen Dokumentation.">
+  <Fragment slot="intro">
+    <section class="prose" style="margin-bottom:8px">
+      <h2>Was Character.AI anbietet, zum Vergleich</h2>
+      <p>Character.AI sagt, es biete allen Nutzerinnen und Nutzern kostenlosen, unbegrenzten Chat.<ExtSrc s={C} f="free" /> Das Abo c.ai+ ergänzt das Überspringen von Warteräumen, schnellere Antworten (etwa zwei- bis dreimal), einen Community-Kanal für Mitglieder und ein Abzeichen; die Hilfeseite sagt, der Antwortinhalt sei derselbe wie im Gratis-Tarif.<ExtSrc s={C} f="plus" /> Dazwischen liegt der günstigere Tarif (c.ai) lite mit einem täglichen Kontingent an Premium-Chat-Nachrichten, weniger Werbung, 30 statt 15 Memory-Pins und Chat-Anpassung.<ExtSrc s={C} f="lite" /> Im US App Store steht Character.AI+ bei 9,99 und 94,99 USD und Character.AI Lite bei 4,99 USD, Charms-Pakete von 0,99 bis 99,99 USD.<ExtSrc s={C} f="iap" /></p>
+      <p>Zwei Gründe, woanders zu schauen, sind Inhaltsregeln und Speicher. Pornografische Inhalte verstoßen gegen die Nutzungsbedingungen von Character.AI, und das Hilfecenter sagt, sie würden künftig nicht unterstützt.<ExtSrc s={C} f="nsfw" /> Figuren haben außerdem einen begrenzten Gesprächskontext und können Dinge zu vergessen scheinen, die nicht kürzlich erwähnt wurden.<ExtSrc s={C} f="memory" /> Beim Verlassen kannst du Daten und Chats unter den Profileinstellungen exportieren.<ExtSrc s={C} f="export" /></p>
+      <Figure src="/img/charts/character-ai-plans.svg" height={300} alt="Balkendiagramm der Character.AI-Tarife im US App Store: Gratis-Tarif 0 USD mit unbegrenztem Chat, Character.AI Lite 4,99 USD, Character.AI+ 9,99 USD und ein höherer Character.AI+-Artikel zu 94,99 USD." caption="In-App-Artikel von Character.AI, gelistet am 29. November 2026. Character.AI wird von HushPicks nicht bewertet, weil es keine Adult-Plattform ist." />
+    </section>
+  </Fragment>
+  <h2>Welche Alternative zu dir passt</h2>
+  <ul>
+    <li><strong>Du willst Langzeitgedächtnis, das du verwalten kannst:</strong> Replika Ultra lässt dich Erinnerungen speichern und sehen, welche genutzt werden<Src p="replika" f="ultra" />, und Kindroid und Nomi nennen Langzeitgedächtnis in ihren App-Store-Beschreibungen.<Src p="kindroid" f="features" /><Src p="nomi" f="features" /></li>
+    <li><strong>Du willst weiter kostenlos chatten:</strong> Das Wiki von Nomi beschreibt einen unbefristeten Gratis-Tarif mit 50 Nachrichten am Tag<Src p="nomi" f="free" />, und Replika hat den Tarif Free Use.<Src p="replika" f="plans" /> Kindroid hat keinen laufenden Gratis-Tarif, nur eine einmalige Vorschau.<Src p="kindroid" f="nofree" /></li>
+    <li><strong>Du willst Bilder, Stimme und Video:</strong> Candy AI nutzt Tokens für Bilderzeugung, Video, Sprachnachrichten und Anrufe<Src p="candy-ai" f="tokens" />, und bezahlte Tarife enthalten 100 Tokens im Monat.<Src p="candy-ai" f="paid" /> Kindroid nennt Echtzeit-Stimme und Live-Videoanrufe.<Src p="kindroid" f="features" /></li>
+    <li><strong>Du willst den niedrigsten Monatspreis:</strong> Der 12-Monats-Tarif von Candy AI wurde aus Deutschland zu 3,99 € im Monat angezeigt<Src p="candy-ai" f="price" />; Kindroid sagt, der Kauf im Web sei meist günstiger als über App Stores.<Src p="kindroid" f="checkout" /></li>
+  </ul>
+  <h2>Häufige Fragen</h2>
+  <details><summary>Gibt es eine Character-AI-Alternative ohne Filter?</summary><p>Character.AI erlaubt keine pornografischen Inhalte. Andere Begleiter-Apps setzen eigene Regeln, deshalb vor der Zahlung die jeweiligen Nutzungsbedingungen prüfen; Regeln unterscheiden sich und ändern sich.</p></details>
+  <details><summary>Welche Alternative hat das beste Gedächtnis?</summary><p>Replika Ultra, Kindroid und Nomi dokumentieren Langzeitgedächtnis. Replika Ultra zeigt außerdem, welche gespeicherten Erinnerungen genutzt werden.</p></details>
+  <details><summary>Gibt es eine kostenlose Alternative?</summary><p>Nomi hat einen Gratis-Tarif mit 50 Nachrichten am Tag, Replika hat Free Use, und der Gratis-Tarif von Candy AI ist auf insgesamt 5 Nachrichten begrenzt.<Src p="candy-ai" f="free" /> Siehe <a href="/de/best/free-ai-girlfriend-apps/">kostenlose KI-Freundin-Apps</a>.</p></details>
+  <details><summary>Wo finde ich ausführliche Tests?</summary><p>Lies den <a href="/de/reviews/candy-ai/">Candy-AI-Test</a>, den <a href="/de/reviews/replika/">Replika-Test</a> und die <a href="/de/best/ai-girlfriend-apps/">Rangliste der KI-Freundin-Apps</a>.</p></details>
+</ListPage>

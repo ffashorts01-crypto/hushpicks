@@ -1,0 +1,83 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Src from '../../../components/Src.astro';
+import Figure from '../../../components/Figure.astro';
+import PlatformCard from '../../../components/PlatformCard.astro';
+import { SITE, DATA, byId, abs, maxChecked } from '../../../lib/data';
+import { localeFromPath, CATS_L, locPath, detailUrlL, fmtDateL, t, criteriaLabel } from '../../../lib/i18n';
+const sc = byId('stripchat');
+const cb = byId('chaturbate');
+const lang = localeFromPath(Astro.url.pathname);
+const url = Astro.url.pathname;
+const checked = maxChecked(['stripchat', 'chaturbate']);
+const h1 = 'Stripchat vs Chaturbate: Gratis-Zugang, Tokens, Mitgliedschaften und Datenschutz';
+const rows: [string, string, [string, string][], string, [string, string][]][] = [
+  ['Kostenlos zuschauen', 'Ja, in jedem Browser; Tokens optional', [['stripchat', 'free']], 'In den geprüften offiziellen Hilfeseiten nicht bestätigt', []],
+  ['Token-Preise', 'Im Konto sichtbar; je nach Land, Zahlungsmethode und Angeboten', [['stripchat', 'cost'], ['stripchat', 'packages']], 'Kartenpreise an der Kasse; Überweisungskurs 0,08 USD pro Token (Mindestbetrag 250 USD)', [['chaturbate', 'pay']]],
+  ['MwSt.', 'Nicht dokumentiert', [], 'Kann je nach Region im angezeigten Preis enthalten sein', [['chaturbate', 'vat']]],
+  ['Zahlungsmethoden', 'Karten, PayPal, paysafecard, Alipay/UPI, Sofort, Mobilfunkabrechnung, Geschenkkarten, Krypto (je nach Land)', [['stripchat', 'paymethods']], 'Visa, Mastercard, Discover, Krypto, Überweisung, Scheck oder Zahlungsanweisung', [['chaturbate', 'pay']]],
+  ['Mitgliedschaft', 'Ultimate (monatlich oder jährlich); ohne Tokens; Preis im Konto sichtbar', [['stripchat', 'ultimate']], 'Supporter 19,95 USD im Monat mit einmaligem Bonus von 200 Tokens', [['chaturbate', 'supporter']]],
+  ['Anonyme Trinkgelder', 'Mit Ultimate', [['stripchat', 'ultimate']], 'Mit Supporter', [['chaturbate', 'supporter']]],
+  ['Gratis-Tokens', 'Stündliche Verlosung: 50 Tokens an 10 verifizierte Nutzer', [['stripchat', 'giveaway']], 'Einmalig 200 Tokens mit Supporter', [['chaturbate', 'supporter']]],
+  ['Shows', 'Private, Exclusive Private, Spy- und Group-Shows', [['stripchat', 'tokens']], 'Ticket-Shows, bezahlt per Trinkgeld', [['chaturbate', 'tickets']]],
+  ['Rückerstattung', 'Antrag innerhalb von 48 Stunden; lange Private Shows nicht vollständig erstattungsfähig', [['stripchat', 'refund']], 'Telefon-Hotline zur Abrechnung oder Support-Ticket', [['chaturbate', 'refund']]],
+  ['Kontoauszug', 'Paymentico oder ein anderer Zahlungsdienstleister', [['stripchat', 'descriptor']], 'Nicht dokumentiert', []],
+  ['Kontosicherheit', 'Zwei-Faktor-Authentifizierung', [['stripchat', 'twofa']], 'In den geprüften Quellen nicht dokumentiert', []],
+  ['Verlassen', 'In den Einstellungen deaktivieren; Löschen ist ein eigener Vorgang', [['stripchat', 'deactivate']], 'Von der Startseite deaktivieren; nach 120 Tagen keine Rückkehr', [['chaturbate', 'deactivate']]],
+];
+const faqs = [
+  { q: 'Ist Stripchat oder Chaturbate günstiger?', a: 'Keine der beiden Seiten veröffentlicht eine vollständige Kartenpreisliste, deshalb ist ein direkter Preisvergleich aus offiziellen Quellen nicht möglich. Der veröffentlichte Überweisungskurs von Chaturbate liegt bei 0,08 USD pro Token; die Preise von Stripchat unterscheiden sich nach Land und Zahlungsmethode.' },
+  { q: 'Welche Seite ist privater?', a: 'Stripchat dokumentiert Zwei-Faktor-Authentifizierung, einen neutralen Zahlungsdienstleister auf dem Kontoauszug und unsichtbaren Modus mit Ultimate. Chaturbate dokumentiert anonyme Trinkgelder mit Supporter.' },
+  { q: 'Sind beide kostenlos?', a: 'Stripchat sagt, es sei in jedem Browser kostenlos nutzbar. In Deutschland ist vor dem Token-Kauf eine Altersprüfung nötig. Die von uns geprüften Hilfeseiten von Chaturbate sagen das nicht direkt.' },
+];
+const jsonld = [
+  { '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: lang, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+    about: [sc, cb].map((p) => ({ '@type': 'WebApplication', name: p.name, url: (p as any).home, applicationCategory: 'EntertainmentApplication' })),
+    mainEntity: { '@type': 'ItemList', numberOfItems: 2, itemListElement: [sc, cb].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } },
+  { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const crit = DATA.criteria.map((c) => `${criteriaLabel(c.key, lang)} ${(sc.breakdown as Record<string, number>)[c.key].toFixed(1)} vs ${(cb.breakdown as Record<string, number>)[c.key].toFixed(1)}`).join(', ');
+---
+<Base title="Stripchat vs Chaturbate: Tokens, Preise, Datenschutz" description="Stripchat vs Chaturbate aus den Hilfecentern: Gratis-Zugang, Token-Zahlung, Ultimate gegen Supporter, Erstattung, Buchungstexte und Kontosicherheit."
+  crumbs={[{ name: CATS_L[lang].cam.name, href: CATS_L[lang].cam.hub }, { name: 'Stripchat vs Chaturbate', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">Cam-Seiten · Vergleich</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">Stripchat und Chaturbate laufen beide über Tokens und verkaufen beide eine optionale Mitgliedschaft. Die Unterschiede liegen darin, was sie zu Preisen, Erstattung, Buchungstexten und Datenschutz veröffentlichen. Hier der direkte Vergleich, nur anhand der eigenen Seiten.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: SITE.author })}></span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">Recherchierter Vergleich anhand der Hilfe-Seiten und dokumentierter Fakten. Jede Zeile verlinkt die offizielle Quelle.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Kurze Antwort</h2>
+      <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="verdict"><strong>Stripchat passt, wenn…</strong><p class="small">du im Browser kostenlos zuschauen, Zwei-Faktor-Authentifizierung nutzen, einen neutralen Zahlungsdienstleister auf dem Kontoauszug sehen und ein klares 48-Stunden-Fenster für Erstattungen willst. Bewertung: {sc.score.toFixed(1)}/10.</p></div>
+        <div class="verdict"><strong>Chaturbate passt, wenn…</strong><p class="small">du eine Mitgliedschaft mit veröffentlichtem Preis (19,95 USD im Monat) und zusätzlich zu Karte oder Krypto die Zahlung per Überweisung, Scheck oder Zahlungsanweisung willst. Bewertung: {cb.score.toFixed(1)}/10.</p></div>
+      </div>
+    </section>
+    <Figure src="/img/charts/vs-stripchat-chaturbate.svg" height={360} alt={`Balkendiagramm der Bewertungen nach Kriterium, Stripchat vs Chaturbate: ${crit}. Gesamt ${sc.score.toFixed(1)} gegen ${cb.score.toFixed(1)}.`} />
+    <section style="margin-bottom:28px"><h2>Im direkten Vergleich</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Stripchat vs Chaturbate</caption>
+        <thead><tr><th scope="col">Thema</th><th scope="col">Stripchat</th><th scope="col">Chaturbate</th></tr></thead>
+        <tbody>{rows.map(([topic, a, as, b, bs]) => <tr><th scope="row">{topic}</th><td>{a}{as.map(([p, f]) => <Src p={p} f={f} />)}</td><td>{b}{bs.map(([p, f]) => <Src p={p} f={f} />)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">„Nicht dokumentiert“ heißt, wir haben es auf den geprüften offiziellen Seiten nicht gefunden; es kann trotzdem existieren. Unbestätigte Punkte zählen in unseren Bewertungen als nicht erfüllt.</p>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>Tokens und was sie kosten</h2>
+      <p>Keine der beiden Seiten veröffentlicht eine vollständige Kartenpreisliste. Stripchat zeigt Pakete, nachdem du im Konto auf das Plus klickst, und Preise hängen von Land, Zahlungsmethode und persönlichen Angeboten ab.<Src p="stripchat" f="cost" /><Src p="stripchat" f="packages" /> Chaturbate veröffentlicht einen Kurs: Überweisungen werden mit 0,08 USD pro Token gutgeschrieben, Mindestbetrag 250 USD. Krypto-Käufe beginnen bei 250 Tokens, Schecks oder Zahlungsanweisungen bei 160 USD.<Src p="chaturbate" f="pay" /> Je nach Region kann der angezeigte Preis von Chaturbate MwSt. enthalten.<Src p="chaturbate" f="vat" /> In Deutschland musst du bei Stripchat eine Altersprüfung (Selfie, Ausweis oder Yoti) bestehen, bevor du Tokens kaufen kannst.</p>
+      <Figure src="/img/charts/how-cam-tokens-work.svg" height={242} alt="Diagramm der Zahlung auf einer Cam-Seite in vier Schritten: bei Stripchat kostenlos zuschauen, in manchen Ländern mit Altersprüfung; Tokens per Karte, Krypto oder anderen Methoden kaufen, Preise je nach Land; für Trinkgelder, Ticket-Shows, Private oder Group Shows ausgeben; Probleme schnell melden, denn Stripchat verlangt Erstattungsanträge innerhalb von 48 Stunden." />
+      <h2>Mitgliedschaften: Ultimate gegen Supporter</h2>
+      <p>Stripchat Ultimate ergänzt unsichtbaren Modus, anonyme Trinkgelder, unbegrenzte private Nachrichten und Stream-Vorschauen; es ist monatlich oder jährlich (der Jahrestarif enthält 2 kostenlose Monate) und enthält keine Tokens.<Src p="stripchat" f="ultimate" /> Chaturbate Supporter kostet 19,95 USD im Monat und ergänzt eine werbefreie Oberfläche, private Nachrichten, anonyme Trinkgelder, Raumvorschauen und einen einmaligen Bonus von 200 Tokens.<Src p="chaturbate" f="supporter" /></p>
+      <h2>Rückerstattung und Datenschutz</h2>
+      <p>Stripchat verlangt Erstattungsanträge innerhalb von 48 Stunden nach dem Problem, und Private Shows länger als 5 Minuten sind nicht vollständig erstattungsfähig.<Src p="stripchat" f="refund" /> Chaturbate verweist Abrechnungs- und Erstattungsfragen an eine Telefon-Hotline, erstattungsrelevante Fälle zu Broadcastern über ein Ticket.<Src p="chaturbate" f="refund" /> Auf dem Kontoauszug können Stripchat-Belastungen als Paymentico oder ein anderer Anbieter statt als Stripchat erscheinen.<Src p="stripchat" f="descriptor" /> Den Karten-Buchungstext von Chaturbate haben wir nicht dokumentiert gefunden.</p>
+    </div>
+    <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Bewertungen und Quellen</h2><PlatformCard p={sc} /><PlatformCard p={cb} /></section>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Häufige Fragen</h2>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p class="small muted">Mehr: <a href="/de/reviews/stripchat/">Stripchat-Test</a> · <a href="/de/reviews/chaturbate/">Chaturbate-Test</a> · <a href={CATS_L[lang].cam.list}>{CATS_L[lang].cam.listName}</a>.</p>
+    </section>
+  </div>
+</Base>

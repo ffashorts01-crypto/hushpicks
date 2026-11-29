@@ -1,0 +1,81 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Src from '../../../components/Src.astro';
+import Figure from '../../../components/Figure.astro';
+import PlatformCard from '../../../components/PlatformCard.astro';
+import { SITE, DATA, byId, abs, maxChecked } from '../../../lib/data';
+import { localeFromPath, CATS_L, locPath, detailUrlL, fmtDateL, t, criteriaLabel } from '../../../lib/i18n';
+const am = byId('ashley-madison');
+const af = byId('adultfriendfinder');
+const lang = localeFromPath(Astro.url.pathname);
+const url = Astro.url.pathname;
+const checked = maxChecked(['ashley-madison', 'adultfriendfinder']);
+const h1 = 'AdultFriendFinder vs Ashley Madison: Gratis-Funktionen, Kosten und Diskretion';
+const rows: [string, string, [string, string][], string, [string, string][]][] = [
+  ['Beitritt', 'Kostenlos; die Standard-Mitgliedschaft bleibt kostenlos', [['adultfriendfinder', 'free']], 'Kostenlos; kein Gratis-Test', [['ashley-madison', 'credits']]],
+  ['Gratis-Funktionen', 'Blogs, Interessengruppen, Mitgliederberichte, Gewinnspiele, Live-Shows und Chats', [['adultfriendfinder', 'free']], 'Tägliche Winks und Private-Key-Anfragen, Favorites, Discover', [['ashley-madison', 'freeperks']]],
+  ['So zahlst du', 'Gold-Mitgliedschaft: 1, 3 oder 12 Monate', [['adultfriendfinder', 'gold']], 'Credit-Pakete; Introductory Package mit 100 Credits', [['ashley-madison', 'credits'], ['ashley-madison', 'creditsuse']]],
+  ['Veröffentlichte Preise', 'Auf der Bestellseite sichtbar', [['adultfriendfinder', 'gold']], 'US App Store: Pakete 41,99–120,99 USD', [['ashley-madison', 'iap']]],
+  ['Auto-Renew / Aufladung', 'Auto-Renew lässt sich 1–3 Monate pausieren oder kündigen', [['adultfriendfinder', 'renew']], 'Auto-Credit Top-Up bei 12 Credits; Priority Messages standardmäßig an', [['ashley-madison', 'topup'], ['ashley-madison', 'priority']]],
+  ['Zahlungsmethoden', 'Karten, US-Girokonto, Lastschrift, Geschenkkarten, Bargeld/Scheck/Zahlungsanweisung, SMS', [['adultfriendfinder', 'pay']], 'Karten (auch Prepaid), PayPal, Google Pay (US), Zahlungsanweisungen', [['ashley-madison', 'pay']]],
+  ['Kontoauszug', '„FFNHelp.com*FRIENDF“', [['adultfriendfinder', 'descriptor']], 'Diskreter Buchungstext ohne den Namen (Karten)', [['ashley-madison', 'descriptor']]],
+  ['Rückerstattung', 'Auf den geprüften Hilfeseiten keine Erstattungsregel gefunden', [], 'In der Regel endgültig; Widerrufsrecht, wo es das Recht gibt', [['ashley-madison', 'refunds']]],
+  ['Altersprüfung', 'Yoti-Selfie oder Ausweis, wo nötig; optionales Verified-Abzeichen', [['adultfriendfinder', 'av']], 'In den geprüften Quellen nicht dokumentiert', []],
+  ['Datenschutz-Steuerung', 'Sichtbarkeit des Profils für Gäste und Suchmaschinen, versteckte Profilbesuche', [['adultfriendfinder', 'privacy']], 'Foto-Verschlüsselung, Private Keys, iOS-Stealth-Modus', [['ashley-madison', 'privacy']]],
+  ['Verlassen', 'Profil verbergen oder mit Passwort löschen', [['adultfriendfinder', 'close']], 'Deaktivieren (12 Monate gespeichert) oder löschen', [['ashley-madison', 'deactivation']]],
+];
+const faqs = [
+  { q: 'Was ist günstiger, AdultFriendFinder oder Ashley Madison?', a: 'Sie rechnen unterschiedlich ab. AdultFriendFinder verkauft Gold-Mitgliedschaften (Preis an der Kasse); Ashley Madison verkauft Credit-Pakete, ab 41,99 USD im US App Store am 29. November 2026.' },
+  { q: 'Welche Seite ist diskreter?', a: 'Der Karten-Buchungstext von Ashley Madison nennt den Seitennamen nicht, dazu gibt es private Foto-Schlüssel und einen Stealth-Modus. Der Buchungstext von AdultFriendFinder lautet „FFNHelp.com*FRIENDF“.' },
+  { q: 'Kann ich eine der beiden kostenlos nutzen?', a: 'Bis zu einem Punkt ja. Die Standard-Mitgliedschaft von AdultFriendFinder ist mit Community-Funktionen kostenlos; Ashley Madison gibt tägliche Gratis-Winks und Private-Key-Anfragen, verlangt für Nachrichten aber Credits.' },
+];
+const jsonld = [
+  { '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: lang, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+    about: [am, af].map((p) => ({ '@type': 'WebApplication', name: p.name, url: (p as any).home, applicationCategory: 'SocialNetworkingApplication' })),
+    mainEntity: { '@type': 'ItemList', numberOfItems: 2, itemListElement: [am, af].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } },
+  { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const crit = DATA.criteria.map((c) => `${criteriaLabel(c.key, lang)} ${(am.breakdown as Record<string, number>)[c.key].toFixed(1)} vs ${(af.breakdown as Record<string, number>)[c.key].toFixed(1)}`).join(', ');
+---
+<Base title="AdultFriendFinder vs Ashley Madison 2026" description="AdultFriendFinder vs Ashley Madison: Gratis-Funktionen, Gold gegen Credits, Zahlung, Buchungstexte, Erstattung und Datenschutz, aus offiziellen Seiten."
+  crumbs={[{ name: CATS_L[lang].dating.name, href: CATS_L[lang].dating.hub }, { name: 'AdultFriendFinder vs Ashley Madison', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">Erotik-Dating · Vergleich</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">AdultFriendFinder ist eine große, explizitfreundliche Community mit kostenloser Standard-Mitgliedschaft und bezahltem Gold-Upgrade. Ashley Madison ist eine diskrete Dating-Seite, die Gespräche über Credits abrechnet. So vergleichen sie sich, nur anhand dessen, was jede Seite dokumentiert.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: SITE.author })}></span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">Recherchierter Vergleich: wir haben keine der beiden Seiten selbst genutzt. Jede Zeile verlinkt die offizielle Quelle.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Kurze Antwort</h2>
+      <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="verdict"><strong>Ashley Madison passt, wenn…</strong><p class="small">Diskretion am wichtigsten ist: ein Buchungstext ohne den Seitennamen, private Foto-Schlüssel und Stealth-Modus, und du bereit bist, Credits pro Gespräch zu zahlen. Bewertung: {am.score.toFixed(1)}/10.</p></div>
+        <div class="verdict"><strong>AdultFriendFinder passt, wenn…</strong><p class="small">du viel kostenlos nutzen willst (Gruppen, Blogs, Live-Shows), eine Mitgliedschaft pausieren und auf viele Zahlungswege zurückgreifen möchtest. Bewertung: {af.score.toFixed(1)}/10.</p></div>
+      </div>
+    </section>
+    <Figure src="/img/charts/vs-ashley-madison-adultfriendfinder.svg" height={360} alt={`Balkendiagramm der Bewertungen nach Kriterium, Ashley Madison vs AdultFriendFinder: ${crit}. Gesamt ${am.score.toFixed(1)} gegen ${af.score.toFixed(1)}.`} />
+    <section style="margin-bottom:28px"><h2>Im direkten Vergleich</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">AdultFriendFinder vs Ashley Madison</caption>
+        <thead><tr><th scope="col">Thema</th><th scope="col">AdultFriendFinder</th><th scope="col">Ashley Madison</th></tr></thead>
+        <tbody>{rows.map(([topic, a, as, b, bs]) => <tr><th scope="row">{topic}</th><td>{a}{as.map(([p, f]) => <Src p={p} f={f} />)}</td><td>{b}{bs.map(([p, f]) => <Src p={p} f={f} />)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">„Nicht dokumentiert“ oder „nicht gefunden“ heißt, wir haben es auf den geprüften offiziellen Seiten nicht gefunden; es kann trotzdem existieren. Unbestätigte Punkte zählen in unseren Bewertungen als nicht erfüllt.</p>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>Was du kostenlos bekommst</h2>
+      <p>AdultFriendFinder sagt, die Standard-Mitgliedschaft sei kostenlos und bleibe es, mit Blogs, Interessengruppen, Mitgliederberichten, Gewinnspielen sowie Live-Shows und Chats; bezahlte Upgrades schalten den vollen Zugang frei.<Src p="adultfriendfinder" f="free" /> Bei Ashley Madison ist der Beitritt kostenlos, und du erhältst tägliche Winks und Private-Key-Anfragen, unbegrenzt Favorites und Discover, es gibt aber keinen Gratis-Test, und Nachrichten brauchen Credits.<Src p="ashley-madison" f="freeperks" /><Src p="ashley-madison" f="credits" /></p>
+      <h2>So zahlst du</h2>
+      <p>AdultFriendFinder verkauft Gold-Mitgliedschaften für 1, 3 oder 12 Monate, mit Preisen auf der Bestellseite.<Src p="adultfriendfinder" f="gold" /> Auto-Renew lässt sich 1, 2 oder 3 Monate pausieren oder kündigen.<Src p="adultfriendfinder" f="renew" /> Ashley Madison verkauft stattdessen Credit-Pakete. Nach einer ersten Nachricht sind Folge-Nachrichten an dieselbe Person kostenlos, außer als Priority Messages, die standardmäßig an sind.<Src p="ashley-madison" f="creditsuse" /><Src p="ashley-madison" f="priority" /> Siehe <a href="/de/guides/ashley-madison-cost/">Ashley Madison Kosten</a>.</p>
+      <h2>Abrechnung und Datenschutz</h2>
+      <p>Bestellungen bei AdultFriendFinder erscheinen als „FFNHelp.com*FRIENDF“.<Src p="adultfriendfinder" f="descriptor" /> Kartenbelastungen bei Ashley Madison nutzen einen Buchungstext ohne den Seitennamen, Apple Pay, Google Pay oder iTunes können ihn aber zeigen.<Src p="ashley-madison" f="descriptor" /> AdultFriendFinder lässt dich steuern, ob Gäste und Suchmaschinen dein Profil sehen und ob andere sehen, dass du sie angeschaut hast.<Src p="adultfriendfinder" f="privacy" /> Ashley Madison nennt Foto-Verschlüsselung, private Fotos nur mit Erlaubnis und einen Stealth-Modus unter iOS.<Src p="ashley-madison" f="privacy" /></p>
+    </div>
+    <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Bewertungen und Quellen</h2><PlatformCard p={am} /><PlatformCard p={af} /></section>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Häufige Fragen</h2>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p class="small muted">Mehr: <a href="/de/reviews/ashley-madison/">Ashley-Madison-Test</a> · <a href={CATS_L[lang].dating.list}>{CATS_L[lang].dating.listName}</a> · <a href={CATS_L[lang].dating.hub}>Erotik-Dating im Überblick</a>.</p>
+    </section>
+  </div>
+</Base>

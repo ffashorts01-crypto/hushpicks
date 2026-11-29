@@ -29,6 +29,19 @@ export const LOCALIZED = new Set<string>([
   '/reviews/replika/',
   '/reviews/stripchat/',
   '/reviews/chaturbate/',
+  '/reviews/fansly/',
+  '/reviews/fanvue/',
+  '/reviews/ashley-madison/',
+  '/guides/candy-ai-pricing/',
+  '/guides/replika-pricing/',
+  '/guides/ashley-madison-cost/',
+  '/alternatives/candy-ai/',
+  '/alternatives/character-ai/',
+  '/alternatives/replika/',
+  '/compare/fansly-vs-onlyfans/',
+  '/compare/stripchat-vs-chaturbate/',
+  '/compare/candy-ai-vs-replika/',
+  '/compare/adultfriendfinder-vs-ashley-madison/',
 ]);
 
 export function localeFromPath(pathname: string): Lang {
@@ -132,6 +145,9 @@ export const DE_REVIEWS: Record<string, string> = {
   onlyfans: '/de/reviews/onlyfans/',
   stripchat: '/de/reviews/stripchat/',
   chaturbate: '/de/reviews/chaturbate/',
+  fansly: '/de/reviews/fansly/',
+  fanvue: '/de/reviews/fanvue/',
+  'ashley-madison': '/de/reviews/ashley-madison/',
 };
 
 export function reviewUrlL(id: string, lang: Lang): string | undefined {
@@ -153,19 +169,28 @@ export const GUIDES_L: Record<Lang, Record<Cat, { href: string; title: string; b
   de: {
     ai: [
       { href: '/de/best/free-ai-girlfriend-apps/', title: 'Kostenlose KI-Freundin-Apps', blurb: 'Was jede App ohne Bezahlung wirklich erlaubt.' },
-      { href: '/de/reviews/candy-ai/', title: 'Candy-AI-Test', blurb: 'Preise, Tokens, Rückerstattung und Datenschutz, mit Quellen.' },
-      { href: '/de/reviews/replika/', title: 'Replika-Test', blurb: 'Free Use, Pro, Ultra und Platinum, Datenschutz und Rückerstattung.' },
+      { href: '/de/guides/candy-ai-pricing/', title: 'Candy AI Kosten', blurb: 'Premium-Tarife, Tokens, Erstattung und Widerruf in der EU.' },
+      { href: '/de/guides/replika-pricing/', title: 'Replika Kosten', blurb: 'Free Use, Pro, Ultra, Platinum, Web- und Store-Preise.' },
+      { href: '/de/compare/candy-ai-vs-replika/', title: 'Candy AI vs Replika', blurb: 'Preise, Tokens gegen Store-Abos, Erstattung und Datenschutz.' },
+      { href: '/de/alternatives/character-ai/', title: 'Character-AI-Alternativen', blurb: 'Begleiter-Apps mit mehr Speicher, Stimme und Bildern.' },
     ],
     fan: [
       { href: '/de/alternatives/onlyfans/', title: 'OnlyFans-Alternativen', blurb: 'Fansly, Fanvue und LoyalFans aus Sicht von Abonnentinnen und Abonnenten.' },
-      { href: '/de/reviews/onlyfans/', title: 'OnlyFans-Test', blurb: 'Preise, Verlängerung, Steuer, Rückerstattung und Datenschutz.' },
+      { href: '/de/compare/fansly-vs-onlyfans/', title: 'Fansly vs OnlyFans', blurb: 'Verlängerung, Erstattung, Gebühren und Altersprüfung im Vergleich.' },
+      { href: '/de/reviews/fansly/', title: 'Fansly-Test', blurb: 'Tarifstufen, Inaktivitätsgebühr, Erstattung und Ondato in Deutschland.' },
+      { href: '/de/reviews/fanvue/', title: 'Fanvue-Test', blurb: 'Landeswährung, Test-Erinnerung, KI-Labels und Buchungstext.' },
       { href: '/de/guides/how-much-does-onlyfans-cost/', title: 'OnlyFans-Kosten', blurb: 'Abo-Spanne, Trinkgeld, Limits, Steuer und Bundles.' },
     ],
     cam: [
       { href: '/de/reviews/stripchat/', title: 'Stripchat-Test', blurb: 'Kostenloses Zuschauen, Tokens, Ultimate und Datenschutz.' },
       { href: '/de/reviews/chaturbate/', title: 'Chaturbate-Test', blurb: 'Supporter-Mitgliedschaft, Token-Zahlung, Rückerstattung und Altersprüfung.' },
+      { href: '/de/compare/stripchat-vs-chaturbate/', title: 'Stripchat vs Chaturbate', blurb: 'Tokens, Mitgliedschaften, Erstattung und Buchungstexte.' },
     ],
-    dating: [],
+    dating: [
+      { href: '/de/reviews/ashley-madison/', title: 'Ashley-Madison-Test', blurb: 'Credits, App-Store-Pakete, diskrete Abrechnung und Datenschutz.' },
+      { href: '/de/guides/ashley-madison-cost/', title: 'Ashley Madison Kosten', blurb: 'Was gratis ist, was Credits kostet und welche Einstellungen teuer werden.' },
+      { href: '/de/compare/adultfriendfinder-vs-ashley-madison/', title: 'AdultFriendFinder vs Ashley Madison', blurb: 'Gold-Abo gegen Credits, Buchungstexte und Diskretion.' },
+    ],
   },
 };
 

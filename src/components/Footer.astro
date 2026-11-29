@@ -6,9 +6,10 @@ const cats = Object.values(CATS_L[lang]);
 const reviews = lang === 'de'
   ? [
       { href: '/de/reviews/candy-ai/', label: t(lang, 'footerCandy') },
-      { href: '/de/reviews/stripchat/', label: t(lang, 'footerStripchat') },
       { href: '/de/reviews/onlyfans/', label: t(lang, 'platformReview', { name: 'OnlyFans' }) },
-      { href: '/de/reviews/chaturbate/', label: t(lang, 'platformReview', { name: 'Chaturbate' }) },
+      { href: '/de/compare/fansly-vs-onlyfans/', label: t(lang, 'footerFanslyVs') },
+      { href: '/de/reviews/ashley-madison/', label: t(lang, 'platformReview', { name: 'Ashley Madison' }) },
+      { href: '/de/reviews/stripchat/', label: t(lang, 'footerStripchat') },
     ]
   : [
       { href: '/reviews/candy-ai/', label: t(lang, 'footerCandy') },

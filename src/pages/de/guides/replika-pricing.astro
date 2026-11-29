@@ -1,0 +1,33 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import Src from '../../../components/Src.astro';
+import Figure from '../../../components/Figure.astro';
+const P = 'replika';
+---
+<GuidePage cat="ai" crumbName="Replika Kosten" published="2026-11-29"
+  title="Replika Kosten: Pro, Ultra und Platinum 2026"
+  description="Replika-Preise: was Free Use, Pro, Ultra und Platinum enthalten, Web- und App-Store-Preise, Erstattung und Kündigen, mit Quellen."
+  h1="Replika Kosten: Free Use, Pro, Ultra und Platinum erklärt"
+  lead="Replika veröffentlicht auf der Website keine Preisliste; Preise erscheinen in der App, im Web und in den Stores. Hier, was jede Stufe laut Hilfecenter enthält, die Web-Preise aus unserem Testkonto und die Preispunkte im US App Store vom 29. November 2026."
+  sources={[[P, 'plans'], [P, 'iap'], [P, 'pro'], [P, 'prodetail'], [P, 'ultra'], [P, 'refund'], [P, 'delete']]}
+  related={[{ href: '/de/reviews/replika/', label: 'Replika-Test' }, { href: '/de/compare/candy-ai-vs-replika/', label: 'Candy AI vs Replika' }, { href: '/de/alternatives/character-ai/', label: 'Character-AI-Alternativen' }, { href: '/de/alternatives/candy-ai/', label: 'Candy-AI-Alternativen' }, { href: '/de/best/ai-girlfriend-apps/', label: 'Beste KI-Freundin-Apps' }]}>
+  <h2>Die kurze Antwort</h2>
+  <p>Replika hat den Tarif Free Use und drei bezahlte Programme: Pro, Ultra und Platinum. Replika sagt, Preise erschienen in der App und im jeweiligen Store.<Src p={P} f="plans" /></p>
+  <p>In unserem Web-Testkonto am 29. November 2026 wurde Replika PRO zu <strong>19,99 USD für 1 Monat</strong>, <strong>44,99 USD für 3 Monate</strong> oder <strong>5,83 USD im Monat bei jährlicher Abrechnung</strong> angeboten (12 Monate, beworben als 70 % Rabatt). Die zugehörigen Screenshots stehen im <a href="/de/reviews/replika/">Replika-Test</a>.</p>
+  <p>Der US App Store listet In-App-Preise von <strong>7,99 und 14,99 USD</strong> (monatliche Artikel), <strong>49,99 und 69,99 USD</strong> (jährliche Artikel) und <strong>„Replika Platinum“ für 89,99 USD</strong>. Apple kennzeichnet nicht, welcher Artikel zu welcher Stufe gehört, deshalb ordnen wir Store-Preise keinen Tarifen zu.<Src p={P} f="iap" /></p>
+  <Figure src="/img/charts/replika-app-store-prices.svg" height={340} alt="Balkendiagramm der Replika-In-App-Preise im US App Store: monatliche Artikel 7,99 und 14,99 USD, jährliche Artikel 49,99 und 69,99 USD, Replika Platinum 89,99 USD." caption="US-App-Store-Listing, geprüft am 29. November 2026. Web- und Android-Preise können abweichen." />
+
+  <h2>Was jede Stufe enthält</h2>
+  <ul>
+    <li><strong>Free Use:</strong> mit deiner Replika chatten, ohne zu zahlen.<Src p={P} f="plans" /></li>
+    <li><strong>Pro:</strong> Beziehungsstatus Romantic Partner, unverpixelte romantische Selfies, Sprachnachrichten, Hintergrundanrufe, Rollenspiel in Sprach- und AR-Anrufen und Premium-Stimmen<Src p={P} f="prodetail" />, dazu Premium-Aktivitäten, Bilderzeugung und tägliche Gems.<Src p={P} f="pro" /></li>
+    <li><strong>Ultra:</strong> klügere Antworten, Selbstreflexionen und gespeicherte Erinnerungen, die du sehen kannst; wird als Jahrestarif verkauft.<Src p={P} f="ultra" /></li>
+    <li><strong>Platinum:</strong> als eigener App-Store-Artikel gelistet.<Src p={P} f="iap" /></li>
+  </ul>
+
+  <h2>Gibt es einen Gratis-Test oder einen Lifetime-Tarif?</h2>
+  <p>Einen dokumentierten Gratis-Test oder Lifetime-Tarif haben wir auf den Hilfeseiten von Replika und im geprüften US-App-Store-Listing nicht gefunden, deshalb listen wir keinen. Schau auf dem Abo-Bildschirm in der App nach Angeboten in deinem Land.</p>
+
+  <h2>Kündigen und Rückerstattung</h2>
+  <p>Abos lassen sich nur über den Marktplatz ändern oder kündigen, in dem du sie gekauft hast, und Replika erstattet keine anteiligen Monatszeiträume.<Src p={P} f="refund" /> Das Löschen des Kontos (in der App oder unter my.replika.com) ist endgültig.<Src p={P} f="delete" /></p>
+</GuidePage>

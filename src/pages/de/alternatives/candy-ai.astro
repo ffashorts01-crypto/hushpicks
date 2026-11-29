@@ -1,0 +1,35 @@
+---
+import ListPage from '../../../components/ListPage.astro';
+import PlatformCard from '../../../components/PlatformCard.astro';
+import Src from '../../../components/Src.astro';
+import { byCat, byId } from '../../../lib/data';
+const candy = byId('candy-ai');
+const alts = byCat('ai').filter((p) => p.id !== 'candy-ai');
+---
+<ListPage cat="ai" crumbName="Candy-AI-Alternativen" list={alts}
+  title="Candy-AI-Alternativen 2026: Replika, Kindroid, Nomi"
+  description="Candy-AI-Alternativen im Vergleich bei Gratis-Tarifen, Preisen, Erstattung, Datenlöschung und Apps: Replika, Kindroid und Nomi, mit Quellen und Daten."
+  h1="Candy-AI-Alternativen: Replika, Kindroid und Nomi im Vergleich"
+  lead="Du suchst etwas anderes als Candy AI? Vielleicht einen echten Gratis-Tarif, eine iPhone-App oder andere Erstattungsregeln. So unterscheiden sich die wichtigsten Alternativen laut der jeweiligen Dokumentation.">
+  <Fragment slot="intro">
+    <section class="prose" style="margin-bottom:8px">
+      <h2>Candy AI zum Vergleich</h2>
+      <p>Der Gratis-Tarif von Candy AI erlaubt insgesamt 5 Nachrichten.<Src p="candy-ai" f="free" /> Premium wurde aus Deutschland ab 13,99 € im Monat nach einem ersten Monat zu 9,99 € angezeigt, oder günstiger pro Monat in den 3- und 12-Monats-Tarifen,<Src p="candy-ai" f="price" /> und Bilder, Video und Stimme kosten zusätzlich Tokens.<Src p="candy-ai" f="tokens" /> Eine Erstattung ist innerhalb von 24 Stunden nach einer Kartenzahlung möglich, wenn höchstens 20 Tokens verbraucht wurden.<Src p="candy-ai" f="refund" /> Der Dienst läuft im Browser; eine offizielle iOS-App haben wir nicht gefunden. In unserer Bewertung kommt Candy AI auf {candy.score.toFixed(1)}/10. Alle Details stehen im <a href="/de/reviews/candy-ai/">Candy-AI-Test</a> und unter <a href="/de/guides/candy-ai-pricing/">Candy AI Kosten</a>.</p>
+    </section>
+    <PlatformCard p={candy} label="Vergleichsbasis" />
+  </Fragment>
+  <h2>Welche Alternative zu dir passt</h2>
+  <ul>
+    <li><strong>Du willst jeden Tag kostenlos chatten:</strong> Der Gratis-Tarif von Nomi hat 50 Nachrichten pro Tag ohne Enddatum.<Src p="nomi" f="free" /> Replika hat ebenfalls einen Tarif Free Use, ohne veröffentlichte Limits.<Src p="replika" f="plans" /></li>
+    <li><strong>Du willst eine iPhone-App:</strong> Replika, Kindroid und Nomi haben offizielle iOS-Apps mit 18+ im US App Store.<Src p="replika" f="app" /><Src p="kindroid" f="app" /><Src p="nomi" f="app" /></li>
+    <li><strong>Du willst tiefe Anpassung und zahlst von Anfang an:</strong> Kindroid bietet nur eine einmalige Vorschau, danach ein Abo ab 15,99 USD im Monat im US App Store.<Src p="kindroid" f="nofree" /><Src p="kindroid" f="iap" /></li>
+    <li><strong>Du willst Langzeitgedächtnis:</strong> Die App-Store-Beschreibung von Nomi nennt Kurz- und Langzeitgedächtnis,<Src p="nomi" f="features" /> und Replika Ultra lässt dich Erinnerungen speichern und sehen, welche genutzt werden.<Src p="replika" f="ultra" /></li>
+  </ul>
+  <h2>Erstattung im Vergleich</h2>
+  <p>Candy AI ist unter den vier die einzige mit einem klaren Erstattungsfenster (24 Stunden, nur Karte, höchstens 20 Tokens). Replika erstattet keine anteiligen Monate,<Src p="replika" f="refund" /> Nomi erstattet nur nach eigenem Ermessen,<Src p="nomi" f="refund" /> und Kindroid behandelt Verkäufe in der Regel als endgültig und prüft Erstattungen im Einzelfall.<Src p="kindroid" f="refund" /></p>
+  <h2>Häufige Fragen</h2>
+  <details><summary>Was ist die beste kostenlose Alternative zu Candy AI?</summary><p>Für dauerhafte Gratis-Nutzung: Nomi (50 Nachrichten am Tag). Den Vergleich aller Gratis-Kontingente findest du unter <a href="/de/best/free-ai-girlfriend-apps/">kostenlose KI-Freundin-Apps</a>.</p></details>
+  <details><summary>Gibt es eine Candy-AI-Alternative mit App?</summary><p>Ja: Replika, Kindroid und Nomi haben offizielle iOS-Apps mit 18+.</p></details>
+  <details><summary>Welche Alternative schneidet am besten ab?</summary><p>In unserer Bewertung kommt {alts[0].name} auf {alts[0].score.toFixed(1)}/10, vor {alts.slice(1).map((p) => `${p.name} (${p.score.toFixed(1)})`).join(' und ')}. Candy AI selbst kommt auf {candy.score.toFixed(1)}.</p></details>
+  <p class="small muted">Siehe auch <a href="/de/compare/candy-ai-vs-replika/">Candy AI vs Replika</a> und die <a href="/de/alternatives/replika/">Replika-Alternativen</a>.</p>
+</ListPage>

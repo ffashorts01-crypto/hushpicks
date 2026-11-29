@@ -1,0 +1,34 @@
+---
+import ListPage from '../../../components/ListPage.astro';
+import PlatformCard from '../../../components/PlatformCard.astro';
+import Src from '../../../components/Src.astro';
+import { byCat, byId } from '../../../lib/data';
+const replika = byId('replika');
+const alts = byCat('ai').filter((p) => p.id !== 'replika');
+---
+<ListPage cat="ai" crumbName="Replika-Alternativen" list={alts}
+  title="Replika-Alternativen 2026: Candy AI, Nomi, Kindroid"
+  description="Replika-Alternativen im Vergleich: Candy AI, Nomi und Kindroid bei Preisen, Gratis-Tarifen, Erstattung, Speicherdauer und Kontolöschung, mit Quellen."
+  h1="Replika-Alternativen: Preise, Gratis-Tarife und Datenschutz im Vergleich"
+  lead="Wer Alternativen zu Replika sucht, schaut oft nach anderen Preismodellen, Erstattungsregeln oder mehr Kontrolle über Daten. So unterscheiden sich Candy AI, Nomi und Kindroid laut dokumentierter Fakten zu Kosten, Gratis-Limits und Kontolöschung.">
+  <Fragment slot="intro">
+    <section class="prose" style="margin-bottom:8px">
+      <h2>Replika zum Vergleich</h2>
+      <p>Replika hat den Tarif Free Use und die bezahlten Programme Pro, Ultra und Platinum.<Src p="replika" f="plans" /> Eine öffentliche Preisliste gibt es nicht. In unserem Web-Testkonto am 29. November 2026 wurde Replika PRO zu 19,99 USD für 1 Monat, 44,99 USD für 3 Monate oder 5,83 USD im Monat bei jährlicher Abrechnung angeboten; der US App Store listet Preispunkte von 7,99 und 14,99 USD monatlich sowie 49,99, 69,99 und 89,99 USD.<Src p="replika" f="iap" /> Anteilige Monate werden nicht erstattet, Kündigungen laufen über den jeweiligen Store.<Src p="replika" f="refund" /> Textverläufe bleiben 24 Monate, Medien 12 Monate gespeichert, die Kontolöschung ist endgültig.<Src p="replika" f="retention" /><Src p="replika" f="delete" /> In unserer Bewertung kommt Replika auf {replika.score.toFixed(1)}/10. Details im <a href="/de/reviews/replika/">Replika-Test</a> und unter <a href="/de/guides/replika-pricing/">Replika Kosten</a>.</p>
+    </section>
+    <PlatformCard p={replika} label="Vergleichsbasis" />
+  </Fragment>
+  <h2>Welche Alternative zu dir passt</h2>
+  <ul>
+    <li><strong>Du willst einen klaren Erstattungsweg in der EU:</strong> Candy AI erlaubt Erstattungen innerhalb von 24 Stunden bei Kartenzahlung und höchstens 20 verbrauchten Tokens und räumt in der EU und im UK ein 14-tägiges Widerrufsrecht beim Erstkauf ein.<Src p="candy-ai" f="refund" /><Src p="candy-ai" f="euwithdraw" /> Der Gratis-Tarif ist mit insgesamt 5 Nachrichten sehr knapp.<Src p="candy-ai" f="free" /></li>
+    <li><strong>Du willst jeden Tag kostenlos weiterschreiben:</strong> Nomi beschreibt einen unbefristeten Gratis-Tarif mit 50 Nachrichten am Tag.<Src p="nomi" f="free" /> Erstattungen stehen nur im Ermessen von Nomi.<Src p="nomi" f="refund" /></li>
+    <li><strong>Du willst tiefe Anpassung und zahlst von Anfang an:</strong> Kindroid hat nur eine einmalige Vorschau, danach ein Abo ab 15,99 USD im Monat im US App Store.<Src p="kindroid" f="nofree" /><Src p="kindroid" f="iap" /> Erstattungen prüft Kindroid im Einzelfall.<Src p="kindroid" f="refund" /></li>
+  </ul>
+  <h2>Datenschutz im Vergleich</h2>
+  <p>Replika dokumentiert Speicherdauern und eine endgültige Löschung in der App oder unter my.replika.com.<Src p="replika" f="retention" /><Src p="replika" f="delete" /> Candy AI lässt das Konto in den Einstellungen unter „Danger Zone“ löschen; ein Teil der Daten wird für gesetzlich vorgeschriebene Fristen behalten.<Src p="candy-ai" f="delete" /> Nomi und Kindroid dokumentieren jeweils eigene Löschwege in ihren Hilfeseiten; prüfe die Quellen in den Karten unten.</p>
+  <h2>Häufige Fragen</h2>
+  <details><summary>Welche Replika-Alternative hat den besten Gratis-Tarif?</summary><p>Für dauerhafte Nutzung: Nomi mit 50 Nachrichten am Tag. Replika selbst hat Free Use ohne veröffentlichte Limits. Candy AI bleibt bei insgesamt 5 Nachrichten. Siehe <a href="/de/best/free-ai-girlfriend-apps/">kostenlose KI-Freundin-Apps</a>.</p></details>
+  <details><summary>Bekomme ich eine Rückerstattung, wenn ich kündige?</summary><p>Candy AI: innerhalb von 24 Stunden bei Karte und höchstens 20 Tokens, plus 14-tägiges Widerrufsrecht in der EU/im UK beim Erstkauf. Replika erstattet keine anteiligen Monate. Nomi und Kindroid entscheiden im Einzelfall bzw. nach Ermessen.</p></details>
+  <details><summary>Was kosten die Apps im Monat?</summary><p>Candy AI wurde aus Deutschland zu 9,99 € im ersten Monat, danach 13,99 € angezeigt, oder 3,99 € im Monat im Jahrestarif. Replika zeigt Preise in App, Web und Store; im Testkonto lag PRO bei 19,99 USD im Monat. Kindroid startet im US App Store bei 15,99 USD im Monat.</p></details>
+  <p class="small muted">Siehe auch <a href="/de/compare/candy-ai-vs-replika/">Candy AI vs Replika</a> und die <a href="/de/alternatives/candy-ai/">Candy-AI-Alternativen</a>.</p>
+</ListPage>

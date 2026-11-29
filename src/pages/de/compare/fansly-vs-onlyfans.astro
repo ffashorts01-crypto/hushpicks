@@ -1,0 +1,82 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Src from '../../../components/Src.astro';
+import PlatformCard from '../../../components/PlatformCard.astro';
+import { SITE, byId, abs, maxChecked } from '../../../lib/data';
+import { localeFromPath, CATS_L, locPath, detailUrlL, fmtDateL, t } from '../../../lib/i18n';
+const fs = byId('fansly');
+const of = byId('onlyfans');
+const lang = localeFromPath(Astro.url.pathname);
+const url = Astro.url.pathname;
+const checked = maxChecked(['fansly', 'onlyfans']);
+const h1 = 'Fansly vs OnlyFans für Fans: Abrechnung, Verlängerung, Erstattung und Datenschutz';
+const rows: [string, string, [string, string][], string, [string, string][]][] = [
+  ['Folgen', 'Kostenlos folgen; das Abonnieren ist bezahlt', [['fansly', 'follow']], 'Accounts sind bezahlt oder kostenlos', [['onlyfans', 'price']]],
+  ['Abopreise', 'Von jeder Person festgelegt; mehrere Tarifstufen möglich', [['fansly', 'follow'], ['fansly', 'tiers']], '4,99 bis 50 USD im Monat, oder kostenlos; Bundles bis 250 USD', [['onlyfans', 'price']]],
+  ['Währung', 'USD', [['fansly', 'usd']], 'USD; Umrechnungsgebühren des Anbieters möglich', [['onlyfans', 'usd']]],
+  ['Rabatte', 'Aktionen im ersten Monat, private Codes, Mehrmonatspläne', [['fansly', 'deals']], 'Rabattierte Abos verlängern sich zum vollen Preis, außer Auto-Renew ist aus', [['onlyfans', 'trials']]],
+  ['Auto-Renew', 'Standardmäßig an; pro Abo abschaltbar', [['fansly', 'renew']], 'Gratis-Tests verlängern sich nicht automatisch; bezahlte schon, außer ausgeschaltet', [['onlyfans', 'trials']]],
+  ['Rückerstattung', 'In der Regel endgültig; manche Fälle auf das Fansly-Guthaben oder Prüfung durch den Support', [['fansly', 'refund']], 'Alle Abos nicht erstattungsfähig', [['onlyfans', 'cancel']]],
+  ['Altersprüfung', 'Ondato-Selfie (manchmal Ausweis) in DE, UK, Australien, Brasilien und mehreren US-Bundesstaaten', [['fansly', 'av']], 'Alter und Identität vor der Kontoeröffnung bestätigt', [['onlyfans', 'age']]],
+  ['Kontoauszug', 'Nicht dokumentiert', [], '„OnlyFans“, „OF“ oder „OnlyFans.com“', [['onlyfans', 'statement']]],
+  ['Kontosicherheit', 'Zahlungsdaten nicht bei Fansly gespeichert; 2FA mit Authenticator-App', [['fansly', 'nostore']], 'In den geprüften Quellen nicht dokumentiert', []],
+  ['Inaktivitätsgebühr', '5 USD im Monat aus dem Fansly-Wallet nach längerer Nichtnutzung (nicht von der Karte)', [['fansly', 'inactive']], 'Keine dokumentiert', []],
+  ['Entdeckung', 'Personalisierte For-You-Seite', [['fansly', 'fyp']], 'In den geprüften Quellen nicht dokumentiert', []],
+  ['Konto löschen', 'In den geprüften Quellen nicht dokumentiert', [], 'In den Einstellungen; unwiderruflich', [['onlyfans', 'delete']]],
+];
+const faqs = [
+  { q: 'Ist Fansly günstiger als OnlyFans?', a: 'Nicht von der Plattform her: Auf beiden legt jede Person den Preis fest. Bei Fansly sind Aktionen im ersten Monat und Mehrmonatspläne möglich, bei OnlyFans Gratis-Tests und Bundles.' },
+  { q: 'Welche Seite ist auf dem Kontoauszug diskreter?', a: 'OnlyFans dokumentiert, dass Belastungen als „OnlyFans“, „OF“ oder „OnlyFans.com“ erscheinen. Fansly dokumentiert den Buchungstext nicht.' },
+  { q: 'Bekomme ich auf einer der beiden eine Rückerstattung?', a: 'OnlyFans-Abos sind nicht erstattungsfähig. Fansly ist in der Regel endgültig, dokumentiert aber eine Erstattung auf das Guthaben, wenn zugesagte Inhalte ausbleiben und du blockiert wirst.' },
+];
+const jsonld = [
+  { '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: lang, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+    about: [fs, of].map((p) => ({ '@type': 'WebApplication', name: p.name, url: (p as any).home, applicationCategory: 'SocialNetworkingApplication' })),
+    mainEntity: { '@type': 'ItemList', numberOfItems: 2, itemListElement: [fs, of].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } },
+  { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="Fansly vs OnlyFans 2026: Was passt zu Fans?" description="Fansly vs OnlyFans für Fans: Preise, Verlängerung, Erstattung, Altersprüfung, Gebühren und Datenschutz im Vergleich, aus den Hilfeseiten."
+  crumbs={[{ name: CATS_L[lang].fan.name, href: CATS_L[lang].fan.hub }, { name: 'Fansly vs OnlyFans', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">Fan-Plattformen · Vergleich</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">Viele Creatorinnen und Creator posten auf beiden Seiten, deshalb entscheidet oft, wie du zahlst und was passiert, wenn etwas schiefläuft. So vergleichen sich Fansly und OnlyFans für Fans, nur anhand dessen, was jede Plattform dokumentiert.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: SITE.author })}></span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">Recherchierter Vergleich: wir haben keine der beiden Plattformen selbst genutzt. Jede Zeile verlinkt die offizielle Quelle.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Kurze Antwort</h2>
+      <div class="grid-2" style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="verdict"><strong>Fansly passt, wenn…</strong><p class="small">du neue Accounts über einen Feed entdecken, gestufte Abos und Aktionen im ersten Monat willst und einen dokumentierten Erstattungsweg bei nicht gelieferten Inhalten schätzt. Bewertung: {fs.score.toFixed(1)}/10.</p></div>
+        <div class="verdict"><strong>OnlyFans passt, wenn…</strong><p class="small">deine bevorzugten Accounts nur dort sind, du Gratis-Tests ohne automatische Verlängerung willst und die Kontolöschung in den Einstellungen dokumentiert sein soll. Bewertung: {of.score.toFixed(1)}/10.</p></div>
+      </div>
+    </section>
+    <section style="margin-bottom:28px"><h2>Im direkten Vergleich</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Fansly vs OnlyFans für Fans</caption>
+        <thead><tr><th scope="col">Thema</th><th scope="col">Fansly</th><th scope="col">OnlyFans</th></tr></thead>
+        <tbody>{rows.map(([topic, a, as, b, bs]) => <tr><th scope="row">{topic}</th><td>{a}{as.map(([p, f]) => <Src p={p} f={f} />)}</td><td>{b}{bs.map(([p, f]) => <Src p={p} f={f} />)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">„Nicht dokumentiert“ heißt, wir haben es auf den geprüften offiziellen Seiten nicht gefunden; es kann trotzdem existieren. Unbestätigte Punkte zählen in unseren Bewertungen als nicht erfüllt.</p>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>Preise und Verlängerung</h2>
+      <p>Auf beiden Plattformen legen Creatorinnen und Creator den Preis fest, und beide rechnen in US-Dollar ab.<Src p="fansly" f="usd" /><Src p="onlyfans" f="usd" /> OnlyFans dokumentiert eine Spanne von 4,99 bis 50 USD im Monat, dazu kostenlose Seiten und Bundles bis 250 USD.<Src p="onlyfans" f="price" /> Bei Fansly sind mehrere Tarifstufen möglich; ein Wechsel startet die neue Stufe zum vollen Preis, und die Restlaufzeit der alten verfällt.<Src p="fansly" f="tiers" /></p>
+      <p>Die Verlängerung läuft unterschiedlich. Bei OnlyFans verlängert sich ein Gratis-Test nicht von selbst, ein rabattiertes Abo aber zum vollen Preis, sofern Auto-Renew an bleibt.<Src p="onlyfans" f="trials" /> Bei Fansly ist Auto-Renew standardmäßig an und pro Abo abschaltbar; der Zugang bleibt in beiden Fällen bis zum Ende des Zeitraums.<Src p="fansly" f="renew" /> Aktionen bei Fansly zeigen den regulären Preis, der danach gilt.<Src p="fansly" f="deals" /></p>
+      <h2>Rückerstattung und Einwände</h2>
+      <p>OnlyFans sagt, alle Abos seien nicht erstattungsfähig.<Src p="onlyfans" f="cancel" /> Auch Fansly-Käufe sind in der Regel endgültig, ein Abo kann aber auf das Fansly-Guthaben erstattet werden, wenn zugesagte Inhalte ausbleiben und du blockiert wirst; andere Fälle kann der Support prüfen.<Src p="fansly" f="refund" /> Für einen Einwand verlangt Fansly eine E-Mail an den Support mit Transaktions-ID, Datum, Betrag und Belegen.<Src p="fansly" f="dispute" /></p>
+      <h2>Datenschutz und Gebühren</h2>
+      <p>OnlyFans gibt an, auf dem Kontoauszug stünden „OnlyFans“, „OF“ oder „OnlyFans.com“.<Src p="onlyfans" f="statement" /> Den Buchungstext von Fansly haben wir nicht dokumentiert gefunden. Fansly sagt, Zahlungsdaten würden nicht bei Fansly gespeichert, und bietet 2FA mit Authenticator-App.<Src p="fansly" f="nostore" /> Eine Fansly-spezifische Kostenstelle: nach längerer Nichtnutzung kann eine monatliche Inaktivitätsgebühr von 5 USD aus dem Fansly-Wallet gezogen werden, nicht von der Karte.<Src p="fansly" f="inactive" /> In Deutschland prüft Fansly das Alter über Ondato.</p>
+      <h2>Was dir bleibt</h2>
+      <p>Bei Fansly lassen sich gekaufte Medien nicht herunterladen, bleiben aber in der Media Collection sichtbar;<Src p="fansly" f="collection" /> Inhalte für ein Trinkgeld können wieder verschwinden.<Src p="fansly" f="tipcontent" /></p>
+    </div>
+    <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Bewertungen und Quellen</h2><PlatformCard p={fs} /><PlatformCard p={of} /></section>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Häufige Fragen</h2>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p class="small muted">Weitere Optionen: <a href="/de/alternatives/onlyfans/">OnlyFans-Alternativen</a> · <a href="/de/reviews/fanvue/">Fanvue-Test</a> · <a href="/de/reviews/fansly/">Fansly-Test</a> · <a href={CATS_L[lang].fan.list}>{CATS_L[lang].fan.listName}</a>.</p>
+    </section>
+  </div>
+</Base>

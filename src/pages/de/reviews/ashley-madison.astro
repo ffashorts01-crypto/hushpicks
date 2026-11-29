@@ -1,0 +1,60 @@
+---
+import ReviewPage from '../../../components/ReviewPage.astro';
+import Src from '../../../components/Src.astro';
+import Figure from '../../../components/Figure.astro';
+const P = 'ashley-madison';
+---
+<ReviewPage id={P} published="2026-11-29" appCategory="SocialNetworkingApplication"
+  offers={{ price: '0', priceCurrency: 'USD', note: 'Kostenlos beitreten; Nachrichten laufen über bezahlte Credit-Pakete.' }}
+  title="Ashley-Madison-Test 2026: Credits, Kosten, Diskretion"
+  description="Ashley Madison aus dem Hilfecenter: so funktionieren Credits, was gratis ist, App-Store-Pakete, diskrete Abrechnung, Erstattung und Datenschutz-Tools."
+  h1="Ashley-Madison-Test: Credits, Kosten, Diskretion und Ruf"
+  lead="Ashley Madison ist eine diskrete Dating-Seite, die mit Credits statt mit einem Monatsabo arbeitet. So funktioniert das Credit-System, was du kostenlos tun kannst, was Pakete im App Store kosten und welche Datenschutz-Tools dokumentiert sind."
+  skipIf="du einen Gratis-Test, einen festen Monatspreis oder Erstattungen für ungenutzte Credits willst."
+  quick={[
+    { label: 'Beitritt', value: 'Kostenlos; kein Gratis-Test' },
+    { label: 'Täglich kostenlos', value: 'Winks, Private-Key-Anfragen, Favorites, Discover' },
+    { label: 'Mit Credits bezahlt', value: 'Nachrichten, zusätzliche Winks und Private-Key-Anfragen, Priority Messages' },
+    { label: 'Erster Kauf', value: 'Introductory Package mit 100 Credits' },
+    { label: 'US-App-Store-Pakete', value: 'Introductory 41,99–93,99 USD, Premium 99,99–120,99 USD' },
+    { label: 'Auf dem Kontoauszug', value: 'Ein diskreter Buchungstext ohne den Namen Ashley Madison' },
+    { label: 'Rückerstattung', value: 'In der Regel endgültig; Widerrufsrecht, wo es das lokale Recht gibt' },
+    { label: 'Betreiber', value: 'Ruby Life Inc., seit 2002' },
+  ]}
+  toc={[{ id: 'quick', label: 'Kurzüberblick' }, { id: 'proscons', label: 'Vor- und Nachteile' }, { id: 'credits', label: 'So funktionieren Credits' }, { id: 'cost', label: 'Was es kostet' }, { id: 'privacy', label: 'Datenschutz und Diskretion' }, { id: 'refunds', label: 'Rückerstattung' }, { id: 'who', label: 'Für wen es passt' }, { id: 'faq', label: 'FAQ' }]}>
+
+  <section id="credits"><h2>So funktionieren Ashley-Madison-Credits</h2>
+    <p>Die Mitgliedschaft ist kostenlos, aber für Nachrichten brauchst du Credits, ebenso für Winks und Private-Key-Anfragen über das tägliche Gratis-Kontingent hinaus. Nach einer ersten Nachricht sind weitere Nicht-Priority-Nachrichten an dieselbe Person kostenlos.<Src p={P} f="creditsuse" /> Tägliche Gratis-Winks, tägliche Gratis-Private-Key-Anfragen, unbegrenzt Favorites und Zugang zu Discover gelten für alle Mitglieder.<Src p={P} f="freeperks" /></p>
+    <p>Drei Einstellungen solltest du im Blick behalten. Priority Messages (bevorzugte Zustellung mit Lesebestätigung) kosten Credits und sind standardmäßig an.<Src p={P} f="priority" /> Auto-Credit Top-Up füllt dein Guthaben auf, wenn es auf 12 Credits oder weniger fällt, mit dem zuletzt gekauften Paket.<Src p={P} f="topup" /> Eine Collect Message lässt die kontaktierte Person die Credits zahlen, um zu lesen und zu antworten, sofern sie zustimmt.<Src p={P} f="collect" /></p>
+    <Figure src="/img/charts/how-ashley-madison-credits-work.svg" height={278} alt="Diagramm der Ashley-Madison-Credits in vier Schritten: kostenlos beitreten mit täglichen Winks und Private-Key-Anfragen, ohne Gratis-Test; das Introductory Package mit 100 Credits kaufen; die erste Nachricht kostet Credits, Folge-Nachrichten an dieselbe Person sind kostenlos, außer Priority; Auto-Credit Top-Up füllt bei 12 Credits auf, außer es ist ausgeschaltet." />
+  </section>
+
+  <section id="cost"><h2>Was Ashley Madison kostet</h2>
+    <p>Es gibt keinen Gratis-Test; neuen Mitgliedern wird ein Introductory Package mit 100 Credits angeboten.<Src p={P} f="credits" /> Web-Preise erscheinen nach der Anmeldung. Im US App Store lagen die oberen In-App-Artikel am 29. November 2026 beim Introductory Package bei mehreren Preisen von 41,99 bis 93,99 USD, beim Premium Package bei 99,99 bis 120,99 USD und bei Mobile Access bei 19,99 USD. Apple zeigt nicht, wie viele Credits jeder Artikel enthält.<Src p={P} f="iap" /> Die ausführliche Aufschlüsselung steht unter <a href="/de/guides/ashley-madison-cost/">Ashley Madison Kosten</a>.</p>
+    <p>Akzeptiert werden unter anderem gängige Kreditkarten (auch Prepaid), PayPal, Google Pay in den USA und Zahlungsanweisungen in den USA und Kanada; Karten Dritter sind nicht erlaubt.<Src p={P} f="pay" /></p>
+  </section>
+
+  <section id="privacy"><h2>Datenschutz und Diskretion</h2>
+    <ul>
+      <li><strong>Abrechnung.</strong> Kartenbelastungen nutzen einen diskreten Buchungstext ohne den Namen Ashley Madison. Apple Pay, Google Pay oder iTunes können den Namen zeigen, und Banken können Buchungstexte überschreiben.<Src p={P} f="descriptor" /></li>
+      <li><strong>Fotos.</strong> Die Seite nennt Foto-Verschlüsselung, das Teilen privater Bilder nur mit Erlaubnis (Private Keys) und einen Stealth-Modus unter iOS.<Src p={P} f="privacy" /></li>
+      <li><strong>Verlassen.</strong> Du kannst das Konto vorübergehend deaktivieren oder vollständig löschen; deaktivierte Daten bleiben 12 Monate erhalten, damit du zurückkehren kannst.<Src p={P} f="deactivation" /></li>
+    </ul>
+  </section>
+
+  <section id="refunds"><h2>Rückerstattung</h2>
+    <p>Käufe sind in der Regel endgültig, und ungenutzte Abo-Zeit wird nicht erstattet; ein Widerrufsrecht gilt, wo es das lokale Recht vorsieht.<Src p={P} f="refunds" /> App-Store-Käufe werden nur über Apple erstattet, E-Transfers und Zahlungsanweisungen sind nicht erstattungsfähig, und eine Widerrufs-Erstattung wird anteilig auf eine erstattungsfähige Methode wie eine Karte zurückgezahlt.<Src p={P} f="refunddetail" /></p>
+  </section>
+
+  <section id="who"><h2>Für wen Ashley Madison passt</h2>
+    <p>Ashley Madison wird von Ruby Life Inc. betrieben und besteht laut eigener Angabe seit 2002.<Src p={P} f="operator" /> Die Seite richtet sich an Singles, offene Beziehungen, Polyamorie und ethische Nicht-Monogamie ebenso wie an verheiratete Mitglieder.<Src p={P} f="inclusive" /> Sie passt zu Menschen, denen Diskretions-Tools wichtig sind und die lieber pro Gespräch als mit einem Monatsabo zahlen.</p>
+  </section>
+
+  <section id="faq"><h2>Häufige Fragen</h2>
+    <details><summary>Ist Ashley Madison kostenlos?</summary><p>Beitritt und einige tägliche Aktionen sind kostenlos. Gespräche zu beginnen braucht Credits, und es gibt keinen Gratis-Test.</p></details>
+    <details><summary>Was kostet Ashley Madison?</summary><p>Es verkauft Credit-Pakete statt eines Monatstarifs. Im US App Store lagen die Pakete am 29. November 2026 zwischen 41,99 und 120,99 USD. Web-Preise erscheinen nach der Anmeldung.</p></details>
+    <details><summary>Steht Ashley Madison auf meinem Kontoauszug?</summary><p>Kartenbelastungen nutzen einen diskreten Buchungstext ohne den Namen, Apple Pay, Google Pay oder iTunes können ihn aber zeigen, und Banken können Buchungstexte überschreiben.</p></details>
+    <details><summary>Kann ich Credits zurückerhalten?</summary><p>In der Regel nicht, außer in einer gesetzlichen Widerrufsfrist; App-Store-Käufe laufen über Apple.</p></details>
+    <details><summary>Wie schneidet es gegen AdultFriendFinder ab?</summary><p>Siehe <a href="/de/compare/adultfriendfinder-vs-ashley-madison/">AdultFriendFinder vs Ashley Madison</a> und den Vergleich der <a href="/de/best/hookup-sites/">Hookup-Seiten</a>.</p></details>
+  </section>
+</ReviewPage>
