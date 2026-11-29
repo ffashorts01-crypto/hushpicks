@@ -1,6 +1,7 @@
 ---
 import ReviewPage from '../../components/ReviewPage.astro';
 import Src from '../../components/Src.astro';
+import Figure from '../../components/Figure.astro';
 const P = 'stripchat';
 ---
 <ReviewPage id={P} published="2026-11-29" appCategory="EntertainmentApplication"
@@ -18,17 +19,17 @@ const P = 'stripchat';
     { label: 'On your statement', value: 'Paymentico or another payment provider' },
     { label: 'Refunds', value: 'Requests within 48 hours of the problem; limited for long Private shows' },
     { label: 'Security', value: 'Two-factor authentication available' },
-    { label: 'Age checks', value: 'Where the law requires it, via a partner (selfie or ID)' },
+    { label: 'Age checks', value: 'Where the law requires it, via a partner (selfie, ID or Yoti). In Germany, required before buying tokens' },
   ]}
   toc={[{ id: 'quick', label: 'Quick facts' }, { id: 'proscons', label: 'Pros and cons' }, { id: 'free', label: 'What is free' }, { id: 'tokens', label: 'Tokens and prices' }, { id: 'ultimate', label: 'Ultimate membership' }, { id: 'privacy', label: 'Privacy and billing' }, { id: 'refunds', label: 'Refunds' }, { id: 'faq', label: 'FAQ' }]}>
 
   <section id="free"><h2>What you get for free</h2>
     <p>Stripchat describes itself as free to use in any browser, with tokens as an optional extra.<Src p={P} f="free" /> Creating an account is free, and a single-use password is emailed to you at sign-up.<Src p={P} f="signup" /> Every hour, 50 free tokens go to 10 users with a verified email who join the giveaway; prizes have to be claimed within 10 minutes.<Src p={P} f="giveaway" /></p>
-    <p>Where local law requires it, explicit streams stay blurred until you verify your age by video selfie, ID or another method through a verification partner. Stripchat says it receives only the pass result, not your documents.<Src p={P} f="av" /></p>
+    <p>Where local law requires it, explicit streams stay blurred until you verify your age by video selfie, ID or another method through a verification partner. Stripchat says it receives only the pass result, not your documents.<Src p={P} f="av" /> German users must pass an age verification (selfie, ID or Yoti) before they can buy tokens.</p>
   </section>
 
   <section id="tokens"><h2>Tokens and what they cost</h2>
-    <p>Tokens pay for tips and for Private, Exclusive Private, Spy and Group shows, plus model albums.<Src p={P} f="tokens" /> Stripchat does not publish a price list: package sizes and prices depend on your country, your payment method and personal offers, and you see them after clicking the plus button in your account. Larger packages carry bigger discounts.<Src p={P} f="cost" /><Src p={P} f="packages" /> Because we did not create an account, we do not quote token prices.</p>
+    <p>Tokens pay for tips and for Private, Exclusive Private, Spy and Group shows, plus model albums.<Src p={P} f="tokens" /> Stripchat does not publish a price list: package sizes and prices depend on your country, your payment method and personal offers, and you see them after clicking the plus button in your account. Larger packages carry bigger discounts.<Src p={P} f="cost" /><Src p={P} f="packages" /> We created a free test account to check the settings and notification screens. Token package prices still appear only in the purchase dialog and vary by country and payment method, so we do not quote a single price.</p>
     <p>Stripchat does not issue discount coupons; eligible discounts appear in your account, and seasonal promotions are announced by email.<Src p={P} f="nocoupons" /></p>
     <p><strong>Payment methods.</strong> Depending on your country, you can pay by card, PayPal, paysafecard, Alipay or UPI, Sofort, mobile billing, gift cards or cryptocurrency.<Src p={P} f="paymethods" /> Visa, Mastercard, Maestro, Discover, Diners Club and JCB are accepted, including prepaid and virtual cards.<Src p={P} f="cards" /></p>
   </section>
@@ -46,6 +47,8 @@ const P = 'stripchat';
       <li><strong>Two-factor authentication</strong> is available for user accounts.<Src p={P} f="twofa" /></li>
       <li><strong>Leaving.</strong> You can deactivate your account in Settings and Privacy; permanent deletion is a separate process.<Src p={P} f="deactivate" /></li>
     </ul>
+    <Figure src="/img/reviews/stripchat-settings.webp" width={1200} height={670} alt="Stripchat Settings and Privacy page on our test account, showing profile and token visibility, email and password controls, username hushpicks_review, two-factor authentication and the current session." caption="Our test account, November 2026." />
+    <Figure src="/img/reviews/stripchat-notifications.webp" width={1200} height={670} alt="Stripchat notification settings, with options to be notified by email, browser notifications or Telegram when models go live or send a private message." caption="Our test account, November 2026." />
   </section>
 
   <section id="refunds"><h2>Refunds</h2>
@@ -54,6 +57,7 @@ const P = 'stripchat';
 
   <section id="faq"><h2>Questions people ask</h2>
     <details><summary>Is Stripchat free?</summary><p>Watching is free in a browser. You pay only if you buy tokens for tips and shows, or subscribe to Ultimate.</p></details>
+    <details><summary>Do I need to verify my age on Stripchat?</summary><p>Where local law requires it, yes. Explicit streams stay blurred until you verify your age by selfie, ID or a partner such as Yoti. In Germany, this check is required before you can buy tokens. Stripchat says it receives only the pass result, not your documents.</p></details>
     <details><summary>How much are Stripchat tokens?</summary><p>Stripchat shows token packages inside your account, and prices vary by country and payment method, so there is no single public price.</p></details>
     <details><summary>What will my bank statement say?</summary><p>Charges may appear under Paymentico or another payment provider rather than Stripchat.</p></details>
     <details><summary>Does Ultimate include tokens?</summary><p>No. Ultimate adds features such as invisible mode, anonymous tips and unlimited messages, but tokens are bought separately.</p></details>

@@ -1,6 +1,7 @@
 ---
 import ReviewPage from '../../components/ReviewPage.astro';
 import Src from '../../components/Src.astro';
+import Figure from '../../components/Figure.astro';
 const P = 'replika';
 ---
 <ReviewPage id={P} published="2026-11-29" appCategory="LifestyleApplication"
@@ -12,6 +13,7 @@ const P = 'replika';
   skipIf="you want explicit image generation, a clear public price list or refunds for unused time."
   quick={[
     { label: 'Free plan', value: 'Free Use, with paid Pro, Ultra and Platinum programs' },
+    { label: 'Web PRO prices', value: '$19.99 for 1 month, $44.99 for 3 months, or $5.83/month billed annually' },
     { label: 'US App Store price points', value: '$7.99 and $14.99 (monthly items), $49.99 and $69.99 (annual items), Platinum $89.99' },
     { label: 'Pro adds', value: 'Romantic Partner status, unblurred romantic selfies, voice messages, background calls, premium voices' },
     { label: 'Ultra adds', value: 'Smarter replies, self-reflections, saved memories you can see; annual only' },
@@ -27,10 +29,14 @@ const P = 'replika';
     <p><strong>Pro</strong> is the main upgrade. It lets you set the relationship status to Romantic Partner, unblurs romantic selfies, and adds voice messages, background calls, roleplay during voice and AR calls and a choice of premium voices.<Src p={P} f="prodetail" /> The subscription overview also lists premium activities, image generation and daily gems.<Src p={P} f="pro" /></p>
     <p><strong>Ultra</strong> adds smarter replies, self-reflections and the ability to save memories and see which ones are being used. It is sold as an annual plan.<Src p={P} f="ultra" /> <strong>Platinum</strong> appears as its own item in the App Store.<Src p={P} f="iap" /></p>
     <p>If you mostly want to talk, the free tier keeps working without paying. Romance, voice and selfies are the main reasons people upgrade.</p>
+    <Figure src="/img/reviews/replika-chat.webp" width={1200} height={668} alt="Replika web chat on a free test account, showing the default welcome message, the chat composer and a prompt to unlock Replika PRO." caption="Our test account, November 2026." />
   </section>
 
   <section id="prices"><h2>What Replika costs</h2>
-    <p>The US App Store lists in-app price points of $7.99 and $14.99 for monthly items, $49.99 and $69.99 for annual items and "Replika Platinum" at $89.99. Apple does not label which item belongs to which tier, so we do not match prices to plans.<Src p={P} f="iap" /> See our <a href="/guides/replika-pricing/">Replika pricing guide</a> for a chart of these price points and how the tiers differ.</p>
+    <p>Replika does not publish a public price list on its website. Prices appear in the app, on the web and in the relevant app store, and they can differ by platform.<Src p={P} f="plans" /></p>
+    <p>In our web test account on 29 November 2026, Replika PRO was offered at <strong>$19.99 for 1 month</strong>, <strong>$44.99 for 3 months</strong>, or <strong>$5.83 per month billed annually</strong> (12 months, advertised as 70% off).</p>
+    <Figure src="/img/reviews/replika-pro-plans.webp" width={1200} height={670} alt="Replika PRO plan picker on the web showing $19.99 for 1 month, $44.99 for 3 months, and $5.83 per month billed annually." caption="Our test account, November 2026." />
+    <p>The US App Store lists in-app price points of $7.99 and $14.99 for monthly items, $49.99 and $69.99 for annual items and "Replika Platinum" at $89.99. Apple does not label which item belongs to which tier, so we do not match those store prices to plans.<Src p={P} f="iap" /> See our <a href="/guides/replika-pricing/">Replika pricing guide</a> for a chart of the App Store price points and how the tiers differ.</p>
   </section>
 
   <section id="privacy"><h2>Privacy and your data</h2>
@@ -48,7 +54,7 @@ const P = 'replika';
 
   <section id="faq"><h2>Questions people ask</h2>
     <details><summary>Is Replika free?</summary><p>Yes. Free Use keeps working without paying. Pro, Ultra and Platinum are optional paid programs.</p></details>
-    <details><summary>How much is Replika Pro per month?</summary><p>Replika does not publish a price list. The US App Store shows monthly items at $7.99 and $14.99, but it does not say which tier each one belongs to. Your exact price appears in the app before you pay.</p></details>
+    <details><summary>How much is Replika Pro per month?</summary><p>On the web, our test account was offered Replika PRO at $19.99 for 1 month, $44.99 for 3 months, or $5.83 per month billed annually (checked 29 November 2026). The US App Store shows monthly items at $7.99 and $14.99, but it does not say which tier each one belongs to. Your exact price appears in the app or on the web before you pay, and it can differ by platform.</p></details>
     <details><summary>Is Replika safe?</summary><p>Replika documents how long it keeps your messages and media and lets you delete your account permanently. The app is rated 18+ in the US App Store. As with any companion app, avoid sharing details you would not want stored.</p></details>
     <details><summary>Can I get a refund?</summary><p>Replika does not refund partial periods. Purchases are handled by the store you paid through, so refund requests go there.</p></details>
     <details><summary>What are good Replika alternatives?</summary><p>See <a href="/alternatives/candy-ai/">Candy AI alternatives</a>, <a href="/alternatives/character-ai/">Character AI alternatives</a> and our <a href="/best/ai-girlfriend-apps/">AI girlfriend app ranking</a>.</p></details>
