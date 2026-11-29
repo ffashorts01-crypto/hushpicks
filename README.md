@@ -11,6 +11,8 @@ Static Astro site (research-based reviews of 18+ platforms: AI companions, fan p
 ## Data pipeline
 - `tools/build_data.py` holds every platform fact with its source URL + check date, the pros/cons (linked to fact ids), the 20 scoring signals and the score maths.
   Run `python3 tools/build_data.py` → regenerates `src/data/platforms.json`, `src/data/facts/*.json`, `docs/facts.csv`, `docs/scoring-inputs.csv`, `src/data/affiliates.json`.
+- `tools/make_charts.py` (run after build_data.py) writes neutral SVG charts/diagrams to `public/img/charts/`; pages embed them with `components/Figure.astro` (alt text required).
+- Facts for services we do not rate (e.g. Character.AI) live in `EXTRA` in build_data.py → `src/data/extra_facts.json` + `docs/extra-facts.csv`; cite with `components/ExtSrc.astro`.
 - Unverified facts are not stated; unconfirmed signals count as "not met" (see /how-we-rate/).
 - Re-check facts before changing a date: update the fact text/source in `tools/build_data.py` and `D`.
 
