@@ -1,37 +1,42 @@
 ---
 import Base from '../layouts/Base.astro';
 import RankRow from './RankRow.astro';
-import { CATS, DATA, GUIDES, byCat, abs, detailUrl, fmtDate, type Cat } from '../lib/data';
+import { DATA, GUIDES, byCat, abs, type Cat } from '../lib/data';
+import { localeFromPath, CATS_L, GUIDES_L, locPath, detailUrlL, fmtDateL, qualitySignalsL, t } from '../lib/i18n';
 interface Props { cat: Cat; title: string; description: string; h1: string; lead: string }
 const { cat, title, description, h1, lead } = Astro.props;
-const c = CATS[cat];
+const lang = localeFromPath(Astro.url.pathname);
+const c = CATS_L[lang][cat];
 const list = byCat(cat);
-const q = (DATA.quality_signals as Record<string, Record<string, string>>)[cat];
-const jsonld = [{ '@type': 'CollectionPage', name: h1, url: abs(c.hub), about: c.name, dateModified: DATA.checked, publisher: { '@id': 'https://hushpicks.com/#org' },
+const q = qualitySignalsL(cat, lang);
+const guides = lang === 'de' ? GUIDES_L.de[cat] : GUIDES[cat];
+const jsonld = [{ '@type': 'CollectionPage', name: h1, url: abs(c.hub), about: c.name, dateModified: DATA.checked, inLanguage: lang, publisher: { '@id': 'https://hushpicks.com/#org' },
   mainEntity: { '@type': 'ItemList', itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: list.length,
-    itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrl(p)) })) } }];
+    itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } }];
+const listLink = `<a href="${c.list}">${c.listName}</a>`;
+const rateLink = `<a href="${locPath('/how-we-rate/', lang)}">${t(lang, 'howWeRate')}</a>`;
 ---
 <Base title={title} description={description} crumbs={[{ name: c.name, href: c.hub }]} jsonld={jsonld}>
   <section class="hero" style="padding-top:16px"><div class="wrap">
-    <p class="eyebrow">{c.name} · facts checked {fmtDate(list.map((p) => (p as any).checked).sort().at(-1))}</p>
+    <p class="eyebrow">{c.name} · {t(lang, 'factsChecked', { date: fmtDateL(list.map((p) => (p as any).checked).sort().at(-1)!, lang) })}</p>
     <h1>{h1}</h1>
     <p class="lead">{lead}</p>
   </div></section>
   <section class="block alt"><div class="wrap">
-    <div class="sec-head"><div><h2>Our ratings</h2><p class="muted" style="margin:0">Research-based scores out of 10. Full details, pros, cons and sources are on <a href={c.list}>{c.listName.toLowerCase()}</a>.</p></div></div>
+    <div class="sec-head"><div><h2>{t(lang, 'ourRatings')}</h2><p class="muted" style="margin:0" set:html={t(lang, 'ratingsLead', { list: listLink })}></p></div></div>
     <div class="rank-list">{list.map((p, i) => <RankRow p={p} rank={i + 1} slot={`hub-${cat}`} />)}</div>
   </div></section>
   <section class="block"><div class="wrap prose">
     <slot />
-    <h2>How we score {c.name.toLowerCase()}</h2>
-    <p>Every platform is scored with the same six weighted criteria described in <a href="/how-we-rate/">How we rate</a>. For product quality in this category we check four things:</p>
+    <h2>{t(lang, 'howWeScore', { cat: c.name })}</h2>
+    <p set:html={t(lang, 'scoreIntro', { link: rateLink })}></p>
     <ul>{Object.values(q).map((s) => <li>{s}</li>)}</ul>
-    <p>Each item counts only when an official source confirms it. If we could not confirm something, it counts as not met, so a platform with little public documentation scores lower until we can verify more.</p>
-    <h2>Keep reading</h2>
+    <p>{t(lang, 'unconfirmed')}</p>
+    <h2>{t(lang, 'keepReading')}</h2>
     <div class="hub-links">
-      <a class="card" href={c.list}><strong>{c.listName}</strong><span class="small muted">Ranked list with prices, pros and cons, and every source.</span></a>
-      {GUIDES[cat].map((g) => <a class="card" href={g.href}><strong>{g.title}</strong><span class="small muted">{g.blurb}</span></a>)}
-      <a class="card" href="/how-we-rate/"><strong>How we rate</strong><span class="small muted">Criteria, weights and the full scoring checklist.</span></a>
+      <a class="card" href={c.list}><strong>{c.listName}</strong><span class="small muted">{t(lang, 'rankedListBlurb')}</span></a>
+      {guides.map((g) => <a class="card" href={g.href}><strong>{g.title}</strong><span class="small muted">{g.blurb}</span></a>)}
+      <a class="card" href={locPath('/how-we-rate/', lang)}><strong>{t(lang, 'howWeRateCard')}</strong><span class="small muted">{t(lang, 'howWeRateBlurb')}</span></a>
     </div>
   </div></section>
 </Base>

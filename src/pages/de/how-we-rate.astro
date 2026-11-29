@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import { DATA, SITE, byCat, abs, type Cat } from '../../lib/data';
+import { CATS_L, locPath, fmtDateL, criteriaLabel, signalLabel, qualitySignalsL, t } from '../../lib/i18n';
+const lang = 'de' as const;
+const cats = Object.keys(CATS_L.de) as Cat[];
+const jsonld = [{ '@type': 'AboutPage', name: 'So bewertet HushPicks Plattformen', url: abs('/de/how-we-rate/'), dateModified: DATA.checked, inLanguage: 'de', publisher: { '@id': SITE.url + '/#org' } }];
+---
+<Base title="So bewerten wir: die Testmethode von HushPicks"
+  description="Wie HushPicks Plattformen für Erwachsene bewertet: sechs gewichtete Kriterien, eine 20-Punkte-Checkliste, Quellenprüfung und kein Kauf von Listenplätzen."
+  crumbs={[{ name: t(lang, 'howWeRate'), href: '/de/how-we-rate/' }]} jsonld={jsonld}>
+  <div class="wrap prose" style="padding-bottom:40px">
+    <p class="eyebrow">Methode · zuletzt aktualisiert am {fmtDateL(DATA.checked, lang)}</p>
+    <h1>So bewerten wir</h1>
+    <p class="lead muted" style="font-size:1.1rem">Unsere Tests sind recherchebasiert. Wir behaupten nicht, die Dienste selbst genutzt zu haben. Stattdessen sammeln wir Fakten, die Plattformen über sich selbst veröffentlichen, und bewerten sie jedes Mal mit derselben Checkliste.</p>
+
+    <h2>Was „recherchebasiert“ heißt</h2>
+    <ul>
+      <li>Wir lesen offizielle Preisseiten, Hilfeartikel, Nutzungsbedingungen, Datenschutzerklärungen und Einträge im US App Store.</li>
+      <li>Jeder veröffentlichte Fakt ist mit Quellen-URL und Prüfdatum gespeichert. Die Quellen findest du unter jeder Plattform auf unseren Ranglisten.</li>
+      <li>Was wir nicht aus einer offiziellen oder ebenso belastbaren Quelle belegen können, lassen wir weg, statt zu raten.</li>
+      <li>Einige Fakten sind direkte Beobachtungen einer öffentlichen Seite, etwa eine Altersprüfung, die Besuchenden aus Deutschland angezeigt wird. Das kennzeichnen wir.</li>
+      <li>Wir veröffentlichen keine Screenshots expliziter Inhalte und keine Bilder realer Personen.</li>
+    </ul>
+
+    <h2>Die sechs Kriterien und ihre Gewichtung</h2>
+    <div class="weights">
+      {DATA.criteria.map((c) => <div class="w-row"><span>{criteriaLabel(c.key, lang)}</span><b>{c.weight}%</b><div class="track" aria-hidden="true"><i style={`width:${c.weight * 4}%`}></i></div></div>)}
+    </div>
+
+    <h2>Die Checkliste</h2>
+    <p>Jedes Kriterium besteht aus Ja/Nein-Punkten. Ein Punkt zählt nur, wenn eine Quelle ihn bestätigt; nicht Belegtes gilt als nicht erfüllt. Die Kriteriumspunktzahl ist 1 + 9 × (erfüllte Punkte ÷ Punkte im Kriterium), gerundet auf 0,5. Die Gesamtpunktzahl ist der gewichtete Mittelwert der sechs Kriterien, auf eine Nachkommastelle gerundet.</p>
+    {DATA.criteria.filter((c) => c.key !== 'quality').map((c) => (
+      <><h3>{criteriaLabel(c.key, lang)} ({c.weight}%)</h3><ul>{c.signals.map((s) => <li>{signalLabel(s.id, lang, s.label)}</li>)}</ul></>
+    ))}
+    <h3>Produktqualität (20 %), nach Kategorie</h3>
+    {cats.map((k) => <><p style="margin:.6em 0 .2em"><strong>{CATS_L.de[k].name}</strong></p><ul>{Object.values(qualitySignalsL(k, lang)).map((s) => <li>{s}</li>)}</ul></>)}
+
+    <h2>Was wir nie tun</h2>
+    <ul>
+      <li>Provisionssätze fließen nicht in die Punktzahl ein, und Partner können keinen Listenplatz kaufen. Listen sind nach Punktzahl sortiert.</li>
+      <li>Wir schreiben nicht „wir haben getestet“ oder „ich habe genutzt“, wenn wir den Dienst nicht genutzt haben.</li>
+      <li>Wir veröffentlichen keinen Preis, den wir nicht auf einer offiziellen Seite oder im App Store gefunden haben.</li>
+    </ul>
+
+    <h2>Grenzen dieser Methode</h2>
+    <p>Weil nicht belegte Punkte als nicht erfüllt zählen, liegen Plattformen mit weniger öffentlichen Angaben niedriger, selbst wenn eine fehlende Funktion existiert. Preise unterscheiden sich je nach Land und ändern sich oft; App-Store-Angaben sind US-Einträge. Die Community-Größe ist selten nachprüfbar, deshalb stützt sich dieses Kriterium auf dokumentierte Funktionen und Selbstauskünfte. Wir prüfen Fakten mindestens alle drei Monate und immer dann nach, wenn uns eine Änderung bekannt wird.</p>
+
+    <h2>Bewertungseingaben für jede Plattform</h2>
+    <p>Erfüllte Checklistenpunkte, nach Kriterium. Die Kriteriumspunktzahlen sind von 10.</p>
+  </div>
+  <div class="wrap" style="padding-bottom:48px">
+    <div class="tbl-wrap">
+      <table class="cmp">
+        <thead><tr><th scope="col">{t(lang, 'platform')}</th>{DATA.criteria.map((c) => <th scope="col">{criteriaLabel(c.key, lang)}</th>)}<th scope="col">{t(lang, 'score')}</th></tr></thead>
+        <tbody>
+          {cats.flatMap((k) => byCat(k)).map((p) => {
+            const br = p.breakdown as Record<string, number>;
+            const sig = p.signals as Record<string, string[] | null>;
+            return (
+              <tr>
+                <td><a href={`${CATS_L.de[p.category as Cat].list}#${p.id}`}>{p.name}</a><br /><span class="small muted">{CATS_L.de[p.category as Cat].name}</span></td>
+                {DATA.criteria.map((c) => <td>{br[c.key].toFixed(1)}<br /><span class="small muted">{t(lang, 'itemsShort', { met: c.signals.filter((s) => sig[s.id]).length, total: c.signals.length })}</span></td>)}
+                <td class="num">{p.score.toFixed(1)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:10px">Korrekturen: ist ein Fakt falsch oder veraltet, sag uns das über die <a href="/de/contact/">Kontaktseite</a>. Wir prüfen nach und aktualisieren die Punktzahl.</p>
+  </div>
+</Base>

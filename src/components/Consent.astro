@@ -1,13 +1,17 @@
 ---
+import { localeFromPath, locPath, t } from '../lib/i18n';
 interface Props { enabled: boolean }
 const { enabled } = Astro.props;
+const lang = localeFromPath(Astro.url.pathname);
+const details = `<a href="${locPath('/privacy/', lang)}">${t(lang, 'consentDetails')}</a>`;
+const body = (enabled ? t(lang, 'consentBodyOn') : t(lang, 'consentBodyOff')) + ' ' + details;
 ---
 <div class="cookie" role="dialog" aria-labelledby="ck-title" data-consent-enabled={enabled ? '1' : '0'}>
-  <strong id="ck-title">Privacy choices</strong>
-  <p class="small muted" style="margin:.4em 0 0">We use one essential cookie to remember your age confirmation. Page-view statistics come from Cloudflare Web Analytics, which sets no cookies. {enabled ? 'With your permission we also count clicks on partner links (Umami, no cookies, no personal profile).' : 'No optional analytics are active right now.'} <a href="/privacy/">Details</a></p>
+  <strong id="ck-title">{t(lang, 'consentTitle')}</strong>
+  <p class="small muted" style="margin:.4em 0 0" set:html={body}></p>
   <div class="row">
-    {enabled && <button class="btn btn-cta" type="button" data-consent="all">Allow click statistics</button>}
-    <button class="btn btn-ghost" type="button" data-consent="essential">{enabled ? 'Essential only' : 'Close'}</button>
+    {enabled && <button class="btn btn-cta" type="button" data-consent="all">{t(lang, 'consentAllow')}</button>}
+    <button class="btn btn-ghost" type="button" data-consent="essential">{enabled ? t(lang, 'consentEssential') : t(lang, 'consentClose')}</button>
   </div>
 </div>
 <script is:inline>

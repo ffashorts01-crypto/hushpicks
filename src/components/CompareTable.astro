@@ -1,22 +1,27 @@
 ---
 import { type Platform } from '../lib/data';
+import { localeFromPath, platCopy, t } from '../lib/i18n';
 interface Props { list: Platform[]; caption: string }
 const { list, caption } = Astro.props;
+const lang = localeFromPath(Astro.url.pathname);
 ---
 <div class="tbl-wrap stack">
   <table class="cmp">
     <caption class="sr-only">{caption}</caption>
-    <thead><tr><th scope="col">Platform</th><th scope="col">Score</th><th scope="col">Price</th><th scope="col">Free option</th><th scope="col">Statement shows</th></tr></thead>
+    <thead><tr><th scope="col">{t(lang, 'platform')}</th><th scope="col">{t(lang, 'score')}</th><th scope="col">{t(lang, 'price')}</th><th scope="col">{t(lang, 'freeCol')}</th><th scope="col">{t(lang, 'statementShort')}</th></tr></thead>
     <tbody>
-      {list.map((p, i) => (
+      {list.map((p, i) => {
+        const c = platCopy(p, lang);
+        return (
         <tr>
-          <td data-l="Platform"><a href={`#${p.id}`}>{i + 1}. {p.name}</a></td>
-          <td data-l="Score" class="num">{p.score.toFixed(1)}</td>
-          <td data-l="Price">{p.price_short}</td>
-          <td data-l="Free option">{p.free_short}</td>
-          <td data-l="Statement shows">{p.billing_short}</td>
+          <td data-l={t(lang, 'platform')}><a href={`#${p.id}`}>{i + 1}. {p.name}</a></td>
+          <td data-l={t(lang, 'score')} class="num">{p.score.toFixed(1)}</td>
+          <td data-l={t(lang, 'price')}>{c.price_short}</td>
+          <td data-l={t(lang, 'freeCol')}>{c.free_short}</td>
+          <td data-l={t(lang, 'statementShort')}>{c.billing_short}</td>
         </tr>
-      ))}
+        );
+      })}
     </tbody>
   </table>
 </div>

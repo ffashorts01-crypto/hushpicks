@@ -1,0 +1,40 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import Src from '../../../components/Src.astro';
+import Figure from '../../../components/Figure.astro';
+const P = 'onlyfans';
+---
+<GuidePage cat="fan" crumbName="OnlyFans Kosten" published="2026-11-29"
+  title="OnlyFans Kosten: Abos, Trinkgeld und Steuer"
+  description="Was OnlyFans Fans kostet: Abos von 4,99–50 USD, Gratis-Seiten, Bundles bis 250 USD, Trinkgeld- und Tageslimits sowie Steuer aus dem Hilfecenter."
+  h1="OnlyFans Kosten: Abos, Trinkgeld und zusätzliche Abgaben"
+  lead="OnlyFans selbst ist kostenlos; du zahlst Creatorinnen und Creator. Hier die vollständige Übersicht aus dem OnlyFans-Hilfecenter: die Preisspanne, die Accounts festlegen dürfen, Bundles, Trinkgeld- und Ausgabelimits, Steuer und Zusatzabgaben sowie die Verlängerung."
+  sources={[[P, 'price'], [P, 'usd'], [P, 'tax'], [P, 'juris'], [P, 'tiplimit'], [P, 'limits'], [P, 'wallet'], [P, 'renew'], [P, 'trials'], [P, 'cancel'], [P, 'refund'], [P, 'subscribe'], [P, 'statement']]}
+  related={[{ href: '/de/reviews/onlyfans/', label: 'OnlyFans-Test für Abonnentinnen und Abonnenten' }, { href: '/de/alternatives/onlyfans/', label: 'OnlyFans-Alternativen' }, { href: '/de/fan-platforms/', label: 'Fan-Plattformen im Vergleich' }]}>
+  <h2>Die kurze Antwort</h2>
+  <p>Ein bezahltes OnlyFans-Abo kostet zwischen <strong>4,99 und 50 USD im Monat</strong>, festgelegt von der jeweiligen Person. Manche führen kostenlose Seiten und verlangen nur für einzelne Beiträge und Nachrichten Geld. Mehrmonats-Bundles können bis zu <strong>250 USD</strong> kosten.<Src p={P} f="price" /> Alles wird in US-Dollar abgerechnet, und je nach Wohnort können Steuer oder andere Abgaben dazukommen.<Src p={P} f="usd" /><Src p={P} f="tax" /></p>
+  <Figure src="/img/charts/onlyfans-price-limits.svg" height={380} alt="Balkendiagramm der OnlyFans-Limits in US-Dollar: günstigstes bezahltes Abo 4,99 USD im Monat, höchstes 50 USD im Monat, maximales Trinkgeld 100 USD für neue Konten und 200 USD nach 4 Monaten, maximales Bundle 250 USD, tägliches Ausgabelimit für neue Konten 500 USD." caption="Preisspanne und Plattformgrenzen aus dem OnlyFans-Hilfecenter, geprüft am 29. November 2026." />
+
+  <h2>Abopreise</h2>
+  <ul>
+    <li><strong>Monatsabo:</strong> 4,99 bis 50 USD, festgelegt von der Creatorin oder dem Creator.<Src p={P} f="price" /></li>
+    <li><strong>Kostenlose Seiten:</strong> 0 USD für das Abonnement; verdient wird über Pay-per-View-Beiträge und bezahlte Nachrichten.<Src p={P} f="price" /> Eine kostenlose Seite zu abonnieren kostet nichts, du brauchst aber trotzdem eine bestätigte E-Mail und eine hinterlegte Zahlungskarte.<Src p={P} f="subscribe" /></li>
+    <li><strong>Bundles:</strong> zwei oder mehr Monate auf einmal, bis zu 250 USD.<Src p={P} f="price" /></li>
+  </ul>
+
+  <h2>Trinkgeld und Ausgabelimits</h2>
+  <p>Neue Konten können bis zu 100 USD pro Trinkgeld geben, nach vier Monaten bis zu 200 USD. Neu kannst du außerdem bis zu 500 USD am Tag ausgeben, mit höheren Limits für länger bestehende Konten in gutem Stand.<Src p={P} f="tiplimit" /> Die Limits werden automatisch gesetzt; zum Ändern schreibst du an den Support.<Src p={P} f="limits" /> Du kannst ein Wallet aufladen und Abos, Trinkgelder und bezahlte Nachrichten daraus zahlen, optional auch für Verlängerungen.<Src p={P} f="wallet" /></p>
+
+  <h2>Steuer, Zusatzabgaben und Währung</h2>
+  <p>Je nach Wohnort schlägt OnlyFans Umsatz- oder indirekte Steuer auf Abo- und Pay-per-View-Preise auf.<Src p={P} f="tax" /> An manchen Orten kommt eine gesonderte Jurisdiction Charge dazu.<Src p={P} f="juris" /> Beides erscheint, bevor du eine Zahlung bestätigst. Weil die Preise in US-Dollar sind, kann deine Bank eine Umrechnungsgebühr erheben.<Src p={P} f="usd" /></p>
+
+  <h2>Verlängerung: wie aus einmal monatlich wird</h2>
+  <p>Bezahlte Abos verlängern sich automatisch, außer du schaltest Auto-Renew aus, es war ein Gratis-Test, eine Zahlung wurde abgelehnt oder der Preis wurde erhöht.<Src p={P} f="renew" /> Rabattierte Abos verlängern sich nach dem Aktionsende zum vollen Preis, sofern Auto-Renew an ist.<Src p={P} f="trials" /> Auf dem Kontoauszug stehen „OnlyFans“, „OF“ oder „OnlyFans.com“.<Src p={P} f="statement" /></p>
+  <Figure src="/img/charts/how-onlyfans-billing-works.svg" height={260} alt="Diagramm der OnlyFans-Abrechnung in vier Schritten: abonnieren mit bestätigter E-Mail und Zahlungskarte; in USD zahlen, ggf. plus Steuer; automatisch verlängern, außer ausgeschaltet, bei einem Gratis-Test, nach Ablehnung oder nach einer Preiserhöhung; auf der Seite Following kündigen, Zugang bis zum Ende des Zeitraums, keine Erstattung." />
+
+  <h2>Bekommst du Geld zurück?</h2>
+  <p>Abos sind nicht erstattungsfähig; nach der Kündigung behältst du den Zugang bis zum Ende des Zeitraums.<Src p={P} f="cancel" /> Trinkgelder, Streams, bezahlte Beiträge und bezahlte Nachrichten sind ebenfalls nicht erstattungsfähig, außer bei einem Verstoß gegen die Nutzungsbedingungen.<Src p={P} f="refund" /></p>
+
+  <h2>Beispiel: was ein Account in einem Monat kosten kann</h2>
+  <p>Angenommen, ein Account verlangt 9,99 USD im Monat und du gibst einmal 5 USD Trinkgeld. Vor Steuer sind das 14,99 USD, abgerechnet in US-Dollar. Wo Steuer gilt, zeigt OnlyFans die Summe mit Steuer, bevor du bestätigst. Das ist eine Rechnung zum Verständnis, kein Angebot: die Preise setzt jede Person selbst.</p>
+</GuidePage>

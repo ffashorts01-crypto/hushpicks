@@ -1,33 +1,46 @@
 ---
-import { CATS, SITE, fmtDate } from '../lib/data';
+import { CATS_L, localeFromPath, locPath, fmtDateL, t } from '../lib/i18n';
+import { SITE } from '../lib/data';
+const lang = localeFromPath(Astro.url.pathname);
+const cats = Object.values(CATS_L[lang]);
+const reviews = lang === 'de'
+  ? [
+      { href: '/de/reviews/candy-ai/', label: t(lang, 'footerCandy') },
+      { href: '/de/reviews/stripchat/', label: t(lang, 'footerStripchat') },
+      { href: '/de/reviews/onlyfans/', label: t(lang, 'platformReview', { name: 'OnlyFans' }) },
+      { href: '/de/reviews/chaturbate/', label: t(lang, 'platformReview', { name: 'Chaturbate' }) },
+    ]
+  : [
+      { href: '/reviews/candy-ai/', label: t(lang, 'footerCandy') },
+      { href: '/reviews/stripchat/', label: t(lang, 'footerStripchat') },
+      { href: '/reviews/fanvue/', label: t(lang, 'footerFanvue') },
+      { href: '/compare/fansly-vs-onlyfans/', label: t(lang, 'footerFanslyVs') },
+    ];
 ---
 <footer class="site">
   <div class="wrap">
     <div class="cols">
       <div>
         <h2>HushPicks</h2>
-        <p>Research-based reviews and comparisons of adult platforms: AI companions, fan platforms, cam sites and adult dating. Written by the {SITE.author}. Facts last checked {fmtDate(SITE.lastChecked)}.</p>
+        <p>{t(lang, 'footerAbout', { author: SITE.author, date: fmtDateL(SITE.lastChecked, lang) })}</p>
       </div>
-      <div><h2>Categories</h2><ul>{Object.values(CATS).map((c) => <li><a href={c.hub}>{c.name}</a></li>)}</ul></div>
-      <div><h2>Guides</h2><ul>{Object.values(CATS).map((c) => <li><a href={c.list}>{c.listName}</a></li>)}</ul></div>
-      <div><h2>Reviews</h2><ul>
-        <li><a href="/reviews/candy-ai/">Candy AI review</a></li>
-        <li><a href="/reviews/stripchat/">Stripchat review</a></li>
-        <li><a href="/reviews/fanvue/">Fanvue review</a></li>
-        <li><a href="/compare/fansly-vs-onlyfans/">Fansly vs OnlyFans</a></li>
+      <div><h2>{t(lang, 'footerCats')}</h2><ul>{cats.map((c) => <li><a href={c.hub}>{c.name}</a></li>)}</ul></div>
+      <div><h2>{t(lang, 'footerGuides')}</h2><ul>{cats.map((c) => <li><a href={c.list}>{c.listName}</a></li>)}</ul></div>
+      <div><h2>{t(lang, 'footerReviews')}</h2><ul>
+        {reviews.map((r) => <li><a href={r.href}>{r.label}</a></li>)}
       </ul></div>
-      <div><h2>About</h2><ul>
-        <li><a href="/about/">About us</a></li>
-        <li><a href="/how-we-rate/">How we rate</a></li>
-        <li><a href="/affiliate-disclosure/">Affiliate disclosure</a></li>
-        <li><a href="/privacy/">Privacy policy</a></li>
-        <li><a href="/terms/">Terms of use</a></li>
-        <li><a href="/contact/">Contact</a></li>
-        <li><button class="linkbtn" type="button" data-open-consent>Privacy choices</button></li>
+      <div><h2>{t(lang, 'footerAboutH')}</h2><ul>
+        <li><a href={locPath('/about/', lang)}>{t(lang, 'aboutUs')}</a></li>
+        <li><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></li>
+        <li><a href={locPath('/affiliate-disclosure/', lang)}>{t(lang, 'affiliate')}</a></li>
+        <li><a href={locPath('/privacy/', lang)}>{t(lang, 'privacy')}</a></li>
+        <li><a href={locPath('/terms/', lang)}>{t(lang, 'terms')}</a></li>
+        <li><a href={locPath('/contact/', lang)}>{t(lang, 'contact')}</a></li>
+        <li><button class="linkbtn" type="button" data-open-consent>{t(lang, 'privacyChoices')}</button></li>
       </ul></div>
     </div>
     <div class="legal">
-      <p>For adults 18+ only. HushPicks does not host adult content and is not affiliated with the platforms it reviews. Brand names belong to their owners. Prices and features change; always confirm on the platform before paying.</p>
+      <p>{t(lang, 'legal')}</p>
       <p>© 2026 HushPicks</p>
     </div>
   </div>

@@ -1,0 +1,63 @@
+---
+import ReviewPage from '../../../components/ReviewPage.astro';
+import Src from '../../../components/Src.astro';
+import Figure from '../../../components/Figure.astro';
+const P = 'replika';
+---
+<ReviewPage id={P} published="2026-11-29" appCategory="LifestyleApplication"
+  offers={{ price: '0', priceCurrency: 'USD', note: 'Tarif Free Use; Pro, Ultra und Platinum sind bezahlte Programme, verkauft in der App und in App Stores.' }}
+  title="Replika-Test 2026: lohnt sich ein bezahltes Abo?"
+  description="Replika-Test aus Hilfecenter und App Store: Free Use gegen Pro, Ultra und Platinum, Preisangaben, Erstattung, Speicherdauer und Kontolöschung."
+  h1="Replika-Test 2026: lohnt sich ein bezahltes Abo?"
+  lead="Replika ist eine der am längsten bestehenden KI-Begleiter-Apps. Du kannst kostenlos chatten, bezahlte Programme ergänzen Romantik, Stimme, Selfies und ein besseres Gedächtnis. Das dokumentiert Replika selbst zu Tarifen, Preisen, Erstattung und deinen Daten."
+  skipIf="du explizite Bilderzeugung, eine klare öffentliche Preisliste oder Erstattung für ungenutzte Zeit willst."
+  quick={[
+    { label: 'Gratis-Tarif', value: 'Free Use, dazu bezahlte Programme Pro, Ultra und Platinum' },
+    { label: 'Web-Preise für PRO', value: '19,99 USD für 1 Monat, 44,99 USD für 3 Monate oder 5,83 USD/Monat bei jährlicher Abrechnung' },
+    { label: 'Web-Preise für PRO', value: '19,99 USD für 1 Monat, 44,99 USD für 3 Monate oder 5,83 USD/Monat bei jährlicher Abrechnung' },
+    { label: 'Preisangaben im US App Store', value: '7,99 und 14,99 USD (monatliche Artikel), 49,99 und 69,99 USD (jährliche Artikel), Platinum 89,99 USD' },
+    { label: 'Pro ergänzt', value: 'Status Romantic Partner, entsperrte romantische Selfies, Sprachnachrichten, Hintergrundanrufe, Premium-Stimmen' },
+    { label: 'Ultra ergänzt', value: 'Klügere Antworten, Selbstreflexionen, sichtbare gespeicherte Erinnerungen; nur jährlich' },
+    { label: 'Rückerstattung', value: 'Keine für anteilige Zeiträume; über den Store, in dem du gezahlt hast' },
+    { label: 'Speicherdauer', value: 'Texte 24 Monate, Medien 12 Monate, solange das Konto besteht' },
+    { label: 'Konto löschen', value: 'In der App oder unter my.replika.com; endgültig' },
+    { label: 'Plattformen', value: 'Web und iOS (im US App Store mit 18+ bewertet)' },
+  ]}
+  toc={[{ id: 'quick', label: 'Kurzüberblick' }, { id: 'proscons', label: 'Vor- und Nachteile' }, { id: 'plans', label: 'Gratis- und Bezahl-Tarife' }, { id: 'prices', label: 'Was es kostet' }, { id: 'privacy', label: 'Datenschutz und Daten' }, { id: 'refunds', label: 'Kündigen und Erstattung' }, { id: 'faq', label: 'FAQ' }]}>
+
+  <section id="plans"><h2>Free Use gegen Pro, Ultra und Platinum</h2>
+    <p>Replika hat einen Tarif Free Use und drei bezahlte Programme: Pro, Ultra und Platinum. Replika sagt, Preise erschienen in der App und im jeweiligen App Store, nicht auf einer öffentlichen Preisseite.<Src p={P} f="plans" /></p>
+    <p><strong>Pro</strong> ist das wesentliche Upgrade. Du kannst den Beziehungsstatus auf Romantic Partner setzen, die Unschärfe romantischer Selfies aufheben, und es ergänzt Sprachnachrichten, Hintergrundanrufe, Rollenspiel in Sprach- und AR-Anrufen sowie eine Auswahl an Premium-Stimmen.<Src p={P} f="prodetail" /> Die Abo-Übersicht nennt außerdem Premium-Aktivitäten, Bilderzeugung und tägliche Gems.<Src p={P} f="pro" /></p>
+    <p><strong>Ultra</strong> ergänzt klügere Antworten, Selbstreflexionen und die Möglichkeit, Erinnerungen zu speichern und zu sehen, welche genutzt werden. Es wird als Jahrestarif verkauft.<Src p={P} f="ultra" /> <strong>Platinum</strong> erscheint im App Store als eigener Artikel.<Src p={P} f="iap" /></p>
+    <p>Wenn du vor allem sprechen willst, läuft der Gratis-Tarif ohne Zahlung weiter. Romantik, Stimme und Selfies sind die häufigsten Gründe für ein Upgrade.</p>
+    <Figure src="/img/reviews/replika-chat.webp" width={1200} height={668} alt="Replika-Webchat in einem kostenlosen Testkonto mit der Standard-Willkommensnachricht, dem Eingabefeld und einem Hinweis, Replika PRO freizuschalten." caption="Unser Testkonto, November 2026." />
+  </section>
+
+  <section id="prices"><h2>Was Replika kostet</h2>
+    <p>Replika veröffentlicht auf der Website keine öffentliche Preisliste. Preise erscheinen in der App, im Web und im jeweiligen App Store und können je nach Plattform unterschiedlich sein.<Src p={P} f="plans" /></p>
+    <p>In unserem Web-Testkonto am 29. November 2026 wurde Replika PRO für <strong>19,99 USD für 1 Monat</strong>, <strong>44,99 USD für 3 Monate</strong> oder <strong>5,83 USD pro Monat bei jährlicher Abrechnung</strong> angeboten (12 Monate, beworben als 70 % Rabatt).</p>
+    <Figure src="/img/reviews/replika-pro-plans.webp" width={1200} height={670} alt="Auswahl der Replika-PRO-Tarife im Web mit 19,99 USD für 1 Monat, 44,99 USD für 3 Monate und 5,83 USD pro Monat bei jährlicher Abrechnung." caption="Unser Testkonto, November 2026." />
+    <p>Der US App Store listet In-App-Preise von 7,99 und 14,99 USD für monatliche Artikel, 49,99 und 69,99 USD für jährliche Artikel und „Replika Platinum“ für 89,99 USD. Apple kennzeichnet nicht, welcher Artikel zu welcher Stufe gehört, deshalb ordnen wir diese Store-Preise keinen Tarifen zu.<Src p={P} f="iap" /> Deinen genauen Preis siehst du in der App oder im Web, bevor du zahlst.</p>
+  </section>
+
+  <section id="privacy"><h2>Datenschutz und deine Daten</h2>
+    <ul>
+      <li><strong>Speicherdauer.</strong> Solange dein Konto besteht, behält Replika den Textverlauf 24 Monate und Fotos, Videos und Sprachnachrichten 12 Monate. Profildaten werden innerhalb von 60 Tagen nach der Kontolöschung gelöscht.<Src p={P} f="retention" /></li>
+      <li><strong>Löschen.</strong> Du kannst dein Konto in der App oder unter my.replika.com löschen, und die Löschung ist endgültig.<Src p={P} f="delete" /></li>
+      <li><strong>Altersfreigabe.</strong> Die offizielle iOS-App von Luka, Inc. ist im US App Store mit 18+ bewertet.<Src p={P} f="app" /></li>
+    </ul>
+    <p>Einen dokumentierten Buchungstext oder eine Altersprüfung über die Store-Freigabe hinaus haben wir nicht gefunden, deshalb gelten diese Checklistenpunkte als nicht erfüllt.</p>
+  </section>
+
+  <section id="refunds"><h2>Kündigen und Rückerstattung</h2>
+    <p>Abos lassen sich nur über den Marktplatz ändern oder kündigen, in dem du sie gekauft hast (etwa App Store oder Google Play), und Replika erstattet keine anteiligen Monatszeiträume.<Src p={P} f="refund" /> Kündige mindestens einen Tag vor der Verlängerung, wenn du keinen weiteren Zeitraum willst.</p>
+  </section>
+
+  <section id="faq"><h2>Häufige Fragen</h2>
+    <details><summary>Ist Replika kostenlos?</summary><p>Ja. Free Use läuft ohne Zahlung weiter. Pro, Ultra und Platinum sind optionale bezahlte Programme.</p></details>
+    <details><summary>Was kostet Replika Pro im Monat?</summary><p>Im Web wurde unserem Testkonto Replika PRO für 19,99 USD für 1 Monat, 44,99 USD für 3 Monate oder 5,83 USD pro Monat bei jährlicher Abrechnung angeboten (geprüft am 29. November 2026). Der US App Store zeigt monatliche Artikel zu 7,99 und 14,99 USD, sagt aber nicht, welche Stufe welcher Artikel ist. Deinen genauen Preis siehst du in der App oder im Web vor der Zahlung; er kann je nach Plattform unterschiedlich sein.</p></details>
+    <details><summary>Wie geht Replika mit Daten um?</summary><p>Replika dokumentiert, wie lange Nachrichten und Medien gespeichert werden, und lässt dich dein Konto endgültig löschen. Die App ist im US App Store mit 18+ bewertet. Wie bei jeder Begleiter-App solltest du keine Angaben teilen, die du nicht gespeichert wissen willst.</p></details>
+    <details><summary>Bekomme ich eine Rückerstattung?</summary><p>Replika erstattet keine anteiligen Zeiträume. Käufe laufen über den Store, in dem du gezahlt hast, deshalb gehen Erstattungsanträge dorthin.</p></details>
+    <details><summary>Welche Alternativen gibt es?</summary><p>Siehe unseren <a href="/de/reviews/candy-ai/">Candy-AI-Test</a> und die <a href="/de/best/ai-girlfriend-apps/">Rangliste der KI-Freundin-Apps</a>.</p></details>
+  </section>
+</ReviewPage>

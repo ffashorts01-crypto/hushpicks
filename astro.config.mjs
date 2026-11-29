@@ -11,14 +11,15 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'always' },
   compressHTML: true,
-  // Future locales: add 'de' and 'ru' here; English stays at the root (prefixDefaultLocale: false).
-  i18n: { locales: ['en'], defaultLocale: 'en', routing: { prefixDefaultLocale: false } },
+  i18n: { locales: ['en', 'de'], defaultLocale: 'en', routing: { prefixDefaultLocale: false } },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/go/') && !page.endsWith('/404/'),
+      i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de' } },
       serialize(item) {
         const path = new URL(item.url).pathname;
-        item.lastmod = LASTMOD[path] ?? LASTMOD.default;
+        const enPath = path.startsWith('/de/') ? path.slice(3) : path === '/de/' ? '/' : path;
+        item.lastmod = LASTMOD[path] ?? LASTMOD[enPath] ?? LASTMOD.default;
         return item;
       },
     }),

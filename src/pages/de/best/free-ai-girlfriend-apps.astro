@@ -1,0 +1,78 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Src from '../../../components/Src.astro';
+import CtaButton from '../../../components/CtaButton.astro';
+import { SITE, byId, abs, maxChecked } from '../../../lib/data';
+import { CATS_L, locPath, detailUrlL, fmtDateL, t } from '../../../lib/i18n';
+const order = ['nomi', 'replika', 'kindroid', 'candy-ai'];
+const ps = order.map((id) => byId(id));
+const url = Astro.url.pathname;
+const lang = 'de' as const;
+const checked = maxChecked(order);
+const h1 = 'Kostenlose KI-Freundin-Apps: was du ohne Zahlung wirklich bekommst';
+const free: Record<string, { allowance: string; kind: string; after: string }> = {
+  nomi: { allowance: '50 Nachrichten am Tag', kind: 'Dauerhaft', after: 'Upgrade für mehr; nach einem Downgrade werden Gruppenchats, Video, Sprachnachrichten und Anrufe schreibgeschützt' },
+  replika: { allowance: 'Tarif „Free Use“; Limits nicht veröffentlicht', kind: 'Dauerhaft', after: 'Selfies, Bilderzeugung, Sprachnachrichten und Premium-Stimmen brauchen Pro' },
+  kindroid: { allowance: 'Eine Vorschau: 50 Nachrichten (in manchen Regionen 15), 5 Selfies, bis zu 2 Kindroids', kind: 'Einmalig', after: 'Das Konto wird schreibgeschützt, bis du ein Abo abschließt' },
+  'candy-ai': { allowance: '5 Nachrichten insgesamt, 1 eigene Figur, 1 Bild', kind: 'Einmalig', after: 'Premium ist nötig, um weiterzuschreiben' },
+};
+const jsonld = [{ '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: 'de', author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+  mainEntity: { '@type': 'ItemList', numberOfItems: ps.length, itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } }];
+---
+<Base title="Kostenlose KI-Freundin-Apps: echte Gratis-Limits 2026" description="Was Nomi, Replika, Kindroid und Candy AI ohne Zahlung erlauben: Tageslimits, einmalige Vorschauen, Sperren danach und wie Tests umgewandelt werden."
+  crumbs={[{ name: CATS_L.de.ai.name, href: CATS_L.de.ai.hub }, { name: 'Kostenlose KI-Freundin-Apps', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">KI-Begleiter · Gratis-Tarife im Vergleich</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">„Kostenlos“ heißt bei KI-Begleiter-Apps sehr Unterschiedliches: ein Tageskontingent, eine einmalige Vorschau oder ein paar Nachrichten. Wir haben nur die Gratis-Tarife verglichen und nach dem sortiert, was du ohne Zahlung tun kannst.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span>{t(lang, 'byTeam', { author: SITE.author })}</span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">Recherchebasiert: wir haben diese Apps nicht selbst getestet. Die Gratis-Limits stammen aus der Dokumentation jeder App und sind neben jedem Fakt verlinkt. Für die Gesamtwertung inklusive bezahlter Tarife siehe <a href="/de/best/ai-girlfriend-apps/">die besten KI-Freundin-Apps</a>.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Gratis-Tarife im Überblick</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Gratis-Tarife von KI-Begleiter-Apps</caption>
+        <thead><tr><th scope="col">App</th><th scope="col">Gratis-Kontingent</th><th scope="col">Art</th><th scope="col">Nach dem kostenlosen Teil</th><th scope="col">Gesamtpunktzahl</th></tr></thead>
+        <tbody>{ps.map((p) => <tr><th scope="row"><a href={`#${p.id}`}>{p.name}</a></th><td>{free[p.id].allowance}</td><td>{free[p.id].kind}</td><td>{free[p.id].after}</td><td>{p.score.toFixed(1)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">Die Reihenfolge gilt nur für das Gratis-Kontingent. Die Gesamtpunktzahl umfasst auch bezahlte Tarife, Datenschutz und Vertrauen; siehe <a href="/de/how-we-rate/">so bewerten wir</a>.</p>
+    </section>
+
+    <div class="prose" style="padding-bottom:36px">
+      <section id="nomi"><h2>1. Nomi: der nutzbarste Gratis-Tarif</h2>
+        <p>Das eigene Wiki von Nomi beschreibt einen unbefristeten Gratis-Tarif mit 50 Nachrichten pro Tag.<Src p="nomi" f="free" /> Damit ist es die einzige App hier, die du täglich ohne Zahlung weiter nutzen kannst. Wenn du später ein Abo nimmst und dann zurückstufst, laufen Einzelchats weiter, während Gruppenchats, Videoerstellung, Sprachnachrichten und Anrufe schreibgeschützt werden.<Src p="nomi" f="downgrade" /></p>
+        <p>Bezahlte Tarife im US App Store beginnen bei 9,99 USD im Monat (Launch Plan); der Standard Plan kostet 15,99 USD im Monat.<Src p="nomi" f="iap" /> Zahlungen sind außer nach Ermessen von Nomi nicht erstattungsfähig.<Src p="nomi" f="refund" /></p>
+        <p><a href={detailUrlL(byId('nomi'), lang)}>Nomi-Details und Punktzahl ({byId('nomi').score.toFixed(1)}/10)</a></p>
+      </section>
+      <section id="replika"><h2>2. Replika: kostenloser Chat, bezahlte Extras</h2>
+        <p>Replika hat einen Tarif „Free Use“ neben drei bezahlten Programmen: Pro, Ultra und Platinum.<Src p="replika" f="plans" /> Nachrichtenlimits für den Gratis-Tarif veröffentlicht Replika nicht, deshalb nennen wir keine Zahl. Wohl aber, was Pro freischaltet: Beziehungsstatus, Premium-Aktivitäten, Selfies, Bilderzeugung, Sprachnachrichten, Hintergrundanrufe, tägliche Gems und Premium-Stimmen.<Src p="replika" f="pro" /> Das gehört nicht zum Gratis-Tarif.</p>
+        <p>Bezahlte Abos werden über den Store gekauft und gekündigt, in dem du gezahlt hast, und anteilige Monate werden nicht erstattet.<Src p="replika" f="refund" /></p>
+        <p><a href={detailUrlL(byId('replika'), lang)}>Replika-Test und Punktzahl ({byId('replika').score.toFixed(1)}/10)</a></p>
+      </section>
+      <section id="kindroid"><h2>3. Kindroid: eine einmalige Vorschau</h2>
+        <p>Kindroid hat keinen dauerhaften Gratis-Tarif. Jede Person erhält eine Konto-Vorschau: 50 Nachrichten (in manchen Regionen 15), 5 Selfies, 5.000 Audio-Credits und bis zu 2 Kindroids. Danach wird das Konto schreibgeschützt, bis du ein Abo abschließt.<Src p="kindroid" f="nofree" /> Schreibgeschützte Konten können Inhalte weiterhin ansehen, exportieren und löschen.<Src p="kindroid" f="export" /></p>
+        <p>Neue Nutzerinnen und Nutzer können auch einen 3-Tage-Test erhalten, der aber ein Zahlungsmittel braucht und ohne Kündigung zum bezahlten Abo wird; Kindroid mailt einen Tag vorher eine Erinnerung.<Src p="kindroid" f="trial" /></p>
+        <p><a href={detailUrlL(byId('kindroid'), lang)}>Kindroid-Details und Punktzahl ({byId('kindroid').score.toFixed(1)}/10)</a></p>
+      </section>
+      <section id="candy-ai"><h2>4. Candy AI: genug zum Umsehen</h2>
+        <p>Kostenlose Candy-AI-Konten können insgesamt 5 Nachrichten an alle Figuren senden, eine eigene Figur anlegen und ein Bild erzeugen.<Src p="candy-ai" f="free" /> Premium ergänzt unbegrenzten Chat und 100 Tokens im Monat.<Src p="candy-ai" f="paid" /> Die Gesamtpunktzahl bezieht sich auf den bezahlten Tarif, nicht auf den Gratis-Tarif.</p>
+        <p><a href="/de/reviews/candy-ai/">Candy-AI-Test lesen ({byId('candy-ai').score.toFixed(1)}/10)</a> oder alle Apps in der <a href="/de/best/ai-girlfriend-apps/">Rangliste der KI-Freundin-Apps</a> vergleichen.</p>
+      </section>
+      <section><h2>Tipps, bevor du dich für einen Gratis-Tarif anmeldest</h2>
+        <ul>
+          <li><strong>Achte auf Tests, die eine Karte brauchen.</strong> Der Test von Kindroid wird automatisch umgewandelt, wenn du nicht kündigst.</li>
+          <li><strong>Kündige dort, wo du gezahlt hast.</strong> Replika- und Nomi-Abos aus einem App Store werden im Store gekündigt; das Löschen der App kündigt nicht.<Src p="replika" f="refund" /><Src p="nomi" f="cancel" /></li>
+          <li><strong>Halt persönliche Angaben aus Chats heraus.</strong> Lies zuerst die Löschregeln jeder App; Replika etwa behält den Textverlauf 24 Monate, solange das Konto besteht.<Src p="replika" f="retention" /></li>
+        </ul>
+      </section>
+      <section><h2>Häufige Fragen</h2>
+        <details><summary>Gibt es eine vollständig kostenlose KI-Freundin-App?</summary><p>Von den vier verglichenen Apps haben Nomi (50 Nachrichten am Tag) und Replika (Tarif Free Use) dauerhafte Gratis-Tarife. Kindroid und Candy AI bieten nur eine einmalige Kostprobe.</p></details>
+        <details><summary>Welcher Gratis-Tarif gibt die meisten Nachrichten?</summary><p>Nomi, mit 50 Nachrichten pro Tag ohne Enddatum. Die Vorschau von Kindroid gibt einmalig bis zu 50 Nachrichten; Candy AI gibt insgesamt 5. Replika veröffentlicht keine Zahl.</p></details>
+        <details><summary>Gehören Fotos oder Stimme zum Gratis-Tarif?</summary><p>Meist nicht. Die Vorschau von Kindroid enthält 5 Selfies und Audio-Credits, der Gratis-Tarif von Candy AI ein Bild; bei Replika brauchen Selfies und Stimme Pro.</p></details>
+      </section>
+      <p class="small muted">Alle vier Apps sind nur für Erwachsene. Bewertungen und Quellen zu jeder App: <a href="/de/best/ai-girlfriend-apps/">beste KI-Freundin-Apps</a> · <a href="/de/ai-companions/">Überblick KI-Begleiter</a>.</p>
+      <div class="cta-row" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">{ps.map((p) => <CtaButton id={p.id} name={p.name} slot="free-list" />)}</div>
+    </div>
+  </div>
+</Base>

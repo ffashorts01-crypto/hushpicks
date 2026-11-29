@@ -1,8 +1,10 @@
 ---
+import { localeFromPath, locPath, t } from '../lib/i18n';
 interface Props { crumbs: { name: string; href: string }[] }
 const { crumbs } = Astro.props;
-const all = [{ name: 'Home', href: '/' }, ...crumbs];
+const lang = localeFromPath(Astro.url.pathname);
+const all = [{ name: t(lang, 'homeCrumb'), href: locPath('/', lang) }, ...crumbs];
 ---
-<nav class="crumbs wrap" aria-label="Breadcrumb">
+<nav class="crumbs wrap" aria-label={t(lang, 'breadcrumb')}>
   {all.map((c, i) => i < all.length - 1 ? <><a href={c.href}>{c.name}</a><i aria-hidden="true">›</i></> : <span aria-current="page">{c.name}</span>)}
 </nav>

@@ -1,0 +1,30 @@
+---
+import ListPage from '../../../components/ListPage.astro';
+import { byCat } from '../../../lib/data';
+import PlatformCard from '../../../components/PlatformCard.astro';
+const of = byCat('fan').find((p) => p.id === 'onlyfans')!;
+const alts = byCat('fan').filter((p) => p.id !== 'onlyfans');
+---
+<ListPage cat="fan" crumbName="OnlyFans-Alternativen" list={alts}
+  title="OnlyFans-Alternativen 2026: Fansly, Fanvue, LoyalFans"
+  description="OnlyFans-Alternativen für Fans: Fansly, Fanvue und LoyalFans im Vergleich bei Verlängerung, Tests, Buchungstext, Währung und Zahlung, mit Quellen."
+  h1="OnlyFans-Alternativen für Fans: Fansly, Fanvue und LoyalFans im Vergleich"
+  lead="Wenn deine bevorzugten Creatorinnen und Creator auch anderswo posten oder du andere Regeln für Abrechnung und Verlängerung willst, sind das die wichtigsten Alternativen zu OnlyFans, verglichen aus Sicht von Abonnentinnen und Abonnenten.">
+  <Fragment slot="intro">
+    <section class="prose" style="margin-bottom:8px">
+      <h2>So funktioniert OnlyFans für Fans, zum Vergleich</h2>
+      <p>Bei OnlyFans legen Creatorinnen und Creator einen Abopreis zwischen 4,99 und 50 USD im Monat fest oder führen eine kostenlose Seite, und Preise werden in USD abgerechnet. Abos sind nicht erstattungsfähig, auf dem Kontoauszug stehen „OnlyFans“, „OF“ oder „OnlyFans.com“, und kostenlose Creator-Tests verlängern sich nicht automatisch. Vor der Kontoeröffnung musst du Alter und Identität bestätigen. In unserer Bewertung kommt OnlyFans auf {of.score.toFixed(1)}/10; die ausführliche Aufschlüsselung und die Quellen stehen unten, danach die Alternativen.</p>
+    </section>
+    <PlatformCard p={of} label="Vergleichsbasis" />
+  </Fragment>
+  <h2>Welche Alternative zu dir passt</h2>
+  <ul>
+    <li><strong>Du willst vorhersehbare Verlängerungen:</strong> Fanvue schickt 24 Stunden vor der Umwandlung eines Gratis-Tests eine Erinnerung und verlangt deine Zustimmung, bevor ein Preis steigt.</li>
+    <li><strong>Du entdeckst gern neue Accounts:</strong> Fansly hat eine personalisierte For-You-Seite, und Folgen ist kostenlos.</li>
+    <li><strong>Du willst einzelne Videos kaufen:</strong> LoyalFans hat einen Videoshop, und einige Clips sind herunterladbar.</li>
+  </ul>
+  <h2>Häufige Fragen</h2>
+  <details><summary>Welche Alternative rechnet in meiner Währung ab?</summary><p>Fanvue belastet in der Landeswährung. Fansly rechnet wie OnlyFans in USD ab.</p></details>
+  <details><summary>Kann ich jederzeit kündigen?</summary><p>Ja, auf allen dreien: Bei Fansly kannst du Auto-Renew pro Abo ausschalten, Fanvue zeigt Verlängerungsdaten unter Settings &gt; Payments &amp; Subscriptions, und bei LoyalFans kündigst du in der Abonniertenliste.</p></details>
+  <details><summary>Gibt es Zusatzgebühren?</summary><p>Fansly kann nach längerer Nichtnutzung eine monatliche Inaktivitätsgebühr von 5 USD aus dem Fansly-Wallet ziehen (nicht von der Karte). Fanvue schlägt je nach Fall MwSt. oder Umsatzsteuer und eine Transaktionsgebühr auf, sichtbar vor der Zahlung. Banken können für USD-Belastungen Umrechnungsgebühren erheben.</p></details>
+</ListPage>

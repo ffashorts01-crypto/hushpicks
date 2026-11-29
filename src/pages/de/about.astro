@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE, abs } from '../../lib/data';
+const jsonld = [{ '@type': 'AboutPage', name: 'Über HushPicks', url: abs('/de/about/'), inLanguage: 'de', publisher: { '@id': SITE.url + '/#org' } }];
+---
+<Base title="Über HushPicks: wer wir sind und wie wir arbeiten" description="Unabhängiger Ratgeber zu Plattformen für Erwachsene: wer unsere Tests schreibt, wie wir unabhängig bleiben und wie die Seite finanziert wird." crumbs={[{ name: 'Über uns', href: '/de/about/' }]} jsonld={jsonld}>
+  <div class="wrap prose" style="padding-bottom:40px">
+    <h1>Über HushPicks</h1>
+    <p class="lead muted" style="font-size:1.1rem">HushPicks hilft Erwachsenen, KI-Begleiter, Fan-Plattformen, Cam-Seiten und Erotik-Dating zu vergleichen, bevor sie Geld ausgeben oder persönliche Daten teilen.</p>
+    <h2>Wer unsere Tests schreibt</h2>
+    <p>Alle Inhalte werden vom {SITE.author} verfasst und gepflegt. Wir veröffentlichen als Team, nicht unter erfundenen Personas.</p>
+    <h2>Wie wir arbeiten</h2>
+    <p>Unsere Tests sind recherchebasiert: wir sammeln Fakten von den offiziellen Seiten und App-Store-Einträgen jeder Plattform, halten Quelle und Datum fest und bewerten mit einer veröffentlichten Checkliste. Wir behaupten nicht, die behandelten Dienste selbst genutzt zu haben. Details stehen unter <a href="/de/how-we-rate/">So bewerten wir</a>.</p>
+    <h2>Unabhängigkeit und Finanzierung</h2>
+    <p>Wir verdienen über Partner- (Affiliate-) Links, die immer mit „Anzeige“ gekennzeichnet sind. Partner sehen unsere Tests nicht vor der Veröffentlichung und können keine bessere Punktzahl oder keinen besseren Platz kaufen. Siehe unseren <a href="/de/affiliate-disclosure/">Affiliate-Hinweis</a>.</p>
+    <h2>Was wir nicht veröffentlichen</h2>
+    <p>Keine expliziten Bilder, keine Bilder realer Personen und keine Inhalte, die Minderjährige betreffen. Unsere Seiten beschreiben Dienste; sie hosten keine expliziten Inhalte und verlinken nicht direkt darauf.</p>
+    <h2>Korrekturen</h2>
+    <p>Ist ein Preis veraltet oder ein Fehler passiert? Bitte <a href="/de/contact/">kontaktiere uns</a>. Wir prüfen gemeldete Fakten nach und halten wesentliche Änderungen fest.</p>
+    <h2>Impressum</h2>
+    <p class="note">Angaben zum Betreiber (Impressum) und eine Kontakt-E-Mail stehen noch aus und werden ergänzt, sobald sie feststehen. Bis dahin nutze die <a href="/de/contact/">Kontaktseite</a>.</p>
+  </div>
+</Base>

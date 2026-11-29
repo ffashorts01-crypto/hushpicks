@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/data';
+const umamiOn = SITE.analytics.umami.enabled && SITE.analytics.umami.websiteId;
+---
+<Base title="Datenschutz: Cookies und Daten bei HushPicks" description="Welche Daten HushPicks verarbeitet: ein notwendiges Cookie zur Altersbestätigung, cookieloses Cloudflare Web Analytics und optionale Klickstatistik." crumbs={[{ name: 'Datenschutz', href: '/de/privacy/' }]}>
+  <div class="wrap prose" style="padding-bottom:40px">
+    <h1>Datenschutz</h1>
+    <p class="note">Entwurf: Name und Anschrift der verantwortlichen Stelle (Impressum) müssen vor dem endgültigen Start ergänzt werden. Diese Erklärung sollte rechtlich geprüft werden.</p>
+    <h2>Verantwortliche Stelle</h2>
+    <p>HushPicks (Angaben zum Betreiber: TODO). Kontakt: siehe unsere <a href="/de/contact/">Kontaktseite</a>.</p>
+    <h2>Welche Daten wir verarbeiten</h2>
+    <ul>
+      <li><strong>Altersbestätigung.</strong> Wenn du bestätigst, 18 oder älter zu sein, speichern wir <code>hp_age=1</code> in einem First-Party-Cookie und im lokalen Speicher deines Browsers für 12 Monate, damit wir nicht erneut fragen. Es enthält keine personenbezogenen Daten und dient nicht der Nachverfolgung.</li>
+      <li><strong>Datenschutz-Einstellung.</strong> Wenn du im Banner eine Wahl triffst, speichern wir sie im lokalen Speicher als <code>hp_consent</code>.</li>
+      <li><strong>Hosting-Protokolle.</strong> Die Seite wird über Cloudflare ausgeliefert. Wie jeder Hoster verarbeitet Cloudflare technische Daten wie IP-Adressen, um Seiten auszuliefern und Missbrauch zu verhindern.</li>
+      <li><strong>Seitenstatistik.</strong> Wir nutzen Cloudflare Web Analytics, um Seitenaufrufe zu zählen. Nach Angaben von Cloudflare setzt der Dienst keine Cookies und keinen lokalen Speicher ein und erstellt keine Fingerprints.</li>
+      <li><strong>Klickstatistik (optional).</strong> {umamiOn ? 'Mit deiner Einwilligung zählen wir Klicks auf Partnerlinks mit Umami.' : 'Derzeit nicht aktiv. Falls wir später eine Klickstatistik (Umami) einschalten, läuft sie nur, nachdem du sie im Banner erlaubt hast.'}</li>
+    </ul>
+    <h2>Partnerlinks</h2>
+    <p>Folgst du einem Partnerlink, können die Zielseite und ein Affiliate-Netzwerk eigene Cookies nach ihren eigenen Datenschutzregeln setzen. Wir erhalten von ihnen weder deinen Namen noch Zahlungsdaten.</p>
+    <h2>Deine Rechte</h2>
+    <p>Je nach Wohnort kannst du Auskunft, Berichtigung oder Löschung personenbezogener Daten verlangen und der Verarbeitung widersprechen. Cookie und lokalen Speicher kannst du jederzeit im Browser löschen und deine Wahl über den Link „Datenschutz-Einstellungen“ im Footer ändern.</p>
+    <h2>Änderungen</h2>
+    <p>Wir aktualisieren diese Seite, wenn sich unsere Praxis ändert.</p>
+  </div>
+</Base>

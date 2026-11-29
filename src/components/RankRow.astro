@@ -1,20 +1,24 @@
 ---
 import Mono from './Mono.astro';
 import CtaButton from './CtaButton.astro';
-import { detailUrl, reviewUrl, type Platform } from '../lib/data';
+import { type Platform } from '../lib/data';
+import { localeFromPath, detailUrlL, reviewUrlL, platCopy, t } from '../lib/i18n';
 interface Props { p: Platform; rank: number; slot: string }
 const { p, rank, slot } = Astro.props;
+const lang = localeFromPath(Astro.url.pathname);
+const c = platCopy(p, lang);
+const url = detailUrlL(p, lang);
 ---
 <div class="rank">
   <span class="n">{rank}</span>
-  <div class="id"><Mono p={p} /><div><h3>{p.name}</h3><span class="small muted">{p.tagline}</span></div></div>
+  <div class="id"><Mono p={p} /><div><h3>{p.name}</h3><span class="small muted">{c.tagline}</span></div></div>
   <div class="score"><b>{p.score.toFixed(1)}</b><span>/10</span></div>
   <ul class="facts">
-    <li>{p.price_short}</li>
-    <li>Free option: {p.free_short}</li>
+    <li>{c.price_short}</li>
+    <li>{t(lang, 'freeOption', { v: c.free_short })}</li>
   </ul>
   <div class="actions">
     <CtaButton id={p.id} name={p.name} slot={slot} />
-    <a class="btn btn-ghost" href={detailUrl(p)}>{reviewUrl(p.id) ? `${p.name} review` : 'Details and sources'}</a>
+    <a class="btn btn-ghost" href={url}>{reviewUrlL(p.id, lang) ? t(lang, 'platformReview', { name: p.name }) : t(lang, 'detailsSources')}</a>
   </div>
 </div>

@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/data';
+const email = SITE.contactEmail;
+---
+<Base title="Kontakt zum Redaktionsteam von HushPicks" description="So erreichst du das Redaktionsteam von HushPicks bei Korrekturen, veralteten Preisen, Datenschutzanfragen oder Partnerschaften." crumbs={[{ name: 'Kontakt', href: '/de/contact/' }]}>
+  <div class="wrap prose" style="padding-bottom:40px">
+    <h1>Kontakt</h1>
+    <p>Schreib dem {SITE.author} wegen Korrekturen, veralteter Preise, Datenschutzanfragen oder Partnerschaften.</p>
+    {email === 'TODO'
+      ? <p class="note">Kontakt-E-Mail: TODO (eine Adresse wird hier veröffentlicht, sobald sie feststeht). Angaben zum Betreiber für das Impressum stehen ebenfalls noch aus.</p>
+      : <p>E-Mail: <a href={`mailto:${email}`}>{email}</a></p>}
+    <h2>Einen Fehler melden</h2>
+    <p>Bitte nenne die Seitenadresse, den Fakt, den du für falsch hältst, und wenn möglich einen Link zur offiziellen Quelle. Wir prüfen gemeldete Fakten nach und aktualisieren Punktzahlen, wenn nötig.</p>
+    <h2>Partner</h2>
+    <p>Partnerschaften beeinflussen weder Punktzahlen noch Ranglisten. Siehe unseren <a href="/de/affiliate-disclosure/">Affiliate-Hinweis</a>.</p>
+  </div>
+</Base>

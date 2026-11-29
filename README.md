@@ -44,3 +44,6 @@ Then attach custom domain `hushpicks.com` (and `www`) in the Pages project.
 
 ## Automatic articles (GitHub Actions + Qwen)
 See `SETUP_RU.md`. `pipeline/queue.json` (built by `tools/build_queue.py`) → `pipeline/run.mjs` (Qwen draft from verified facts, guards, LLM audit, build) → `pipeline/publish.mjs` (Pages deploy, IndexNow, live check). Articles are stored as `src/data/auto/*.json` and rendered by `src/pages/[...auto].astro`. Workflow: `.github/workflows/article.yml` (Mon/Wed/Fri 07:00 UTC).
+
+## German pages (`/de/`)
+German locales live under `/de/` with the same slugs as English. Shared chrome (nav, footer, age gate, cookie banner, review/list/guide templates) is locale-aware. Paired pages emit `hreflang` (`en`, `de`, `x-default`). Auto-generated articles (`src/data/auto/*`, `src/pages/[...auto].astro`, the Mon/Wed/Fri pipeline) stay English-only for now: do not write auto JSON under `/de/`.

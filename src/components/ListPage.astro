@@ -2,35 +2,39 @@
 import Base from '../layouts/Base.astro';
 import PlatformCard from './PlatformCard.astro';
 import CompareTable from './CompareTable.astro';
-import { CATS, SITE, byCat, abs, fmtDate, reviewUrl, type Cat, type Platform } from '../lib/data';
+import { SITE, byCat, abs, type Cat, type Platform } from '../lib/data';
+import { localeFromPath, CATS_L, locPath, reviewUrlL, fmtDateL, t } from '../lib/i18n';
 interface Props { cat: Cat; title: string; description: string; h1: string; lead: string; list?: Platform[]; crumbName: string }
 const { cat, title, description, h1, lead, crumbName } = Astro.props;
-const c = CATS[cat];
+const lang = localeFromPath(Astro.url.pathname);
+const c = CATS_L[lang][cat];
 const list = Astro.props.list ?? byCat(cat);
 const url = Astro.url.pathname;
 const checked = list.map((p) => (p as any).checked as string).sort().at(-1)!;
-const jsonld = [{ '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+const jsonld = [{ '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: lang, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
   mainEntity: { '@type': 'ItemList', itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: list.length,
-    itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(reviewUrl(p.id) ?? `${url}#${p.id}`) })) } }];
+    itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(reviewUrlL(p.id, lang) ?? `${url}#${p.id}`) })) } }];
+const methodLink = `<a href="${locPath('/how-we-rate/', lang)}">${t(lang, 'methodology')}</a>`;
+const hubLink = `<a href="${c.hub}">${c.name}</a>`;
 ---
 <Base title={title} description={description} crumbs={[{ name: c.name, href: c.hub }, { name: crumbName, href: url }]} jsonld={jsonld}>
   <div class="wrap">
     <div class="rev-head" style="grid-template-columns:1fr">
       <div>
-        <p class="eyebrow">{c.name} · research-based ranking</p>
+        <p class="eyebrow">{c.name} · {t(lang, 'researchRanking')}</p>
         <h1>{h1}</h1>
         <p class="lead muted" style="font-size:1.1rem">{lead}</p>
-        <div class="byline"><span class="avatar" aria-hidden="true"></span><span>By the {SITE.author}</span><span>·</span><span>Facts checked {fmtDate(checked)}</span><span>·</span><a href="/how-we-rate/">How we rate</a></div>
-        <p class="disc">This is a research-based comparison: we did not test these services ourselves. Scores come from facts published by each platform. Buttons marked "Ad" are partner links and may earn us a commission; this never affects the order.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span>{t(lang, 'byTeam', { author: SITE.author })}</span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">{t(lang, 'listDisc')}</p>
       </div>
     </div>
-    <section style="margin-bottom:28px"><h2>Quick comparison</h2><CompareTable list={list} caption={h1} /></section>
+    <section style="margin-bottom:28px"><h2>{t(lang, 'quickComparison')}</h2><CompareTable list={list} caption={h1} /></section>
     <slot name="intro" />
-    <section style="display:grid;gap:16px;margin:28px 0"><h2 style="margin:0">The ranking</h2>{list.map((p, i) => <PlatformCard p={p} rank={i + 1} />)}</section>
+    <section style="display:grid;gap:16px;margin:28px 0"><h2 style="margin:0">{t(lang, 'theRanking')}</h2>{list.map((p, i) => <PlatformCard p={p} rank={i + 1} />)}</section>
     <section class="prose" style="padding-bottom:36px">
       <slot />
-      <h2>How this list was made</h2>
-      <p>We read each platform's pricing pages, help-center articles, policies and US App Store listings between {fmtDate('2026-11-28')} and {fmtDate(checked)} and recorded every fact with its source. Scores use our six weighted criteria (value 25%, product quality 20%, safety and privacy 20%, trust and support 15%, ease of use 10%, community 10%) and a published checklist. Anything we could not confirm counts as not met. Read the full <a href="/how-we-rate/">methodology</a> or go back to the <a href={c.hub}>{c.name.toLowerCase()} overview</a>.</p>
+      <h2>{t(lang, 'howListMade')}</h2>
+      <p set:html={t(lang, 'howListBody', { from: fmtDateL('2026-11-28', lang), to: fmtDateL(checked, lang), method: methodLink, hub: hubLink })}></p>
     </section>
   </div>
 </Base>

@@ -1,13 +1,19 @@
+---
+import { localeFromPath, locPath, t } from '../lib/i18n';
+const lang = localeFromPath(Astro.url.pathname);
+const privacyHref = locPath('/privacy/', lang);
+const privacyLabel = t(lang, 'privacy');
+---
 <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" aria-describedby="gate-desc">
   <div class="box">
-    <p class="eyebrow">Adults only</p>
-    <h2 id="gate-title">Are you 18 or older?</h2>
-    <p id="gate-desc" class="muted">This site reviews adult platforms. It contains no explicit images, but the topics are for adults. By continuing you confirm you are at least 18 and of legal age where you live.</p>
+    <p class="eyebrow">{t(lang, 'gateEyebrow')}</p>
+    <h2 id="gate-title">{t(lang, 'gateTitle')}</h2>
+    <p id="gate-desc" class="muted">{t(lang, 'gateDesc')}</p>
     <div class="row">
-      <button class="btn btn-cta" type="button" data-age-yes>Yes, I'm 18 or older</button>
-      <a class="btn btn-ghost" href="https://www.google.com/" rel="nofollow">No, leave</a>
+      <button class="btn btn-cta" type="button" data-age-yes>{t(lang, 'gateYes')}</button>
+      <a class="btn btn-ghost" href="https://www.google.com/" rel="nofollow">{t(lang, 'gateNo')}</a>
     </div>
-    <p class="tiny">We remember your answer for 12 months in one essential cookie. See our <a href="/privacy/">privacy policy</a>.</p>
+    <p class="tiny" set:html={t(lang, 'gateCookie', { privacy: `<a href="${privacyHref}">${privacyLabel}</a>` })}></p>
   </div>
 </div>
 <script is:inline>

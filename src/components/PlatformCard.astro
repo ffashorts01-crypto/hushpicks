@@ -2,10 +2,14 @@
 import Mono from './Mono.astro';
 import ScoreBars from './ScoreBars.astro';
 import CtaButton from './CtaButton.astro';
-import { facts, fmtDate, reviewUrl, type Platform } from '../lib/data';
+import { facts, type Platform } from '../lib/data';
+import { localeFromPath, locPath, reviewUrlL, platCopy, factText, fmtDateL, t } from '../lib/i18n';
 interface Props { p: Platform; rank?: number; label?: string }
 const { p, rank, label } = Astro.props;
+const lang = localeFromPath(Astro.url.pathname);
 const fl = facts(p);
+const c = platCopy(p, lang);
+const rev = reviewUrlL(p.id, lang);
 ---
 <article class="pcard" id={p.id}>
   <div class="head">
@@ -13,32 +17,32 @@ const fl = facts(p);
     <Mono p={p} />
     <div class="grow">
       <h3>{p.name}</h3>
-      <p class="small muted" style="margin:0">{p.tagline}</p>
+      <p class="small muted" style="margin:0">{c.tagline}</p>
     </div>
-    <span class="score-tag" title="Research-based score"><b>{p.score.toFixed(1)}</b><span>/10</span></span>
+    <span class="score-tag" title={t(lang, 'researchScore')}><b>{p.score.toFixed(1)}</b><span>/10</span></span>
   </div>
-  <p style="margin:0"><strong>Best for:</strong> {p.best_for}</p>
+  <p style="margin:0"><strong>{t(lang, 'bestFor')}</strong> {c.best_for}</p>
   <div class="split">
     <div>
       <dl class="kv">
-        <dt>Price</dt><dd>{p.price_short}</dd>
-        <dt>Free option</dt><dd>{p.free_short}</dd>
-        <dt>On your statement</dt><dd>{p.billing_short}</dd>
+        <dt>{t(lang, 'price')}</dt><dd>{c.price_short}</dd>
+        <dt>{t(lang, 'freeCol')}</dt><dd>{c.free_short}</dd>
+        <dt>{t(lang, 'statement')}</dt><dd>{c.billing_short}</dd>
       </dl>
       <div class="pc" style="margin-top:14px">
-        <div class="pro"><strong>Pros</strong><ul>{p.pros.map((x) => <li>{x.text}</li>)}</ul></div>
-        <div class="con"><strong>Cons</strong><ul>{p.cons.map((x) => <li>{x.text}</li>)}</ul></div>
+        <div class="pro"><strong>{t(lang, 'pros')}</strong><ul>{c.pros.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="con"><strong>{t(lang, 'cons')}</strong><ul>{c.cons.map((x) => <li>{x}</li>)}</ul></div>
       </div>
     </div>
     <div>
       <ScoreBars p={p} />
-      <p class="small muted" style="margin:10px 0 0">{p.signals_met} of {p.signals_total} checklist items confirmed from official sources. Items we couldn't confirm count as not met. <a href="/how-we-rate/">How we rate</a></p>
-      <div class="cta-col" style="margin-top:12px"><CtaButton id={p.id} name={p.name} slot="card" />{reviewUrl(p.id) && <a class="btn btn-ghost" href={reviewUrl(p.id)}>Read our {p.name} review</a>}</div>
+      <p class="small muted" style="margin:10px 0 0" set:html={t(lang, 'cardSignals', { met: p.signals_met, total: p.signals_total, link: `<a href="${locPath('/how-we-rate/', lang)}">${t(lang, 'howWeRate')}</a>` })}></p>
+      <div class="cta-col" style="margin-top:12px"><CtaButton id={p.id} name={p.name} slot="card" />{rev && <a class="btn btn-ghost" href={rev}>{t(lang, 'readOurReview', { name: p.name })}</a>}</div>
     </div>
   </div>
   <details class="facts-src">
-    <summary>Verified facts and sources ({fl.length})</summary>
-    <ul>{fl.map((f) => <li>{f.text} <a href={f.source} rel="nofollow noopener" target="_blank">source</a></li>)}</ul>
-    <p class="small muted" style="margin:6px 0 0">Latest check {fmtDate((p as any).checked)}. App Store prices are US listings; prices differ by country and change over time.</p>
+    <summary>{t(lang, 'verifiedFacts', { n: fl.length })}</summary>
+    <ul>{fl.map((f) => <li>{factText(p.id, f.id, lang, f.text)} <a href={f.source} rel="nofollow noopener" target="_blank">{t(lang, 'source')}</a></li>)}</ul>
+    <p class="small muted" style="margin:6px 0 0">{t(lang, 'latestCheck', { date: fmtDateL((p as any).checked, lang) })}</p>
   </details>
 </article>

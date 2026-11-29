@@ -1,0 +1,528 @@
+{
+  "criteria": {
+    "value": {
+      "label": "Preis-Leistung",
+      "signals": {
+        "V1": "Preise vor der Anmeldung sichtbar (offizielle Seite oder App Store)",
+        "V2": "Dauerhafte kostenlose Nutzung ohne Zahlung",
+        "V3": "Monatsabo oder Pay-as-you-go",
+        "V4": "Längerer Tarif, Bundle oder Mengenrabatt"
+      }
+    },
+    "quality": {
+      "label": "Produktqualität",
+      "signals": {}
+    },
+    "safety": {
+      "label": "Sicherheit und Datenschutz",
+      "signals": {
+        "S1": "Dokumentiertes Löschen oder Deaktivieren des Kontos in Selbstbedienung",
+        "S2": "Diskreter Buchungstext dokumentiert",
+        "S3": "Altersprüfung über eine Checkbox hinaus dokumentiert oder beobachtet",
+        "S4": "Zusätzliche Datenschutzfunktionen dokumentiert (z. B. unsichtbar, anonyme Trinkgelder, 2FA, Speicherfristen)"
+      }
+    },
+    "trust": {
+      "label": "Vertrauen und Support",
+      "signals": {
+        "T1": "Dokumentierte Kündigung in Selbstbedienung",
+        "T2": "Dokumentiertes Rückerstattungsfenster oder -verfahren",
+        "T3": "Schutz bei Verlängerung (Trial-Erinnerung, nicht automatisch verlängerte Tests, Zustimmung bei Preiserhöhung)"
+      }
+    },
+    "ease": {
+      "label": "Bedienung",
+      "signals": {
+        "E1": "Funktioniert im Webbrowser",
+        "E2": "Offizielle iOS-App",
+        "E3": "Kostenlose Kontoerstellung"
+      }
+    },
+    "community": {
+      "label": "Community und Aktivität",
+      "signals": {
+        "C1": "Dokumentierte Entdeckungs- oder Community-Funktion",
+        "C2": "Veröffentlicht eine Größenangabe (Selbstauskunft)"
+      }
+    }
+  },
+  "quality_signals": {
+    "ai": {
+      "Q1": "Sprachfunktionen",
+      "Q2": "Bild- oder Selfie-Erzeugung",
+      "Q3": "Funktionen für Langzeitgedächtnis",
+      "Q4": "Anpassung der Figur"
+    },
+    "fan": {
+      "Q1": "Tarifstufen oder Mehrmonats-Bundles",
+      "Q2": "Gratis-Tests oder Aktionen mit klaren Bedingungen",
+      "Q3": "Gekaufte Inhalte bleiben zugänglich",
+      "Q4": "Zahlungsmöglichkeiten außer Karten"
+    },
+    "cam": {
+      "Q1": "Kostenloses Zuschauen dokumentiert",
+      "Q2": "Bezahlte private oder interaktive Shows",
+      "Q3": "Mitgliedschaft mit Zusatzfunktionen",
+      "Q4": "Kaufbare aufgezeichnete Inhalte"
+    },
+    "dating": {
+      "Q1": "Sinnvolle kostenlose Funktionen",
+      "Q2": "Matching-Werkzeuge (z. B. sehen, wer einen geliked hat)",
+      "Q3": "Kontrolle über private Fotos",
+      "Q4": "Inklusive Beziehungsoptionen"
+    }
+  },
+  "platforms": {
+    "candy-ai": {
+      "tagline": "KI-Begleiter-Seite mit Figuren für Chat, Bilder, Stimme und Video über ein Token-System.",
+      "best_for": "Menschen, die neben dem Chat auch Bild- und Sprachfunktionen wollen und zusätzlich zum Abo ein Token-Budget einplanen.",
+      "price_short": "9,99 € im ersten Monat, danach 13,99 €/Monat (Anzeige in EUR)",
+      "free_short": "5 Nachrichten insgesamt",
+      "billing_short": "„EverAI“",
+      "pros": [
+        "Veröffentlichte Preise und ein 24-Stunden-Fenster für Kartenerstattungen",
+        "Diskreter Buchungstext („EverAI“)",
+        "Viele Zahlungsarten, auch Krypto und App-Wallets",
+        "Konto selbst löschen"
+      ],
+      "cons": [
+        "Im Gratis-Tarif nur 5 Nachrichten insgesamt",
+        "Bilder, Stimme und Video gehen von einem begrenzten Token-Guthaben ab",
+        "AGB und Hilfecenter widersprechen sich, ob ungenutzte Tokens nach der Kündigung bleiben",
+        "Keine offizielle iOS-App im US App Store gefunden"
+      ],
+      "facts": {
+        "price": "Premium am 29. November 2026 in EUR angezeigt (Aufruf aus Deutschland): 12 Monate zu 3,99 €/Monat, 3 Monate zu 8,99 €/Monat oder 1 Monat zu 9,99 € im ersten Monat, danach 13,99 €/Monat.",
+        "paid": "Bezahlte Tarife enthalten unbegrenzten Chat und 100 Tokens pro Monat; Jahresabos erhalten die 100 Tokens monatlich, nicht auf einmal.",
+        "plus": "Premium Plus nennt 330 Tokens pro Monat, 20 Speicherplätze, 5 Chat-Klone und 10 % Bonus-Tokens auf Aufladungen bei Quartals- und Jahrestarifen.",
+        "free": "Kostenlose Nutzerinnen und Nutzer können insgesamt 5 Nachrichten an alle Figuren senden, eine eigene Figur anlegen und ein Bild erzeugen.",
+        "tokens": "Tokens bezahlen Bild- und Videogenerierung, das Anlegen einer eigenen KI, das Anhören von Sprachnachrichten, Sprachanrufe (Beta) und private Inhaltspakete.",
+        "refund": "Eine Rückerstattung kann in der Regel innerhalb von 24 Stunden nach der Zahlung beantragt werden, wenn höchstens 20 Tokens verbraucht wurden; nur Kartenzahlungen gelten.",
+        "billing": "Auf dem Kontoauszug erscheint die Belastung als „EverAI“.",
+        "pay": "Akzeptiert werden Kredit- und Debitkarten, Kryptowährung, Apple Pay, Google Pay und Überweisung (Volt, Pix).",
+        "delete": "Konten können unter Einstellungen („Danger Zone“) gelöscht werden; einige Daten werden für gesetzlich vorgeschriebene Fristen aufbewahrt.",
+        "cancel": "Die Kündigung stoppt Verlängerungen, Premium bleibt bis zum Ende des bezahlten Zeitraums aktiv; eine Rückerstattung ist ein gesonderter Antrag.",
+        "scale": "Die Aboseite nennt „Trusted by 50M Users“ (Selbstauskunft).",
+        "operator": "Candy AI wird von EverAI Limited betrieben, eingetragen in Malta unter der Nummer C107181.",
+        "cancelhow": "Gekündigt wird unter My Profile > Settings > Unsubscribe.",
+        "nopause": "Abos können nicht pausiert, nur gekündigt werden.",
+        "euwithdraw": "Personen in der EU und im Vereinigten Königreich können innerhalb von 14 Tagen nach dem Erstkauf widerrufen; die Erstattung wird anteilig um das bereits Genutzte gekürzt, und das Recht gilt nicht für Verlängerungen.",
+        "tokenrefund": "Separat gekaufte Token-Pakete sind nur innerhalb von 24 Stunden erstattungsfähig, nur wenn ungenutzt und nur bei Kartenzahlung.",
+        "tokensterms": "Die Nutzungsbedingungen sagen, ungenutzte Tokens verfallen, wenn ein gekündigtes Abo endet, und gehen nicht auf ein neues Abo über.",
+        "tokenshelp": "Ein Hilfecenter-Artikel sagt, die Kündigung löscht das Token-Guthaben nicht; es bleibt auf dem Konto, ist im Gratis-Tarif aber ausgeblendet.",
+        "topup": "Zusätzliche Tokens können jederzeit auf der Token-Seite gekauft werden.",
+        "proactive": "Figuren im Chat-Modus „Realistic“ können unaufgefordert Fotos, Sprachnachrichten und Videos senden; das lässt sich im Chat ausschalten.",
+        "persona": "„Create Your Persona“ erlaubt eine Selbstbeschreibung, damit Figuren dich einheitlich ansprechen.",
+        "norecover": "Gelöschte Gespräche können nicht wiederhergestellt werden.",
+        "delmedia": "Erzeugte Bilder und Videos können einzeln in der Collection gelöscht werden.",
+        "delcancel": "Das Löschen des Kontos vor dem Verlängerungsdatum kündigt auch ein laufendes Abo.",
+        "langs": "Die Seite unterstützt offiziell Englisch und Französisch."
+      }
+    },
+    "replika": {
+      "tagline": "Langlebige KI-Begleiter-App mit Fokus auf Gespräch, plus bezahlte Stufen für Stimme, Bilder und Gedächtnis.",
+      "best_for": "Menschen, die vor allem einen laufenden Gesprächspartner und einen nutzbaren Gratis-Tarif wollen.",
+      "price_short": "7,99–14,99 USD monatliche IAP (US App Store)",
+      "free_short": "Tarif Free Use",
+      "billing_short": "Nicht dokumentiert",
+      "pros": [
+        "Ein Gratis-Tarif, der ohne Zahlung weiterläuft",
+        "Veröffentlichte Speicherfristen und Löschen in Selbstbedienung",
+        "Verfügbar unter iOS und im Web"
+      ],
+      "cons": [
+        "Tarifpreise veröffentlicht Replika selbst nicht; Store-Einträge sind nicht zugeordnet",
+        "Keine Erstattung für anteilige Zeiträume",
+        "Ultra-Gedächtnisfunktionen nur im Jahrestarif"
+      ],
+      "facts": {
+        "plans": "Replika bietet Free Use plus drei bezahlte Programme: Pro, Ultra und Platinum. Preise erscheinen in der App und im jeweiligen Store.",
+        "iap": "Der US App Store listet In-App-Preise von 7,99 und 14,99 USD (monatliche Artikel), 49,99 und 69,99 USD (jährliche Artikel) sowie „Replika Platinum“ für 89,99 USD; Apple kennzeichnet nicht, welcher Artikel zu welcher Stufe gehört.",
+        "pro": "Pro schaltet Beziehungsstatus, Premium-Aktivitäten, Selfies, Bilderzeugung, Sprachnachrichten, Hintergrundanrufe, tägliche Gems und Premium-Stimmen frei.",
+        "ultra": "Ultra ergänzt klügere Antworten, Selbstreflexionen und die Möglichkeit, Erinnerungen zu speichern und zu sehen, welche genutzt werden; verkauft als Jahrestarif.",
+        "refund": "Keine Erstattung für anteilige Monatszeiträume; Abos lassen sich nur über den Marktplatz ändern oder kündigen, in dem sie gekauft wurden.",
+        "delete": "Konten können in der App oder unter my.replika.com gelöscht werden; die Löschung ist endgültig.",
+        "retention": "Solange ein Konto besteht, wird der Textverlauf 24 Monate und Fotos, Videos und Sprachnachrichten 12 Monate aufbewahrt; Profildaten werden innerhalb von 60 Tagen nach der Kontolöschung gelöscht.",
+        "app": "Offizielle iOS-App von Luka, Inc., im US App Store mit 18+ bewertet; Avatar-Anpassung und Bilderzeugung sind als Funktionen genannt.",
+        "prodetail": "Replika Pro erlaubt den Beziehungsstatus Romantic Partner, hebt die Unschärfe romantischer Selfies auf und ergänzt Sprachnachrichten, Hintergrundanrufe, Rollenspiel in Sprach- und AR-Anrufen sowie Premium-Stimmen."
+      }
+    },
+    "nomi": {
+      "tagline": "KI-Begleiter-App mit Fokus auf Gedächtnis, plus Selfies, Stimme und Gruppenchats.",
+      "best_for": "Menschen, denen Langzeitgedächtnis am wichtigsten ist und die vor dem Bezahlen ein tägliches Gratis-Kontingent wollen.",
+      "price_short": "15,99 USD/Monat Standard (US App Store)",
+      "free_short": "50 Nachrichten pro Tag",
+      "billing_short": "Nicht dokumentiert",
+      "pros": [
+        "Tägliches Gratis-Kontingent von 50 Nachrichten",
+        "Gedächtnis, Selfies, Stimme und Gruppenchat in einer App",
+        "Monats-, Quartals- und Jahrestarife"
+      ],
+      "cons": [
+        "Strikte Regel ohne Rückerstattung",
+        "Sprach- und Gruppenfunktionen werden nach einem Downgrade schreibgeschützt",
+        "Einen Weg zum selbstständigen Löschen des Kontos konnten wir nicht belegen"
+      ],
+      "facts": {
+        "iap": "In-App-Käufe im US App Store: Standard Plan 15,99 USD, Standard Plan Quarterly 39,99 USD, Standard Plan Yearly 99,99 USD; Launch Plan Monthly 9,99 USD und Yearly 59,99 USD; Credit-Pakete von 4,99 USD (40 Credits) bis 99,99 USD (1.800 Credits).",
+        "free": "Das Nomi-Wiki beschreibt einen unbefristeten Gratis-Tarif mit 50 Nachrichten pro Tag.",
+        "refund": "Zahlungen sind außer nach Ermessen von Nomi nicht erstattungsfähig; keine Erstattung für ungenutzte Zeit, anteilige Monate oder Downgrades.",
+        "downgrade": "Nach dem Wechsel in den Gratis-Tarif laufen Einzelchats weiter, während Gruppenchats, Videoerstellung, Sprachnachrichten und Anrufe schreibgeschützt werden.",
+        "cancel": "Abos verlängern sich automatisch; nach der Kündigung bleiben die Leistungen bis zum Ende des Zeitraums. Kündigen dort, wo gekauft wurde; das Löschen der App kündigt nicht. Web-Käufe werden im Tab Subscription gekündigt.",
+        "features": "Die App-Store-Beschreibung nennt Kurz- und Langzeitgedächtnis, Selfies, Sprachnachrichten, Gruppenchat und anpassbare Hintergründe.",
+        "app": "iOS-App von AI GLIMPSE INC, im US App Store mit 18+ bewertet."
+      }
+    },
+    "kindroid": {
+      "tagline": "Anpassbarer KI-Begleiter mit Langzeitgedächtnis, Sprach- und Videoanrufen und Selfies.",
+      "best_for": "Menschen, die tiefe Anpassung wollen und von Anfang an zahlen möchten.",
+      "price_short": "15,99 USD/Monat (US App Store); im Web oft günstiger",
+      "free_short": "Einmalige Vorschau, danach schreibgeschützt",
+      "billing_short": "Nicht dokumentiert",
+      "pros": [
+        "Gedächtnis, Sprachanrufe, Videoanrufe und Selfies",
+        "Erinnerungsmail einen Tag vor dem Übergang des Tests",
+        "Inhalte lassen sich exportieren und löschen"
+      ],
+      "cons": [
+        "Kein dauerhafter Gratis-Tarif",
+        "Der Test verlangt eine Zahlungsmethode",
+        "Rückerstattungen nur nach Ermessen des Unternehmens"
+      ],
+      "facts": {
+        "iap": "In-App-Käufe im US App Store: Kindroid Subscription 15,99 USD, 3 Monate 42,99 USD, jährlich 159,99 USD; Ultra-Add-on 28,99 USD und MAX-Add-on 68,99 USD.",
+        "checkout": "Die Dokumentation von Kindroid sagt, der genaue Preis für Land und Plattform erscheint an der Kasse und der Kauf im Web ist in der Regel günstiger als über App Stores.",
+        "trial": "Neue Nutzerinnen und Nutzer können einen 3-Tage-Test erhalten, der eine Zahlungsmethode braucht und ohne Kündigung zum Abo wird; eine Erinnerungsmail kommt einen Tag vorher.",
+        "nofree": "Es gibt keinen dauerhaften Gratis-Tarif: jede Person erhält eine einmalige Konto-Vorschau (50 Nachrichten, in manchen Regionen 15, 5 Selfies, 5.000 Audio-Credits und bis zu 2 Kindroids); danach ist das Konto schreibgeschützt, bis ein Abo beginnt.",
+        "refund": "Rückerstattungen werden im Einzelfall geprüft; Verkäufe gelten in der Regel als endgültig.",
+        "cancel": "Web-Abos werden unter Profile > Billing verwaltet; App-Store-Abos über den Store.",
+        "export": "Schreibgeschützte Konten können Inhalte weiterhin ansehen, exportieren und löschen.",
+        "features": "Die App-Store-Beschreibung nennt Langzeitgedächtnis, Echtzeit-Sprachanrufe, Live-Videoanrufe, KI-Selfies und vollständig anpassbare Figuren.",
+        "app": "iOS-App von Beautifully Incorporated, im US App Store mit 18+ bewertet."
+      }
+    },
+    "onlyfans": {
+      "tagline": "Creator-Abo-Plattform, auf der jede Person den eigenen Preis innerhalb veröffentlichter Grenzen festlegt.",
+      "best_for": "Fans, deren bevorzugte Creatorinnen und Creator schon dort sind und denen der Markenname auf dem Kontoauszug nichts ausmacht.",
+      "price_short": "Vom Creator festgelegt: 4,99–50 USD/Monat oder Gratis-Seiten",
+      "free_short": "Kostenlose Creator-Seiten gibt es",
+      "billing_short": "„OnlyFans“, „OF“ oder „OnlyFans.com“",
+      "pros": [
+        "Veröffentlichte Preisgrenzen für Creator-Abos",
+        "Gratis-Tests verlängern sich nicht automatisch; eine Preiserhöhung stoppt die Verlängerung",
+        "Steuern und Zusatzabgaben erscheinen vor der Zahlung",
+        "Alters- und Identitätsprüfung vor der Kontoeröffnung"
+      ],
+      "cons": [
+        "Der Kontoauszug nennt OnlyFans",
+        "Keine Erstattung außer bei Verstößen gegen die Nutzungsbedingungen",
+        "Abrechnung nur in USD",
+        "Steuer und eine Jurisdiction Charge können oben draufkommen"
+      ],
+      "facts": {
+        "price": "Creatorinnen und Creator können einen Abopreis zwischen 4,99 und 50 USD pro Monat festlegen oder ein kostenloses Konto führen; Mehrmonats-Bundles können bis zu 250 USD kosten.",
+        "usd": "Preise werden in USD angezeigt und abgerechnet; Zahlungsdienstleister können Umrechnungsgebühren erheben. Zum Zahlen ist eine gültige Zahlungskarte nötig.",
+        "statement": "Auf dem Kontoauszug erscheinen „OnlyFans“, „OF“ oder „OnlyFans.com“.",
+        "cancel": "Alle Abos sind nicht erstattungsfähig; du kannst auf der Seite Following kündigen und behältst den Zugang bis zum Ende des Zeitraums.",
+        "trials": "Kostenlose Creator-Tests verlängern sich nicht automatisch; rabattierte Abos verlängern sich zum vollen Preis, sofern Auto-Renew nicht ausgeschaltet ist.",
+        "age": "Vor der Kontoeröffnung musst du Angaben zur Bestätigung von Alter und Identität machen.",
+        "delete": "Fan-Konten können in den Einstellungen gelöscht werden; die Löschung ist unwiderruflich.",
+        "renew": "Abos verlängern sich automatisch, außer du schaltest Auto-Renew aus, es war ein Gratis-Test, eine Zahlung wurde abgelehnt oder der Preis wurde erhöht.",
+        "subscribe": "Zum Abonnieren brauchst du eine bestätigte E-Mail und eine gültige Zahlungskarte; das Abonnieren eines kostenlosen Creator-Kontos kostet nichts.",
+        "tiplimit": "Neue Nutzerinnen und Nutzer können bis zu 100 USD pro Trinkgeld geben, nach 4 Monaten bis zu 200 USD; neu können sie insgesamt bis zu 500 USD am Tag ausgeben, mit höheren Limits für länger bestehende Konten in gutem Stand.",
+        "limits": "Zahlungslimits werden automatisch gesetzt; zum Ändern schreibst du an den OnlyFans-Support.",
+        "wallet": "Ein Wallet kann aufgeladen und für Abos, Trinkgelder und bezahlte Nachrichten genutzt werden, optional auch als Hauptzahlungsmittel für Verlängerungen.",
+        "tax": "Je nach Wohnort kommt Umsatz- oder indirekte Steuer auf Abo- und Pay-per-View-Preise; die Summe erscheint vor der Bestätigung.",
+        "juris": "An manchen Orten gilt eine zusätzliche Jurisdiction Charge; auch sie erscheint vor der Bestätigung.",
+        "refund": "Abos, Trinkgelder, Streams, bezahlte Beiträge und bezahlte Nachrichten sind nicht erstattungsfähig, außer bei einem Verstoß gegen die Nutzungsbedingungen; solche Fälle gehen per E-Mail an den Support.",
+        "nodownload": "Herunterladen oder Kopieren von Inhalten ist nicht erlaubt; Pay-per-View-Inhalte bleiben verfügbar, bis du sie zu Ende angesehen hast."
+      }
+    },
+    "fansly": {
+      "tagline": "Creator-Plattform mit kostenlosem Folgen, gestuften Abos und einem For-You-Feed.",
+      "best_for": "Fans, die neue Creatorinnen und Creator über einen Feed entdecken und gestufte Angebote wollen.",
+      "price_short": "Vom Creator festgelegt, Abrechnung in USD",
+      "free_short": "Kostenloses Folgen",
+      "billing_short": "Nicht dokumentiert",
+      "pros": [
+        "Kostenloses Folgen, bevor du zahlst",
+        "Entdeckungs-Feed zum Finden von Creatorinnen und Creatorn",
+        "Gekaufte Medien bleiben in deiner Sammlung"
+      ],
+      "cons": [
+        "Mögliche monatliche 5-USD-Inaktivitätsgebühr aus dem Wallet",
+        "Ein Stufenwechsel verwirkt die restliche Laufzeit",
+        "Nur USD",
+        "Die meisten Käufe sind endgültig"
+      ],
+      "facts": {
+        "follow": "Creatorinnen und Creator zu folgen ist kostenlos; das Abonnement ist bezahlt, jede Person legt Vorteile und Preise fest, und Abos verlängern sich automatisch, bis sie ausgeschaltet werden.",
+        "tiers": "Es kann mehrere Stufen geben; ein Wechsel startet die neue Stufe zum vollen Preis und verwirkt die restliche Laufzeit der alten.",
+        "renew": "Auto-Renew ist standardmäßig an und lässt sich pro Abo ausschalten; der Zugang bleibt bis zum Ende des Zeitraums.",
+        "usd": "Alle Käufe und Trinkgelder werden in USD angezeigt und verarbeitet.",
+        "inactive": "Eine Inaktivitätsgebühr von 5 USD im Monat kann nach längerer Nichtnutzung aus dem Fansly-Wallet (nicht von der Karte) abgezogen werden, bis das Wallet leer ist oder du dich wieder anmeldest.",
+        "av": "Eine Altersprüfung über Ondato (Live-Selfie, manchmal Ausweis) ist im Vereinigten Königreich, in Australien, Brasilien und Deutschland sowie in mehreren US-Bundesstaaten nötig; Fansly erhält nur die Bestätigung.",
+        "fyp": "Eine personalisierte For-You-Seite empfiehlt Creatorinnen und Creator über die bereits gefolgten hinaus.",
+        "collection": "Gekaufte Medien können nicht heruntergeladen werden, bleiben aber in deiner Media Collection sichtbar.",
+        "refund": "Käufe sind in der Regel endgültig; ein Abo kann auf das Fansly-Guthaben erstattet werden, wenn versprochene Inhalte ausbleiben und du blockiert wirst; andere Fälle kann der Support im Einzelfall prüfen.",
+        "dispute": "Zum Bestreiten einer Belastung schreibst du an den Support mit Transaktions-ID, Datum, Betrag und Belegen; Fansly prüft jeden Fall.",
+        "deals": "Creatorinnen und Creator können Aktionen für den ersten Monat, private Rabattcodes und im Voraus bezahlte Mehrmonatspläne anbieten; Aktionen zeigen den danach geltenden regulären Preis.",
+        "nostore": "Fansly sagt, Zahlungsdaten werden nicht bei Fansly gespeichert und Zahlungen laufen über Drittanbieter; 2FA mit Authenticator-App ist verfügbar.",
+        "length": "Die meisten Abos laufen von Kalendertag zu Kalendertag; das Enddatum erscheint an der Kasse und auf der Seite Subscriptions.",
+        "tipcontent": "Direkt gekaufte Medien bleiben in der Sammlung Purchases; Inhalte, die als Gegenleistung für ein Trinkgeld kamen, bleiben möglicherweise nicht verfügbar."
+      }
+    },
+    "fanvue": {
+      "tagline": "Creator-Abo-Plattform, die auch gekennzeichnete KI-Creatorinnen und -Creator aufnimmt.",
+      "best_for": "Fans, die klare Verlängerungsregeln, Abrechnung in Landeswährung und Zahlungsmöglichkeiten außer Karten wollen.",
+      "price_short": "Vom Creator festgelegt, Abrechnung in Landeswährung",
+      "free_short": "Creator-Tests mit Erinnerung 24 Stunden vorher",
+      "billing_short": "„FANVUE“ oder „SHIFT HOLDINGS LTD“",
+      "pros": [
+        "Der Preis steigt nie ohne deine Zustimmung",
+        "Erinnerung 24 Stunden, bevor ein Test zum Abo wird",
+        "Anonyme Fan-Profile, optionale 2FA",
+        "Abrechnung in Landeswährung, mehrere Zahlungsarten"
+      ],
+      "cons": [
+        "Meist nicht erstattungsfähig; Erstattungen im Einzelfall",
+        "Transaktionsgebühr und MwSt. können auf den Creator-Preis aufgeschlagen werden",
+        "Kein PayPal",
+        "KI-Accounts stehen neben menschlichen; prüfe das KI-Kennzeichen"
+      ],
+      "facts": {
+        "cycle": "Abos werden in 30-Tage-Zyklen abgerechnet und verlängern sich automatisch, bis du kündigst; Verlängerungs- und Testende stehen unter Settings > Payments & Subscriptions > Manage My Subscriptions. Das Abo-Fenster zeigt Preis, Zyklus und etwaige Test- oder Rabattbedingungen.",
+        "bundles": "Manche Accounts bieten 3-, 6- oder 12-Monats-Bundles zum Vorzugspreis, im Voraus bezahlt.",
+        "reminder": "Fanvue mailt 24 Stunden, bevor ein Gratis-Test zum bezahlten Abo wird.",
+        "pricechange": "Bei einer Preisanpassung stimmst du dem neuen Preis zu oder die automatische Verlängerung wird ausgeschaltet; der Preis steigt nie ohne Zustimmung.",
+        "currency": "Fans werden in ihrer Landeswährung belastet.",
+        "pay": "Akzeptiert: Visa und Mastercard (Kredit/Debit), Apple Pay, Google Pay, PIX (Brasilien) und Wallet-Guthaben (Aufladung per Karte, Apple Pay oder Krypto). Nicht akzeptiert: PayPal, Discover, Überweisungen.",
+        "statement": "Alle Belastungen erscheinen als „FANVUE“ oder „SHIFT HOLDINGS LTD“, ohne Creator-Namen.",
+        "ppv": "Pay-per-View-Käufe bleiben nach dem Ende eines Abos zugänglich, sofern sie nicht gelöscht werden.",
+        "ai": "In der Bio kann ein KI-Kennzeichen stehen; originale KI-Creatorinnen und -Creator sind auf der Plattform willkommen.",
+        "join": "Die Anmeldung ist kostenlos; nur ab 18 Jahren.",
+        "refund": "Zahlungen sind in der Regel nicht erstattungsfähig, Fanvue prüft aber Fälle wie Doppelbelastungen, nicht zugängliche Inhalte, klar abweichende Beschreibungen oder nicht gelieferte Sonderwünsche und antwortet innerhalb von 5 Werktagen.",
+        "norefund": "Nicht erstattungsfähig: rechtzeitig nicht gekündigte Verlängerungen, umgewandelte Tests, Trinkgelder, bereits angesehene Pay-per-View-Inhalte und Abos bei Accounts, deren KI-Kennzeichen beim Abschluss sichtbar war.",
+        "chargeback": "Fanvue sagt, ein Chargeback über die Bank führt zur Sperrung des Kontos.",
+        "cancel": "Kündigen unter Settings > Payments & Subscriptions > Manage My Subscriptions, spätestens am Tag vor der Verlängerung; der Zugang bleibt bis zum Ende des bezahlten Zeitraums.",
+        "anon": "Fans erhalten einen zufälligen Nutzernamen und Anzeigenamen und müssen keinen Klarnamen oder kein Foto angeben; Creatorinnen und Creator sehen weder E-Mail noch Kartendaten noch Kaufhistorie.",
+        "aitag": "Jeder KI-Account muss in der Bio ein KI-Kennzeichen zeigen, und jedes Creator-Konto, auch KI, ist einer verifizierten Person zugeordnet.",
+        "delete": "Fan-Konten können unter Settings > Account gelöscht werden; laufende Abos enden sofort und du hast 30 Tage Zeit, eine Kopie deiner Daten anzufordern.",
+        "av": "Die Altersprüfung nutzt ein Ondato-Selfie (manchmal einen Ausweis), wenn du erstmals Inhalte für Erwachsene in Ländern ansiehst, die das verlangen, derzeit unter anderem Vereinigtes Königreich, Frankreich, Deutschland, Italien, Irland, Australien und einige US-Bundesstaaten; Fanvue behält nur Ergebnis und Datum.",
+        "vat": "MwSt. oder Umsatzsteuer wird je nach Wohnort addiert und vor der Zahlung gezeigt; im britischen Beispiel von Fanvue wird aus 10,00 USD ein Betrag von 12,04 USD mit 0,20 USD Transaktionsgebühr und 20 % MwSt.",
+        "twofa": "Optionale Zwei-Faktor-Authentifizierung mit Authenticator-App."
+      }
+    },
+    "loyalfans": {
+      "tagline": "Creator-Abo-Seite mit eigenem Videoshop und Mehrmonats-Bundles.",
+      "best_for": "Fans, die einzelne Videos kaufen wollen, darunter auch herunterladbare Clips.",
+      "price_short": "Vom Creator festgelegt; 30 Tage Zugang pro Abo",
+      "free_short": "Kostenlose Beiträge; Karte für Tests nötig",
+      "billing_short": "Nicht dokumentiert",
+      "pros": [
+        "Kostenlose Beiträge sind vor dem Abonnieren sichtbar",
+        "Videoshop mit teils herunterladbaren Clips",
+        "Bundles für längeren Zugang"
+      ],
+      "cons": [
+        "Gratis-Tests brauchen eine hinterlegte Karte",
+        "Wenig öffentliche Angaben zu Buchungstext und Rückerstattung"
+      ],
+      "facts": {
+        "signup": "Fan-Konten sind kostenlos; bei der Anmeldung bestätigst du, mindestens 18 zu sein.",
+        "sub": "Ein Abo gibt 30 Tage Zugang zur Timeline, einschließlich Beiträge nur für Abonnierende sowie kostenlose Beiträge.",
+        "trials": "Gratis-Tests brauchen eine registrierte Karte; eine Testbelastung von 10 Cent wird vorgenommen und erstattet.",
+        "bundles": "Es kann 3-, 6- oder 12-Monats-Bundles geben, die sich für dieselbe Laufzeit verlängern, bis sie gekündigt werden.",
+        "cancel": "Laufende Abos können in der Abonniertenliste oder auf der Timeline gekündigt werden.",
+        "store": "Ein Videoshop verkauft Streaming- und Download-Clips; nicht alle Accounts erlauben Downloads.",
+        "av": "Besucherinnen und Besucher in Deutschland müssen ihr Alter bestätigen; LoyalFans sagt, dabei würden keine identifizierenden Daten erhoben oder gespeichert (gesehen auf der Startseite aus Deutschland)."
+      }
+    },
+    "stripchat": {
+      "tagline": "Live-Cam-Seite, die kostenlos zu sehen ist; Tokens sind für Trinkgelder und private Shows.",
+      "best_for": "Zuschauende, die zuerst kostenlos stöbern und Funktionen wie den unsichtbaren Modus wollen.",
+      "price_short": "Tokens; Preise im Konto sichtbar, je nach Land unterschiedlich",
+      "free_short": "Kostenlos zuschauen",
+      "billing_short": "Paymentico oder ein anderer Anbieter",
+      "pros": [
+        "Kostenlos zuschauen, Tokens sind optional",
+        "Diskrete Abrechnung über Namen der Zahlungsanbieter",
+        "Unsichtbarer Modus und anonyme Trinkgelder mit Ultimate; 2FA"
+      ],
+      "cons": [
+        "Token-Preise sind nur im Konto sichtbar und unterscheiden sich je nach Land",
+        "Das Erstattungsfenster ist kurz (48 Stunden)",
+        "Ultimate kostet extra und enthält keine Tokens"
+      ],
+      "facts": {
+        "free": "Stripchat beschreibt sich als in jedem Browser kostenlos nutzbar; Tokens sind optional.",
+        "tokens": "Tokens bezahlen Trinkgelder sowie Private, Exclusive Private, Spy- und Group-Shows und Model-Alben.",
+        "cost": "Token-Pakete und Preise hängen von Land und Zahlungsmethode ab und erscheinen nach einem Klick auf das Plus; größere Pakete haben höhere Rabatte.",
+        "ultimate": "Die Ultimate-Mitgliedschaft ergänzt unsichtbaren Modus, anonyme Trinkgelder, unbegrenzte private Nachrichten und Stream-Vorschauen; sie ist monatlich oder jährlich (jährlich inkl. 2 Gratis-Monate) und enthält keine Tokens.",
+        "refund": "Erstattungsanträge müssen innerhalb von 48 Stunden nach dem strittigen Ereignis eingehen; Private Shows über 5 Minuten sind nicht vollständig erstattungsfähig.",
+        "descriptor": "Kartenbelastungen können unter Paymentico oder einem anderen Zahlungsanbieter statt unter Stripchat erscheinen.",
+        "cards": "Visa, Mastercard, Maestro, Discover, Diners Club und JCB werden akzeptiert, einschließlich Prepaid- und virtueller Karten.",
+        "deactivate": "Konten können unter Settings and Privacy deaktiviert werden; die endgültige Löschung ist ein eigener Vorgang.",
+        "twofa": "Zwei-Faktor-Authentifizierung ist für Nutzerkonten verfügbar.",
+        "av": "Wo es das lokale Recht verlangt, bleiben explizite Streams unscharf, bis du dein Alter per Video-Selfie, Ausweis oder einem anderen Weg über einen Partner bestätigst; Stripchat sagt, es erhalte nur das Bestehen-Ergebnis.",
+        "paymethods": "Je nach Land kannst du Tokens per Karte, PayPal, paysafecard, Alipay/UPI, Sofort, Mobilfunkrechnung, Gutscheinkarten oder Kryptowährung kaufen.",
+        "packages": "Paketgrößen hängen von Standort und persönlichen Angeboten ab, und die Preise können je nach Zahlungsmethode variieren.",
+        "giveaway": "Jede Stunde gehen 50 Gratis-Tokens an 10 Nutzerinnen und Nutzer mit bestätigter E-Mail, die am Gewinnspiel teilnehmen; Preise müssen innerhalb von 10 Minuten abgeholt werden.",
+        "pchat": "Privater Chat ist während einer Private Show möglich; mit Ultimate kannst du jederzeit jede Model anschreiben.",
+        "vr": "VR-Streams laufen im eigenen Browser des Headsets unter vr.stripchat.com; empfohlen werden unter anderem Meta-Quest-Headsets und Apple Vision Pro.",
+        "ultpromo": "Einige per Karte bezahlte Token-Pakete enthalten 7 Gratis-Tage Ultimate für Personen, die es noch nie hatten.",
+        "nocoupons": "Stripchat gibt keine Rabattcoupons aus; berechtigte Rabatte erscheinen im Konto, saisonale Aktionen werden per E-Mail angekündigt.",
+        "signup": "Ein Konto anzulegen ist kostenlos; beim Anmelden wird ein Einmalpasswort per E-Mail geschickt.",
+        "tiprefund": "Trinkgelder werden nur erstattet, wenn es eine klare Vereinbarung über Wunsch und Betrag gab; Spy-Shows fallen nicht unter die Erstattungsregeln."
+      }
+    },
+    "chaturbate": {
+      "tagline": "Token-basierte Cam-Seite mit optionaler Supporter-Mitgliedschaft und veröffentlichten Preisen ohne Karte.",
+      "best_for": "Zuschauende, die einen veröffentlichten Mitgliedschaftspreis und Krypto oder andere Zahlungen ohne Karte wollen.",
+      "price_short": "Supporter 19,95 USD/Monat; Tokens separat",
+      "free_short": "In der offiziellen Hilfe nicht bestätigt",
+      "billing_short": "Nicht dokumentiert",
+      "pros": [
+        "Veröffentlichter Supporter-Preis",
+        "Viele Zahlungswege, einschließlich Krypto und Überweisung",
+        "Anonyme Trinkgelder mit Supporter"
+      ],
+      "cons": [
+        "Paketpreise für Tokens per Karte sind nicht öffentlich genannt",
+        "Erstattung nur über Telefon oder Ticket",
+        "Unsere offiziellen Quellen haben kostenloses Zuschauen und einen diskreten Buchungstext nicht bestätigt"
+      ],
+      "facts": {
+        "supporter": "Die Supporter-Mitgliedschaft kostet 19,95 USD im Monat und ergänzt eine werbefreie Oberfläche, private Nachrichten, anonyme Trinkgelder, Raumvorschauen und einen einmaligen Bonus von 200 Tokens.",
+        "pay": "Tokens können per Visa, Mastercard oder Discover, Kryptowährung (mindestens 250 Tokens), Überweisung (mindestens 250 USD, gutgeschrieben zu 0,08 USD pro Token) oder beglaubigtem Scheck bzw. Money Order (mindestens 160 USD) gekauft werden.",
+        "vat": "Je nach Region kann die Mehrwertsteuer im angezeigten Token-Preis enthalten sein.",
+        "refund": "Fragen zur Abrechnung und Erstattungen gehen an eine Telefon-Hotline des Billing-Supports; Erstattungen zu einer Interaktion mit Broadcastern laufen über ein Support-Ticket. Trinkgelder sind freiwillig.",
+        "deactivate": "Konten können über einen Link auf der Startseite deaktiviert werden; nach mehr als 120 Tagen Deaktivierung ist eine Reaktivierung nicht mehr möglich.",
+        "cancel": "Supporter-Mitgliedschaften werden unter My Profile > Memberships verwaltet, mit einer E-Mail zum Enddatum.",
+        "av": "Besucherinnen und Besucher aus Deutschland werden vor dem Eintritt um eine Altersprüfung (Gesichtsscan oder AgeKey) gebeten (beobachtet aus Deutschland).",
+        "tickets": "Manche Broadcaster verkaufen Tickets für Shows, bezahlt durch das gewünschte Token-Trinkgeld; sobald die Show startet, ist sie für alle ohne Ticket unsichtbar.",
+        "fanclub": "Fanclub-Mitgliedschaften werden unter My Profile > Memberships gekündigt, mit einer Bestätigungsmail zum Ende des Zugangs.",
+        "mobile": "Die Seite funktioniert auf Mobilgeräten: du kannst zuschauen, Ton hören, Trinkgeld geben und chatten."
+      }
+    },
+    "livejasmin": {
+      "tagline": "Premium-orientierte Cam-Seite mit Credits und sekundengenauer Abrechnung im privaten Chat.",
+      "best_for": "Zuschauende, die sekundengenaue Abrechnung im privaten Chat und einen kostenlosen Basic-Tarif zum Umsehen wollen.",
+      "price_short": "Credits; Premium ab einem Kauf über 27,99 Credits",
+      "free_short": "Bereich Free Chat",
+      "billing_short": "„JWSbill.com“ oder „CCbill.com“",
+      "pros": [
+        "Sekundengenaue Abrechnung im privaten Chat",
+        "Diskrete Buchungstexte",
+        "„Forget My Data“ in Selbstbedienung"
+      ],
+      "cons": [
+        "Credit-Preise erst nach dem Login sichtbar",
+        "Der Pro-Test belastet nach 30 Tagen automatisch",
+        "Gekaufte Inhalte laufen nach 90 Tagen ab"
+      ],
+      "facts": {
+        "basic": "Die Basic-Mitgliedschaft enthält unbegrenzten Chat im Bereich Free Chat.",
+        "premium": "Ein Kauf von mindestens 27,99 Credits macht dich zum Premium-Mitglied mit privatem Chat, Offline-Nachrichten und Surprises.",
+        "persecond": "Der private Chat wird sekundengenau abgerechnet.",
+        "smartbuy": "SmartBuy kann Credits automatisch aufladen, wenn das Guthaben auf 7 Credits fällt (Standardpaket 27,99); das lässt sich in den Einstellungen ausschalten.",
+        "pro": "Die Pro-Mitgliedschaft hat einen 30-Tage-Gratis-Test, danach wird alle 30 Tage belastet, bis du kündigst; kündigen kannst du jederzeit.",
+        "descriptor": "Transaktionen erscheinen als JWSbill.com oder CCbill.com, je nach Zahlungsanbieter.",
+        "forget": "Mitglieder können ihre Daten unter Privacy Settings > „Forget My Data“ löschen.",
+        "content": "Gekaufte Premium-Fotos und -Videos bleiben 90 Tage zugänglich.",
+        "av": "Besucherinnen und Besucher aus Deutschland werden darauf hingewiesen, dass das lokale Recht eine Altersprüfung verlangt (beobachtet aus Deutschland)."
+      }
+    },
+    "ashley-madison": {
+      "tagline": "Langlebige diskrete Dating-Seite, die mit Credits statt einem festen Abo arbeitet.",
+      "best_for": "Erwachsene, denen Diskretionsfunktionen wichtig sind und die bereit sind, pro Gespräch zu zahlen.",
+      "price_short": "Credit-Pakete, 14,99–249,99 USD (US App Store)",
+      "free_short": "Tägliche Winks und Private-Key-Anfragen",
+      "billing_short": "Diskreter Buchungstext",
+      "pros": [
+        "Starke Diskretionsfunktionen: private Fotos, Stealth-Modus unter iOS",
+        "Diskreter Buchungstext",
+        "Einige kostenlose tägliche Interaktionen"
+      ],
+      "cons": [
+        "Kein Gratis-Test; Nachrichten laufen über Credits",
+        "Priority Messages kosten extra und sind standardmäßig an",
+        "Auto-Credit Top-Up kann Credits automatisch kaufen",
+        "Käufe sind außerhalb gesetzlicher Widerrufsrechte in der Regel nicht erstattungsfähig"
+      ],
+      "facts": {
+        "credits": "Ashley Madison hat keine Gratis-Tests; neuen Mitgliedern wird ein Introductory Package mit 100 Credits angeboten.",
+        "freeperks": "Tägliche kostenlose Winks, tägliche kostenlose Private-Key-Anfragen, unbegrenzte Favorites und Zugang zu Discover sind für Mitglieder enthalten.",
+        "iap": "In-App-Käufe im US App Store (wichtigste Einträge am 29. November 2026): Introductory Package zu 41,99, 69,99, 71,99, 84,99, 89,99 oder 93,99 USD; Premium Package zu 99,99, 104,99 oder 120,99 USD; Mobile Access 19,99 USD. Apple zeigt nicht, wie viele Credits jeder Artikel enthält.",
+        "descriptor": "Kartenbelastungen nutzen einen diskreten Buchungstext ohne den Namen Ashley Madison; Apple Pay, Google Pay oder iTunes können den Namen zeigen, und Banken können ihn überschreiben.",
+        "pay": "Akzeptiert: gängige Kreditkarten (einschließlich Prepaid), PayPal, Google Pay (USA) und Money Orders (USA/Kanada); Karten Dritter sind nicht erlaubt.",
+        "refunds": "Käufe sind in der Regel endgültig; ungenutzte Abo-Zeit wird nicht erstattet, gesetzliche Widerrufsrechte gelten aber dort, wo sie vorgesehen sind.",
+        "deactivation": "Mitglieder können eine vorübergehende Deaktivierung oder die vollständige Löschung wählen; deaktivierte Daten werden 12 Monate für eine Reaktivierung aufbewahrt.",
+        "privacy": "Die Seite nennt Fotoverschlüsselung, privates Bildteilen nur mit Zustimmung, einen Stealth-Modus unter iOS und anonyme Abrechnung.",
+        "operator": "Betrieben von Ruby Life Inc.; die Seite sagt, sie bestehe seit 2002.",
+        "inclusive": "Die Seite richtet sich an Singles, offene Beziehungen, Polyamorie und ethische Nicht-Monogamie sowie an verheiratete Mitglieder.",
+        "creditsuse": "Die Mitgliedschaft ist kostenlos, für Nachrichten, Winks und Private-Key-Anfragen über das tägliche Gratis-Kontingent hinaus braucht es Credits; nach einer ersten Nachricht sind weitere Nicht-Priority-Nachrichten an dieselbe Person kostenlos.",
+        "priority": "Priority Messages (bevorzugte Zustellung mit Lesebestätigung) kosten Credits und sind standardmäßig an; das lässt sich ändern.",
+        "topup": "Auto-Credit Top-Up füllt Credits nach, wenn das Guthaben auf 12 oder weniger fällt, mit dem zuletzt gekauften Paket (dem 200-Credit-Paket, wenn zuvor das Introductory Package mit 100 Credits gekauft wurde).",
+        "collect": "Eine Collect Message lässt die empfangende Person die Credits zahlen, um zu lesen und zu antworten, sofern sie zustimmt.",
+        "refunddetail": "App-Store-Käufe werden nur über Apple erstattet; e-Transfers und Money Orders sind nicht erstattungsfähig; wo eine gesetzliche Widerrufsfrist gilt, geht eine anteilige Erstattung an eine erstattungsfähige Zahlungsmethode wie eine Karte."
+      }
+    },
+    "adultfriendfinder": {
+      "tagline": "Soziales Netzwerk und Dating für Erwachsene mit Gold-Mitgliedschaften für 1, 3 und 12 Monate.",
+      "best_for": "Erwachsene, die eine ausdrücklich erwachsenenfreundliche Community und flexible Zahlungsarten wollen.",
+      "price_short": "Gold für 1, 3 oder 12 Monate; Preis an der Kasse",
+      "free_short": "Kostenlose Anmeldung",
+      "billing_short": "„FFNHelp.com*FRIENDF“",
+      "pros": [
+        "Kostenlose Standard-Mitgliedschaft mit Gruppen, Blogs und Live-Shows",
+        "Neutral klingender Buchungstext",
+        "Auto-Renew lässt sich pausieren, nicht nur kündigen",
+        "Detaillierte Privatsphäre-Einstellungen und Löschen in Selbstbedienung"
+      ],
+      "cons": [
+        "Gold-Preise nur auf der Bestellseite sichtbar",
+        "Auf den offiziellen Hilfeseiten keine Erstattungsregeln gefunden",
+        "Abrechnungshilfe per Telefon nur für die USA und Kanada"
+      ],
+      "facts": {
+        "gold": "Es gibt drei Einstiegs-Gold-Pakete: 1 Monat, 3 Monate und 12 Monate; Preise stehen auf der Bestellseite.",
+        "descriptor": "Bestellungen werden als „FFNHelp.com*FRIENDF“ abgerechnet.",
+        "renew": "Auto-Renew kann für 1, 2 oder 3 Monate pausiert oder unter Billing History & Credit Card Info gekündigt werden.",
+        "pay": "Zahlungsarten umfassen Kreditkarten (Visa, Mastercard, Discover), Girokonto (USA), Lastschrift, Gutscheinkarten, Bargeld/Scheck/Money Order und SMS.",
+        "av": "Wo es das Recht verlangt, wird das Alter über Yoti geprüft (Selfie-Altersschätzung oder Ausweis); Mitglieder können sich auch freiwillig für ein Verified-Abzeichen prüfen lassen.",
+        "join": "Die Anmeldung ist kostenlos; die Startseite nennt nur Erwachsene ab 18 und diskrete Abrechnung.",
+        "free": "Die Standard-Mitgliedschaft ist kostenlos und enthält Blogs, Interessengruppen, Mitgliederstories, Gewinnspiele sowie Live-Model-Shows und Chats; bezahlte Upgrades schalten den vollen Zugang frei.",
+        "close": "Unter Settings > Close Account kannst du dein Profil verbergen oder das Konto nach Passwortbestätigung löschen.",
+        "privacy": "Privacy Preferences steuern die Sichtbarkeit deines Profils für Gäste und Suchmaschinen, ob andere sehen, dass du ihr Profil angesehen hast, und die Nutzung deiner Fotos in Newslettern und sozialen Medien.",
+        "billphone": "Fragen zur Abrechnung gehen an eine gebührenfreie Telefonleitung (nur USA und Kanada)."
+      }
+    },
+    "feeld": {
+      "tagline": "App für offenes und nicht-monogames Dating, kostenlos nutzbar, mit Upgrade Majestic.",
+      "best_for": "Singles und Paare, die offene oder unkonventionelle Beziehungen erkunden und Datenschutzfunktionen wollen.",
+      "price_short": "Majestic 29,99 USD je 30 Tage (US App Store)",
+      "free_short": "Kernfunktionen kostenlos",
+      "billing_short": "Nicht dokumentiert",
+      "pros": [
+        "Kernfunktionen sind kostenlos",
+        "Screenshot-Schutz, Incognito und Foto-Timer",
+        "Werbefrei"
+      ],
+      "cons": [
+        "Majestic ist auf 30-Tage-Basis teuer",
+        "Das Löschen des Kontos kündigt Majestic nicht"
+      ],
+      "facts": {
+        "free": "Feeld lässt sich kostenlos herunterladen und nutzen; Majestic ist die einzige bezahlte Mitgliedschaft.",
+        "iap": "US App Store: Majestic Membership 29,99 USD für 30 Tage, 49,99 USD für 90 Tage, 149,99 USD für 1 Jahr; einzelner Ping 2,99 USD.",
+        "majestic": "Majestic ergänzt unbegrenzte Likes, die Anzeige, wer dich geliked hat, den Incognito-Modus und mehr.",
+        "privacy": "Chat-Bilder können nicht als Screenshot gespeichert werden; Incognito blendet dein Profil im Feed aus; Foto-Timer und Videos zum einmaligen Ansehen sind verfügbar.",
+        "adfree": "Feeld sagt, die App sei immer werbefrei.",
+        "delete": "Konten können in der App unter Settings > App Settings gelöscht werden; das Löschen kündigt ein über einen App Store gekauftes Majestic-Abo nicht.",
+        "scale": "Die Startseite nennt „14M+ people“ (Selbstauskunft).",
+        "app": "iOS-App von Feeld Ltd, im US App Store mit 18+ bewertet."
+      }
+    }
+  }
+}

@@ -1,13 +1,15 @@
 ---
 import { DATA, type Platform } from '../lib/data';
+import { localeFromPath, criteriaLabel, t } from '../lib/i18n';
 interface Props { p: Platform }
 const { p } = Astro.props;
+const lang = localeFromPath(Astro.url.pathname);
 const br = p.breakdown as Record<string, number>;
 ---
-<div class="bars" aria-label={`Score breakdown for ${p.name}`}>
+<div class="bars" aria-label={t(lang, 'scoreBarsAria', { name: p.name })}>
   {DATA.criteria.map((c) => (
     <div class="bar">
-      <span>{c.label} <small>({c.weight}%)</small></span><b>{br[c.key].toFixed(1)}</b>
+      <span>{criteriaLabel(c.key, lang)} <small>({c.weight}%)</small></span><b>{br[c.key].toFixed(1)}</b>
       <div class="track" aria-hidden="true"><i style={`width:${br[c.key] * 10}%`}></i></div>
     </div>
   ))}

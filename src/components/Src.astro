@@ -1,7 +1,9 @@
 ---
 import { pfact } from '../lib/data';
+import { localeFromPath, t } from '../lib/i18n';
 interface Props { p: string; f: string }
 const { p, f } = Astro.props;
 const fact = pfact(p, f);
+const lang = localeFromPath(Astro.url.pathname);
 ---
-<a class="src" href={fact.source} rel="nofollow noopener" target="_blank" title={`Source, checked ${fact.checked}`}>source</a>
+<a class="src" href={fact.source} rel="nofollow noopener" target="_blank" title={t(lang, 'sourceTitle', { date: fact.checked })}>{t(lang, 'source')}</a>

@@ -38,3 +38,13 @@ for (const file of pages) {
 for (const [from, h] of anchorRefs) { const [pg, frag] = h.split('#'); const ids = idsByPage.get(pg); if (frag && ids && !ids.has(frag)) errors.push(`${from}: missing anchor ${h}`); }
 console.log(`postbuild: ${pages.length} pages checked, ${lines.length - 1} redirect rules written`);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+
+// Drop sitemap xhtml:link alternates that are not themselves in the sitemap
+// (Astro i18n pairing would otherwise point at untranslated /de/ URLs).
+for (const file of fs.readdirSync(dist).filter((f) => f.startsWith('sitemap') && f.endsWith('.xml'))) {
+  const fp = path.join(dist, file);
+  let xml = fs.readFileSync(fp, 'utf8');
+  const locs = new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+  xml = xml.replace(/\s*<xhtml:link[^>]*href="([^"]+)"[^>]*\/>/g, (all, href) => locs.has(href) ? all : '');
+  fs.writeFileSync(fp, xml);
+}

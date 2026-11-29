@@ -4,7 +4,8 @@ import Mono from './Mono.astro';
 import ScoreBars from './ScoreBars.astro';
 import CtaButton from './CtaButton.astro';
 import Figure from './Figure.astro';
-import { CATS, DATA, SITE, byCat, byId, abs, detailUrl, facts, fmtDate, type Cat } from '../lib/data';
+import { DATA, SITE, byCat, byId, abs, facts, type Cat } from '../lib/data';
+import { localeFromPath, CATS_L, locPath, detailUrlL, platCopy, factText, criteriaLabel, signalLabel, qualitySignalsL, fmtDateL, t } from '../lib/i18n';
 interface QF { label: string; value: string }
 interface Toc { id: string; label: string }
 interface Props {
@@ -12,68 +13,76 @@ interface Props {
   quick: QF[]; toc: Toc[]; appCategory: string; offers?: { price: string; priceCurrency: string; note?: string }; published: string;
 }
 const { id, title, description, h1, lead, skipIf, quick, toc, appCategory, offers, published } = Astro.props;
+const lang = localeFromPath(Astro.url.pathname);
 const p = byId(id) as any;
-const c = CATS[p.category as Cat];
+const c = CATS_L[lang][p.category as Cat];
 const url = Astro.url.pathname;
 const checked: string = p.checked;
-const qs = (DATA.quality_signals as Record<string, Record<string, string>>)[p.category];
-const rows = DATA.criteria.flatMap((cr) => cr.signals.map((s) => ({ crit: cr.label, id: s.id, label: s.id.startsWith('Q') ? qs[s.id] : s.label, ev: (p.signals as Record<string, string[] | null>)[s.id] })));
+const qs = qualitySignalsL(p.category, lang);
+const copy = platCopy(p, lang);
+const rows = DATA.criteria.flatMap((cr) => cr.signals.map((s) => ({ crit: criteriaLabel(cr.key, lang), id: s.id, label: s.id.startsWith('Q') ? qs[s.id] : signalLabel(s.id, lang, s.label), ev: (p.signals as Record<string, string[] | null>)[s.id] })));
 const fi = p.fact_index as Record<string, { text: string; source: string; checked: string }>;
 const alts = byCat(p.category as Cat).filter((x) => x.id !== id);
 const itemReviewed: Record<string, unknown> = { '@type': 'WebApplication', name: p.name, url: p.home, applicationCategory: appCategory, operatingSystem: 'Web browser' };
 if (offers) itemReviewed.offers = { '@type': 'Offer', price: offers.price, priceCurrency: offers.priceCurrency, ...(offers.note ? { description: offers.note } : {}) };
 const jsonld = [{
-  '@type': 'Review', name: h1, url: abs(url), datePublished: published, dateModified: checked, inLanguage: 'en',
-  author: { '@type': 'Organization', name: SITE.author, url: SITE.url + '/about/' }, publisher: { '@id': SITE.url + '/#org' },
+  '@type': 'Review', name: h1, url: abs(url), datePublished: published, dateModified: checked, inLanguage: lang,
+  author: { '@type': 'Organization', name: SITE.author, url: SITE.url + locPath('/about/', lang) }, publisher: { '@id': SITE.url + '/#org' },
   itemReviewed, reviewRating: { '@type': 'Rating', ratingValue: p.score, bestRating: 10, worstRating: 1 },
   reviewBody: description,
 }];
+const howHref = locPath('/how-we-rate/', lang);
+const contactHref = locPath('/contact/', lang);
+const methodLink = `<a href="${howHref}">${t(lang, 'publishedMethod')}</a>`;
+const howLink = `<a href="${howHref}">${t(lang, 'howWeRate')}</a>`;
+const tellLink = `<a href="${contactHref}">${t(lang, 'tellUs')}</a>`;
+const bars = DATA.criteria.map((cr) => `${criteriaLabel(cr.key, lang)} ${(p.breakdown as Record<string, number>)[cr.key].toFixed(1)}`).join(', ');
 ---
-<Base title={title} description={description} crumbs={[{ name: c.name, href: c.hub }, { name: `${p.name} review`, href: url }]} jsonld={jsonld} ogType="article">
+<Base title={title} description={description} crumbs={[{ name: c.name, href: c.hub }, { name: t(lang, 'platformReview', { name: p.name }), href: url }]} jsonld={jsonld} ogType="article">
   <div class="wrap has-sticky">
     <div class="rev-head">
       <div>
-        <p class="eyebrow">{c.name} · research-based review</p>
+        <p class="eyebrow">{c.name} · {t(lang, 'researchReview')}</p>
         <h1>{h1}</h1>
         <p class="lead muted" style="font-size:1.1rem">{lead}</p>
-        <div class="byline"><span class="avatar" aria-hidden="true"></span><span>By the <a href="/about/">{SITE.author}</a></span><span>·</span><span>Published {fmtDate(published)}</span><span>·</span><span>Facts checked {fmtDate(checked)}</span></div>
-        <p class="disc">Research-based review: we did not use {p.name} ourselves. Everything below comes from {p.name}'s own pages and policies, linked as "source" next to each fact. <a href="/how-we-rate/">How we rate</a>.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: `<a href="${locPath('/about/', lang)}">${SITE.author}</a>` })}></span><span>·</span><span>{t(lang, 'published', { date: fmtDateL(published, lang) })}</span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span></div>
+        <p class="disc" set:html={t(lang, 'reviewDisc', { name: p.name, link: howLink })}></p>
       </div>
-      <aside class="verdict" aria-label="Verdict">
-        <div class="top"><div class="ring" style={`--p:${p.score * 10}`}><div>{p.score.toFixed(1)}</div></div><div><strong>Our score: {p.score.toFixed(1)} / 10</strong><div class="muted small">{p.signals_met} of {p.signals_total} checklist items confirmed</div></div></div>
-        <p class="small" style="margin-bottom:12px"><strong>Best for:</strong> {p.best_for} <strong>Skip if:</strong> {skipIf}</p>
+      <aside class="verdict" aria-label={lang === 'de' ? 'Urteil' : 'Verdict'}>
+        <div class="top"><div class="ring" style={`--p:${p.score * 10}`}><div>{p.score.toFixed(1)}</div></div><div><strong>{t(lang, 'ourScore', { score: p.score.toFixed(1) })}</strong><div class="muted small">{t(lang, 'signalsMet', { met: p.signals_met, total: p.signals_total })}</div></div></div>
+        <p class="small" style="margin-bottom:12px"><strong>{t(lang, 'bestFor')}</strong> {copy.best_for} <strong>{t(lang, 'skipIf')}</strong> {skipIf}</p>
         <CtaButton id={p.id} name={p.name} slot="review-top" full />
       </aside>
     </div>
     <div class="layout">
-      <nav class="toc" aria-label="On this page">{toc.map((t) => <a href={`#${t.id}`}>{t.label}</a>)}<a href="#score">Score breakdown</a><a href="#sources">All sources</a><a href="#alternatives">Alternatives</a></nav>
+      <nav class="toc" aria-label={t(lang, 'toc')}>{toc.map((x) => <a href={`#${x.id}`}>{x.label}</a>)}<a href="#score">{t(lang, 'scoreBreakdown')}</a><a href="#sources">{t(lang, 'allSources')}</a><a href="#alternatives">{t(lang, 'alternatives')}</a></nav>
       <div class="content prose">
-        <section id="quick"><h2>Quick facts</h2><dl class="qf">{quick.map((q) => <><dt>{q.label}</dt><dd set:html={q.value} /></>)}</dl></section>
-        <section id="proscons"><h2>Pros and cons</h2>
-          <div class="pc"><div class="pro"><strong>Pros</strong><ul>{p.pros.map((x: any) => <li>{x.text}</li>)}</ul></div><div class="con"><strong>Cons</strong><ul>{p.cons.map((x: any) => <li>{x.text}</li>)}</ul></div></div>
+        <section id="quick"><h2>{t(lang, 'quickFacts')}</h2><dl class="qf">{quick.map((q) => <><dt>{q.label}</dt><dd set:html={q.value} /></>)}</dl></section>
+        <section id="proscons"><h2>{t(lang, 'prosCons')}</h2>
+          <div class="pc"><div class="pro"><strong>{t(lang, 'pros')}</strong><ul>{copy.pros.map((x: string) => <li>{x}</li>)}</ul></div><div class="con"><strong>{t(lang, 'cons')}</strong><ul>{copy.cons.map((x: string) => <li>{x}</li>)}</ul></div></div>
         </section>
         <slot />
-        <section id="score"><h2>Score breakdown</h2>
-          <p>{p.name} scores <strong>{p.score.toFixed(1)}/10</strong> under our <a href="/how-we-rate/">published method</a>: each criterion is scored from how many of its checklist items an official source confirms, and anything we could not confirm counts as not met.</p>
+        <section id="score"><h2>{t(lang, 'scoreBreakdown')}</h2>
+          <p set:html={t(lang, 'scoreMethod', { name: p.name, score: p.score.toFixed(1), link: methodLink })}></p>
           <ScoreBars p={p} />
-          <Figure src={`/img/charts/score-${p.id}.svg`} height={330} alt={`Bar chart of ${p.name}'s score by criterion: ${DATA.criteria.map((cr) => `${cr.label} ${(p.breakdown as Record<string, number>)[cr.key].toFixed(1)}`).join(', ')}; overall ${p.score.toFixed(1)} out of 10.`} />
-          <div class="tbl-wrap" style="margin-top:16px"><table class="checklist"><caption class="sr-only">Checklist items for {p.name}</caption>
-            <thead><tr><th scope="col">Criterion</th><th scope="col">Checklist item</th><th scope="col">Confirmed?</th></tr></thead>
-            <tbody>{rows.map((r) => <tr><td>{r.crit}</td><td>{r.label}</td><td>{r.ev ? <span class="y">Yes</span> : <span class="n">Not confirmed</span>}{r.ev && r.ev.map((e) => <> <a class="src" href={fi[e].source} rel="nofollow noopener" target="_blank">source</a></>)}</td></tr>)}</tbody>
+          <Figure src={`/img/charts/score-${p.id}.svg`} height={330} alt={t(lang, 'scoreChartAlt', { name: p.name, bars, score: p.score.toFixed(1) })} />
+          <div class="tbl-wrap" style="margin-top:16px"><table class="checklist"><caption class="sr-only">{t(lang, 'scoreBreakdown')} {p.name}</caption>
+            <thead><tr><th scope="col">{t(lang, 'criterion')}</th><th scope="col">{t(lang, 'checklistItem')}</th><th scope="col">{t(lang, 'confirmed')}</th></tr></thead>
+            <tbody>{rows.map((r) => <tr><td>{r.crit}</td><td>{r.label}</td><td>{r.ev ? <span class="y">{t(lang, 'yes')}</span> : <span class="n">{t(lang, 'notConfirmed')}</span>}{r.ev && r.ev.map((e) => <> <a class="src" href={fi[e].source} rel="nofollow noopener" target="_blank">{t(lang, 'source')}</a></>)}</td></tr>)}</tbody>
           </table></div>
         </section>
-        <section id="sources"><h2>All sources</h2>
-          <details class="facts-src" open><summary>{Object.keys(fi).length} facts with sources</summary>
-            <ul>{facts(p).map((f: any) => <li>{f.text} <a href={f.source} rel="nofollow noopener" target="_blank">source</a> <span class="small muted">(checked {fmtDate(f.checked)})</span></li>)}</ul>
+        <section id="sources"><h2>{t(lang, 'allSources')}</h2>
+          <details class="facts-src" open><summary>{t(lang, 'factsWithSources', { n: Object.keys(fi).length })}</summary>
+            <ul>{facts(p).map((f: any) => <li>{factText(p.id, f.id, lang, f.text)} <a href={f.source} rel="nofollow noopener" target="_blank">{t(lang, 'source')}</a> <span class="small muted">{t(lang, 'checkedOn', { date: fmtDateL(f.checked, lang) })}</span></li>)}</ul>
           </details>
-          <p class="small muted">Prices and policies change. Confirm on {p.name}'s site before paying. Found something outdated? <a href="/contact/">Tell us</a>.</p>
+          <p class="small muted" set:html={t(lang, 'pricesChange', { name: p.name, link: tellLink })}></p>
         </section>
-        <section id="alternatives"><h2>Alternatives to {p.name}</h2>
-          <div class="alt-grid">{alts.map((a) => <div class="alt"><div style="display:flex;gap:10px;align-items:center"><Mono p={a} /><div><strong>{a.name}</strong><div class="small muted">{a.score.toFixed(1)} / 10</div></div></div><a class="btn btn-ghost" href={detailUrl(a)}>{detailUrl(a).startsWith('/reviews/') ? 'Read review' : 'Details and sources'}</a></div>)}</div>
-          <p style="margin-top:14px">Compare all {c.name.toLowerCase()} on <a href={c.list}>{c.listName.toLowerCase()}</a> or start from the <a href={c.hub}>{c.name.toLowerCase()} overview</a>.</p>
+        <section id="alternatives"><h2>{t(lang, 'altsTo', { name: p.name })}</h2>
+          <div class="alt-grid">{alts.map((a) => <div class="alt"><div style="display:flex;gap:10px;align-items:center"><Mono p={a} /><div><strong>{a.name}</strong><div class="small muted">{a.score.toFixed(1)} / 10</div></div></div><a class="btn btn-ghost" href={detailUrlL(a, lang)}>{detailUrlL(a, lang).includes('/reviews/') ? t(lang, 'readReview') : t(lang, 'detailsSources')}</a></div>)}</div>
+          <p style="margin-top:14px" set:html={t(lang, 'compareAll', { cat: c.name, list: `<a href="${c.list}">${c.listName}</a>`, hub: `<a href="${c.hub}">${c.name}</a>` })}></p>
         </section>
       </div>
     </div>
   </div>
-  <div class="sticky-cta"><div><strong>{p.name} · {p.score.toFixed(1)}/10</strong><small>Ad · 18+ · we may earn a commission</small></div><a class="btn btn-cta" href={`/go/${p.id}/`} rel="sponsored nofollow noopener" target="_blank" data-umami-event="outbound-click" data-umami-event-platform={p.id} data-umami-event-slot="review-sticky" data-umami-event-page={url}>Visit site</a></div>
+  <div class="sticky-cta"><div><strong>{p.name} · {p.score.toFixed(1)}/10</strong><small>{t(lang, 'stickyAd')}</small></div><a class="btn btn-cta" href={`/go/${p.id}/`} rel="sponsored nofollow noopener" target="_blank" data-umami-event="outbound-click" data-umami-event-platform={p.id} data-umami-event-slot="review-sticky" data-umami-event-page={url}>{t(lang, 'visitSite')}</a></div>
 </Base>

@@ -1,0 +1,67 @@
+---
+import ReviewPage from '../../../components/ReviewPage.astro';
+import Src from '../../../components/Src.astro';
+import Figure from '../../../components/Figure.astro';
+const P = 'stripchat';
+---
+<ReviewPage id={P} published="2026-11-29" appCategory="EntertainmentApplication"
+  offers={{ price: '0', priceCurrency: 'USD', note: 'Im Browser kostenlos nutzbar; Tokens und die Ultimate-Mitgliedschaft sind optionale Käufe.' }}
+  title="Stripchat-Test 2026: Gratis-Zugang, Tokens, Ultimate"
+  description="Stripchat aus dem Hilfecenter: was kostenlos ist, wie Tokens und Ultimate funktionieren, Erstattungsfristen, Buchungstexte und Altersprüfung."
+  h1="Stripchat-Test 2026: Gratis-Zugang, Tokens, Ultimate und Datenschutz"
+  lead="Stripchat ist eine Live-Cam-Seite, die du kostenlos ansehen kannst und bei der du nur mit Tokens zahlst, wenn du Trinkgeld gibst oder einer Show beitrittst. Das sagt das Hilfecenter zu Preisen, Erstattung, Abrechnung und Datenschutz."
+  skipIf="du feste, veröffentlichte Token-Preise oder einfache Erstattungen nach einer Show erwartest."
+  quick={[
+    { label: 'Preis zum Zuschauen', value: 'Kostenlos in jedem Browser; Tokens optional' },
+    { label: 'Tokens kaufen', value: 'Trinkgelder, Private, Exclusive Private, Spy- und Group-Shows, Model-Alben' },
+    { label: 'Token-Preise', value: 'Im Konto sichtbar; abhängig von Land und Zahlungsmethode' },
+    { label: 'Mitgliedschaft', value: 'Ultimate (monatlich oder jährlich): unsichtbarer Modus, anonyme Trinkgelder, unbegrenzte Nachrichten; keine Tokens enthalten' },
+    { label: 'Auf dem Kontoauszug', value: 'Paymentico oder ein anderer Zahlungsanbieter' },
+    { label: 'Rückerstattung', value: 'Anträge innerhalb von 48 Stunden nach dem Problem; eingeschränkt bei langen Private Shows' },
+    { label: 'Sicherheit', value: 'Zwei-Faktor-Authentifizierung verfügbar' },
+    { label: 'Altersprüfung', value: 'Wo es das Recht verlangt, über einen Partner (Selfie, Ausweis oder Yoti). In Deutschland vor dem Token-Kauf nötig' },
+  ]}
+  toc={[{ id: 'quick', label: 'Kurzüberblick' }, { id: 'proscons', label: 'Vor- und Nachteile' }, { id: 'free', label: 'Was kostenlos ist' }, { id: 'tokens', label: 'Tokens und Preise' }, { id: 'ultimate', label: 'Ultimate-Mitgliedschaft' }, { id: 'privacy', label: 'Datenschutz und Abrechnung' }, { id: 'refunds', label: 'Rückerstattung' }, { id: 'faq', label: 'FAQ' }]}>
+
+  <section id="free"><h2>Was du kostenlos bekommst</h2>
+    <p>Stripchat beschreibt sich als in jedem Browser kostenlos nutzbar, Tokens sind eine optionale Ergänzung.<Src p={P} f="free" /> Ein Konto anzulegen ist kostenlos, und beim Anmelden wird ein Einmalpasswort per E-Mail geschickt.<Src p={P} f="signup" /> Jede Stunde gehen 50 Gratis-Tokens an 10 Nutzerinnen und Nutzer mit bestätigter E-Mail, die am Gewinnspiel teilnehmen; Preise müssen innerhalb von 10 Minuten abgeholt werden.<Src p={P} f="giveaway" /></p>
+    <p>Wo es das lokale Recht verlangt, bleiben explizite Streams unscharf, bis du dein Alter per Video-Selfie, Ausweis oder einem anderen Weg über einen Prüfdienst bestätigst. Stripchat sagt, es erhalte nur das Bestehen-Ergebnis, nicht deine Dokumente.<Src p={P} f="av" /> Nutzerinnen und Nutzer in Deutschland müssen vor dem Token-Kauf eine Altersprüfung bestehen (Selfie, Ausweis oder Yoti).</p>
+  </section>
+
+  <section id="tokens"><h2>Tokens und was sie kosten</h2>
+    <p>Tokens bezahlen Trinkgelder sowie Private, Exclusive Private, Spy- und Group-Shows, dazu Model-Alben.<Src p={P} f="tokens" /> Stripchat veröffentlicht keine Preisliste: Paketgrößen und Preise hängen von Land, Zahlungsmethode und persönlichen Angeboten ab und erscheinen, nachdem du im Konto auf das Plus klickst. Größere Pakete haben höhere Rabatte.<Src p={P} f="cost" /><Src p={P} f="packages" /> Wir haben ein kostenloses Testkonto angelegt, um die Einstellungen und den Benachrichtigungsbildschirm zu prüfen. Die Token-Paketpreise erscheinen weiterhin nur im Kaufdialog und unterscheiden sich je nach Land und Zahlungsmethode, deshalb nennen wir keinen einzelnen Preis.</p>
+    <p>Stripchat gibt keine Rabattcoupons aus; berechtigte Rabatte erscheinen im Konto, saisonale Aktionen werden per E-Mail angekündigt.<Src p={P} f="nocoupons" /></p>
+    <p><strong>Zahlungsarten.</strong> Je nach Land kannst du per Karte, PayPal, paysafecard, Alipay oder UPI, Sofort, Mobilfunkrechnung, Gutscheinkarten oder Kryptowährung zahlen.<Src p={P} f="paymethods" /> Visa, Mastercard, Maestro, Discover, Diners Club und JCB werden akzeptiert, einschließlich Prepaid- und virtueller Karten.<Src p={P} f="cards" /></p>
+  </section>
+
+  <section id="ultimate"><h2>Ultimate-Mitgliedschaft</h2>
+    <p>Ultimate ist die bezahlte Mitgliedschaft von Stripchat. Sie ergänzt unsichtbaren Modus, anonyme Trinkgelder, unbegrenzte private Nachrichten und Stream-Vorschauen. Du kannst monatlich oder jährlich zahlen; der Jahrestarif enthält 2 Gratis-Monate. Tokens sind nicht enthalten.<Src p={P} f="ultimate" /> Ohne Ultimate ist privater Chat mit einem Model während einer Private Show möglich; mit Ultimate kannst du jederzeit jede Model anschreiben.<Src p={P} f="pchat" /></p>
+    <p>Einige per Karte bezahlte Token-Pakete enthalten 7 Gratis-Tage Ultimate für Personen, die es noch nie hatten.<Src p={P} f="ultpromo" /> Der Ultimate-Preis erscheint nur im Konto, deshalb nennen wir ihn nicht.</p>
+    <p>Stripchat streamt außerdem in VR: Shows laufen im eigenen Browser des Headsets unter vr.stripchat.com, empfohlen werden unter anderem Meta-Quest-Headsets und Apple Vision Pro.<Src p={P} f="vr" /></p>
+  </section>
+
+  <section id="privacy"><h2>Datenschutz, Abrechnung und Kontosicherheit</h2>
+    <ul>
+      <li><strong>Buchungstext.</strong> Kartenbelastungen können unter Paymentico oder einem anderen Zahlungsanbieter statt unter „Stripchat“ erscheinen.<Src p={P} f="descriptor" /></li>
+      <li><strong>Unsichtbarer Modus.</strong> Ultimate ergänzt einen unsichtbaren Modus und anonyme Trinkgelder.<Src p={P} f="ultimate" /></li>
+      <li><strong>Zwei-Faktor-Authentifizierung</strong> ist für Nutzerkonten verfügbar.<Src p={P} f="twofa" /></li>
+      <li><strong>Verlassen.</strong> Du kannst dein Konto unter Settings and Privacy deaktivieren; die endgültige Löschung ist ein eigener Vorgang.<Src p={P} f="deactivate" /></li>
+    </ul>
+    <Figure src="/img/reviews/stripchat-settings.webp" width={1200} height={670} alt="Seite Settings and Privacy in unserem Stripchat-Testkonto mit Sichtbarkeit von Profil und Tokens, E-Mail- und Passwort-Einstellungen, Benutzername hushpicks_review, Zwei-Faktor-Authentifizierung und aktueller Sitzung." caption="Unser Testkonto, November 2026." />
+    <Figure src="/img/reviews/stripchat-notifications.webp" width={1200} height={670} alt="Benachrichtigungseinstellungen bei Stripchat mit Optionen per E-Mail, Browser-Benachrichtigung oder Telegram, wenn Models live gehen oder eine private Nachricht senden." caption="Unser Testkonto, November 2026." />
+  </section>
+
+  <section id="refunds"><h2>Rückerstattung</h2>
+    <p>Erstattungsanträge müssen innerhalb von 48 Stunden nach dem strittigen Ereignis bei Stripchat eingehen, und Private Shows länger als 5 Minuten sind nicht vollständig erstattungsfähig.<Src p={P} f="refund" /> Trinkgelder werden nur erstattet, wenn es eine klare Vereinbarung über Wunsch und Betrag gab, und Spy-Shows fallen nicht unter die Erstattungsregeln.<Src p={P} f="tiprefund" /> Wenn etwas schiefgeht, melde es noch am selben Tag.</p>
+  </section>
+
+  <section id="faq"><h2>Häufige Fragen</h2>
+    <details><summary>Ist Stripchat kostenlos?</summary><p>Zuschauen ist im Browser kostenlos. Du zahlst nur, wenn du Tokens für Trinkgelder und Shows kaufst oder Ultimate abonnierst.</p></details>
+    <details><summary>Muss ich bei Stripchat mein Alter bestätigen?</summary><p>Wo es das lokale Recht verlangt, ja. Explizite Streams bleiben unscharf, bis du dein Alter per Selfie, Ausweis oder einen Partner wie Yoti bestätigst. In Deutschland ist diese Prüfung nötig, bevor du Tokens kaufen kannst. Stripchat sagt, es erhalte nur das Bestehen-Ergebnis, nicht deine Dokumente.</p></details>
+    <details><summary>Muss ich mein Alter auf Stripchat bestätigen?</summary><p>Wo es das lokale Recht verlangt, ja. Explizite Streams bleiben unscharf, bis du dein Alter per Selfie, Ausweis oder über einen Partner wie Yoti bestätigst. In Deutschland ist diese Prüfung nötig, bevor du Tokens kaufen kannst. Stripchat sagt, es erhalte nur das Bestehen-Ergebnis, nicht deine Dokumente.</p></details>
+    <details><summary>Was kosten Stripchat-Tokens?</summary><p>Stripchat zeigt Token-Pakete im Konto, und die Preise unterscheiden sich je nach Land und Zahlungsmethode, deshalb gibt es keinen einheitlichen öffentlichen Preis.</p></details>
+    <details><summary>Was steht auf meinem Kontoauszug?</summary><p>Belastungen können unter Paymentico oder einem anderen Zahlungsanbieter statt unter Stripchat erscheinen.</p></details>
+    <details><summary>Enthält Ultimate Tokens?</summary><p>Nein. Ultimate ergänzt Funktionen wie unsichtbaren Modus, anonyme Trinkgelder und unbegrenzte Nachrichten, Tokens kaufst du jedoch separat.</p></details>
+    <details><summary>Bekomme ich eine Rückerstattung?</summary><p>Nur wenn du das Problem innerhalb von 48 Stunden meldest. Private Shows über 5 Minuten sind nicht vollständig erstattungsfähig, Spy-Shows sind nicht erfasst, und Trinkgelder nur in begrenzten Fällen.</p></details>
+  </section>
+</ReviewPage>

@@ -1,0 +1,58 @@
+---
+import ReviewPage from '../../../components/ReviewPage.astro';
+import Src from '../../../components/Src.astro';
+const P = 'chaturbate';
+---
+<ReviewPage id={P} published="2026-11-29" appCategory="EntertainmentApplication"
+  offers={{ price: '19.95', priceCurrency: 'USD', note: 'Supporter-Mitgliedschaft pro Monat; Tokens werden separat gekauft.' }}
+  title="Chaturbate-Test 2026: Tokens, Supporter, Datenschutz"
+  description="Chaturbate aus dem Support-Center: Supporter für 19,95 USD im Monat, Token-Kauf, Ticket-Shows, Erstattung, Altersprüfung und das Verlassen der Seite."
+  h1="Chaturbate-Test: Tokens, Supporter-Mitgliedschaft und Datenschutz"
+  lead="Chaturbate ist eine der größten Live-Cam-Seiten und wird mit Tokens bezahlt. Das dokumentiert das Support-Center zu Mitgliedschaften, Token-Kauf, Erstattung, Altersprüfung und dem Verlassen der Seite."
+  skipIf="du Token-Preise für Kartenzahlungen im Voraus veröffentlicht oder ein Erstattungsverfahren in Selbstbedienung willst."
+  quick={[
+    { label: 'Supporter-Mitgliedschaft', value: '19,95 USD im Monat' },
+    { label: 'Supporter ergänzt', value: 'Keine Werbung, private Nachrichten, anonyme Trinkgelder, Raumvorschauen, einmalig 200 Bonus-Tokens' },
+    { label: 'Token-Zahlungen', value: 'Visa, Mastercard, Discover, Krypto, Überweisung, Money Order und regionale Methoden' },
+    { label: 'Überweisungskurs', value: '0,08 USD pro Token (Mindestbetrag 250 USD)' },
+    { label: 'MwSt.', value: 'Kann im angezeigten Preis enthalten sein, je nach Region' },
+    { label: 'Rückerstattung', value: 'Telefon-Hotline der Abrechnung oder Support-Ticket' },
+    { label: 'Altersprüfung', value: 'Gesichtsscan oder AgeKey für Besuchende aus Deutschland' },
+    { label: 'Mobil', value: 'Zuschauen, Trinkgeld und Chat im mobilen Browser' },
+  ]}
+  toc={[{ id: 'quick', label: 'Kurzüberblick' }, { id: 'proscons', label: 'Vor- und Nachteile' }, { id: 'supporter', label: 'Supporter-Mitgliedschaft' }, { id: 'tokens', label: 'Tokens kaufen' }, { id: 'shows', label: 'Ticket-Shows und Fanclubs' }, { id: 'privacy', label: 'Datenschutz und Altersprüfung' }, { id: 'refunds', label: 'Rückerstattung' }, { id: 'faq', label: 'FAQ' }]}>
+
+  <section id="supporter"><h2>Supporter-Mitgliedschaft</h2>
+    <p>Supporter kostet 19,95 USD im Monat und ergänzt eine werbefreie Oberfläche, private Nachrichten, anonyme Trinkgelder, Raumvorschauen und einen einmaligen Bonus von 200 Tokens.<Src p={P} f="supporter" /> Verwalten oder kündigen kannst du sie unter My Profile &gt; Memberships, eine E-Mail bestätigt das Enddatum.<Src p={P} f="cancel" /></p>
+  </section>
+
+  <section id="tokens"><h2>Tokens kaufen</h2>
+    <p>Tokens können per Visa, Mastercard oder Discover, Kryptowährung (mindestens 250 Tokens), Überweisung (mindestens 250 USD, gutgeschrieben zu 0,08 USD pro Token) oder beglaubigtem Scheck bzw. Money Order (mindestens 160 USD) gekauft werden.<Src p={P} f="pay" /> Je nach Region kann die Mehrwertsteuer im angezeigten Token-Preis enthalten sein.<Src p={P} f="vat" /> Paketpreise für Karten erscheinen beim Kauf, und weil wir kein Konto angelegt haben, nennen wir sie nicht.</p>
+    <p>Einen Vergleich der Token-Seiten findest du in der <a href="/de/best/cam-sites/">Rangliste der Cam-Seiten</a> und im <a href="/de/reviews/stripchat/">Stripchat-Test</a>.</p>
+  </section>
+
+  <section id="shows"><h2>Ticket-Shows und Fanclubs</h2>
+    <p>Manche Broadcaster verkaufen Tickets für Shows: du gibst die gewünschte Zahl Tokens als Trinkgeld, und sobald die Show startet, ist sie für alle ohne Ticket unsichtbar.<Src p={P} f="tickets" /> Fanclub-Mitgliedschaften werden unter My Profile &gt; Memberships gekündigt, mit einer Bestätigungsmail zum Ende des Zugangs.<Src p={P} f="fanclub" /> Die Seite funktioniert auf Mobilgeräten, dort kannst du zuschauen, Ton hören, Trinkgeld geben und chatten.<Src p={P} f="mobile" /></p>
+  </section>
+
+  <section id="privacy"><h2>Datenschutz und Altersprüfung</h2>
+    <ul>
+      <li><strong>Altersprüfung.</strong> Besuchende aus Deutschland werden vor dem Eintritt um eine Altersprüfung per Gesichtsscan oder AgeKey gebeten.<Src p={P} f="av" /></li>
+      <li><strong>Anonyme Trinkgelder</strong> gehören zu Supporter.<Src p={P} f="supporter" /></li>
+      <li><strong>Verlassen.</strong> Du kannst dein Konto über einen Link auf der Startseite deaktivieren; nach mehr als 120 Tagen Deaktivierung ist eine Reaktivierung nicht mehr möglich.<Src p={P} f="deactivate" /></li>
+    </ul>
+    <p>Einen dokumentierten Buchungstext für Kartenzahlungen haben wir nicht gefunden, deshalb gilt dieser Punkt in der Bewertung als nicht erfüllt.</p>
+  </section>
+
+  <section id="refunds"><h2>Rückerstattung</h2>
+    <p>Fragen zur Abrechnung und Erstattungen gehen an eine Telefon-Hotline des Billing-Supports, Erstattungen zu einer Interaktion mit Broadcastern über ein Support-Ticket. Trinkgelder sind freiwillig.<Src p={P} f="refund" /></p>
+  </section>
+
+  <section id="faq"><h2>Häufige Fragen</h2>
+    <details><summary>Was kostet Chaturbate Supporter?</summary><p>19,95 USD im Monat. Enthalten ist ein einmaliger Bonus von 200 Tokens, ansonsten kaufst du Tokens separat.</p></details>
+    <details><summary>Was kosten Chaturbate-Tokens?</summary><p>Chaturbate veröffentlicht den Überweisungskurs von 0,08 USD pro Token (Mindestbetrag 250 USD). Paketpreise für Karten erscheinen an der Kasse, und je nach Region kann MwSt. enthalten sein.</p></details>
+    <details><summary>Kann ich ohne Karte zahlen?</summary><p>Ja: Kryptowährung, Überweisung, beglaubigter Scheck oder Money Order sowie weitere regionale Methoden.</p></details>
+    <details><summary>Bekomme ich eine Rückerstattung?</summary><p>Wende dich telefonisch an den Billing-Support oder öffne ein Ticket bei Problemen mit einem Broadcaster. Trinkgelder sind freiwillig.</p></details>
+    <details><summary>Welche Alternativen gibt es?</summary><p>Siehe unsere <a href="/de/best/cam-sites/">Rangliste der Cam-Seiten</a> und den <a href="/de/reviews/stripchat/">Stripchat-Test</a>.</p></details>
+  </section>
+</ReviewPage>
