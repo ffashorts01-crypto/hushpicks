@@ -1,8 +1,8 @@
 name: article
-# One new article per run. Schedule is UTC. Manual run: Actions -> article -> Run workflow (optional topic path, e.g. reviews/nomi).
+# One new article per run, daily. Schedule is UTC. Manual run: Actions -> article -> Run workflow (optional topic path, e.g. reviews/nomi).
 on:
   schedule:
-    - cron: '0 7 * * 1,3,5'   # Mon, Wed, Fri 07:00 UTC (08:00 Berlin in winter) = 3 articles a week
+    - cron: '0 7 * * *'   # daily 07:00 UTC (08:00 Berlin in winter, 09:00 in summer) = one article a day
   workflow_dispatch:
     inputs:
       topic:
