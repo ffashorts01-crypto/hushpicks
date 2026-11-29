@@ -5,41 +5,84 @@ import type { Lang } from '../lib/i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const de = lang === 'de';
+const ru = lang === 'ru';
+function locText(rec: Record<string, unknown>, key: string): string | null {
+  const k = ru ? `${key}_ru` : de ? `${key}_de` : `${key}_en`;
+  const v = rec[k] ?? rec[`${key}_en`] ?? rec[key];
+  return (v == null || v === '') ? null : String(v);
+}
 const platforms = prices.platforms.filter((p) => p.enabled);
 const payload = {
   checked: prices.checked,
+  locale: ru ? 'ru-RU' : de ? 'de-DE' : 'en-US',
   platforms: platforms.map((p) => {
     const rec = p as typeof p & {
       review_de?: string | null;
-      rates?: { id: string; perToken: number; minPurchase?: number; label_en: string; label_de: string }[];
+      review_ru?: string | null;
+      packagesKindNote_ru?: string;
+      rates?: { id: string; perToken: number; minPurchase?: number; label_en: string; label_de: string; label_ru?: string }[];
     };
     return {
       id: rec.id,
       name: rec.name,
       affiliate: rec.affiliate,
-      review: de ? (rec.review_de || rec.review) : rec.review,
+      review: ru ? (rec.review_ru || rec.review) : de ? (rec.review_de || rec.review) : rec.review,
       packagesKind: rec.packagesKind,
-      packagesKindNote: de ? rec.packagesKindNote_de : rec.packagesKindNote_en,
+      packagesKindNote: locText(rec as unknown as Record<string, unknown>, 'packagesKindNote') || (de ? rec.packagesKindNote_de : rec.packagesKindNote_en),
       packages: rec.packages.map((pk) => {
-        const pack = pk as typeof pk & { perTokenOfficial?: number; label_en?: string; label_de?: string };
+        const pack = pk as typeof pk & { perTokenOfficial?: number; label_en?: string; label_de?: string; label_ru?: string };
+        const label = locText(pack as unknown as Record<string, unknown>, 'label');
         return {
           id: pack.id,
           tokens: pack.tokens,
           price: pack.price,
           perTokenOfficial: pack.perTokenOfficial ?? null,
-          label: pack.label_en ? (de ? pack.label_de : pack.label_en) : null,
+          label,
         };
       }),
       rates: (rec.rates || []).map((r) => ({
         id: r.id,
         perToken: r.perToken,
         minPurchase: r.minPurchase ?? null,
-        label: de ? r.label_de : r.label_en,
+        label: locText(r as unknown as Record<string, unknown>, 'label') || (de ? r.label_de : r.label_en),
       })),
     };
   }),
 };
-const copy = de
+const copyRu = {
+      platform: 'Площадка',
+      mode: 'Пересчёт',
+      toUsd: 'Токены в доллары США',
+      toTok: 'Доллары США в токены',
+      amountTok: 'Количество токенов',
+      amountUsd: 'Сумма в USD',
+      rate: 'Какой курс за токен использовать?',
+      calc: 'Посчитать',
+      result: 'Результат',
+      perTok: 'за токен',
+      pack: 'Пакет',
+      price: 'Цена',
+      best: 'Самая низкая цена за токен',
+      officialPer: 'Официальная цифра',
+      tipTitle: 'Чаевые или приватное шоу',
+      tipLead: 'Цены в токенах задают ведущие. Введите числа, которые показаны в комнате.',
+      tipAmt: 'Чаевые в токенах',
+      showRate: 'Токенов в минуту',
+      minutes: 'Минуты',
+      tipOut: 'Стоимость чаевых',
+      showOut: 'Стоимость шоу',
+      range: 'Диапазон по официальным пакетам',
+      cheapest: 'самый большой пакет',
+      dearest: 'самый маленький пакет',
+      wireWarn: 'Банковские переводы, по справке, начинаются от {min} USD.',
+      sources: 'Источники, проверено {date}',
+      visitReview: 'К обзору',
+      noCta: 'Партнёрской ссылки на эту площадку у нас пока нет.',
+      note: 'Примечание',
+    };
+const copy = ru
+  ? copyRu
+  : de
   ? {
       platform: 'Plattform',
       mode: 'Rechnung',
@@ -174,7 +217,10 @@ const copy = de
   if (!root) return;
   var dataEl = document.getElementById('tc-data');
   var data = JSON.parse(dataEl.textContent);
-  var de = root.getAttribute('data-lang') === 'de';
+  var lang = root.getAttribute('data-lang') || 'en';
+  var de = lang === 'de';
+  var ru = lang === 'ru';
+  var loc = ru ? 'ru-RU' : de ? 'de-DE' : 'en-US';
   var form = document.getElementById('tc-form');
   var platformSel = document.getElementById('tc-platform');
   var rateSel = document.getElementById('tc-rate');
@@ -184,7 +230,21 @@ const copy = de
   var tableBody = document.querySelector('#tc-table tbody');
   var packNote = document.getElementById('tc-pack-note');
   var spendResult = document.getElementById('tc-spend-result');
-  var copy = {
+  var copy = ru ? {
+    perTok: 'за токен',
+    best: 'Самая низкая цена за токен',
+    officialPer: 'Официальная цифра',
+    result: 'Результат',
+    tokens: 'токенов',
+    wireWarn: 'Банковские переводы, по справке, начинаются от {min} USD.',
+    tipOut: 'Стоимость чаевых',
+    showOut: 'Стоимость шоу',
+    range: 'Диапазон по официальным пакетам',
+    cheapest: 'самый большой пакет',
+    dearest: 'самый маленький пакет',
+    min: 'минимум',
+    note: 'Примечание'
+  } : {
     perTok: de ? 'pro Token' : 'per token',
     best: de ? 'Günstigster Preis pro Token' : 'Lowest price per token',
     officialPer: de ? 'Offizielle Angabe' : 'Official figure',
@@ -234,17 +294,17 @@ const copy = de
   function money(n) {
     if (!isFinite(n)) return '—';
     var opts = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
-    return (de ? Number(n).toLocaleString('de-DE', opts) : Number(n).toLocaleString('en-US', opts)) + ' USD';
+    return (Number(n).toLocaleString(loc, opts)) + ' USD';
   }
   function unit(n) {
     if (!isFinite(n)) return '—';
     var opts = { minimumFractionDigits: 4, maximumFractionDigits: 4 };
-    return (de ? Number(n).toLocaleString('de-DE', opts) : Number(n).toLocaleString('en-US', opts)) + ' USD';
+    return (Number(n).toLocaleString(loc, opts)) + ' USD';
   }
   function qty(n) {
     if (!isFinite(n)) return '—';
     var rounded = Math.round(n * 100) / 100;
-    return de ? rounded.toLocaleString('de-DE') : rounded.toLocaleString('en-US');
+    return rounded.toLocaleString(loc);
   }
   function fillRates() {
     var p = platform();

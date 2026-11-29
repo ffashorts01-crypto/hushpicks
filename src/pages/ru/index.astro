@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import RankRow from '../../components/RankRow.astro';
+import { DATA, SITE, byCat, type Cat } from '../../lib/data';
+import { CATS_L, locPath, fmtDateL, criteriaLabel, t } from '../../lib/i18n';
+const lang = 'ru' as const;
+const cats = Object.entries(CATS_L.ru) as [Cat, (typeof CATS_L)['ru'][Cat]][];
+const icons: Record<Cat, string> = { ai: 'M8 7h8a3 3 0 013 3v4a3 3 0 01-3 3h-3l-4 3v-3H8a3 3 0 01-3-3v-4a3 3 0 013-3z', fan: 'M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z', cam: 'M4 8h11v8H4zM15 11l5-3v8l-5-3', dating: 'M9 12a3 3 0 100-6 3 3 0 000 6zm6 0a3 3 0 100-6 3 3 0 000 6zM3 19c0-3 3-5 6-5s6 2 6 5M13 14.5c.6-.3 1.3-.5 2-.5 3 0 6 2 6 5' };
+const h2: Record<Cat, string> = { ai: 'ИИ-компаньоны с самой высокой оценкой', fan: 'Фан-платформы с самой высокой оценкой', cam: 'Вебкам-сайты с самой высокой оценкой', dating: 'Знакомства 18+ с самой высокой оценкой' };
+const title = 'HushPicks: площадки по проверяемым фактам';
+const description = 'Обзоры ИИ-девушек, аналогов OnlyFans, вебкам-сайтов и знакомств 18+ на основе проверки фактов. Каждая цена ведёт к официальному источнику.';
+const jsonld = [{ '@type': 'WebSite', '@id': SITE.url + '/#website', name: SITE.name, url: SITE.url + '/ru/', publisher: { '@id': SITE.url + '/#org' }, inLanguage: 'ru' }];
+---
+<Base title={title} description={description} jsonld={jsonld}>
+  <section class="hero"><div class="wrap">
+    <p class="eyebrow">Независимо · по фактам · 18+</p>
+    <h1>Взрослые площадки, оценённые по фактам, которые можно проверить</h1>
+    <p class="lead">Мы сравниваем ИИ-компаньонов, фан-платформы, вебкам-сайты и знакомства 18+ по цене, конфиденциальности, безопасности и честности правил. Каждая цена и функция, которую мы называем, ведёт на справку или страницу магазина приложений площадки, последняя проверка — {fmtDateL(DATA.checked, lang)}.</p>
+    <p class="muted" style="margin-top:12px">Материалы рассчитаны на русскоязычных читателей в Украине, Казахстане, странах Балтии, Германии и других странах, где площадки доступны официально. Доступ к отдельным сервисам зависит от страны. Мы не даём советов, как обходить ограничения.</p>
+    <div class="cat-grid">
+      {cats.map(([k, c]) => (
+        <a class="cat-card" href={c.hub}>
+          <span class="ico" style={`background:${c.color}`}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d={icons[k]} /></svg></span>
+          <strong>{c.name}</strong><span class="d">{c.blurb}</span><span class="go">Сравнить {byCat(k).length} площадок →</span>
+        </a>
+      ))}
+    </div>
+  </div></section>
+
+  {cats.map(([k, c], idx) => (
+    <section class={`block${idx % 2 === 0 ? ' alt' : ''}`}><div class="wrap">
+      <div class="sec-head">
+        <div><span class={`tag t-${k === 'dating' ? 'date' : k}`}>{c.name}</span><h2>{h2[k]}</h2></div>
+        <a href={c.hub}>Все в категории «{c.name}» →</a>
+      </div>
+      <div class="rank-list">
+        {byCat(k).slice(0, 3).map((p, i) => <RankRow p={p} rank={i + 1} slot={`home-${k}`} />)}
+      </div>
+    </div></section>
+  ))}
+
+  <section class="block"><div class="wrap">
+    <div class="sec-head"><div><h2>{t(lang, 'howWeRate')}</h2><p class="muted" style="margin:0">Шесть взвешенных критериев, опубликованный чек-лист и никаких заявлений «мы сами всё попробовали», если это не так.</p></div><a href={locPath('/how-we-rate/', lang)}>К методике →</a></div>
+    <div class="criteria">
+      {DATA.criteria.map((c) => <div class="crit"><b>{c.weight}%</b><h3>{criteriaLabel(c.key, lang)}</h3><p class="small muted" style="margin:0">{t(lang, 'checklistItems', { n: c.signals.length })}</p></div>)}
+    </div>
+  </div></section>
+
+  <section class="block alt"><div class="wrap trust">
+    <div>
+      <h2>Кто мы и кем не являемся</h2>
+      <p>HushPicks — сайт обзоров на основе проверки фактов. Мы читаем цены, справку, правила и страницы магазинов приложений каждой площадки и фиксируем каждый факт с источником и датой проверки. Мы не утверждаем, что пользовались сервисом, если это не так, и не публикуем скриншоты откровенного контента и фотографии реальных людей.</p>
+    </div>
+    <div>
+      <h2>Как мы зарабатываем</h2>
+      <p>Некоторые кнопки на сайте — партнёрские ссылки и помечены как «Реклама». Если вы зарегистрируетесь по ним, мы можем получить комиссию, для вас цена не меняется. Комиссии не влияют ни на оценку, ни на место в рейтинге. <a href={locPath('/affiliate-disclosure/', lang)}>Читайте партнёрское раскрытие</a>.</p>
+    </div>
+  </div></section>
+</Base>

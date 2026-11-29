@@ -1,0 +1,81 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Src from '../../../components/Src.astro';
+import Figure from '../../../components/Figure.astro';
+import PlatformCard from '../../../components/PlatformCard.astro';
+import { SITE, DATA, byId, abs, maxChecked } from '../../../lib/data';
+import { CATS_L, locPath, detailUrlL, fmtDateL, t, criteriaLabel } from '../../../lib/i18n';
+const sc = byId('stripchat');
+const cb = byId('chaturbate');
+const url = Astro.url.pathname;
+const lang = 'ru' as const;
+const checked = maxChecked(['stripchat', 'chaturbate']);
+const h1 = 'Stripchat или Chaturbate: бесплатный доступ, токены, членства и данные';
+const rows: [string, string, [string, string][], string, [string, string][]][] = [
+  ['Смотреть бесплатно', 'Да, в любом браузере; токены по желанию', [['stripchat', 'free']], 'В проверенной официальной справке не подтверждено', []],
+  ['Цены токенов', 'Видны в аккаунте; зависят от страны, способа оплаты и предложений', [['stripchat', 'cost'], ['stripchat', 'packages']], 'Цены карт на кассе; курс перевода 0,08 USD за токен (мин. 250 USD)', [['chaturbate', 'pay']]],
+  ['НДС', 'Не задокументировано', [], 'Может входить в показанную цену в зависимости от региона', [['chaturbate', 'vat']]],
+  ['Способы оплаты', 'Карты, PayPal, paysafecard, Alipay/UPI, Sofort, мобильный платёж, подарочные карты, криптовалюта (по странам)', [['stripchat', 'paymethods']], 'Visa, Mastercard, Discover, криптовалюта, банковский перевод, чек или money order', [['chaturbate', 'pay']]],
+  ['Членство', 'Ultimate (месяц или год); токенов не включает; цена видна в аккаунте', [['stripchat', 'ultimate']], 'Supporter 19,95 USD в месяц с разовым бонусом 200 токенов', [['chaturbate', 'supporter']]],
+  ['Анонимные чаевые', 'С Ultimate', [['stripchat', 'ultimate']], 'С Supporter', [['chaturbate', 'supporter']]],
+  ['Бесплатные токены', 'Ежечасная раздача: 50 токенов 10 пользователям с подтверждённой почтой', [['stripchat', 'giveaway']], 'Разово 200 токенов с Supporter', [['chaturbate', 'supporter']]],
+  ['Шоу', 'Private, Exclusive Private, Spy и Group', [['stripchat', 'tokens']], 'Билетные шоу, оплачиваемые чаевыми', [['chaturbate', 'tickets']]],
+  ['Возвраты', 'Заявка в течение 48 часов; длинные Private-шоу полностью не возвращаются', [['stripchat', 'refund']], 'Телефон линии биллинга или тикет в поддержку', [['chaturbate', 'refund']]],
+  ['Выписка', 'Paymentico или другой платёжный провайдер', [['stripchat', 'descriptor']], 'Не задокументировано', []],
+  ['Безопасность аккаунта', 'Двухфакторная аутентификация', [['stripchat', 'twofa']], 'В проверенных источниках не задокументировано', []],
+  ['Уход', 'Деактивация в настройках; удаление отдельно', [['stripchat', 'deactivate']], 'Отключение с главной; после 120 дней вернуться нельзя', [['chaturbate', 'deactivate']]],
+];
+const jsonld = [{ '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: 'ru', author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+  about: [sc, cb].map((p) => ({ '@type': 'WebApplication', name: p.name, url: (p as any).home, applicationCategory: 'EntertainmentApplication' })),
+  mainEntity: { '@type': 'ItemList', numberOfItems: 2, itemListElement: [sc, cb].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } }];
+const crit = DATA.criteria.map((c) => `${criteriaLabel(c.key, lang)} ${(sc.breakdown as Record<string, number>)[c.key].toFixed(1)} против ${(cb.breakdown as Record<string, number>)[c.key].toFixed(1)}`).join(', ');
+const title = 'Stripchat или Chaturbate (2026): токены и цены';
+const description = 'Stripchat или Chaturbate по справке: бесплатный доступ, токены, Ultimate против Supporter, возвраты, выписка и безопасность аккаунта.';
+---
+<Base title={title} description={description}
+  crumbs={[{ name: CATS_L.ru.cam.name, href: CATS_L.ru.cam.hub }, { name: 'Stripchat или Chaturbate', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">Вебкам-сайты · сравнение</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">Stripchat и Chaturbate оба работают на токенах и оба продают необязательное членство. Различаются они тем, что публикуют о ценах, возвратах, названиях в выписке и приватности. Ниже они рядом — только по собственным страницам каждой площадки.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span>{t(lang, 'byTeam', { author: SITE.author })}</span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">Сравнение на основе проверки фактов: сами мы ни одним сайтом не пользовались. В каждой строке — ссылка на официальный источник.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Короткий ответ</h2>
+      <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="verdict"><strong>Выбирайте Stripchat, если…</strong><p class="small">хотите смотреть бесплатно в браузере, пользоваться 2FA, видеть в выписке нейтральное имя платёжного провайдера и иметь понятное окно возврата 48 часов. Оценка: {sc.score.toFixed(1)}/10.</p></div>
+        <div class="verdict"><strong>Выбирайте Chaturbate, если…</strong><p class="small">вам нужно членство с опубликованной ценой (19,95 USD в месяц) и возможность платить банковским переводом, чеком или money order, а не только картой или криптовалютой. Оценка: {cb.score.toFixed(1)}/10.</p></div>
+      </div>
+    </section>
+    <Figure src="/img/charts/vs-stripchat-chaturbate.svg" height={360} alt={`Столбчатая диаграмма оценок по критериям, Stripchat против Chaturbate: ${crit}. Итого ${sc.score.toFixed(1)} против ${cb.score.toFixed(1)}.`} />
+    <section style="margin-bottom:28px"><h2>Рядом</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Stripchat или Chaturbate</caption>
+        <thead><tr><th scope="col">Тема</th><th scope="col">Stripchat</th><th scope="col">Chaturbate</th></tr></thead>
+        <tbody>{rows.map(([topic, a, as, b, bs]) => <tr><th scope="row">{topic}</th><td>{a}{as.map(([p, f]) => <Src p={p} f={f} />)}</td><td>{b}{bs.map(([p, f]) => <Src p={p} f={f} />)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">«Не задокументировано» значит, что на проверенных официальных страницах мы этого не нашли; функция всё равно может существовать. Неподтверждённые пункты в оценках считаются невыполненными.</p>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>Токены и сколько они стоят</h2>
+      <p>Полного прайса карточных пакетов не публикует ни одна площадка. Stripchat показывает пакеты после нажатия плюса в аккаунте, цены зависят от страны, способа оплаты и персональных предложений.<Src p="stripchat" f="cost" /><Src p="stripchat" f="packages" /> Chaturbate публикует один курс: банковские переводы зачисляются по 0,08 USD за токен, минимум 250 USD. Покупки за криптовалюту начинаются с 250 токенов, чеки или money order — с 160 USD.<Src p="chaturbate" f="pay" /> В зависимости от региона показанная цена Chaturbate может включать НДС.<Src p="chaturbate" f="vat" /></p>
+      <p>Пересчитать официальные цифры в доллары можно в нашем <a href="/ru/tools/token-calculator/">калькуляторе токенов</a>.</p>
+      <Figure src="/img/charts/how-cam-tokens-work.svg" height={242} alt="Схема оплаты на вебкам-сайте в четыре шага: смотреть бесплатно на Stripchat с проверкой возраста в некоторых странах; покупать токены картой, криптовалютой или иначе, цены зависят от страны; тратить на чаевые, билетные, приватные или групповые шоу; о проблемах сообщать быстро, потому что Stripchat принимает заявки на возврат в течение 48 часов." />
+      <h2>Членства: Ultimate против Supporter</h2>
+      <p>Stripchat Ultimate добавляет режим невидимости, анонимные чаевые, безлимитные личные сообщения и превью трансляций; бывает месячным или годовым (в годовом 2 месяца в подарок) и не включает токены.<Src p="stripchat" f="ultimate" /> Chaturbate Supporter стоит 19,95 USD в месяц и добавляет интерфейс без рекламы, личные сообщения, анонимные чаевые, превью комнат и разовый бонус 200 токенов.<Src p="chaturbate" f="supporter" /></p>
+      <h2>Возвраты и приватность</h2>
+      <p>Stripchat принимает заявки на возврат в течение 48 часов после проблемы, а Private-шоу длиннее 5 минут полностью не возвращаются.<Src p="stripchat" f="refund" /> Chaturbate направляет вопросы по оплате и возвратам на телефон, а возвраты, связанные с ведущим, — через тикет.<Src p="chaturbate" f="refund" /> В выписке списания Stripchat могут идти как Paymentico или другой провайдер, а не Stripchat.<Src p="stripchat" f="descriptor" /> Название списания с карты Chaturbate мы в документации не нашли.</p>
+      <p>Доступ к площадке зависит от страны. Мы не даём советов, как обходить ограничения.</p>
+    </div>
+    <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Оценки и источники</h2><PlatformCard p={sc} /><PlatformCard p={cb} /></section>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Частые вопросы</h2>
+      <details><summary>Stripchat или Chaturbate дешевле?</summary><p>Полного списка карточных пакетов Chaturbate не публикует. Площадка оценивает 200 токенов в 20,99 USD и зачисляет банковские переводы по 0,08 USD за токен. Stripchat публикует официальную примерную таблицу пакетов, но пишет, что актуальные цены зависят от страны и способа оплаты. <a href="/ru/tools/token-calculator/">Калькулятор токенов</a> пересчитывает эти официальные цифры рядом.</p></details>
+      <details><summary>Где больше приватности?</summary><p>Stripchat документирует двухфакторную аутентификацию, нейтральное имя платёжного провайдера в выписке и режим невидимости в Ultimate. Chaturbate документирует анонимные чаевые в составе Supporter.</p></details>
+      <details><summary>Оба бесплатны?</summary><p>Stripchat пишет, что сервис бесплатен в любом браузере. В проверенных страницах справки Chaturbate это прямо не сказано.</p></details>
+      <p class="small muted">Ещё: <a href="/ru/tools/token-calculator/">калькулятор токенов</a> · <a href="/ru/reviews/stripchat/">обзор Stripchat</a> · <a href="/ru/reviews/chaturbate/">обзор Chaturbate</a> · <a href={CATS_L.ru.cam.list}>{CATS_L.ru.cam.listName}</a>.</p>
+    </section>
+  </div>
+</Base>

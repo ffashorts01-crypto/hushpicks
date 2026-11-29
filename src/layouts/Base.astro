@@ -8,7 +8,7 @@ import AgeGate from '../components/AgeGate.astro';
 import Consent from '../components/Consent.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE, abs } from '../lib/data';
-import { localeFromPath, pairPaths, locPath, t, type Lang } from '../lib/i18n';
+import { localeFromPath, pairPaths, locPath, t, OG_LOCALE, LANGS, type Lang } from '../lib/i18n';
 
 interface Crumb { name: string; href: string }
 interface Props { title: string; description: string; crumbs?: Crumb[]; jsonld?: object[]; noindex?: boolean; stickyCta?: boolean; ogType?: string; lang?: Lang }
@@ -40,14 +40,15 @@ const umami = SITE.analytics.umami;
   {pair && !noindex && (
     <>
       <link rel="alternate" hreflang="en" href={abs(pair.en)} />
-      <link rel="alternate" hreflang="de" href={abs(pair.de)} />
+      {pair.de && <link rel="alternate" hreflang="de" href={abs(pair.de)} />}
+      {pair.ru && <link rel="alternate" hreflang="ru" href={abs(pair.ru)} />}
       <link rel="alternate" hreflang="x-default" href={abs(pair.en)} />
     </>
   )}
   <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content={SITE.name} />
-  <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_US'} />
-  {pair && <meta property="og:locale:alternate" content={lang === 'de' ? 'en_US' : 'de_DE'} />}
+  <meta property="og:locale" content={OG_LOCALE[lang]} />
+  {LANGS.filter((l) => l !== lang && pair && (l === 'en' || pair[l])).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   {!noindex && <meta property="og:url" content={canonical} />}

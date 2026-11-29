@@ -52,7 +52,7 @@ const bars = DATA.criteria.map((cr) => `${criteriaLabel(cr.key, lang)} ${(p.brea
         <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: `<a href="${locPath('/about/', lang)}">${SITE.author}</a>` })}></span><span>·</span><span>{t(lang, 'published', { date: fmtDateL(published, lang) })}</span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span></div>
         <p class="disc" set:html={disc}></p>
       </div>
-      <aside class="verdict" aria-label={lang === 'de' ? 'Urteil' : 'Verdict'}>
+      <aside class="verdict" aria-label={t(lang, 'verdict')}>
         <div class="top"><div class="ring" style={`--p:${p.score * 10}`}><div>{p.score.toFixed(1)}</div></div><div><strong>{t(lang, 'ourScore', { score: p.score.toFixed(1) })}</strong><div class="muted small">{t(lang, 'signalsMet', { met: p.signals_met, total: p.signals_total })}</div></div></div>
         <p class="small" style="margin-bottom:12px"><strong>{t(lang, 'bestFor')}</strong> {copy.best_for} <strong>{t(lang, 'skipIf')}</strong> {skipIf}</p>
         <CtaButton id={p.id} name={p.name} slot="review-top" full />

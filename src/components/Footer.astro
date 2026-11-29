@@ -11,6 +11,14 @@ const reviews = lang === 'de'
       { href: '/de/reviews/ashley-madison/', label: t(lang, 'platformReview', { name: 'Ashley Madison' }) },
       { href: '/de/reviews/stripchat/', label: t(lang, 'footerStripchat') },
     ]
+  : lang === 'ru'
+  ? [
+      { href: '/ru/reviews/candy-ai/', label: t(lang, 'footerCandy') },
+      { href: '/ru/reviews/onlyfans/', label: t(lang, 'platformReview', { name: 'OnlyFans' }) },
+      { href: '/ru/compare/fansly-vs-onlyfans/', label: t(lang, 'footerFanslyVs') },
+      { href: '/ru/reviews/ashley-madison/', label: t(lang, 'platformReview', { name: 'Ashley Madison' }) },
+      { href: '/ru/reviews/stripchat/', label: t(lang, 'footerStripchat') },
+    ]
   : [
       { href: '/reviews/candy-ai/', label: t(lang, 'footerCandy') },
       { href: '/reviews/stripchat/', label: t(lang, 'footerStripchat') },

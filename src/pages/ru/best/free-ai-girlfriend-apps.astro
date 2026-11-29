@@ -1,0 +1,80 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Src from '../../../components/Src.astro';
+import CtaButton from '../../../components/CtaButton.astro';
+import { SITE, byId, abs, maxChecked } from '../../../lib/data';
+import { CATS_L, locPath, detailUrlL, fmtDateL, t } from '../../../lib/i18n';
+const order = ['nomi', 'replika', 'kindroid', 'candy-ai'];
+const ps = order.map((id) => byId(id));
+const url = Astro.url.pathname;
+const lang = 'ru' as const;
+const checked = maxChecked(order);
+const h1 = 'Бесплатные приложения ИИ-девушки: что доступно без оплаты';
+const free: Record<string, { allowance: string; kind: string; after: string }> = {
+  nomi: { allowance: '50 сообщений в день', kind: 'Постоянно', after: 'Платный тариф для расширения; после понижения групповые чаты, видео, голосовые и звонки становятся только для чтения' },
+  replika: { allowance: 'Тариф Free Use; лимиты не опубликованы', kind: 'Постоянно', after: 'Селфи, генерация картинок, голосовые сообщения и премиум-голоса требуют Pro' },
+  kindroid: { allowance: 'Одна демонстрация: 50 сообщений (в некоторых регионах 15), 5 селфи, до 2 Kindroid', kind: 'Разово', after: 'Аккаунт становится только для чтения, пока не оформите подписку' },
+  'candy-ai': { allowance: 'Всего 5 сообщений, 1 свой персонаж, 1 картинка', kind: 'Разово', after: 'Чтобы писать дальше, нужен Premium' },
+};
+const jsonld = [{ '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: 'ru', author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+  mainEntity: { '@type': 'ItemList', numberOfItems: ps.length, itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } }];
+const title = 'Бесплатные ИИ-девушки: реальные лимиты 2026';
+const description = 'Что Nomi, Replika, Kindroid и Candy AI дают без оплаты: дневные лимиты, разовые демонстрации и переход пробного периода в подписку.';
+---
+<Base title={title} description={description}
+  crumbs={[{ name: CATS_L.ru.ai.name, href: CATS_L.ru.ai.hub }, { name: 'Бесплатные приложения ИИ-девушки', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">ИИ-компаньоны · сравнение бесплатных тарифов</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">«Бесплатно» у приложений ИИ-компаньонов значит очень разное: дневной лимит, разовая демонстрация или несколько сообщений. Мы сравнили только бесплатные тарифы и отсортировали их по тому, что можно делать без оплаты.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span>{t(lang, 'byTeam', { author: SITE.author })}</span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">На основе проверки фактов: сами мы эти приложения не тестировали. Бесплатные лимиты взяты из документации каждой программы и рядом с каждым фактом дана ссылка. Полные оценки с платными тарифами — в рейтинге <a href="/ru/best/ai-girlfriend-apps/">лучших приложений ИИ-девушки</a>.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Бесплатные тарифы кратко</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Бесплатные тарифы приложений ИИ-компаньонов</caption>
+        <thead><tr><th scope="col">Приложение</th><th scope="col">Бесплатный лимит</th><th scope="col">Тип</th><th scope="col">После бесплатной части</th><th scope="col">Общая оценка</th></tr></thead>
+        <tbody>{ps.map((p) => <tr><th scope="row"><a href={`#${p.id}`}>{p.name}</a></th><td>{free[p.id].allowance}</td><td>{free[p.id].kind}</td><td>{free[p.id].after}</td><td>{p.score.toFixed(1)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">Порядок здесь только про бесплатный лимит. Общая оценка включает и платные тарифы, конфиденциальность и доверие; см. <a href="/ru/how-we-rate/">как мы оцениваем</a>.</p>
+    </section>
+
+    <div class="prose" style="padding-bottom:36px">
+      <section id="nomi"><h2>1. Nomi: самый полезный бесплатный тариф</h2>
+        <p>Собственная вики Nomi описывает бессрочный бесплатный тариф с 50 сообщениями в день.<Src p="nomi" f="free" /> Это единственное приложение в подборке, которым можно пользоваться каждый день без оплаты. Если позже взять подписку и затем понизить тариф, личные чаты продолжаются, а групповые чаты, создание видео, голосовые сообщения и звонки становятся только для чтения.<Src p="nomi" f="downgrade" /></p>
+        <p>Платные тарифы в американском App Store начинаются с 9,99 USD в месяц (Launch Plan); Standard Plan стоит 15,99 USD в месяц.<Src p="nomi" f="iap" /> Платежи не возвращаются, кроме как на усмотрение Nomi.<Src p="nomi" f="refund" /></p>
+        <p><a href={detailUrlL(byId('nomi'), lang)}>Подробности и оценка Nomi ({byId('nomi').score.toFixed(1)}/10)</a></p>
+      </section>
+      <section id="replika"><h2>2. Replika: бесплатный чат, платные дополнения</h2>
+        <p>У Replika есть тариф Free Use и три платные программы: Pro, Ultra и Platinum.<Src p="replika" f="plans" /> Лимиты сообщений для бесплатного тарифа Replika не публикует, поэтому цифру мы не называем. Зато известно, что открывает Pro: статус отношений, премиум-активности, селфи, генерацию картинок, голосовые сообщения, фоновые звонки, ежедневные гемы и премиум-голоса.<Src p="replika" f="pro" /> В бесплатный тариф это не входит.</p>
+        <p>Платные подписки покупают и отменяют в том магазине, в котором платили; деньги за неполный месяц не возвращают.<Src p="replika" f="refund" /></p>
+        <p><a href={detailUrlL(byId('replika'), lang)}>Обзор Replika и оценка ({byId('replika').score.toFixed(1)}/10)</a></p>
+      </section>
+      <section id="kindroid"><h2>3. Kindroid: разовая демонстрация</h2>
+        <p>Постоянного бесплатного тарифа у Kindroid нет. Каждому дают демонстрацию аккаунта: 50 сообщений (в некоторых регионах 15), 5 селфи, 5 000 аудиокредитов и до 2 Kindroid. После этого аккаунт становится только для чтения, пока не оформите подписку.<Src p="kindroid" f="nofree" /> На аккаунте только для чтения по-прежнему можно смотреть, экспортировать и удалять контент.<Src p="kindroid" f="export" /></p>
+        <p>Новые пользователи могут также получить 3-дневный пробный период, но для него нужен способ оплаты, и без отмены он переходит в платную подписку; Kindroid присылает напоминание за день.<Src p="kindroid" f="trial" /></p>
+        <p><a href={detailUrlL(byId('kindroid'), lang)}>Подробности и оценка Kindroid ({byId('kindroid').score.toFixed(1)}/10)</a></p>
+      </section>
+      <section id="candy-ai"><h2>4. Candy AI: хватит, чтобы осмотреться</h2>
+        <p>Бесплатные аккаунты Candy AI могут отправить всего 5 сообщений всем персонажам, создать одного своего персонажа и сгенерировать одну картинку.<Src p="candy-ai" f="free" /> Premium добавляет безлимитный чат и 100 токенов в месяц.<Src p="candy-ai" f="paid" /> Общая оценка относится к платному тарифу, а не к бесплатному.</p>
+        <p><a href="/ru/reviews/candy-ai/">Читать обзор Candy AI ({byId('candy-ai').score.toFixed(1)}/10)</a> или сравнить все приложения в <a href="/ru/best/ai-girlfriend-apps/">рейтинге ИИ-девушек</a>.</p>
+      </section>
+      <section><h2>Советы, прежде чем регистрироваться на бесплатный тариф</h2>
+        <ul>
+          <li><strong>Следите за пробными периодами, для которых нужна карта.</strong> Пробный период Kindroid переходит в подписку автоматически, если его не отменить.</li>
+          <li><strong>Отменяйте там, где платили.</strong> Подписки Replika и Nomi из магазина приложений отменяют в магазине; удаление приложения подписку не отменяет.<Src p="replika" f="refund" /><Src p="nomi" f="cancel" /></li>
+          <li><strong>Не пишите в чат личные данные.</strong> Сначала прочитайте правила удаления каждой программы; например, Replika хранит текстовую историю 24 месяца, пока аккаунт открыт.<Src p="replika" f="retention" /></li>
+        </ul>
+      </section>
+      <section><h2>Частые вопросы</h2>
+        <details><summary>Есть ли полностью бесплатное приложение ИИ-девушки?</summary><p>Из четырёх сравненных у Nomi (50 сообщений в день) и Replika (тариф Free Use) есть постоянные бесплатные тарифы. Kindroid и Candy AI дают только разовую пробу.</p></details>
+        <details><summary>У какого бесплатного тарифа больше всего сообщений?</summary><p>У Nomi: 50 сообщений в день без даты окончания. Демонстрация Kindroid даёт разово до 50 сообщений; Candy AI — всего 5. Replika цифру не публикует.</p></details>
+        <details><summary>Входят ли фото или голос в бесплатный тариф?</summary><p>Обычно нет. В демонстрации Kindroid есть 5 селфи и аудиокредиты, в бесплатном тарифе Candy AI — одна картинка; у Replika селфи и голос требуют Pro.</p></details>
+      </section>
+      <p class="small muted">Все четыре приложения только для взрослых. Оценки и источники по каждому: <a href="/ru/best/ai-girlfriend-apps/">лучшие приложения ИИ-девушки</a> · <a href="/ru/ai-companions/">обзор категории ИИ-компаньонов</a>.</p>
+      <div class="cta-row" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">{ps.map((p) => <CtaButton id={p.id} name={p.name} slot="free-list" />)}</div>
+    </div>
+  </div>
+</Base>

@@ -1,5 +1,5 @@
 ---
-import { CATS_L, localeFromPath, locPath, otherLocaleHref, t } from '../lib/i18n';
+import { CATS_L, localeFromPath, locPath, localeHref, t, LANGS } from '../lib/i18n';
 const path = Astro.url.pathname;
 const lang = localeFromPath(path);
 const cats = CATS_L[lang];
@@ -9,9 +9,7 @@ const items = [
   { href: locPath('/how-we-rate/', lang), label: t(lang, 'howWeRate') },
 ];
 const home = locPath('/', lang);
-const other = otherLocaleHref(path);
-const enHref = lang === 'de' ? other : path;
-const deHref = lang === 'en' ? other : path;
+const labels: Record<string, string> = { en: 'EN', de: 'DE', ru: 'RU' };
 ---
 <header class="site">
   <div class="wrap">
@@ -25,9 +23,14 @@ const deHref = lang === 'en' ? other : path;
     </nav>
     <div class="header-end">
       <nav class="lang-switch" aria-label={t(lang, 'langNav')}>
-        {lang === 'en' ? <span aria-current="true">EN</span> : <a href={enHref} lang="en">EN</a>}
-        <span aria-hidden="true">·</span>
-        {lang === 'de' ? <span aria-current="true">DE</span> : <a href={deHref} lang="de">DE</a>}
+        {LANGS.map((l, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">·</span>}
+            {l === lang
+              ? <span aria-current="true">{labels[l]}</span>
+              : <a href={localeHref(path, l)} lang={l} hreflang={l}>{labels[l]}</a>}
+          </>
+        ))}
       </nav>
       <details class="menu">
         <summary class="menu-btn" aria-label={t(lang, 'openMenu')}>{t(lang, 'menu')}</summary>

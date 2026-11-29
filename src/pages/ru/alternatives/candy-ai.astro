@@ -1,0 +1,34 @@
+---
+import ListPage from '../../../components/ListPage.astro';
+import PlatformCard from '../../../components/PlatformCard.astro';
+import Src from '../../../components/Src.astro';
+import { byCat, byId } from '../../../lib/data';
+const candy = byId('candy-ai');
+const alts = byCat('ai').filter((p) => p.id !== 'candy-ai');
+---
+<ListPage cat="ai" crumbName="Аналоги Candy AI" list={alts}
+  title="Аналоги Candy AI (2026): Replika, Kindroid, Nomi"
+  description="Аналоги Candy AI в сравнении по бесплатным тарифам, ценам, возвратам, удалению данных и наличию приложения: Replika, Kindroid и Nomi — с источниками."
+  h1="Аналоги Candy AI: сравнение Replika, Kindroid и Nomi"
+  lead="Ищете что-то вместо Candy AI? Например, настоящий бесплатный тариф, приложение для iPhone или другие правила возврата. Ниже — чем отличаются главные альтернативы, по документации самих приложений.">
+  <Fragment slot="intro">
+    <section class="prose" style="margin-bottom:8px">
+      <h2>Candy AI, для сравнения</h2>
+      <p>Бесплатный тариф Candy AI даёт всего 5 сообщений.<Src p="candy-ai" f="free" /> Premium при просмотре из Германии стоил 13,99 € в месяц после первого месяца за 9,99 € или дешевле в пересчёте на месяц на тарифах на 3 и 12 месяцев,<Src p="candy-ai" f="price" /> а картинки, видео и голос оплачиваются токенами сверх этого.<Src p="candy-ai" f="tokens" /> Возврат возможен в течение 24 часов после оплаты картой, если израсходовано не больше 20 токенов.<Src p="candy-ai" f="refund" /> Сервис работает в браузере; официального iOS-приложения мы не нашли. В нашем рейтинге оценка {candy.score.toFixed(1)}/10. Подробности — в <a href="/ru/reviews/candy-ai/">обзоре Candy AI</a>.</p>
+    </section>
+    <PlatformCard p={candy} label="Точка сравнения" />
+  </Fragment>
+  <h2>Какой аналог вам подойдёт</h2>
+  <ul>
+    <li><strong>Хотите бесплатно общаться каждый день:</strong> у бесплатного тарифа Nomi 50 сообщений в день без даты окончания.<Src p="nomi" f="free" /> У Replika тоже есть тариф Free Use, без опубликованных лимитов.<Src p="replika" f="plans" /></li>
+    <li><strong>Нужно приложение для iPhone:</strong> у Replika, Kindroid и Nomi есть официальные iOS-приложения с рейтингом 18+ в американском App Store.<Src p="replika" f="app" /><Src p="kindroid" f="app" /><Src p="nomi" f="app" /></li>
+    <li><strong>Хотите глубокую настройку и готовы платить с первого дня:</strong> Kindroid даёт только разовую демонстрацию, затем подписку от 15,99 USD в месяц в американском App Store.<Src p="kindroid" f="nofree" /><Src p="kindroid" f="iap" /></li>
+    <li><strong>Важна долгая память:</strong> в описании App Store у Nomi указаны кратковременная и долговременная память,<Src p="nomi" f="features" /> а Replika Ultra позволяет сохранять воспоминания и видеть, какие из них используются.<Src p="replika" f="ultra" /></li>
+  </ul>
+  <h2>Возвраты в сравнении</h2>
+  <p>Candy AI — единственный из четырёх с заявленным окном возврата (24 часа, только карта, не больше 20 токенов). Replika не возвращает деньги за неполный месяц,<Src p="replika" f="refund" /> Nomi возвращает только на своё усмотрение,<Src p="nomi" f="refund" /> а Kindroid в целом считает продажи окончательными и рассматривает возвраты индивидуально.<Src p="kindroid" f="refund" /></p>
+  <h2>Частые вопросы</h2>
+  <details><summary>Какой лучший бесплатный аналог Candy AI?</summary><p>Для постоянного бесплатного использования — Nomi (50 сообщений в день). См. наше сравнение <a href="/ru/best/free-ai-girlfriend-apps/">бесплатных приложений ИИ-девушки</a> по каждому бесплатному тарифу.</p></details>
+  <details><summary>Есть ли аналог Candy AI с приложением?</summary><p>Да: у Replika, Kindroid и Nomi есть официальные iOS-приложения с рейтингом 18+.</p></details>
+  <details><summary>У какого аналога самая высокая оценка?</summary><p>В нашем рейтинге {alts[0].name} получает {alts[0].score.toFixed(1)}/10, впереди {alts.slice(1).map((p) => `${p.name} (${p.score.toFixed(1)})`).join(' и ')}. У самого Candy AI оценка {candy.score.toFixed(1)}.</p></details>
+</ListPage>

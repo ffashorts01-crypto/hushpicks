@@ -11,14 +11,14 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'always' },
   compressHTML: true,
-  i18n: { locales: ['en', 'de'], defaultLocale: 'en', routing: { prefixDefaultLocale: false } },
+  i18n: { locales: ['en', 'de', 'ru'], defaultLocale: 'en', routing: { prefixDefaultLocale: false } },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/go/') && !page.endsWith('/404/'),
-      i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de' } },
+      i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de', ru: 'ru' } },
       serialize(item) {
         const path = new URL(item.url).pathname;
-        const enPath = path.startsWith('/de/') ? path.slice(3) : path === '/de/' ? '/' : path;
+        const enPath = path.startsWith('/de/') || path.startsWith('/ru/') ? path.slice(3) : path === '/de/' || path === '/ru/' ? '/' : path;
         item.lastmod = LASTMOD[path] ?? LASTMOD[enPath] ?? LASTMOD.default;
         return item;
       },

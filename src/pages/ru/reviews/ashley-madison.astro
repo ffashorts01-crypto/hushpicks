@@ -1,0 +1,60 @@
+---
+import ReviewPage from '../../../components/ReviewPage.astro';
+import Src from '../../../components/Src.astro';
+import Figure from '../../../components/Figure.astro';
+const P = 'ashley-madison';
+---
+<ReviewPage id={P} published="2026-11-29" appCategory="SocialNetworkingApplication"
+  offers={{ price: '0', priceCurrency: 'USD', note: 'Регистрация бесплатна; переписка идёт за платные пакеты кредитов.' }}
+  title="Обзор Ashley Madison (2026): кредиты, цена, данные"
+  description="Обзор Ashley Madison по справке: как работают кредиты, что бесплатно, цены пакетов в App Store, дискретная выписка, возвраты и инструменты приватности."
+  h1="Обзор Ashley Madison: кредиты, стоимость, приватность и репутация"
+  lead="Ashley Madison — сайт дискретных знакомств на кредитах, а не на месячной плате. Ниже — как устроена система кредитов, что можно делать бесплатно, сколько стоят пакеты в App Store и какие инструменты приватности площадка документирует."
+  skipIf="вам нужен бесплатный пробный период, фиксированная месячная цена или возврат неиспользованных кредитов."
+  quick={[
+    { label: 'Регистрация', value: 'Бесплатно; бесплатного пробного периода нет' },
+    { label: 'Бесплатно каждый день', value: 'Winks, запросы Private Key, Favorites, Discover' },
+    { label: 'За кредиты', value: 'Сообщения, дополнительные Winks и запросы Private Key, Priority Messages' },
+    { label: 'Первая покупка', value: 'Introductory Package на 100 кредитов' },
+    { label: 'Пакеты в US App Store', value: 'Introductory 41,99–93,99 USD, Premium 99,99–120,99 USD' },
+    { label: 'В выписке', value: 'Дискретное название без имени Ashley Madison' },
+    { label: 'Возвраты', value: 'В целом окончательны; законное право на отказ там, где оно предусмотрено' },
+    { label: 'Оператор', value: 'Ruby Life Inc., работает с 2002 года' },
+  ]}
+  toc={[{ id: 'quick', label: 'Кратко' }, { id: 'proscons', label: 'Плюсы и минусы' }, { id: 'credits', label: 'Как работают кредиты' }, { id: 'cost', label: 'Сколько стоит' }, { id: 'privacy', label: 'Приватность и дискретность' }, { id: 'refunds', label: 'Возвраты' }, { id: 'who', label: 'Кому подходит' }, { id: 'faq', label: 'FAQ' }]}>
+
+  <section id="credits"><h2>Как работают кредиты Ashley Madison</h2>
+    <p>Членство бесплатно, но кредиты нужны, чтобы отправлять сообщения, а также Winks и запросы Private Key сверх бесплатных ежедневных. После первого сообщения дальнейшие обычные (не Priority) сообщения тому же человеку бесплатны.<Src p={P} f="creditsuse" /> Всем участникам доступны бесплатные ежедневные Winks, бесплатные ежедневные запросы Private Key, безлимитные Favorites и доступ к Discover.<Src p={P} f="freeperks" /></p>
+    <p>Следите за тремя настройками. Priority Messages (ускоренная доставка с уведомлением о прочтении) стоят кредитов и включены по умолчанию.<Src p={P} f="priority" /> Auto-Credit Top-Up пополняет баланс, когда он падает до 12 кредитов или ниже, используя последний купленный пакет.<Src p={P} f="topup" /> Collect Message позволяет человеку, которому вы пишете, самому оплатить кредиты, чтобы прочитать и ответить, если он согласится.<Src p={P} f="collect" /></p>
+    <Figure src="/img/charts/how-ashley-madison-credits-work.svg" height={278} alt="Схема кредитов Ashley Madison в четыре шага: бесплатная регистрация с ежедневными Winks и запросами Private Key без пробного периода; покупка вводного пакета на 100 кредитов; первое сообщение стоит кредитов, дальнейшие тому же человеку бесплатны, если это не Priority; Auto-Credit Top-Up пополняет при 12 кредитах, пока не отключён." />
+  </section>
+
+  <section id="cost"><h2>Сколько стоит Ashley Madison</h2>
+    <p>Бесплатного пробного периода нет; новым участникам предлагают Introductory Package на 100 кредитов.<Src p={P} f="credits" /> Цены на сайте видны после регистрации. В американском App Store 29 ноября 2026 года основные внутриигровые позиции были: Introductory Package по нескольким ценам от 41,99 до 93,99 USD, Premium Package от 99,99 до 120,99 USD и Mobile Access за 19,99 USD. Apple не показывает, сколько кредитов в каждой позиции.<Src p={P} f="iap" /> Подробности — в гиде <a href="/ru/guides/ashley-madison-cost/">сколько стоит Ashley Madison</a>.</p>
+    <p>Принимаются основные кредитные карты (включая предоплаченные), PayPal, Google Pay в США и money order в США и Канаде; чужие карты использовать нельзя.<Src p={P} f="pay" /></p>
+  </section>
+
+  <section id="privacy"><h2>Приватность и дискретность</h2>
+    <ul>
+      <li><strong>Выписка.</strong> Списания с карты идут под дискретным названием без упоминания Ashley Madison. Apple Pay, Google Pay или iTunes могут показать имя, и банк может его переопределить.<Src p={P} f="descriptor" /></li>
+      <li><strong>Фото.</strong> Сайт указывает шифрование фото, обмен приватными изображениями только с согласия (Private Keys) и stealth-режим на iOS.<Src p={P} f="privacy" /></li>
+      <li><strong>Уход.</strong> Можно временно деактивировать или полностью удалить аккаунт; деактивированные данные хранятся 12 месяцев, чтобы можно было вернуться.<Src p={P} f="deactivation" /></li>
+    </ul>
+  </section>
+
+  <section id="refunds"><h2>Возвраты</h2>
+    <p>Покупки в целом окончательны, возврата за неиспользованное время подписки нет; законное право на отказ действует там, где оно предусмотрено.<Src p={P} f="refunds" /> Покупки в App Store возвращаются только через Apple, e-Transfer и money order не возвращаются, а возврат в период отказа пропорционально идёт на карту или другой возвращаемый способ.<Src p={P} f="refunddetail" /></p>
+  </section>
+
+  <section id="who"><h2>Кому подходит Ashley Madison</h2>
+    <p>Оператор — Ruby Life Inc., сайт пишет, что работает с 2002 года.<Src p={P} f="operator" /> Он обращается к одиноким, к людям в открытых отношениях, полиамории и этичной немоногамии, а также к женатым участникам.<Src p={P} f="inclusive" /> Площадка подходит тем, кому важны инструменты дискретности и кто готов платить за переписку, а не фиксированную месячную плату.</p>
+  </section>
+
+  <section id="faq"><h2>Частые вопросы</h2>
+    <details><summary>Ashley Madison бесплатен?</summary><p>Регистрация и часть ежедневных действий бесплатны. Чтобы начать переписку, нужны кредиты, бесплатного пробного периода нет.</p></details>
+    <details><summary>Сколько стоит Ashley Madison?</summary><p>Продаются пакеты кредитов, а не месячный тариф. В американском App Store пакеты стоили от 41,99 до 120,99 USD 29 ноября 2026 года. Цены на сайте появляются после регистрации.</p></details>
+    <details><summary>Ashley Madison будет в выписке?</summary><p>Списания с карты идут под дискретным названием без имени сайта, но Apple Pay, Google Pay или iTunes могут его показать, и банк может переопределить название.</p></details>
+    <details><summary>Можно ли вернуть кредиты?</summary><p>Обычно нет, кроме случаев, когда действует законный период отказа; покупки в App Store возвращают через Apple.</p></details>
+    <details><summary>Как он сравнивается с AdultFriendFinder?</summary><p>См. <a href="/ru/compare/adultfriendfinder-vs-ashley-madison/">AdultFriendFinder или Ashley Madison</a> и рейтинг <a href="/ru/best/hookup-sites/">сайтов знакомств 18+</a>.</p></details>
+  </section>
+</ReviewPage>

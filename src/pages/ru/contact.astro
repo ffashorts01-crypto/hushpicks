@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/data';
+const email = SITE.contactEmail;
+const title = 'Контакты редакции HushPicks';
+const description = 'Как связаться с редакцией HushPicks по исправлениям, устаревшим ценам, запросам о данных или партнёрству.';
+---
+<Base title={title} description={description} crumbs={[{ name: 'Контакты', href: '/ru/contact/' }]}>
+  <div class="wrap prose" style="padding-bottom:40px">
+    <h1>Контакты</h1>
+    <p>Напишите команде {SITE.author} об исправлениях, устаревших ценах, запросах, связанных с персональными данными, или о партнёрстве.</p>
+    {email === 'TODO'
+      ? <p class="note">Контактный email: TODO (адрес появится здесь, когда будет готов). Данные оператора сайта тоже ещё будут добавлены.</p>
+      : <p>Email: <a href={`mailto:${email}`}>{email}</a></p>}
+    <h2>Сообщить об ошибке</h2>
+    <p>Укажите адрес страницы, факт, который считаете неверным, и по возможности ссылку на официальный источник. Мы перепроверяем сообщения и при необходимости обновляем оценки.</p>
+    <h2>Партнёрам</h2>
+    <p>Партнёрство не влияет ни на оценки, ни на рейтинг. См. наше <a href="/ru/affiliate-disclosure/">партнёрское раскрытие</a>.</p>
+  </div>
+</Base>

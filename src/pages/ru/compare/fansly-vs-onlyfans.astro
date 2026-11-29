@@ -1,0 +1,78 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Src from '../../../components/Src.astro';
+import PlatformCard from '../../../components/PlatformCard.astro';
+import { SITE, byId, abs, maxChecked } from '../../../lib/data';
+import { CATS_L, locPath, detailUrlL, fmtDateL, t } from '../../../lib/i18n';
+const fs = byId('fansly');
+const of = byId('onlyfans');
+const url = Astro.url.pathname;
+const lang = 'ru' as const;
+const checked = maxChecked(['fansly', 'onlyfans']);
+const h1 = 'Fansly или OnlyFans для фанатов: оплата, продление, возвраты и данные';
+const rows: [string, string, [string, string][], string, [string, string][]][] = [
+  ['Following', 'Следить бесплатно; платная подписка отдельно', [['fansly', 'follow']], 'Авторы ведут платные или бесплатные аккаунты', [['onlyfans', 'price']]],
+  ['Цены подписки', 'Задаёт автор; возможны несколько уровней', [['fansly', 'follow'], ['fansly', 'tiers']], '4,99–50 USD в месяц или бесплатно; пакеты до 250 USD', [['onlyfans', 'price']]],
+  ['Валюта', 'USD', [['fansly', 'usd']], 'USD; возможна комиссия провайдера за конвертацию', [['onlyfans', 'usd']]],
+  ['Скидки', 'Акции на первый месяц, закрытые коды, многомесячные тарифы', [['fansly', 'deals']], 'Скидочные подписки продлеваются по полной цене, если автопродление не отключено', [['onlyfans', 'trials']]],
+  ['Автопродление', 'Включено по умолчанию; можно отключить для каждой подписки', [['fansly', 'renew']], 'Бесплатные пробные периоды не продлеваются автоматически; платные — да, пока не отключить', [['onlyfans', 'trials']]],
+  ['Возвраты', 'В целом окончательны; часть случаев возвращают на баланс Fansly или рассматривает поддержка', [['fansly', 'refund']], 'Все подписки не возвращаются', [['onlyfans', 'cancel']]],
+  ['Проверка возраста', 'Селфи Ondato (иногда документ) в Великобритании, Австралии, Бразилии, Германии и ряде штатов США', [['fansly', 'av']], 'Возраст и личность подтверждают до открытия аккаунта', [['onlyfans', 'age']]],
+  ['Выписка', 'Не задокументировано', [], '«OnlyFans», «OF» или «OnlyFans.com»', [['onlyfans', 'statement']]],
+  ['Безопасность аккаунта', 'Платёжные данные на Fansly не хранятся; 2FA через приложение-аутентификатор', [['fansly', 'nostore']], 'В проверенных источниках не задокументировано', []],
+  ['Комиссия за неактивность', '5 USD в месяц с кошелька Fansly после долгого отсутствия (не с карты)', [['fansly', 'inactive']], 'Не задокументировано', []],
+  ['Открытие новых авторов', 'Персональная лента For You', [['fansly', 'fyp']], 'В проверенных источниках не задокументировано', []],
+  ['Удаление аккаунта', 'В проверенных источниках не задокументировано', [], 'В настройках; необратимо', [['onlyfans', 'delete']]],
+];
+const jsonld = [{ '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: 'ru', author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+  about: [fs, of].map((p) => ({ '@type': 'WebApplication', name: p.name, url: (p as any).home, applicationCategory: 'SocialNetworkingApplication' })),
+  mainEntity: { '@type': 'ItemList', numberOfItems: 2, itemListElement: [fs, of].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } }];
+const title = 'Fansly или OnlyFans (2026): что лучше фанатам';
+const description = 'Fansly или OnlyFans для подписчиков: цены, валюта, продление, возвраты, проверка возраста, комиссии и приватность рядом — по справке каждой площадки.';
+---
+<Base title={title} description={description}
+  crumbs={[{ name: CATS_L.ru.fan.name, href: CATS_L.ru.fan.hub }, { name: 'Fansly или OnlyFans', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">Фан-платформы · сравнение</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">Многие авторы публикуются на обеих площадках, поэтому выбор часто сводится к тому, как вы платите и что происходит, если что-то идёт не так. Ниже Fansly и OnlyFans для фанатов — только по тому, что документирует каждая площадка.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span>{t(lang, 'byTeam', { author: SITE.author })}</span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">Сравнение на основе проверки фактов: сами мы ни одной из площадок не пользовались. В каждой строке — ссылка на официальный источник.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Короткий ответ</h2>
+      <div class="grid-2" style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="verdict"><strong>Выбирайте Fansly, если…</strong><p class="small">вам нравится находить новых авторов в ленте, нужны уровни подписки и акции на первый месяц, и важен задокументированный путь возврата, когда контент не предоставлен. Оценка: {fs.score.toFixed(1)}/10.</p></div>
+        <div class="verdict"><strong>Выбирайте OnlyFans, если…</strong><p class="small">ваши авторы есть только там, вам нужны бесплатные пробные периоды без автопродления и задокументированное удаление аккаунта в настройках. Оценка: {of.score.toFixed(1)}/10.</p></div>
+      </div>
+    </section>
+    <section style="margin-bottom:28px"><h2>Рядом</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Fansly или OnlyFans для фанатов</caption>
+        <thead><tr><th scope="col">Тема</th><th scope="col">Fansly</th><th scope="col">OnlyFans</th></tr></thead>
+        <tbody>{rows.map(([topic, a, as, b, bs]) => <tr><th scope="row">{topic}</th><td>{a}{as.map(([p, f]) => <Src p={p} f={f} />)}</td><td>{b}{bs.map(([p, f]) => <Src p={p} f={f} />)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">«Не задокументировано» значит, что на проверенных официальных страницах мы этого не нашли; функция всё равно может существовать. Неподтверждённые пункты в оценках считаются невыполненными.</p>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>Цены и продление</h2>
+      <p>На обеих площадках цену задаёт автор, и обе списывают в долларах США.<Src p="fansly" f="usd" /><Src p="onlyfans" f="usd" /> OnlyFans документирует диапазон 4,99–50 USD в месяц, плюс бесплатные аккаунты и пакеты до 250 USD.<Src p="onlyfans" f="price" /> Fansly позволяет авторам предлагать несколько уровней; переход на другой начинается с полной цены, оставшееся время предыдущего сгорает.<Src p="fansly" f="tiers" /></p>
+      <p>Продление устроено по-разному. На OnlyFans бесплатный пробный период автора сам не продлевается, а скидочная подписка продлевается по полной цене, если не отключить автопродление.<Src p="onlyfans" f="trials" /> На Fansly автопродление включено по умолчанию и его можно отключить для каждой подписки; доступ в любом случае сохраняется до конца периода.<Src p="fansly" f="renew" /> В акциях Fansly показана обычная цена после них.<Src p="fansly" f="deals" /></p>
+      <h2>Возвраты и споры</h2>
+      <p>OnlyFans пишет, что все подписки не возвращаются.<Src p="onlyfans" f="cancel" /> Покупки на Fansly тоже в целом окончательны, но подписку могут вернуть на баланс Fansly, если автор не предоставил обещанный контент и заблокировал вас; остальные случаи поддержка может рассмотреть.<Src p="fansly" f="refund" /> Чтобы оспорить списание, Fansly просит написать в поддержку с ID транзакции, датой, суммой и доказательствами.<Src p="fansly" f="dispute" /></p>
+      <h2>Приватность и комиссии</h2>
+      <p>OnlyFans указывает, что в выписке стоят «OnlyFans», «OF» или «OnlyFans.com».<Src p="onlyfans" f="statement" /> Название в выписке Fansly мы в документации не нашли. Fansly пишет, что платёжные данные на Fansly не хранятся, и предлагает 2FA через приложение-аутентификатор.<Src p="fansly" f="nostore" /> Отдельная трата Fansly: после долгого отсутствия с кошелька Fansly (не с карты) могут снимать 5 USD в месяц за неактивность.<Src p="fansly" f="inactive" /></p>
+      <h2>Что остаётся у вас</h2>
+      <p>На Fansly купленные материалы нельзя скачать, но они остаются в Media Collection;<Src p="fansly" f="collection" /> контент, полученный в обмен на чаевые, может не сохраниться.<Src p="fansly" f="tipcontent" /></p>
+    </div>
+    <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Оценки и источники</h2><PlatformCard p={fs} /><PlatformCard p={of} /></section>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Частые вопросы</h2>
+      <details><summary>Fansly дешевле OnlyFans?</summary><p>Не по задумке: на обеих площадках цену задаёт автор. Авторы Fansly могут предлагать акции на первый месяц и многомесячные тарифы; авторы OnlyFans — бесплатные пробные периоды и пакеты.</p></details>
+      <details><summary>Где выписка более дискретная?</summary><p>OnlyFans документирует, что списания отображаются как «OnlyFans», «OF» или «OnlyFans.com». Название в выписке Fansly не задокументировано.</p></details>
+      <details><summary>Можно ли вернуть деньги на какой-то из площадок?</summary><p>Подписки OnlyFans не возвращаются. На Fansly покупки в целом окончательны, но задокументирован возврат на баланс, если автор не предоставил контент и заблокировал вас.</p></details>
+      <p class="small muted">Другие варианты: <a href="/ru/alternatives/onlyfans/">аналоги OnlyFans</a> · <a href="/ru/reviews/fanvue/">обзор Fanvue</a> · <a href={CATS_L.ru.fan.list}>{CATS_L.ru.fan.listName}</a>.</p>
+    </section>
+  </div>
+</Base>

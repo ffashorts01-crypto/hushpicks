@@ -12,16 +12,19 @@
       "affiliate": "chaturbate",
       "review": "/reviews/chaturbate/",
       "review_de": "/de/reviews/chaturbate/",
+      "review_ru": "/ru/reviews/chaturbate/",
       "packagesKind": "official_reference",
       "packagesKindNote_en": "Chaturbate does not publish a full card-package list on its help pages. The 200-token figure is the official value stated in the Supporter membership article. Live card packs appear at checkout and may include VAT.",
       "packagesKindNote_de": "Chaturbate veröffentlicht auf den Hilfeseiten keine vollständige Karten-Paketliste. Die Angabe zu 200 Tokens ist der offizielle Wert aus dem Artikel zur Supporter-Mitgliedschaft. Aktuelle Kartenpakete siehst du erst an der Kasse; die MwSt. kann enthalten sein.",
+      "packagesKindNote_ru": "Chaturbate не публикует полный список карточных пакетов на страницах справки. Цифра 200 токенов — официальная оценка из статьи о членстве Supporter. Актуальные пакеты видны на кассе и могут включать НДС.",
       "packages": [
         {
           "id": "card-200",
           "tokens": 200,
           "price": 20.99,
           "label_en": "Official value of 200 tokens",
-          "label_de": "Offizieller Wert von 200 Tokens"
+          "label_de": "Offizieller Wert von 200 Tokens",
+          "label_ru": "Официальная оценка 200 токенов"
         }
       ],
       "rates": [
@@ -31,7 +34,11 @@
           "minPurchase": 250,
           "label_en": "Wire transfer ($0.08 per token, $250 minimum)",
           "label_de": "Überweisung (0,08 USD pro Token, mindestens 250 USD)",
-          "example": { "usd": 1000, "tokens": 12500 }
+          "label_ru": "Банковский перевод (0,08 USD за токен, минимум 250 USD)",
+          "example": {
+            "usd": 1000,
+            "tokens": 12500
+          }
         }
       ],
       "sources": [
@@ -40,21 +47,24 @@
           "url": "https://support.chaturbate.com/hc/en-us/articles/360038443751-What-is-a-supporter-membership",
           "checked": "2026-11-29",
           "note_en": "States that a one-time bonus of 200 free tokens is worth $20.99.",
-          "note_de": "Nennt einen einmaligen Bonus von 200 Tokens im Wert von 20,99 USD."
+          "note_de": "Nennt einen einmaligen Bonus von 200 Tokens im Wert von 20,99 USD.",
+          "note_ru": "Указано, что разовый бонус 200 бесплатных токенов стоит 20,99 USD."
         },
         {
           "title": "How do I buy tokens?",
           "url": "https://support.chaturbate.com/hc/en-us/articles/360036511091-How-do-I-buy-tokens",
           "checked": "2026-11-29",
           "note_en": "Wire transfers are credited at $0.08 per token (minimum $250; $1,000 buys 12,500 tokens). Cryptocurrency is described as the best rate, with a 250-token minimum, but no public rate is listed.",
-          "note_de": "Überweisungen werden mit 0,08 USD pro Token gutgeschrieben (mindestens 250 USD; 1.000 USD ergeben 12.500 Tokens). Kryptowährung wird als bester Kurs beschrieben, Mindestmenge 250 Tokens, ohne veröffentlichten Kurs."
+          "note_de": "Überweisungen werden mit 0,08 USD pro Token gutgeschrieben (mindestens 250 USD; 1.000 USD ergeben 12.500 Tokens). Kryptowährung wird als bester Kurs beschrieben, Mindestmenge 250 Tokens, ohne veröffentlichten Kurs.",
+          "note_ru": "Банковские переводы зачисляются по 0,08 USD за токен (минимум 250 USD; 1 000 USD дают 12 500 токенов). Криптовалюта описана как лучший курс, минимум 250 токенов, но публичный курс не указан."
         },
         {
           "title": "Do token prices include VAT? Why is my token price higher?",
           "url": "https://support.chaturbate.com/hc/en-us/articles/54134890355988-Do-token-prices-include-VAT-Why-is-my-token-price-higher",
           "checked": "2026-11-29",
           "note_en": "VAT may be included in the price shown, depending on region. The price can update after billing details are entered, and the updated price is shown before you pay.",
-          "note_de": "Je nach Region kann die MwSt. im angezeigten Preis enthalten sein. Der Preis kann sich nach Eingabe der Zahlungsdaten ändern und wird vor dem Kauf angezeigt."
+          "note_de": "Je nach Region kann die MwSt. im angezeigten Preis enthalten sein. Der Preis kann sich nach Eingabe der Zahlungsdaten ändern und wird vor dem Kauf angezeigt.",
+          "note_ru": "В зависимости от региона НДС может уже входить в показанную цену. Цена может обновиться после ввода платёжных данных и показывается до оплаты."
         }
       ]
     },
@@ -67,16 +77,48 @@
       "affiliate": "stripchat",
       "review": "/reviews/stripchat/",
       "review_de": "/de/reviews/stripchat/",
+      "review_ru": "/ru/reviews/stripchat/",
       "packagesKind": "official_example",
       "packagesKindNote_en": "These packs come from the official example table in Stripchat's payout-percentage help article (no currency symbol in the table; the same article states model payouts in US dollars). Stripchat also says live packages and prices depend on your country and payment method and appear after you click the green plus button. Treat the table as Stripchat's own example, not a guaranteed checkout quote.",
       "packagesKindNote_de": "Diese Pakete stammen aus der offiziellen Beispieltabelle im Hilfeartikel zur Auszahlungsquote (ohne Währungssymbol in der Tabelle; derselbe Artikel nennt die Model-Auszahlung in US-Dollar). Stripchat schreibt außerdem, dass Pakete und Preise von Land und Zahlungsmethode abhängen und nach einem Klick auf das grüne Plus erscheinen. Die Tabelle ist ein offizielles Beispiel, kein verbindliches Kassenangebot.",
+      "packagesKindNote_ru": "Эти пакеты взяты из официальной примерной таблицы в статье справки Stripchat о проценте выплат (в таблице нет символа валюты; в той же статье выплаты моделям указаны в долларах США). Stripchat также пишет, что актуальные пакеты и цены зависят от страны и способа оплаты и появляются после нажатия зелёного плюса. Таблицу стоит считать собственным примером Stripchat, а не гарантированной ценой на кассе.",
       "packages": [
-        { "id": "sc-200", "tokens": 200, "price": 20.99, "perTokenOfficial": 0.1049 },
-        { "id": "sc-540", "tokens": 540, "price": 49.99, "perTokenOfficial": 0.0925 },
-        { "id": "sc-1100", "tokens": 1100, "price": 96.99, "perTokenOfficial": 0.0881 },
-        { "id": "sc-2350", "tokens": 2350, "price": 199.99, "perTokenOfficial": 0.0851 },
-        { "id": "sc-6200", "tokens": 6200, "price": 499.99, "perTokenOfficial": 0.0806 },
-        { "id": "sc-12570", "tokens": 12570, "price": 999.99, "perTokenOfficial": 0.0795 }
+        {
+          "id": "sc-200",
+          "tokens": 200,
+          "price": 20.99,
+          "perTokenOfficial": 0.1049
+        },
+        {
+          "id": "sc-540",
+          "tokens": 540,
+          "price": 49.99,
+          "perTokenOfficial": 0.0925
+        },
+        {
+          "id": "sc-1100",
+          "tokens": 1100,
+          "price": 96.99,
+          "perTokenOfficial": 0.0881
+        },
+        {
+          "id": "sc-2350",
+          "tokens": 2350,
+          "price": 199.99,
+          "perTokenOfficial": 0.0851
+        },
+        {
+          "id": "sc-6200",
+          "tokens": 6200,
+          "price": 499.99,
+          "perTokenOfficial": 0.0806
+        },
+        {
+          "id": "sc-12570",
+          "tokens": 12570,
+          "price": 999.99,
+          "perTokenOfficial": 0.0795
+        }
       ],
       "modelPayoutPerToken": 0.05,
       "sources": [
@@ -85,28 +127,32 @@
           "url": "https://support.stripchat.com/hc/en-us/articles/4410727786769-How-much-does-Stripchat-pay-payout-percentage-explained",
           "checked": "2026-11-29",
           "note_en": "Official example table image (Tkn Package / Price / Cost Per Tkn / Model Payout 0.05 / Percentage). Models are always paid $0.05 per token.",
-          "note_de": "Offizielle Beispieltabelle als Bild (Tkn Package / Price / Cost Per Tkn / Model Payout 0.05 / Percentage). Models erhalten stets 0,05 USD pro Token."
+          "note_de": "Offizielle Beispieltabelle als Bild (Tkn Package / Price / Cost Per Tkn / Model Payout 0.05 / Percentage). Models erhalten stets 0,05 USD pro Token.",
+          "note_ru": "Официальная примерная таблица-изображение (Tkn Package / Price / Cost Per Tkn / Model Payout 0.05 / Percentage). Моделям всегда платят 0,05 USD за токен."
         },
         {
           "title": "How much is a Stripchat token price: value and cost for models",
           "url": "https://support.stripchat.com/hc/en-us/articles/4410734353553-How-much-is-a-Stripchat-token-price-value-and-cost-for-models",
           "checked": "2026-11-29",
           "note_en": "Each token has a price of $0.05 USD for models.",
-          "note_de": "Jeder Token hat für Models einen Wert von 0,05 USD."
+          "note_de": "Jeder Token hat für Models einen Wert von 0,05 USD.",
+          "note_ru": "Для моделей каждый токен стоит 0,05 USD."
         },
         {
           "title": "How much does a token cost?",
           "url": "https://support.stripchat.com/hc/en-us/articles/4410727942545-How-much-does-a-token-cost",
           "checked": "2026-11-29",
           "note_en": "Bigger packages have a higher discount. Available methods, packages and prices are shown after clicking the green plus button and depend on country.",
-          "note_de": "Größere Pakete haben einen höheren Rabatt. Zahlungsarten, Pakete und Preise erscheinen nach einem Klick auf das grüne Plus und hängen vom Land ab."
+          "note_de": "Größere Pakete haben einen höheren Rabatt. Zahlungsarten, Pakete und Preise erscheinen nach einem Klick auf das grüne Plus und hängen vom Land ab.",
+          "note_ru": "У более крупных пакетов выше скидка. Доступные способы, пакеты и цены появляются после нажатия зелёного плюса и зависят от страны."
         },
         {
           "title": "How does Stripchat work: guide for models and studios",
           "url": "https://support.stripchat.com/hc/en-us/articles/15307096703889-How-does-Stripchat-work-guide-for-models-and-studios",
           "checked": "2026-11-29",
           "note_en": "States 1 token = $0.05 for the model.",
-          "note_de": "Nennt: 1 Token = 0,05 USD für das Model."
+          "note_de": "Nennt: 1 Token = 0,05 USD für das Model.",
+          "note_ru": "Указано: 1 токен = 0,05 USD для модели."
         }
       ]
     },
@@ -122,12 +168,38 @@
       "packagesKind": "official_list",
       "packagesKindNote_en": "Current token packages published on CamSoda's official helpdesk article (updated 2 December 2025, re-read 29 November 2026). Final checkout pricing can still vary by country.",
       "packagesKindNote_de": "Aktuelle Token-Pakete aus dem offiziellen CamSoda-Hilfeartikel (aktualisiert am 2. Dezember 2025, erneut gelesen am 29. November 2026). Der endgültige Preis an der Kasse kann je nach Land abweichen.",
+      "packagesKindNote_ru": "Актуальные пакеты токенов из официальной статьи справки CamSoda (обновлена 2 декабря 2025 года, повторно прочитана 29 ноября 2026 года). Итоговая цена на кассе всё равно может зависеть от страны.",
       "packages": [
-        { "id": "cs-100", "tokens": 100, "price": 9.99, "perTokenOfficial": 0.100 },
-        { "id": "cs-210", "tokens": 210, "price": 19.99, "perTokenOfficial": 0.095 },
-        { "id": "cs-550", "tokens": 550, "price": 49.99, "perTokenOfficial": 0.091 },
-        { "id": "cs-1205", "tokens": 1205, "price": 99.99, "perTokenOfficial": 0.083 },
-        { "id": "cs-3100", "tokens": 3100, "price": 249.99, "perTokenOfficial": 0.081 }
+        {
+          "id": "cs-100",
+          "tokens": 100,
+          "price": 9.99,
+          "perTokenOfficial": 0.1
+        },
+        {
+          "id": "cs-210",
+          "tokens": 210,
+          "price": 19.99,
+          "perTokenOfficial": 0.095
+        },
+        {
+          "id": "cs-550",
+          "tokens": 550,
+          "price": 49.99,
+          "perTokenOfficial": 0.091
+        },
+        {
+          "id": "cs-1205",
+          "tokens": 1205,
+          "price": 99.99,
+          "perTokenOfficial": 0.083
+        },
+        {
+          "id": "cs-3100",
+          "tokens": 3100,
+          "price": 249.99,
+          "perTokenOfficial": 0.081
+        }
       ],
       "modelPayoutPerToken": 0.05,
       "sources": [
@@ -136,7 +208,8 @@
           "url": "https://camsoda.zendesk.com/hc/en-us/articles/47005742992915-How-much-is-a-token-and-what-are-the-token-packages-available",
           "checked": "2026-11-29",
           "note_en": "Official package table in USD. Tokens are worth $0.05 to models.",
-          "note_de": "Offizielle Pakettabelle in USD. Tokens sind für Models 0,05 USD wert."
+          "note_de": "Offizielle Pakettabelle in USD. Tokens sind für Models 0,05 USD wert.",
+          "note_ru": "Официальная таблица пакетов в USD. Для моделей токен стоит 0,05 USD."
         }
       ]
     }
@@ -146,13 +219,15 @@
       "id": "bongacams",
       "name": "BongaCams",
       "reason_en": "BongaCams publishes a public prices page and a user FAQ, but both were blocked or age-gated from this environment on 29 November 2026 (HTTP 403 / age-confirmation wall). We did not use older archived prices or third-party copies.",
-      "reason_de": "BongaCams veröffentlicht eine öffentliche Preisseite und ein Nutzer-FAQ, beide waren hier am 29. November 2026 gesperrt oder hinter einer Altersabfrage (HTTP 403). Ältere Archive und Fremdseiten wurden nicht verwendet."
+      "reason_de": "BongaCams veröffentlicht eine öffentliche Preisseite und ein Nutzer-FAQ, beide waren hier am 29. November 2026 gesperrt oder hinter einer Altersabfrage (HTTP 403). Ältere Archive und Fremdseiten wurden nicht verwendet.",
+      "reason_ru": "BongaCams публикует страницу цен и пользовательский FAQ, но 29 ноября 2026 года оба источника из этой среды были заблокированы или стояли за проверкой возраста (HTTP 403 / экран подтверждения возраста). Более старые архивы и сторонние копии мы не использовали."
     },
     {
       "id": "livejasmin",
       "name": "LiveJasmin",
       "reason_en": "The official FAQ confirms credit packages (for example a 27.99-credit pack that unlocks Premium, SmartBuy defaulting to that pack, Peek at 1.99 credits and Snapshot at 0.5 credits) but does not list dollar or euro prices for those packs. Checkout prices were not verified today.",
-      "reason_de": "Das offizielle FAQ bestätigt Credit-Pakete (zum Beispiel 27,99 Credits für Premium, SmartBuy mit diesem Standardpaket, Peek für 1,99 Credits und Snapshot für 0,5 Credits), nennt aber keine Dollar- oder Euro-Preise. Kassenpreise wurden heute nicht geprüft."
+      "reason_de": "Das offizielle FAQ bestätigt Credit-Pakete (zum Beispiel 27,99 Credits für Premium, SmartBuy mit diesem Standardpaket, Peek für 1,99 Credits und Snapshot für 0,5 Credits), nennt aber keine Dollar- oder Euro-Preise. Kassenpreise wurden heute nicht geprüft.",
+      "reason_ru": "Официальный FAQ подтверждает пакеты кредитов (например пакет 27,99 кредита, открывающий Premium, SmartBuy с этим пакетом по умолчанию, Peek за 1,99 кредита и Snapshot за 0,5 кредита), но не указывает цены пакетов в долларах или евро. Цены на кассе сегодня не проверялись."
     }
   ]
 }

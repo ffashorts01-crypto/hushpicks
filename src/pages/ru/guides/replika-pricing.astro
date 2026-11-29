@@ -1,0 +1,31 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import Src from '../../../components/Src.astro';
+import Figure from '../../../components/Figure.astro';
+const P = 'replika';
+---
+<GuidePage cat="ai" crumbName="Цены Replika" published="2026-11-29"
+  title="Цены Replika (2026): сколько стоят Pro, Ultra, Platinum"
+  description="Цены Replika: что входят Free Use, Pro, Ultra и Platinum, позиции в американском App Store, возвраты и как отменить подписку — с источниками."
+  h1="Цены Replika: Free Use, Pro, Ultra и Platinum простыми словами"
+  lead="Публичного прайса на сайте у Replika нет; цены показывают в приложении и магазинах. Ниже — что входит в каждый уровень по справке Replika и какие цены указывал американский App Store 29 ноября 2026 года."
+  sources={[[P, 'plans'], [P, 'iap'], [P, 'pro'], [P, 'prodetail'], [P, 'ultra'], [P, 'refund'], [P, 'delete']]}
+  related={[{ href: '/ru/reviews/replika/', label: 'Обзор Replika' }, { href: '/ru/alternatives/character-ai/', label: 'Аналоги Character AI' }, { href: '/ru/alternatives/candy-ai/', label: 'Аналоги Candy AI' }, { href: '/ru/best/ai-girlfriend-apps/', label: 'Лучшие приложения ИИ-девушки' }]}>
+  <h2>Короткий ответ</h2>
+  <p>У Replika есть тариф Free Use и три платные программы: Pro, Ultra и Platinum. Replika пишет, что цены показывают в приложении и в соответствующем магазине.<Src p={P} f="plans" /> В американском App Store указаны внутриигровые цены <strong>7,99 и 14,99 USD</strong> (месячные позиции), <strong>49,99 и 69,99 USD</strong> (годовые) и <strong>«Replika Platinum» за 89,99 USD</strong>. Apple не подписывает, какая позиция к какому уровню относится, поэтому мы не сопоставляем цены с тарифами.<Src p={P} f="iap" /></p>
+  <Figure src="/img/charts/replika-app-store-prices.svg" height={340} alt="Столбчатая диаграмма внутриигровых цен Replika в американском App Store: месячные позиции 7,99 и 14,99 USD, годовые 49,99 и 69,99 USD, Replika Platinum 89,99 USD." caption="Запись в американском App Store, проверка 29 ноября 2026 года. Цены на сайте и в Android могут отличаться." />
+
+  <h2>Что входит в каждый уровень</h2>
+  <ul>
+    <li><strong>Free Use:</strong> общение с вашей Replika без оплаты.<Src p={P} f="plans" /></li>
+    <li><strong>Pro:</strong> статус отношений Romantic Partner, неразмытые романтические селфи, голосовые сообщения, фоновые звонки, ролевая игра в голосовых и AR-звонках и премиум-голоса<Src p={P} f="prodetail" />, плюс премиум-активности, генерация изображений и ежедневные гемы.<Src p={P} f="pro" /></li>
+    <li><strong>Ultra:</strong> более умные ответы, саморефлексии и сохранённые воспоминания, которые можно видеть в работе; продаётся как годовой план.<Src p={P} f="ultra" /></li>
+    <li><strong>Platinum:</strong> указан отдельной позицией в App Store.<Src p={P} f="iap" /></li>
+  </ul>
+
+  <h2>Есть ли пробный период или пожизненный тариф?</h2>
+  <p>Бесплатного пробного периода или пожизненного тарифа в справке Replika и в проверенной записи американского App Store мы не нашли, поэтому не указываем его. Актуальные предложения для вашей страны смотрите на экране подписки в приложении. На сайте 29 ноября 2026 года нашему тестовому аккаунту предлагали Replika PRO за 19,99 USD за месяц, 44,99 USD за 3 месяца или 5,83 USD в месяц при годовой оплате — см. <a href="/ru/reviews/replika/">обзор Replika</a>.</p>
+
+  <h2>Отмена и возвраты</h2>
+  <p>Подписку можно сменить или отменить только через магазин, в котором её купили, и Replika не возвращает деньги за неполный месяц.<Src p={P} f="refund" /> Удаление аккаунта (в приложении или на my.replika.com) необратимо.<Src p={P} f="delete" /></p>
+</GuidePage>

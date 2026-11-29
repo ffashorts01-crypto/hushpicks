@@ -1,12 +1,18 @@
-// Locale helpers, UI copy and German overlays for platform facts.
-// English stays at the root; German lives under /de/ with the same slugs.
-// Auto-generated articles remain English-only (no /de/ counterparts yet).
+// Locale helpers, UI copy and locale overlays for platform facts.
+// English stays at the root; German lives under /de/, Russian under /ru/, with the same slugs.
+// Auto-generated articles remain English-only (no localized counterparts yet).
 import copyDe from '../data/copy_de.json';
-import { CATS, DATA, reviewUrl, detailUrl, type Cat, type Platform } from './data';
+import copyRu from '../data/copy_ru.json';
+import { CATS, DATA, GUIDES, reviewUrl, detailUrl, type Cat, type Platform } from './data';
 
-export type Lang = 'en' | 'de';
+export type Lang = 'en' | 'de' | 'ru';
+export const LANGS: Lang[] = ['en', 'de', 'ru'];
+export const OG_LOCALE: Record<Lang, string> = { en: 'en_US', de: 'de_DE', ru: 'ru_RU' };
+export const DATE_LOCALE: Record<Lang, string> = { en: 'en-US', de: 'de-DE', ru: 'ru-RU' };
 
-export const LOCALIZED = new Set<string>([
+const COPY: Record<'de' | 'ru', typeof copyDe> = { de: copyDe as typeof copyDe, ru: copyRu as typeof copyDe };
+
+export const LOCALIZED_DE = new Set<string>([
   '/',
   '/ai-companions/',
   '/fan-platforms/',
@@ -45,52 +51,107 @@ export const LOCALIZED = new Set<string>([
   '/tools/token-calculator/',
 ]);
 
+export const LOCALIZED_RU = new Set<string>([
+  '/',
+  '/ai-companions/',
+  '/fan-platforms/',
+  '/cam-sites/',
+  '/adult-dating/',
+  '/how-we-rate/',
+  '/about/',
+  '/affiliate-disclosure/',
+  '/privacy/',
+  '/terms/',
+  '/contact/',
+  '/best/ai-girlfriend-apps/',
+  '/best/free-ai-girlfriend-apps/',
+  '/best/cam-sites/',
+  '/best/hookup-sites/',
+  '/alternatives/onlyfans/',
+  '/alternatives/candy-ai/',
+  '/alternatives/character-ai/',
+  '/guides/how-much-does-onlyfans-cost/',
+  '/guides/candy-ai-pricing/',
+  '/guides/replika-pricing/',
+  '/guides/ashley-madison-cost/',
+  '/reviews/onlyfans/',
+  '/reviews/candy-ai/',
+  '/reviews/replika/',
+  '/reviews/stripchat/',
+  '/reviews/chaturbate/',
+  '/reviews/fansly/',
+  '/reviews/fanvue/',
+  '/reviews/ashley-madison/',
+  '/compare/fansly-vs-onlyfans/',
+  '/compare/stripchat-vs-chaturbate/',
+  '/compare/adultfriendfinder-vs-ashley-madison/',
+  '/tools/token-calculator/',
+]);
+
+const LOCALIZED: Record<'de' | 'ru', Set<string>> = { de: LOCALIZED_DE, ru: LOCALIZED_RU };
+
 export function localeFromPath(pathname: string): Lang {
-  return pathname === '/de' || pathname === '/de/' || pathname.startsWith('/de/') ? 'de' : 'en';
+  const m = pathname.match(/^\/(de|ru)(?=\/|$)/);
+  return (m ? m[1] : 'en') as Lang;
 }
 
-const DE_SLUG: Record<string, string> = {
-  '/tools/token-calculator/': '/de/tools/token-rechner/',
+/** Localized path when the slug is not a simple /{lang} prefix. */
+const SLUG_OVERRIDE: Partial<Record<Lang, Record<string, string>>> = {
+  de: { '/tools/token-calculator/': '/de/tools/token-rechner/' },
 };
-const EN_FROM_DE_SLUG: Record<string, string> = Object.fromEntries(
-  Object.entries(DE_SLUG).map(([en, de]) => [de, en]),
-);
+
+function enFromOverride(pathname: string): string | undefined {
+  for (const map of Object.values(SLUG_OVERRIDE)) {
+    if (!map) continue;
+    for (const [en, loc] of Object.entries(map)) {
+      if (pathname === loc) return en;
+    }
+  }
+  return undefined;
+}
 
 export function enPath(pathname: string): string {
-  if (EN_FROM_DE_SLUG[pathname]) return EN_FROM_DE_SLUG[pathname];
-  if (pathname === '/de' || pathname === '/de/') return '/';
-  if (pathname.startsWith('/de/')) return pathname.slice(3);
-  return pathname;
-}
-
-export function dePath(en: string): string {
-  if (DE_SLUG[en]) return DE_SLUG[en];
-  return en === '/' ? '/de/' : '/de' + en;
+  const fromOverride = enFromOverride(pathname);
+  if (fromOverride) return fromOverride;
+  const lang = localeFromPath(pathname);
+  if (lang === 'en') return pathname;
+  if (pathname === `/${lang}` || pathname === `/${lang}/`) return '/';
+  return pathname.slice(lang.length + 1);
 }
 
 export function locPath(en: string, lang: Lang): string {
-  return lang === 'de' ? dePath(en) : en;
+  const over = SLUG_OVERRIDE[lang]?.[en];
+  if (over) return over;
+  if (lang === 'en') return en;
+  return en === '/' ? `/${lang}/` : `/${lang}` + en;
 }
 
-export function hasDe(en: string): boolean {
-  return LOCALIZED.has(en);
+export function hasLocale(en: string, lang: Lang): boolean {
+  if (lang === 'en') return true;
+  return LOCALIZED[lang].has(en);
 }
 
-export function pairPaths(pathname: string): { en: string; de: string } | null {
+export function pairPaths(pathname: string): { en: string; de?: string; ru?: string } | null {
   const en = enPath(pathname);
-  if (!hasDe(en)) return null;
-  return { en, de: dePath(en) };
+  const out: { en: string; de?: string; ru?: string } = { en };
+  if (LOCALIZED_DE.has(en)) out.de = locPath(en, 'de');
+  if (LOCALIZED_RU.has(en)) out.ru = locPath(en, 'ru');
+  if (!out.de && !out.ru) return null;
+  return out;
 }
 
+export function localeHref(pathname: string, target: Lang): string {
+  const en = enPath(pathname);
+  return hasLocale(en, target) ? locPath(en, target) : locPath('/', target);
+}
+
+/** @deprecated use localeHref; kept for any leftover two-locale callers */
 export function otherLocaleHref(pathname: string): string {
-  const lang = localeFromPath(pathname);
-  const en = enPath(pathname);
-  if (lang === 'en') return hasDe(en) ? dePath(en) : '/de/';
-  return en;
+  return localeFromPath(pathname) === 'en' ? localeHref(pathname, 'de') : enPath(pathname);
 }
 
 export function fmtDateL(d: string, lang: Lang): string {
-  return new Date(d + 'T12:00:00Z').toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-US', {
+  return new Date(d + 'T12:00:00Z').toLocaleDateString(DATE_LOCALE[lang], {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -100,7 +161,7 @@ export function fmtDateL(d: string, lang: Lang): string {
 
 export function fmtMonthYear(d: string, lang: Lang): string {
   const iso = /^\d{4}-\d{2}$/.test(d) ? d + '-01' : d;
-  return new Date(iso + 'T12:00:00Z').toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-US', {
+  return new Date(iso + 'T12:00:00Z').toLocaleDateString(DATE_LOCALE[lang], {
     year: 'numeric',
     month: 'long',
     timeZone: 'UTC',
@@ -147,26 +208,74 @@ export const CATS_L: Record<Lang, Record<Cat, (typeof CATS)[Cat]>> = {
       blurb: 'Lockeres, diskretes und offenes Dating für Erwachsene.',
     },
   },
+    ru: {
+    ai: {
+      ...CATS.ai,
+      name: 'ИИ-компаньоны',
+      short: 'ИИ',
+      hub: '/ru/ai-companions/',
+      list: '/ru/best/ai-girlfriend-apps/',
+      listName: 'Лучшие приложения ИИ-девушки',
+      blurb: 'Приложения для чата, голоса и картинок с ИИ-персонажем.',
+    },
+    fan: {
+      ...CATS.fan,
+      name: 'Фан-платформы',
+      short: 'Фан',
+      hub: '/ru/fan-platforms/',
+      list: '/ru/alternatives/onlyfans/',
+      listName: 'Аналоги OnlyFans',
+      blurb: 'Сайты подписок, где вы платите авторам напрямую.',
+    },
+    cam: {
+      ...CATS.cam,
+      name: 'Вебкам-сайты',
+      short: 'Кам',
+      hub: '/ru/cam-sites/',
+      list: '/ru/best/cam-sites/',
+      listName: 'Лучшие вебкам-сайты',
+      blurb: 'Сайты прямых трансляций с оплатой токенами или кредитами.',
+    },
+    dating: {
+      ...CATS.dating,
+      name: 'Знакомства 18+',
+      short: 'Знакомства',
+      hub: '/ru/adult-dating/',
+      list: '/ru/best/hookup-sites/',
+      listName: 'Сайты знакомств 18+',
+      blurb: 'Свободные, дискретные и открытые знакомства для взрослых.',
+    },
+  },
 };
 
-export const DE_REVIEWS: Record<string, string> = {
-  'candy-ai': '/de/reviews/candy-ai/',
-  replika: '/de/reviews/replika/',
-  onlyfans: '/de/reviews/onlyfans/',
-  stripchat: '/de/reviews/stripchat/',
-  chaturbate: '/de/reviews/chaturbate/',
-  fansly: '/de/reviews/fansly/',
-  fanvue: '/de/reviews/fanvue/',
-  'ashley-madison': '/de/reviews/ashley-madison/',
+export const REVIEWS_L: Record<'de' | 'ru', Record<string, string>> = {
+  de: {
+    'candy-ai': '/de/reviews/candy-ai/',
+    replika: '/de/reviews/replika/',
+    onlyfans: '/de/reviews/onlyfans/',
+    stripchat: '/de/reviews/stripchat/',
+    chaturbate: '/de/reviews/chaturbate/',
+  },
+  ru: {
+    'candy-ai': '/ru/reviews/candy-ai/',
+    replika: '/ru/reviews/replika/',
+    onlyfans: '/ru/reviews/onlyfans/',
+    stripchat: '/ru/reviews/stripchat/',
+    chaturbate: '/ru/reviews/chaturbate/',
+    fansly: '/ru/reviews/fansly/',
+    fanvue: '/ru/reviews/fanvue/',
+    'ashley-madison': '/ru/reviews/ashley-madison/',
+  },
 };
 
 export function reviewUrlL(id: string, lang: Lang): string | undefined {
-  return lang === 'de' ? DE_REVIEWS[id] : reviewUrl(id);
+  if (lang === 'en') return reviewUrl(id);
+  return REVIEWS_L[lang][id];
 }
 
 export function detailUrlL(p: Platform, lang: Lang): string {
-  if (lang === 'de') return DE_REVIEWS[p.id] ?? `${CATS_L.de[p.category as Cat].list}#${p.id}`;
-  return detailUrl(p);
+  if (lang === 'en') return detailUrl(p);
+  return REVIEWS_L[lang][p.id] ?? `${CATS_L[lang][p.category as Cat].list}#${p.id}`;
 }
 
 export const GUIDES_L: Record<Lang, Record<Cat, { href: string; title: string; blurb: string }[]>> = {
@@ -201,6 +310,35 @@ export const GUIDES_L: Record<Lang, Record<Cat, { href: string; title: string; b
       { href: '/de/reviews/ashley-madison/', title: 'Ashley-Madison-Test', blurb: 'Credits, App-Store-Pakete, diskrete Abrechnung und Datenschutz.' },
       { href: '/de/guides/ashley-madison-cost/', title: 'Ashley Madison Kosten', blurb: 'Was gratis ist, was Credits kostet und welche Einstellungen teuer werden.' },
       { href: '/de/compare/adultfriendfinder-vs-ashley-madison/', title: 'AdultFriendFinder vs Ashley Madison', blurb: 'Gold-Abo gegen Credits, Buchungstexte und Diskretion.' },
+    ],
+  },
+    ru: {
+    ai: [
+      { href: '/ru/best/free-ai-girlfriend-apps/', title: 'Бесплатные приложения ИИ-девушки', blurb: 'Что каждая программа даёт без оплаты.' },
+      { href: '/ru/reviews/candy-ai/', title: 'Обзор Candy AI', blurb: 'Цены, токены, возвраты и конфиденциальность — с источниками.' },
+      { href: '/ru/alternatives/candy-ai/', title: 'Аналоги Candy AI', blurb: 'Replika, Kindroid и Nomi в сравнении с Candy AI.' },
+      { href: '/ru/reviews/replika/', title: 'Обзор Replika', blurb: 'Free Use, Pro, Ultra и Platinum, данные и возвраты.' },
+      { href: '/ru/alternatives/character-ai/', title: 'Аналоги Character AI', blurb: 'Приложения-компаньоны с памятью, голосом и меньшими ограничениями.' },
+      { href: '/ru/guides/candy-ai-pricing/', title: 'Цены Candy AI', blurb: 'Тарифы, токены и возвраты с ценами, которые видны сегодня.' },
+      { href: '/ru/guides/replika-pricing/', title: 'Цены Replika', blurb: 'Что входит в каждый уровень и что указано в App Store.' },
+    ],
+    fan: [
+      { href: '/ru/compare/fansly-vs-onlyfans/', title: 'Fansly или OnlyFans', blurb: 'Оплата, продление, возвраты и приватность рядом.' },
+      { href: '/ru/reviews/fanvue/', title: 'Обзор Fanvue', blurb: 'Продление, возвраты, ИИ-авторы и приватность для фанатов.' },
+      { href: '/ru/reviews/onlyfans/', title: 'Обзор OnlyFans', blurb: 'Цены, продление, налоги, возвраты и данные для подписчиков.' },
+      { href: '/ru/reviews/fansly/', title: 'Обзор Fansly', blurb: 'Following, уровни, возвраты, комиссии и проверка возраста.' },
+      { href: '/ru/guides/how-much-does-onlyfans-cost/', title: 'Сколько стоит OnlyFans', blurb: 'Диапазон подписки, чаевые, лимиты, налог и пакеты.' },
+    ],
+    cam: [
+      { href: '/ru/tools/token-calculator/', title: 'Калькулятор токенов', blurb: 'Пересчёт токенов Chaturbate, Stripchat и CamSoda в доллары США.' },
+      { href: '/ru/reviews/stripchat/', title: 'Обзор Stripchat', blurb: 'Бесплатный просмотр, токены, Ultimate и конфиденциальность.' },
+      { href: '/ru/reviews/chaturbate/', title: 'Обзор Chaturbate', blurb: 'Членство Supporter, оплата токенов, возвраты и проверка возраста.' },
+      { href: '/ru/compare/stripchat-vs-chaturbate/', title: 'Stripchat или Chaturbate', blurb: 'Бесплатный доступ, токены, членства и возвраты рядом.' },
+    ],
+    dating: [
+      { href: '/ru/reviews/ashley-madison/', title: 'Обзор Ashley Madison', blurb: 'Кредиты, инструменты дискретности, возвраты и кому подходит.' },
+      { href: '/ru/guides/ashley-madison-cost/', title: 'Сколько стоит Ashley Madison', blurb: 'Пакеты кредитов, что расходует кредиты и что бесплатно.' },
+      { href: '/ru/compare/adultfriendfinder-vs-ashley-madison/', title: 'AdultFriendFinder или Ashley Madison', blurb: 'Бесплатные функции, оплата, приватность и выписка.' },
     ],
   },
 };
@@ -328,6 +466,7 @@ export const UI = {
     footerStripchat: 'Stripchat review',
     footerFanvue: 'Fanvue review',
     footerFanslyVs: 'Fansly vs OnlyFans',
+    verdict: 'Verdict',
   },
   de: {
     skip: 'Zum Inhalt springen',
@@ -450,6 +589,130 @@ export const UI = {
     footerStripchat: 'Stripchat-Test',
     footerFanvue: 'Fanvue-Test',
     footerFanslyVs: 'Fansly vs OnlyFans',
+    verdict: 'Urteil',
+  },
+  ru: {
+    skip: 'К содержанию',
+    disclosure: 'По части ссылок на сайте мы получаем комиссию. Рейтинги следуют опубликованной методике, а не выплатам.',
+    disclosureLink: 'Как мы зарабатываем',
+    homeAria: 'Главная HushPicks',
+    navMain: 'Основная навигация',
+    navMobile: 'Мобильная навигация',
+    openMenu: 'Открыть меню',
+    menu: 'Меню',
+    howWeRate: 'Как мы оцениваем',
+    tokenCalc: 'Калькулятор токенов',
+    langNav: 'Язык',
+    footerAbout: 'Обзоры и сравнения взрослых площадок на основе проверки фактов: ИИ-компаньоны, фан-платформы, вебкам-сайты и знакомства 18+. Тексты: {author}. Факты проверены {date}.',
+    footerCats: 'Категории',
+    footerGuides: 'Гайды',
+    footerReviews: 'Обзоры',
+    footerAboutH: 'О сайте',
+    aboutUs: 'О нас',
+    affiliate: 'Партнёрское раскрытие',
+    privacy: 'Конфиденциальность',
+    terms: 'Условия использования',
+    contact: 'Контакты',
+    privacyChoices: 'Настройки конфиденциальности',
+    legal: 'Только для взрослых старше 18 лет. HushPicks не размещает откровенный контент и не связан с площадками, которые обозревает. Названия брендов принадлежат их владельцам. Цены и функции меняются; всегда проверяйте их на самой площадке, прежде чем платить.',
+    ogAlt: 'HushPicks: взрослые площадки, оценённые по проверяемым фактам',
+    homeCrumb: 'Главная',
+    breadcrumb: 'Навигационная цепочка',
+    gateEyebrow: 'Только для взрослых',
+    gateTitle: 'Вам уже есть 18 лет?',
+    gateDesc: 'На этом сайте обозреваются площадки для взрослых. Откровенных изображений здесь нет, но темы рассчитаны на взрослых. Продолжая, вы подтверждаете, что вам не меньше 18 лет и вы достигли возраста совершеннолетия в стране, где живёте.',
+    gateYes: 'Да, мне есть 18 лет',
+    gateNo: 'Нет, уйти',
+    gateCookie: 'Мы запоминаем ваш ответ на 12 месяцев в одном необходимом файле cookie. См. нашу {privacy}.',
+    consentTitle: 'Настройки конфиденциальности',
+    consentBodyOn: 'Мы используем один необходимый файл cookie, чтобы запомнить подтверждение возраста. Статистика просмотров идёт от Cloudflare Web Analytics и не ставит cookie. С вашего разрешения мы также считаем клики по партнёрским ссылкам (Umami, без cookie и без личного профиля).',
+    consentBodyOff: 'Мы используем один необходимый файл cookie, чтобы запомнить подтверждение возраста. Статистика просмотров идёт от Cloudflare Web Analytics и не ставит cookie. Сейчас дополнительные счётчики выключены.',
+    consentAllow: 'Разрешить статистику кликов',
+    consentEssential: 'Только необходимые',
+    consentClose: 'Закрыть',
+    consentDetails: 'Подробности',
+    visit: 'Перейти на {name}',
+    sponsoredNewTab: ' (партнёрская ссылка, открывается в новой вкладке)',
+    adNote: 'Реклама · мы можем получить комиссию',
+    source: 'источник',
+    sourceTitle: 'Источник, проверен {date}',
+    factsChecked: 'Факты проверены {date}',
+    published: 'Опубликовано {date}',
+    pricesChecked: 'Цены проверены {date}',
+    byTeam: '{author}',
+    ourRatings: 'Наши оценки',
+    ratingsLead: 'Оценки из 10 на основе проверки фактов. Подробности, плюсы, минусы и все источники — на странице {list}.',
+    howWeScore: 'Как мы оцениваем категорию «{cat}»',
+    scoreIntro: 'Каждую площадку мы оцениваем по одним и тем же шести взвешенным критериям, описанным в разделе {link}. В качестве качества продукта в этой категории мы проверяем четыре пункта:',
+    unconfirmed: 'Пункт засчитывается, только если его подтверждает официальный источник. Что подтвердить не удалось, считается невыполненным. Поэтому площадки с малым объёмом публичной документации получают более низкую оценку, пока мы не сможем проверить больше.',
+    keepReading: 'Читать дальше',
+    howWeRateCard: 'Как мы оцениваем',
+    howWeRateBlurb: 'Критерии, веса и полный чек-лист оценки.',
+    rankedListBlurb: 'Рейтинг с ценами, плюсами и минусами и каждым источником.',
+    researchReview: 'обзор на основе проверки фактов',
+    researchRanking: 'рейтинг на основе проверки фактов',
+    pricingGuide: 'гайд по ценам',
+    ourScore: 'Наша оценка: {score} / 10',
+    signalsMet: 'подтверждено {met} из {total} пунктов чек-листа',
+    bestFor: 'Подойдёт, если:',
+    skipIf: 'Меньше подойдёт, если:',
+    reviewDisc: 'Обзор на основе проверки фактов: мы сами не пользовались {name}. Всё ниже взято со страниц и правил {name} и рядом с каждым фактом дано как «источник». {link}.',
+    reviewDiscTested: 'Обзор на основе проверки фактов: мы создали бесплатный тестовый аккаунт ({date}), чтобы посмотреть интерфейс; платную подписку не оплачивали. Факты ниже также взяты со страниц и правил {name} и рядом с каждым фактом даны как «источник». {link}.',
+    listDisc: 'Это сравнение на основе проверки фактов: сами мы эти сервисы не тестировали. Оценки опираются на факты, которые публикует каждая площадка. Кнопки с пометкой «Реклама» — партнёрские ссылки и могут принести нам комиссию; на порядок в списке это не влияет.',
+    guideDisc: 'Гайд на основе проверки фактов: эти тарифы мы сами не покупали. Каждая цена взята со страниц площадки или из американского App Store и дана как «источник». Цены меняются и могут отличаться по стране, валюте и каналу продажи; итоговую сумму показывает касса.',
+    toc: 'На этой странице',
+    scoreBreakdown: 'Оценка по пунктам',
+    allSources: 'Все источники',
+    alternatives: 'Аналоги',
+    quickFacts: 'Кратко',
+    prosCons: 'Плюсы и минусы',
+    pros: 'Плюсы',
+    cons: 'Минусы',
+    scoreMethod: '{name} получает {score}/10 по нашей {link}: каждый критерий считается по тому, сколько его пунктов чек-листа подтверждает официальный источник; что подтвердить не удалось, считается невыполненным.',
+    publishedMethod: 'опубликованной методике',
+    criterion: 'Критерий',
+    checklistItem: 'Пункт чек-листа',
+    confirmed: 'Подтверждено?',
+    yes: 'Да',
+    notConfirmed: 'Не подтверждено',
+    factsWithSources: '{n} фактов с источниками',
+    checkedOn: '(проверено {date})',
+    pricesChange: 'Цены и правила меняются. Перед оплатой сверяйтесь с сайтом {name}. Нашли устаревшее? {link}.',
+    tellUs: 'Напишите нам',
+    altsTo: 'Аналоги {name}',
+    readReview: 'Читать обзор',
+    detailsSources: 'Подробности и источники',
+    compareAll: 'Сравните все площадки в категории «{cat}» на странице {list} или начните с обзора {hub}.',
+    stickyAd: 'Реклама · 18+ · мы можем получить комиссию',
+    visitSite: 'На сайт',
+    scoreChartAlt: 'Столбчатая диаграмма оценки {name} по критериям: {bars}; итого {score} из 10.',
+    scoreBarsAria: 'Оценка по пунктам для {name}',
+    freeOption: 'Бесплатно: {v}',
+    platformReview: 'Обзор {name}',
+    price: 'Цена',
+    freeCol: 'Бесплатный вариант',
+    statement: 'В выписке',
+    statementShort: 'В выписке указано',
+    platform: 'Площадка',
+    score: 'Оценка',
+    researchScore: 'Оценка по проверенным фактам',
+    howListMade: 'Как составлялся этот список',
+    howListBody: 'С {from} по {to} мы прочитали страницы цен, справку, правила и записи в американском App Store каждой площадки и зафиксировали каждый факт с источником. Оценки следуют шести взвешенным критериям (цена и ценность 25 %, качество продукта 20 %, безопасность и конфиденциальность 20 %, доверие и поддержка 15 %, удобство 10 %, сообщество 10 %) и опубликованному чек-листу. Что подтвердить не удалось, считается невыполненным. Читайте полную {method} или вернитесь к обзору {hub}.',
+    methodology: 'методику',
+    sources: 'Источники',
+    cardSignals: 'Подтверждено {met} из {total} пунктов чек-листа по официальным источникам. Неподтверждённые пункты считаются невыполненными. {link}',
+    verifiedFacts: 'Проверенные факты и источники ({n})',
+    latestCheck: 'Последняя проверка {date}. Цены App Store — американские; цены отличаются по странам и со временем меняются.',
+    readOurReview: 'Читать обзор {name}',
+    quickComparison: 'Краткое сравнение',
+    theRanking: 'Рейтинг',
+    checklistItems: '{n} пунктов чек-листа',
+    itemsShort: '{met}/{total} пунктов',
+    footerCandy: 'Обзор Candy AI',
+    footerStripchat: 'Обзор Stripchat',
+    footerFanvue: 'Обзор Fanvue',
+    footerFanslyVs: 'Fansly или OnlyFans',
+    verdict: 'Вердикт',
   },
 } as const;
 
@@ -473,8 +736,8 @@ type PlatCopy = {
 };
 
 export function platCopy(p: Platform, lang: Lang): PlatCopy {
-  if (lang === 'de') {
-    const d = (copyDe.platforms as Record<string, PlatCopy>)[p.id];
+  if (lang !== 'en') {
+    const d = (COPY[lang].platforms as Record<string, PlatCopy>)[p.id];
     if (d) return d;
   }
   return {
@@ -490,27 +753,28 @@ export function platCopy(p: Platform, lang: Lang): PlatCopy {
 }
 
 export function factText(pid: string, fid: string, lang: Lang, fallback: string): string {
-  if (lang === 'de') {
-    const t = (copyDe.platforms as Record<string, PlatCopy>)[pid]?.facts?.[fid];
+  if (lang !== 'en') {
+    const t = (COPY[lang].platforms as Record<string, PlatCopy>)[pid]?.facts?.[fid];
     if (t) return t;
   }
   return fallback;
 }
 
 export function criteriaLabel(key: string, lang: Lang): string {
-  if (lang === 'de') {
-    const label = (copyDe.criteria as Record<string, { label: string }>)[key]?.label;
+  if (lang !== 'en') {
+    const label = (COPY[lang].criteria as Record<string, { label: string }>)[key]?.label;
     if (label) return label;
   }
   return DATA.criteria.find((c) => c.key === key)?.label ?? key;
 }
 
 export function signalLabel(id: string, lang: Lang, fallback?: string | null): string {
-  if (lang === 'de') {
-    for (const c of Object.values(copyDe.criteria as Record<string, { signals: Record<string, string> }>)) {
+  if (lang !== 'en') {
+    const copy = COPY[lang];
+    for (const c of Object.values(copy.criteria as Record<string, { signals: Record<string, string> }>)) {
       if (c.signals?.[id]) return c.signals[id];
     }
-    for (const q of Object.values(copyDe.quality_signals as Record<string, Record<string, string>>)) {
+    for (const q of Object.values(copy.quality_signals as Record<string, Record<string, string>>)) {
       if (q[id]) return q[id];
     }
   }
@@ -518,6 +782,11 @@ export function signalLabel(id: string, lang: Lang, fallback?: string | null): s
 }
 
 export function qualitySignalsL(cat: Cat, lang: Lang): Record<string, string> {
-  if (lang === 'de') return (copyDe.quality_signals as Record<string, Record<string, string>>)[cat];
+  if (lang !== 'en') return (COPY[lang].quality_signals as Record<string, Record<string, string>>)[cat];
   return (DATA.quality_signals as Record<string, Record<string, string>>)[cat];
+}
+
+export function guidesFor(cat: Cat, lang: Lang): { href: string; title: string; blurb: string }[] {
+  if (lang !== 'en' && GUIDES_L[lang][cat]?.length) return GUIDES_L[lang][cat];
+  return GUIDES[cat];
 }

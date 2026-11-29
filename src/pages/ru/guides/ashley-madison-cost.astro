@@ -1,0 +1,38 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import Src from '../../../components/Src.astro';
+import Figure from '../../../components/Figure.astro';
+const P = 'ashley-madison';
+---
+<GuidePage cat="dating" crumbName="Сколько стоит Ashley Madison" published="2026-11-29"
+  title="Сколько стоит Ashley Madison: кредиты простыми словами"
+  description="Стоимость Ashley Madison в 2026: как работают кредиты, что бесплатно, цены пакетов в US App Store, Priority Messages, автопополнение и возвраты."
+  h1="Сколько стоит Ashley Madison: кредиты, пакеты и что бесплатно"
+  lead="Ashley Madison не берёт месячную плату за переписку. Вы покупаете пакеты кредитов и тратите их на общение. Ниже — что бесплатно, что расходует кредиты, сколько стоят пакеты в американском App Store и какие настройки могут заставить вас потратить больше, чем планировали."
+  sources={[[P, 'credits'], [P, 'freeperks'], [P, 'creditsuse'], [P, 'priority'], [P, 'topup'], [P, 'collect'], [P, 'iap'], [P, 'pay'], [P, 'refunds'], [P, 'refunddetail'], [P, 'descriptor']]}
+  related={[{ href: '/ru/reviews/ashley-madison/', label: 'Обзор Ashley Madison' }, { href: '/ru/compare/adultfriendfinder-vs-ashley-madison/', label: 'AdultFriendFinder или Ashley Madison' }, { href: '/ru/best/hookup-sites/', label: 'Сайты знакомств 18+' }, { href: '/ru/adult-dating/', label: 'Знакомства 18+ в сравнении' }]}>
+  <h2>Короткий ответ</h2>
+  <p>Регистрация на Ashley Madison бесплатна, но бесплатного пробного периода нет, и чтобы писать людям, нужны кредиты. Новым участникам предлагают Introductory Package на 100 кредитов.<Src p={P} f="credits" /> В американском App Store 29 ноября 2026 года пакеты кредитов стоили от <strong>41,99 до 120,99 USD</strong>; Apple не показывает, сколько кредитов в каждой позиции.<Src p={P} f="iap" /> Цены на сайте видны после регистрации.</p>
+  <Figure src="/img/charts/ashley-madison-app-store-prices.svg" height={340} alt="Столбчатая диаграмма позиций Ashley Madison в американском App Store: Introductory Package от 41,99 до 93,99 USD, Premium Package от 99,99 до 120,99 USD, Mobile Access 19,99 USD." caption="Основные внутриигровые позиции, указанные Apple 29 ноября 2026 года. Одно и то же название пакета встречается по нескольким ценам." />
+
+  <h2>Что бесплатно</h2>
+  <p>Всем участникам доступны бесплатные ежедневные Winks, бесплатные ежедневные запросы Private Key, безлимитные Favorites и доступ к Discover.<Src p={P} f="freeperks" /></p>
+
+  <h2>Что расходует кредиты</h2>
+  <ul>
+    <li><strong>Сообщения.</strong> Первое сообщение человеку стоит кредитов; дальше обычные (не Priority) сообщения тому же человеку бесплатны.<Src p={P} f="creditsuse" /></li>
+    <li><strong>Дополнительные Winks и запросы Private Key</strong> сверх бесплатных ежедневных.<Src p={P} f="creditsuse" /></li>
+    <li><strong>Priority Messages</strong> (ускоренная доставка и уведомление о прочтении) стоят кредитов и включены по умолчанию.<Src p={P} f="priority" /></li>
+    <li><strong>Collect Messages</strong> позволяют получателю самому оплатить кредиты, чтобы прочитать и ответить, если он согласится.<Src p={P} f="collect" /></li>
+  </ul>
+  <Figure src="/img/charts/how-ashley-madison-credits-work.svg" height={278} alt="Схема кредитов Ashley Madison в четыре шага: бесплатная регистрация с ежедневными Winks и запросами Private Key без пробного периода; покупка вводного пакета на 100 кредитов; первое сообщение стоит кредитов, дальнейшие тому же человеку бесплатны, если это не Priority; Auto-Credit Top-Up пополняет при 12 кредитах, пока не отключён." />
+
+  <h2>Две настройки, которые стоит проверить</h2>
+  <p><strong>Auto-Credit Top-Up</strong> пополняет кредиты, когда баланс падает до 12 или ниже, используя последний купленный пакет; если это был вводный пакет на 100 кредитов, пополнение идёт пакетом на 200.<Src p={P} f="topup" /> <strong>Priority Messages</strong> включены по умолчанию.<Src p={P} f="priority" /> Отключите любое из этого, если хотите контролировать траты.</p>
+
+  <h2>Оплата и выписка</h2>
+  <p>Ashley Madison принимает основные кредитные карты (включая предоплаченные), PayPal, Google Pay в США и money order в США и Канаде.<Src p={P} f="pay" /> Списания с карты идут под дискретным названием без имени Ashley Madison; Apple Pay, Google Pay или iTunes могут его показать.<Src p={P} f="descriptor" /></p>
+
+  <h2>Возвраты</h2>
+  <p>Покупки в целом окончательны, но законное право на отказ действует там, где оно предусмотрено.<Src p={P} f="refunds" /> Покупки в App Store возвращаются только через Apple, e-Transfer и money order не возвращаются, а возврат в период отказа пропорционально идёт на карту или другой возвращаемый способ.<Src p={P} f="refunddetail" /></p>
+</GuidePage>
