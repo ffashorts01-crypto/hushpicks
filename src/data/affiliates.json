@@ -85,10 +85,10 @@
     "chaturbate": {
       "name": "Chaturbate",
       "go": "https://hushpicks.com/go/chaturbate/",
-      "url": "TODO",
+      "url": "https://chaturbate.com/in/?tour=grq8&campaign=mXwMa&track=default",
       "fallback": "https://chaturbate.com/",
-      "network": "TODO",
-      "status": "todo",
+      "network": "Chaturbate Affiliates",
+      "status": "active",
       "subid_param": "TODO"
     },
     "livejasmin": {
