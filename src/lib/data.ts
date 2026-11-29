@@ -1,6 +1,7 @@
 import platformsData from '../data/platforms.json';
 import affiliates from '../data/affiliates.json';
 import site from '../data/site.json';
+import testedAccountsData from '../data/tested_accounts.json';
 
 export type Cat = 'ai' | 'fan' | 'cam' | 'dating';
 export const SITE = site;
@@ -17,6 +18,11 @@ export const CATS: Record<Cat, { name: string; short: string; hub: string; list:
 export const byCat = (c: Cat): Platform[] =>
   platformsData.platforms.filter((p) => p.category === c).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
 export const byId = (id: string) => platformsData.platforms.find((p) => p.id === id)!;
+export type TestedAccount = { testedAccount: true; date: string };
+export const testedAccount = (id: string): TestedAccount | undefined => {
+  const e = (testedAccountsData as Record<string, { testedAccount?: boolean; date: string }>)[id];
+  return e?.testedAccount ? { testedAccount: true, date: e.date } : undefined;
+};
 export const goHref = (id: string) => `/go/${id}/`;
 export const affiliate = (id: string) => (affiliates.links as Record<string, any>)[id];
 export const fact = (p: Platform, id: string) => (p.fact_index as Record<string, { text: string; source: string }>)[id];

@@ -4,8 +4,8 @@ import Mono from './Mono.astro';
 import ScoreBars from './ScoreBars.astro';
 import CtaButton from './CtaButton.astro';
 import Figure from './Figure.astro';
-import { DATA, SITE, byCat, byId, abs, facts, type Cat } from '../lib/data';
-import { localeFromPath, CATS_L, locPath, detailUrlL, platCopy, factText, criteriaLabel, signalLabel, qualitySignalsL, fmtDateL, t } from '../lib/i18n';
+import { DATA, SITE, byCat, byId, abs, facts, testedAccount, type Cat } from '../lib/data';
+import { localeFromPath, CATS_L, locPath, detailUrlL, platCopy, factText, criteriaLabel, signalLabel, qualitySignalsL, fmtDateL, fmtMonthYear, t } from '../lib/i18n';
 interface QF { label: string; value: string }
 interface Toc { id: string; label: string }
 interface Props {
@@ -35,6 +35,10 @@ const howHref = locPath('/how-we-rate/', lang);
 const contactHref = locPath('/contact/', lang);
 const methodLink = `<a href="${howHref}">${t(lang, 'publishedMethod')}</a>`;
 const howLink = `<a href="${howHref}">${t(lang, 'howWeRate')}</a>`;
+const tested = testedAccount(id);
+const disc = tested
+  ? t(lang, 'reviewDiscTested', { name: p.name, date: fmtMonthYear(tested.date, lang), link: howLink })
+  : t(lang, 'reviewDisc', { name: p.name, link: howLink });
 const tellLink = `<a href="${contactHref}">${t(lang, 'tellUs')}</a>`;
 const bars = DATA.criteria.map((cr) => `${criteriaLabel(cr.key, lang)} ${(p.breakdown as Record<string, number>)[cr.key].toFixed(1)}`).join(', ');
 ---
@@ -46,7 +50,7 @@ const bars = DATA.criteria.map((cr) => `${criteriaLabel(cr.key, lang)} ${(p.brea
         <h1>{h1}</h1>
         <p class="lead muted" style="font-size:1.1rem">{lead}</p>
         <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: `<a href="${locPath('/about/', lang)}">${SITE.author}</a>` })}></span><span>·</span><span>{t(lang, 'published', { date: fmtDateL(published, lang) })}</span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span></div>
-        <p class="disc" set:html={t(lang, 'reviewDisc', { name: p.name, link: howLink })}></p>
+        <p class="disc" set:html={disc}></p>
       </div>
       <aside class="verdict" aria-label={lang === 'de' ? 'Urteil' : 'Verdict'}>
         <div class="top"><div class="ring" style={`--p:${p.score * 10}`}><div>{p.score.toFixed(1)}</div></div><div><strong>{t(lang, 'ourScore', { score: p.score.toFixed(1) })}</strong><div class="muted small">{t(lang, 'signalsMet', { met: p.signals_met, total: p.signals_total })}</div></div></div>

@@ -75,6 +75,15 @@ export function fmtDateL(d: string, lang: Lang): string {
   });
 }
 
+export function fmtMonthYear(d: string, lang: Lang): string {
+  const iso = /^\d{4}-\d{2}$/.test(d) ? d + '-01' : d;
+  return new Date(iso + 'T12:00:00Z').toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-US', {
+    year: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  });
+}
+
 export const CATS_L: Record<Lang, Record<Cat, (typeof CATS)[Cat]>> = {
   en: CATS,
   de: {
@@ -227,6 +236,7 @@ export const UI = {
     bestFor: 'Best for:',
     skipIf: 'Skip if:',
     reviewDisc: 'Research-based review: we did not use {name} ourselves. Everything below comes from {name}\'s own pages and policies, linked as "source" next to each fact. {link}.',
+    reviewDiscTested: 'Research-based review: we created a free test account ({date}) to check the interface; we did not pay for a subscription. Facts below also come from {name}\'s own pages and policies, linked as "source" next to each fact. {link}.',
     listDisc: 'This is a research-based comparison: we did not test these services ourselves. Scores come from facts published by each platform. Buttons marked "Ad" are partner links and may earn us a commission; this never affects the order.',
     guideDisc: 'Research-based guide: we did not buy these plans ourselves. Every price below comes from the platform\'s own pages or its US App Store listing, linked as "source". Prices change and can differ by country, currency and platform; the checkout shows the final amount.',
     toc: 'On this page',
@@ -347,6 +357,7 @@ export const UI = {
     bestFor: 'Geeignet, wenn:',
     skipIf: 'Weniger geeignet, wenn:',
     reviewDisc: 'Recherchebasierter Test: wir haben {name} nicht selbst genutzt. Alles unten stammt von den Seiten und Richtlinien von {name} und ist neben jedem Fakt als „Quelle“ verlinkt. {link}.',
+    reviewDiscTested: 'Recherchebasierter Test: wir haben ein kostenloses Testkonto angelegt ({date}), um die Oberfläche zu prüfen; ein kostenpflichtiges Abo haben wir nicht bezahlt. Die Fakten unten stammen außerdem von den Seiten und Richtlinien von {name} und sind neben jedem Fakt als „Quelle“ verlinkt. {link}.',
     listDisc: 'Das ist ein recherchebasierter Vergleich: wir haben die Dienste nicht selbst getestet. Die Punktzahlen beruhen auf Fakten, die jede Plattform selbst veröffentlicht. Buttons mit dem Hinweis „Anzeige“ sind Partnerlinks und können uns eine Provision einbringen; die Reihenfolge ändert das nicht.',
     guideDisc: 'Recherchebasierter Ratgeber: wir haben diese Tarife nicht selbst gekauft. Jeder Preis stammt von den eigenen Seiten der Plattform oder dem US-App-Store-Eintrag und ist als „Quelle“ verlinkt. Preise ändern sich und können je nach Land, Währung und Vertriebsweg abweichen; den endgültigen Betrag zeigt die Kasse.',
     toc: 'Auf dieser Seite',
