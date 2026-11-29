@@ -1,0 +1,77 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Src from '../../../components/Src.astro';
+import PlatformCard from '../../../components/PlatformCard.astro';
+import { SITE, byId, abs, maxChecked } from '../../../lib/data';
+import { localeFromPath, CATS_L, locPath, detailUrlL, fmtDateL, t } from '../../../lib/i18n';
+const ca = byId('candy-ai');
+const nm = byId('nomi');
+const lang = localeFromPath(Astro.url.pathname);
+const url = Astro.url.pathname;
+const checked = maxChecked(['candy-ai', 'nomi']);
+const h1 = 'Candy AI или Nomi: цены, бесплатные лимиты и возвраты';
+const rows: [string, string, [string, string][], string, [string, string][]][] = [
+  ['Бесплатный тариф', 'Всего 5 сообщений, 1 свой персонаж, 1 картинка', [['candy-ai', 'free']], 'Официальная вики описывает бессрочный бесплатный тариф с 50 сообщениями в день', [['nomi', 'free']]],
+  ['Платные тарифы', 'Premium и Premium Plus', [['candy-ai', 'paid'], ['candy-ai', 'plus']], 'Американский App Store: Standard Plan 15,99 USD, Quarterly 39,99 USD, Yearly 99,99 USD; Launch Plan Monthly 9,99 USD и Yearly 59,99 USD', [['nomi', 'iap']]],
+  ['Опубликованные цены', 'Из Германии 29.11.2026: 3,99 €/мес (12 мес.), 8,99 €/мес (3 мес.) или 9,99 € в первый месяц, затем 13,99 €', [['candy-ai', 'price']], 'Та же витрина App Store, повторно проверена 29 ноября 2026 года. Чем Launch отличается от Standard, в списке не сказано', [['nomi', 'iap']]],
+  ['Токены / кредиты', 'Токены оплачивают картинки, видео, голос и закрытые пакеты', [['candy-ai', 'tokens']], 'Пакеты кредитов от 4,99 USD (40 кредитов) до 99,99 USD (1 800 кредитов), плюс 9,99 USD (100), 19,99 USD (225) и 49,99 USD (600)', [['nomi', 'iap']]],
+  ['Возврат', 'В течение 24 часов, только карта, не больше 20 токенов; 14-дневное право отказа в ЕС/Великобритании при первой покупке', [['candy-ai', 'refund'], ['candy-ai', 'euwithdraw']], 'Платежи не возвращаются, кроме как на усмотрение Nomi; нет возврата за неиспользованное время, неполный месяц или понижение тарифа', [['nomi', 'refund']]],
+  ['Отмена', 'My Profile > Settings > Unsubscribe; паузы нет', [['candy-ai', 'cancelhow'], ['candy-ai', 'nopause']], 'Отменять там, где покупали; преимущества действуют до конца периода. Удаление приложения подписку не отменяет', [['nomi', 'cancel']]],
+  ['После понижения тарифа', 'Неиспользованные токены по статье помощи могут остаться на аккаунте, но на бесплатном тарифе скрыты (в условиях сказано, что они сгорают, когда закончилась отменённая подписка)', [['candy-ai', 'tokenshelp'], ['candy-ai', 'tokensterms']], 'Чаты один на один продолжаются; групповые чаты, видео, голосовые сообщения и звонки становятся только для чтения', [['nomi', 'downgrade']]],
+  ['Выписка', 'Списания отображаются как «EverAI»', [['candy-ai', 'billing']], 'На официальных страницах, которые мы повторно читали сегодня, не указано', []],
+  ['Приложение', 'Веб; официального iOS-приложения в американском App Store мы не нашли', [], 'Официальное iOS-приложение AI GLIMPSE INC, рейтинг 18+', [['nomi', 'app']]],
+];
+const faqs = [
+  { q: 'Что дешевле: Candy AI или Nomi?', a: 'Зависит от тарифа и магазина. Candy AI из Германии 29 ноября 2026 года показывали за 3,99 € в месяц на тарифе на 12 месяцев или 9,99 €, затем 13,99 € на месячном. В американском App Store у Nomi Standard Plan стоит 15,99 USD в месяц, 39,99 USD за квартал или 99,99 USD в год, Launch Plan — 9,99 USD в месяц или 59,99 USD в год. Candy AI дополнительно продаёт токены.' },
+  { q: 'У кого лучше бесплатный тариф?', a: 'Официальная вики Nomi описывает 50 сообщений в день без даты окончания. Candy AI даёт всего 5 сообщений суммарно. Вики Nomi мы снова открывали 29 ноября 2026 года, страница не загрузилась; формулировка о бесплатном тарифе по-прежнему опирается на проверку вики от 28 ноября 2026 года.' },
+  { q: 'Можно ли вернуть деньги?', a: 'Candy AI обычно возвращает в течение 24 часов при оплате картой и не более 20 потраченных токенов; в ЕС и Великобритании при первой покупке есть 14-дневное право отказа. Политика возврата Nomi, повторно прочитанная 29 ноября 2026 года, исключает возвраты, кроме как на усмотрение Nomi, в том числе за неиспользованное время и неполный месяц.' },
+  { q: 'Есть ли у Nomi официальное приложение?', a: 'Да, официальное iOS-приложение с рейтингом 18+ в американском App Store. Официального iOS-приложения Candy AI мы там не нашли.' },
+];
+const jsonld = [
+  { '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: lang, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+    about: [ca, nm].map((p) => ({ '@type': 'WebApplication', name: p.name, url: (p as any).home, applicationCategory: 'LifestyleApplication' })),
+    mainEntity: { '@type': 'ItemList', numberOfItems: 2, itemListElement: [ca, nm].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } },
+  { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="Candy AI или Nomi: цены и возвраты" description="Candy AI или Nomi: бесплатные лимиты, опубликованные цены, токены или пакеты кредитов, отмена и возвраты — с официальными источниками и датами проверки."
+  crumbs={[{ name: CATS_L[lang].ai.name, href: CATS_L[lang].ai.hub }, { name: 'Candy AI или Nomi', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">ИИ-компаньоны · сравнение</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">Candy AI продаёт узкий бесплатный лимит, подписку в евро и токены. Nomi указывает долларовые тарифы и пакеты кредитов в американском App Store и в официальной вики описывает гораздо больший дневной бесплатный лимит. Правила возврата тоже сильно отличаются.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: SITE.author })}></span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">Исследовательское сравнение. Цены Candy AI взяты с candy.ai/subscriptions, страница открыта из Германии 29 ноября 2026 года. Цены Nomi в App Store и политику возврата мы повторно прочитали в тот же день. Официальная вики Nomi (бесплатный тариф) при этой попытке не загрузилась; это сказано ниже, новую цифру мы не придумываем.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Короткий ответ</h2>
+      <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="verdict"><strong>Candy AI подойдёт, если…</strong><p class="small">нужно задокументированное право отказа в ЕС, текст выписки «EverAI» и годовая цена 3,99 € в месяц, как показывали из Германии. Бесплатный тариф очень узкий. Оценка: {ca.score.toFixed(1)}/10.</p></div>
+        <div class="verdict"><strong>Nomi подойдёт, если…</strong><p class="small">нужно официальное iOS-приложение и большой дневной бесплатный лимит (по вики). Возвраты — только на усмотрение Nomi. Оценка: {nm.score.toFixed(1)}/10.</p></div>
+      </div>
+    </section>
+    <section style="margin-bottom:28px"><h2>Рядом</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Candy AI или Nomi</caption>
+        <thead><tr><th scope="col">Тема</th><th scope="col">Candy AI</th><th scope="col">Nomi</th></tr></thead>
+        <tbody>{rows.map(([topic, a, as, b, bs]) => <tr><th scope="row">{topic}</th><td>{a}{as.map(([p, f]) => <Src p={p} f={f} />)}</td><td>{b}{bs.map(([p, f]) => <Src p={p} f={f} />)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">«Не указано» значит, что на проверенных официальных страницах мы этого не нашли. Формулировка о бесплатном тарифе Nomi по-прежнему опирается на проверку вики от 28 ноября 2026 года.</p>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>Цены и бесплатный доступ</h2>
+      <p>Бесплатный тариф Candy AI даёт всего 5 сообщений, одного своего персонажа и одну картинку.<Src p="candy-ai" f="free" /> Premium из Германии 29 ноября 2026 года показывали за 3,99 € в месяц на тарифе на 12 месяцев, 8,99 € в месяц на тарифе на 3 месяца или 9,99 € в первый месяц, затем 13,99 €.<Src p="candy-ai" f="price" /> В платные тарифы входят безлимитный чат и 100 токенов в месяц; Premium Plus указывает 330 токенов, 20 слотов памяти и 5 клонов чата, без публичной цены.<Src p="candy-ai" f="paid" /><Src p="candy-ai" f="plus" /> Токены нужны для картинок, видео, голоса и закрытых пакетов.<Src p="candy-ai" f="tokens" /> См. <a href="/ru/guides/candy-ai-pricing/">цены Candy AI</a>.</p>
+      <p>Официальная вики Nomi описывает бессрочный бесплатный тариф с 50 сообщениями в день.<Src p="nomi" f="free" /> Эту страницу вики 29 ноября 2026 года загрузить не удалось (истекло время ожидания), поэтому предложение не считаем повторно проверенным сегодня. Список американского App Store, повторно прочитанный в тот же день, показывает Standard Plan 15,99 USD, Quarterly 39,99 USD, Yearly 99,99 USD, Launch Plan Monthly 9,99 USD, Launch Plan Yearly 59,99 USD и пакеты кредитов от 4,99 USD (40 кредитов) до 99,99 USD (1 800 кредитов).<Src p="nomi" f="iap" /> В списке не сказано, чем Launch отличается от Standard. После понижения тарифа чаты один на один продолжаются, а групповые чаты, видео и голос становятся только для чтения.<Src p="nomi" f="downgrade" /></p>
+      <h2>Возвраты и отмена</h2>
+      <p>Candy AI обычно возвращает деньги в течение 24 часов при оплате картой и не более 20 потраченных токенов, плюс 14-дневное право отказа в ЕС и Великобритании при первой покупке, сумма уменьшается на уже использованное.<Src p="candy-ai" f="refund" /><Src p="candy-ai" f="euwithdraw" /> Отмена — в My Profile &gt; Settings &gt; Unsubscribe; паузы нет.<Src p="candy-ai" f="cancelhow" /><Src p="candy-ai" f="nopause" /> В выписке стоит «EverAI».<Src p="candy-ai" f="billing" /></p>
+      <p>Политика возврата Nomi, повторно прочитанная 29 ноября 2026 года, исключает возвраты из-за сожаления о покупке, неиспользования или неудовлетворённости и объявляет платежи невозвращаемыми, кроме как на усмотрение Nomi, в том числе за неиспользованное время, неполный месяц и понижение тарифа.<Src p="nomi" f="refund" /> Отменять нужно на платформе покупки; удаление приложения подписку не отменяет.<Src p="nomi" f="cancel" /> Документированный текст выписки на официальных страницах, которые мы повторно читали сегодня, мы не нашли.</p>
+    </div>
+    <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Оценки и источники</h2><PlatformCard p={ca} /><PlatformCard p={nm} /></section>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Частые вопросы</h2>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p class="small muted">Ещё: <a href="/ru/reviews/candy-ai/">обзор Candy AI</a> · <a href="/ru/compare/candy-ai-vs-replika/">Candy AI или Replika</a> · <a href="/ru/alternatives/candy-ai/">аналоги Candy AI</a> · <a href="/ru/best/free-ai-girlfriend-apps/">бесплатные приложения ИИ-девушки</a>.</p>
+    </section>
+  </div>
+</Base>

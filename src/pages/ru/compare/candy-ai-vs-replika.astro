@@ -1,0 +1,83 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Src from '../../../components/Src.astro';
+import PlatformCard from '../../../components/PlatformCard.astro';
+import { SITE, DATA, byId, abs, maxChecked } from '../../../lib/data';
+import { localeFromPath, CATS_L, locPath, detailUrlL, fmtDateL, t, criteriaLabel } from '../../../lib/i18n';
+const ca = byId('candy-ai');
+const rp = byId('replika');
+const lang = localeFromPath(Astro.url.pathname);
+const url = Astro.url.pathname;
+const checked = maxChecked(['candy-ai', 'replika']);
+const h1 = 'Candy AI или Replika: цены, оплата и данные';
+const rows: [string, string, [string, string][], string, [string, string][]][] = [
+  ['Бесплатный тариф', 'Всего 5 сообщений, 1 свой персонаж, 1 картинка', [['candy-ai', 'free']], 'Free Use без опубликованных лимитов', [['replika', 'plans']]],
+  ['Платные уровни', 'Premium и Premium Plus', [['candy-ai', 'paid'], ['candy-ai', 'plus']], 'Pro, Ultra и Platinum', [['replika', 'plans']]],
+  ['Опубликованные цены', 'Из Германии 29.11.2026: 3,99 €/мес (12 мес.), 8,99 €/мес (3 мес.), 9,99 € в первый месяц, затем 13,99 €', [['candy-ai', 'price']], 'Веб-тест: PRO 19,99 USD/мес, 44,99 USD за 3 месяца или 5,83 USD/мес при годовой оплате; американский App Store 7,99–14,99 USD в месяц, 49,99–89,99 USD в год', [['replika', 'iap']]],
+  ['Доплата', 'Токены за картинки, видео, голос и закрытые пакеты', [['candy-ai', 'tokens']], 'В проверенных источниках отдельного баланса не указано', []],
+  ['Оплата', 'Карты, криптовалюта, Apple Pay, Google Pay, перевод (Volt, Pix)', [['candy-ai', 'pay']], 'Через магазин покупки (App Store или Google Play); веб-цены видны в аккаунте', [['replika', 'refund']]],
+  ['Выписка', '«EverAI»', [['candy-ai', 'billing']], 'В проверенных источниках не указано', []],
+  ['Возврат', '24 часа, только карта, не больше 20 токенов; 14-дневное право отказа в ЕС/Великобритании при первой покупке', [['candy-ai', 'refund'], ['candy-ai', 'euwithdraw']], 'Неполный месяц не возвращают; заявки через магазин', [['replika', 'refund']]],
+  ['Отмена', 'My Profile > Settings > Unsubscribe; паузы нет', [['candy-ai', 'cancelhow'], ['candy-ai', 'nopause']], 'Только через магазин, в котором вы покупали', [['replika', 'refund']]],
+  ['Удаление аккаунта', 'В настройках («Danger Zone»); часть данных хранится сроки, требуемые законом', [['candy-ai', 'delete']], 'В приложении или на my.replika.com, необратимо; данные профиля — в течение 60 дней', [['replika', 'delete'], ['replika', 'retention']]],
+  ['Срок хранения', 'В проверенных источниках фиксированный срок не указан', [], 'Текст 24 месяца, фото/видео/голос 12 месяцев, пока аккаунт существует', [['replika', 'retention']]],
+  ['Приложение', 'Веб; официального iOS-приложения в американском App Store мы не нашли', [], 'Официальное iOS-приложение, 18+', [['replika', 'app']]],
+];
+const faqs = [
+  { q: 'Что дешевле: Candy AI или Replika?', a: 'Месячный тариф Candy AI из Германии начинался с 9,99 € в первый месяц, затем 13,99 €, годовой — с 3,99 € в месяц. Replika в нашем веб-тестовом аккаунте показывала PRO за 19,99 USD в месяц или 5,83 USD в месяц при годовой оплате; в американском App Store — от 7,99 до 14,99 USD в месяц. Модели не сравниваются один в один, потому что Candy AI дополнительно продаёт токены.' },
+  { q: 'Вернут ли деньги при отмене?', a: 'Candy AI возвращает в течение 24 часов при оплате картой и не более 20 потраченных токенов; в ЕС и Великобритании при первой покупке действует 14-дневное право отказа. Replika не возвращает деньги за неполный месяц, заявки идут через App Store.' },
+  { q: 'Как удалить аккаунт?', a: 'В Candy AI — в настройках в разделе «Danger Zone», это также отменяет текущую подписку. В Replika — в приложении или на my.replika.com; данные профиля удаляют в течение 60 дней.' },
+  { q: 'Есть ли бесплатные тарифы?', a: 'Да. Candy AI даёт всего 5 сообщений, одного своего персонажа и одну картинку. У Replika есть тариф Free Use; конкретные лимиты в проверенных источниках не указаны.' },
+];
+const jsonld = [
+  { '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: lang, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+    about: [ca, rp].map((p) => ({ '@type': 'WebApplication', name: p.name, url: (p as any).home, applicationCategory: 'LifestyleApplication' })),
+    mainEntity: { '@type': 'ItemList', numberOfItems: 2, itemListElement: [ca, rp].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } },
+  { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const crit = DATA.criteria.map((c) => `${criteriaLabel(c.key, lang)} ${(ca.breakdown as Record<string, number>)[c.key].toFixed(1)} vs ${(rp.breakdown as Record<string, number>)[c.key].toFixed(1)}`).join(', ');
+---
+<Base title="Candy AI или Replika: цены и данные" description="Candy AI или Replika: бесплатные тарифы, цены, токены и подписки в магазинах, возвраты, удаление аккаунта и сроки хранения — с источниками."
+  crumbs={[{ name: CATS_L[lang].ai.name, href: CATS_L[lang].ai.hub }, { name: 'Candy AI или Replika', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">ИИ-компаньоны · сравнение</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">У Candy AI и Replika есть бесплатный доступ и платные улучшения, но считают они по-разному. Candy AI использует токены и оплату картой, Replika — в основном подписки в магазинах приложений и фиксированные сроки. Ниже сравнение по задокументированным фактам.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: SITE.author })}></span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">Исследовательское сравнение по страницам помощи, правилам и — для Replika PRO — бесплатному веб-тестовому аккаунту за ноябрь 2026 года. В каждой строке, где есть официальный источник, стоит ссылка на него.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Короткий ответ</h2>
+      <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="verdict"><strong>Candy AI подойдёт, если…</strong><p class="small">нужны картинки, голос и видео, понятный возврат в ЕС и годовой тариф (3,99 € в месяц, как показывали из Германии). Бесплатный тариф очень узкий. Оценка: {ca.score.toFixed(1)}/10.</p></div>
+        <div class="verdict"><strong>Replika подойдёт, если…</strong><p class="small">хотите бесплатно переписываться постоянно, официальное приложение для iPhone и указанные сроки хранения. Возвраты идут только через магазин. Оценка: {rp.score.toFixed(1)}/10.</p></div>
+      </div>
+    </section>
+    <section style="margin-bottom:28px"><h2>Рядом</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Candy AI или Replika</caption>
+        <thead><tr><th scope="col">Тема</th><th scope="col">Candy AI</th><th scope="col">Replika</th></tr></thead>
+        <tbody>{rows.map(([topic, a, as, b, bs]) => <tr><th scope="row">{topic}</th><td>{a}{as.map(([p, f]) => <Src p={p} f={f} />)}</td><td>{b}{bs.map(([p, f]) => <Src p={p} f={f} />)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">«Не указано» значит, что на проверенных официальных страницах мы этого не нашли; это всё же может существовать. Веб-цены Replika PRO взяты из нашего тестового аккаунта от 29 ноября 2026 года.</p>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>Цены и бесплатный доступ</h2>
+      <p>Бесплатный тариф Candy AI даёт всего 5 сообщений, одного своего персонажа и одну картинку.<Src p="candy-ai" f="free" /> Premium из Германии 29 ноября 2026 года показывали за 3,99 € в месяц на тарифе на 12 месяцев, 8,99 € в месяц на тарифе на 3 месяца или 9,99 € в первый месяц, затем 13,99 €.<Src p="candy-ai" f="price" /> В Premium входят безлимитный чат и 100 токенов в месяц; Premium Plus указывает 330 токенов, 20 слотов памяти и 5 клонов чата, без публичной цены.<Src p="candy-ai" f="paid" /><Src p="candy-ai" f="plus" /> Токены нужны для картинок, видео, голоса и закрытых пакетов.<Src p="candy-ai" f="tokens" /> Разбор — в гиде <a href="/ru/guides/candy-ai-pricing/">цены Candy AI</a>.</p>
+      <p>У Replika есть Free Use и программы Pro, Ultra и Platinum.<Src p="replika" f="plans" /> В веб-тестовом аккаунте 29 ноября 2026 года PRO стоил 19,99 USD за 1 месяц, 44,99 USD за 3 месяца или 5,83 USD в месяц при годовой оплате. В американском App Store указаны 7,99 и 14,99 USD в месяц, 49,99 и 69,99 USD в год и Platinum за 89,99 USD, без привязки позиций к уровням.<Src p="replika" f="iap" /> См. <a href="/ru/guides/replika-pricing/">цены Replika</a> и <a href="/ru/reviews/replika/">обзор Replika</a>.</p>
+      <h2>Оплата, отмена и возврат</h2>
+      <p>Candy AI принимает карты, криптовалюту, Apple Pay, Google Pay и перевод (Volt, Pix); в выписке стоит «EverAI».<Src p="candy-ai" f="pay" /><Src p="candy-ai" f="billing" /> Отмена — в My Profile &gt; Settings &gt; Unsubscribe, паузы нет.<Src p="candy-ai" f="cancelhow" /><Src p="candy-ai" f="nopause" /> Возврат возможен в течение 24 часов, только по карте и при не более 20 потраченных токенах; в ЕС и Великобритании при первой покупке действует 14-дневное право отказа, сумма уменьшается на уже использованное.<Src p="candy-ai" f="refund" /><Src p="candy-ai" f="euwithdraw" /></p>
+      <p>Подписки Replika идут через магазин покупки, неполный месяц не возвращают.<Src p="replika" f="refund" /> Документированный текст выписки для веб-покупок в проверенных источниках мы не нашли.</p>
+      <h2>Конфиденциальность</h2>
+      <p>Candy AI позволяет удалить аккаунт в настройках в разделе «Danger Zone»; часть данных сохраняется на сроки, требуемые законом.<Src p="candy-ai" f="delete" /> Удаление до даты продления также отменяет подписку.<Src p="candy-ai" f="delcancel" /></p>
+      <p>Replika безвозвратно удаляет аккаунт в приложении или на my.replika.com.<Src p="replika" f="delete" /> Пока аккаунт существует, текстовые переписки хранятся 24 месяца, а фото, видео и голосовые сообщения — 12 месяцев; данные профиля удаляют в течение 60 дней после удаления аккаунта.<Src p="replika" f="retention" /></p>
+    </div>
+    <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Оценки и источники</h2><PlatformCard p={ca} /><PlatformCard p={rp} /></section>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Частые вопросы</h2>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p class="small muted">Ещё: <a href="/ru/reviews/candy-ai/">обзор Candy AI</a> · <a href="/ru/reviews/replika/">обзор Replika</a> · <a href="/ru/alternatives/candy-ai/">аналоги Candy AI</a> · <a href="/ru/alternatives/replika/">аналоги Replika</a> · <a href={CATS_L[lang].ai.list}>{CATS_L[lang].ai.listName}</a>.</p>
+    </section>
+  </div>
+</Base>

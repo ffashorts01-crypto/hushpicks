@@ -1,0 +1,78 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Src from '../../../components/Src.astro';
+import PlatformCard from '../../../components/PlatformCard.astro';
+import { SITE, byId, abs, maxChecked } from '../../../lib/data';
+import { localeFromPath, CATS_L, locPath, detailUrlL, fmtDateL, t } from '../../../lib/i18n';
+const cb = byId('chaturbate');
+const lj = byId('livejasmin');
+const lang = localeFromPath(Astro.url.pathname);
+const url = Astro.url.pathname;
+const checked = maxChecked(['chaturbate', 'livejasmin']);
+const h1 = 'Chaturbate или LiveJasmin: токены, кредиты и членства';
+const rows: [string, string, [string, string][], string, [string, string][]][] = [
+  ['Бесплатный доступ', 'В используемых нами справках Chaturbate прямо не сказано, что просмотр бесплатный', [], 'Базовое членство даёт безлимитный чат в зоне Free Chat', [['livejasmin', 'basic']]],
+  ['Платное членство', 'Supporter стоит 19,95 USD в месяц и добавляет интерфейс без рекламы, личные сообщения, анонимные чаевые, превью комнат и разовый бонус 200 токенов', [['chaturbate', 'supporter']], 'Покупка не менее 27,99 кредитов даёт Premium. Отдельное Pro-членство имеет 30 дней пробного периода, затем списывается каждые 30 дней, если не отменить', [['livejasmin', 'premium'], ['livejasmin', 'pro']]],
+  ['Опубликованные цены', 'Полного списка карточных пакетов на страницах помощи нет. Официальная оценка: 200 токенов стоят 20,99 USD. Банковский перевод зачисляется по 0,08 USD за токен, минимум 250 USD', [['chaturbate', 'supporter'], ['chaturbate', 'pay']], 'Порог Premium в 27,99 кредитов задокументирован. Публичную таблицу всех пакетов кредитов 29 ноября 2026 года на официальном FAQ прочитать не удалось (цифры подгружает скрипт страницы)', [['livejasmin', 'premium']]],
+  ['Как считают приват', 'Токенами также оплачивают билеты на некоторые шоу', [['chaturbate', 'tickets']], 'Приватный чат тарифицируется посекундно', [['livejasmin', 'persecond']]],
+  ['Автопополнение', 'В проверенных официальных страницах не указано', [], 'SmartBuy может автоматически пополнять кредиты, когда баланс падает до 7 (пакет по умолчанию 27,99); функцию можно отключить', [['livejasmin', 'smartbuy']]],
+  ['Выписка', 'Текст списания на проверенных страницах помощи не указан', [], 'Списания могут отображаться как JWSbill.com или CCbill.com — в зависимости от платёжного провайдера', [['livejasmin', 'descriptor']]],
+  ['Возврат', 'Вопросы об оплате и возврате идут на телефонную линию; возвраты, связанные с моделью, — через заявку. Чаевые добровольные', [['chaturbate', 'refund']], 'Правило возврата в наших фактах из FAQ не задокументировано; мы его не придумываем', []],
+  ['Проверка возраста (Германия)', 'Посетителям из Германии перед входом предлагают подтвердить возраст (скан лица или AgeKey), это наблюдалось из Германии', [['chaturbate', 'av']], 'Посетителям из Германии сообщают, что местный закон требует проверку возраста, это наблюдалось из Германии', [['livejasmin', 'av']]],
+  ['Аккаунт / данные', 'Аккаунт можно отключить по ссылке на главной; после более чем 120 дней его нельзя включить снова', [['chaturbate', 'deactivate']], 'Участники могут удалить данные в Privacy Settings > «Forget My Data»', [['livejasmin', 'forget']]],
+  ['Купленный контент', 'Фиксированное окно на проверенных страницах не указано', [], 'Купленные премиум-фото и видео остаются доступны 90 дней', [['livejasmin', 'content']]],
+];
+const faqs = [
+  { q: 'Что дешевле: Chaturbate или LiveJasmin?', a: 'Сопоставимых публичных меню нет. Chaturbate оценивает 200 токенов в 20,99 USD и зачисляет банковский перевод по 0,08 USD за токен, минимум 250 USD. LiveJasmin указывает, что Premium начинается после покупки не менее 27,99 кредитов, а приват считается посекундно, но полный список пакетов 29 ноября 2026 года на официальном FAQ прочитать не удалось. Сравнивайте только то, что каждая площадка действительно публикует, и используйте калькулятор токенов для официальных цифр Chaturbate.' },
+  { q: 'Можно ли пользоваться бесплатно?', a: 'LiveJasmin документирует базовое членство с безлимитным чатом в зоне Free Chat. В проверенных справках Chaturbate это прямо не сказано.' },
+  { q: 'Как покупка выглядит в выписке?', a: 'LiveJasmin указывает JWSbill.com или CCbill.com. Текст списания Chaturbate на проверенных страницах помощи мы не нашли.' },
+  { q: 'Обе площадки проверяют возраст в Германии?', a: 'Да. Официальные страницы, открытые из Германии, просят подтвердить возраст до входа или сообщают, что этого требует закон.' },
+];
+const jsonld = [
+  { '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: lang, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+    about: [cb, lj].map((p) => ({ '@type': 'WebApplication', name: p.name, url: (p as any).home, applicationCategory: 'LifestyleApplication' })),
+    mainEntity: { '@type': 'ItemList', numberOfItems: 2, itemListElement: [cb, lj].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } },
+  { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="Chaturbate или LiveJasmin: токены и кредиты" description="Chaturbate или LiveJasmin: официальные правила токенов и кредитов, членства, выписка и проверка возраста. Непрочитанные пакеты мы отдельно помечаем."
+  crumbs={[{ name: CATS_L[lang].cam.name, href: CATS_L[lang].cam.hub }, { name: 'Chaturbate или LiveJasmin', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">Вебкам-сайты · сравнение</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">Обе площадки продают прямые эфиры за токены или кредиты, и обе при открытии из Германии запрашивали проверку возраста. Модели оплаты различаются, а полный список пакетов кредитов LiveJasmin 29 ноября 2026 года не удалось прочитать как таблицу.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: SITE.author })}></span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">Исследовательское сравнение по официальным страницам помощи и FAQ. Цифры токенов Chaturbate взяты из справки от 29 ноября 2026 года; те же URL позже в тот же день вернули нашему проверщику статус 403, статьи повторно не читались. FAQ LiveJasmin открылся, но цены пакетов подгружает скрипт, и таблицу прочитать не удалось. Недостающие цены мы не придумываем.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Короткий ответ</h2>
+      <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="verdict"><strong>Chaturbate подойдёт, если…</strong><p class="small">нужна задокументированная оценка токена (200 токенов = 20,99 USD), курс перевода 0,08 USD за токен и членство Supporter за 19,95 USD в месяц. Оценка: {cb.score.toFixed(1)}/10.</p></div>
+        <div class="verdict"><strong>LiveJasmin подойдёт, если…</strong><p class="small">нужен задокументированный бесплатный чат, посекундный приват, текст выписки (JWSbill.com или CCbill.com) и «Forget My Data». Оценка: {lj.score.toFixed(1)}/10.</p></div>
+      </div>
+    </section>
+    <section style="margin-bottom:28px"><h2>Рядом</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Chaturbate или LiveJasmin</caption>
+        <thead><tr><th scope="col">Тема</th><th scope="col">Chaturbate</th><th scope="col">LiveJasmin</th></tr></thead>
+        <tbody>{rows.map(([topic, a, as, b, bs]) => <tr><th scope="row">{topic}</th><td>{a}{as.map(([p, f]) => <Src p={p} f={f} />)}</td><td>{b}{bs.map(([p, f]) => <Src p={p} f={f} />)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">«Не указано» значит, что на проверенных официальных страницах мы этого не нашли; это всё же может существовать. Официальные цифры Chaturbate пересчитывает <a href="/ru/tools/token-calculator/">калькулятор токенов</a>.</p>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>Токены, кредиты и членства</h2>
+      <p>Членство Supporter на Chaturbate стоит 19,95 USD в месяц и добавляет интерфейс без рекламы, личные сообщения, анонимные чаевые, превью комнат и разовый бонус 200 токенов, который в той же статье оценён в 20,99 USD.<Src p="chaturbate" f="supporter" /> Токены покупают картой Visa, Mastercard или Discover, криптовалютой (минимум 250 токенов), банковским переводом (минимум 250 USD, 0,08 USD за токен) или заверенным чеком / money order.<Src p="chaturbate" f="pay" /> В зависимости от региона НДС может уже входить в показанную цену.<Src p="chaturbate" f="vat" /> Некоторые модели также продают билеты, которые оплачивают токенами.<Src p="chaturbate" f="tickets" /></p>
+      <p>LiveJasmin документирует базовое членство с безлимитным чатом в зоне Free Chat и Premium после покупки не менее 27,99 кредитов, с приватным чатом, офлайн-сообщениями и Surprises.<Src p="livejasmin" f="basic" /><Src p="livejasmin" f="premium" /> Приват считается посекундно.<Src p="livejasmin" f="persecond" /> SmartBuy может автоматически пополнять баланс при 7 кредитах (пакет по умолчанию 27,99) и отключается в настройках.<Src p="livejasmin" f="smartbuy" /> Отдельное Pro-членство даёт 30 дней пробного периода и затем списывается каждые 30 дней, если его не отменить.<Src p="livejasmin" f="pro" /> Официальный FAQ мы открыли 29 ноября 2026 года, но полный список пакетов кредитов не удалось прочитать как статическую таблицу. Поэтому мы не указываем цены пакетов сверх уже задокументированного порога Premium в 27,99 кредитов (последняя полностью читаемая проверка: 28 ноября 2026 года).</p>
+      <h2>Возвраты, выписка и данные</h2>
+      <p>Chaturbate направляет вопросы об оплате и возврате на телефонную линию, а возвраты, связанные с моделью, — через заявку; чаевые добровольные.<Src p="chaturbate" f="refund" /> Задокументированного правила возврата в наших фактах из FAQ LiveJasmin нет. LiveJasmin пишет, что операции могут отображаться как JWSbill.com или CCbill.com.<Src p="livejasmin" f="descriptor" /> Текст списания Chaturbate на проверенных страницах помощи мы не нашли.</p>
+      <p>Обе площадки, открытые из Германии, запрашивали или объявляли проверку возраста.<Src p="chaturbate" f="av" /><Src p="livejasmin" f="av" /> Аккаунт Chaturbate можно отключить по ссылке на главной и нельзя включить снова более чем через 120 дней.<Src p="chaturbate" f="deactivate" /> Участники LiveJasmin могут удалить данные в Privacy Settings &gt; «Forget My Data».<Src p="livejasmin" f="forget" /> Купленные премиум-фото и видео остаются доступны 90 дней.<Src p="livejasmin" f="content" /></p>
+    </div>
+    <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Оценки и источники</h2><PlatformCard p={cb} /><PlatformCard p={lj} /></section>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Частые вопросы</h2>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p class="small muted">Ещё: <a href="/ru/tools/token-calculator/">калькулятор токенов</a> · <a href="/ru/reviews/chaturbate/">обзор Chaturbate</a> · <a href="/ru/compare/stripchat-vs-chaturbate/">Stripchat или Chaturbate</a> · <a href={CATS_L[lang].cam.list}>{CATS_L[lang].cam.listName}</a>.</p>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import Src from '../../components/Src.astro';
+import { SITE, byId, abs, maxChecked } from '../../lib/data';
+import { localeFromPath, CATS_L, locPath, detailUrlL, fmtDateL, t } from '../../lib/i18n';
+const order = ['nomi', 'replika', 'kindroid', 'candy-ai'] as const;
+const ps = order.map((id) => byId(id));
+const lang = localeFromPath(Astro.url.pathname);
+const url = Astro.url.pathname;
+const checked = maxChecked([...order]);
+const h1 = 'Free AI girlfriend apps with no sign-up: what official pages actually say';
+const faqs = [
+  { q: 'Is there a free AI girlfriend app with no sign-up?', a: 'For Candy AI, Replika, Nomi and Kindroid, the official pages we checked do not document a way to have an ongoing private chat without creating an account. “No sign-up” in search results is often mixed up with “no credit card” or with a free plan that still needs an account. See our separate ranking of free plans after you sign up.' },
+  { q: 'Does Candy AI let me start without registering?', a: 'The official subscriptions page we opened from Germany on 29 November 2026 shows plan buttons that open a registration modal. We did not find a documented guest or no-account chat mode on that page.' },
+  { q: 'Does Kindroid work without an account?', a: 'Kindroid’s official docs describe a one-time preview for a new account, after which the account becomes read-only until you subscribe. That wording assumes an account exists. We did not re-read those docs on 29 November 2026 (last check: 28 November 2026).' },
+  { q: 'Where can I compare the free plans themselves?', a: 'On our free AI girlfriend apps page, which ranks what each app lets you do without paying, after you have an account.' },
+];
+const jsonld = [
+  { '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: lang, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+    mainEntity: { '@type': 'ItemList', numberOfItems: ps.length, itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } },
+  { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="Free AI Girlfriend Apps With No Sign-Up" description="Do Candy AI, Replika, Nomi or Kindroid work with no sign-up? We checked official pages and separate this from our ranking of free plans after you register."
+  crumbs={[{ name: CATS_L[lang].ai.name, href: CATS_L[lang].ai.hub }, { name: 'No sign-up AI girlfriend apps', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">AI companions · accounts vs guest use</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">People searching for a “free AI girlfriend with no sign-up” usually want to chat without creating an account. That is a different question from whether an app has a free plan after you register. This page only covers what official pages document about accounts. For message limits once you have signed up, use the <a href="/best/free-ai-girlfriend-apps/">free AI girlfriend apps</a> ranking.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: SITE.author })}></span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">Research-based guide: we did not find a documented no-account chat mode on the four apps we review. We do not list third-party “no sign-up” chat sites we have not checked. Missing documentation is stated as such, not filled in.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Account requirements, at a glance</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Whether official pages document use without an account</caption>
+        <thead><tr><th scope="col">App</th><th scope="col">Documented no-account chat?</th><th scope="col">What official pages do say</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nomi</th><td>Not documented on the pages we re-read today</td><td>Refund policy describes a free tier after you downgrade an existing account. The official wiki (free plan, 50 messages a day) did not load on 29 November 2026</td></tr>
+          <tr><th scope="row">Replika</th><td>Not documented</td><td>Help pages describe plans and account deletion in the app or at my.replika.com, which assumes an account</td></tr>
+          <tr><th scope="row">Kindroid</th><td>Not documented</td><td>Official docs describe a one-time preview for a new account, then a read-only account until you subscribe</td></tr>
+          <tr><th scope="row">Candy AI</th><td>Not documented</td><td>The subscriptions page opened from Germany on 29 November 2026 presents plan buttons that open a registration modal</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>What “no sign-up” usually mixes up</h2>
+      <p>Three different things get bundled into the same search:</p>
+      <ul>
+        <li><strong>No account at all</strong> — chatting as a guest, without creating a login. We could not verify this for Candy AI, Replika, Nomi or Kindroid from official pages.</li>
+        <li><strong>No credit card</strong> — starting a free plan after you register, without entering payment details. That is not the same as skipping sign-up.</li>
+        <li><strong>A free allowance after you sign up</strong> — daily or one-time message limits, compared in our <a href="/best/free-ai-girlfriend-apps/">free plans ranking</a>.</li>
+      </ul>
+      <h2>Candy AI</h2>
+      <p>The official subscriptions page, opened from Germany on 29 November 2026, shows “Get Started” plan buttons that trigger a registration modal. We did not find a documented guest chat or a statement that you can send messages without creating an account.<Src p="candy-ai" f="price" /> The free plan itself (5 messages in total) is described in the help centre and still belongs to a user account.<Src p="candy-ai" f="free" /></p>
+      <h2>Replika</h2>
+      <p>Replika’s help documents a Free Use plan and paid tiers, and explains that accounts are deleted in the app or at my.replika.com.<Src p="replika" f="plans" /><Src p="replika" f="delete" /> Those pages assume you already have an account. We did not find a documented way to use Replika without one. Those help articles were already checked on 29 November 2026.</p>
+      <h2>Nomi</h2>
+      <p>Nomi’s official refund policy, re-read on 29 November 2026, talks about downgrading “your account” to a free tier, after which one-to-one chats continue.<Src p="nomi" f="downgrade" /><Src p="nomi" f="refund" /> That is an account with a free plan, not use without signing up. The official wiki describes an indefinite free plan with 50 messages a day,<Src p="nomi" f="free" /> but that wiki page did not load when we retried it on 29 November 2026. The US App Store listing, re-read the same day, is for a downloadable app that signs into a Nomi account.<Src p="nomi" f="app" /></p>
+      <h2>Kindroid</h2>
+      <p>Kindroid’s official subscription docs say there is no ongoing free tier: each person gets one new-account preview (50 messages, or 15 in some regions, plus a small selfie and audio allowance), after which the account turns read-only until you subscribe.<Src p="kindroid" f="nofree" /> The phrase “new-account preview” is the opposite of no sign-up. We last read that page on 28 November 2026 and did not re-open it today.</p>
+      <h2>Why we are not listing other “no sign-up” sites</h2>
+      <p>Search results often point to unnamed web chat demos we have not reviewed, scored or checked for age gates, privacy policies or official pricing. This site only covers platforms in our published method. If an official page later documents guest access for one of the apps above, we will update this guide.</p>
+    </div>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Questions people ask</h2>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p class="small muted">Related: <a href="/best/free-ai-girlfriend-apps/">Free AI girlfriend apps</a> · <a href="/best/ai-girlfriend-apps/">Best AI girlfriend apps</a> · <a href="/compare/candy-ai-vs-nomi/">Candy AI vs Nomi</a> · <a href="/alternatives/replika/">Replika alternatives</a>.</p>
+    </section>
+  </div>
+</Base>

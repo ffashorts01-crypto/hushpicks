@@ -1,0 +1,80 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Src from '../../../components/Src.astro';
+import PlatformCard from '../../../components/PlatformCard.astro';
+import { SITE, byId, abs, maxChecked } from '../../../lib/data';
+import { localeFromPath, CATS_L, locPath, detailUrlL, fmtDateL, t } from '../../../lib/i18n';
+const of = byId('onlyfans');
+const fv = byId('fanvue');
+const lang = localeFromPath(Astro.url.pathname);
+const url = Astro.url.pathname;
+const checked = maxChecked(['onlyfans', 'fanvue']);
+const h1 = 'OnlyFans vs Fanvue: Preise, Abrechnung und Erstattung';
+const rows: [string, string, [string, string][], string, [string, string][]][] = [
+  ['Preisspanne der Creator', 'Creator können 4,99–50 USD im Monat verlangen, ein Gratis-Konto führen oder Mehrmonatspakete bis 250 USD verkaufen', [['onlyfans', 'price']], 'Creator können 3,99–100 USD im Monat festlegen und auch Bundles verkaufen', [['fanvue', 'subprice']]],
+  ['Pakete', 'Mehrmonatspakete können bis zu 250 USD kosten', [['onlyfans', 'price']], 'Manche Creator bieten 3-, 6- oder 12-Monats-Bundles zum Vorauszahlungsrabatt an', [['fanvue', 'bundles']]],
+  ['Währung', 'Preise werden in USD angezeigt und abgebucht; Anbieter können Umrechnungsgebühren aufschlagen', [['onlyfans', 'usd']], 'Fans werden in ihrer Landeswährung abgerechnet', [['fanvue', 'currency']]],
+  ['Verlängerung', 'Abos verlängern sich automatisch, außer du schaltest die Verlängerung aus, es war eine Gratis-Testphase, eine Zahlung scheiterte oder der Creator hat den Preis erhöht', [['onlyfans', 'renew']], 'Abrechnung in 30-Tage-Zyklen, Verlängerung automatisch, wenn du nicht kündigst. Eine Preiserhöhung gilt nie ohne deine Zustimmung', [['fanvue', 'cycle'], ['fanvue', 'pricechange']]],
+  ['Gratis-Tests', 'Gratis-Tests von Creatorn verlängern sich nicht automatisch; rabattierte Abos laufen zum vollen Preis weiter, wenn die Verlängerung an bleibt', [['onlyfans', 'trials']], 'Ohne Kündigung wird der Test zum bezahlten Abo. Fanvue mailt 24 Stunden vorher eine Erinnerung', [['fanvue', 'cycle'], ['fanvue', 'reminder']]],
+  ['Kontoauszug', 'Abbuchungen erscheinen als „OnlyFans“, „OF“ oder „OnlyFans.com“', [['onlyfans', 'statement']], 'Abbuchungen erscheinen als „FANVUE“ oder „SHIFT HOLDINGS LTD“, ohne Creator-Namen', [['fanvue', 'statement']]],
+  ['Erstattung', 'Abos, Trinkgelder, Streams, bezahlte Beiträge und Nachrichten sind nicht erstattbar, außer bei einem Verstoß gegen die AGB', [['onlyfans', 'refund']], 'Grundsätzlich nicht erstattbar, Fanvue prüft aber Fälle wie Doppelbuchungen oder nicht zugängliche Inhalte. Zu spät gekündigte Verlängerungen, umgewandelte Tests, Trinkgelder, bereits geöffnetes PPV und KI-gelabelte Creator, die du schon kanntest, werden nicht erstattet', [['fanvue', 'refund'], ['fanvue', 'norefund']]],
+  ['Kündigen', 'Auf der Following-Seite kündigen; Zugang bleibt bis Periodenende', [['onlyfans', 'cancel']], 'Unter Settings > Payments & Subscriptions > Manage My Subscriptions bis zum Tag vor der Verlängerung kündigen; Zugang bleibt bis Periodenende', [['fanvue', 'cancel']]],
+  ['Identität', 'Vor der Kontoeröffnung musst du Angaben zur Alters- und Identitätsprüfung machen', [['onlyfans', 'age']], 'Fans bekommen einen zufälligen Nutzernamen und brauchen keinen Klarnamen und kein Foto', [['fanvue', 'anon']]],
+  ['Altersprüfung von Inhalten', 'Auf den vorliegenden Hilfeseiten ist kein gesonderter Selfie- oder Ausweisablauf dokumentiert, außer der Identitätsprüfung zur Kontoeröffnung', [['onlyfans', 'age']], 'Wo es vorgeschrieben ist (unter anderem UK, Frankreich, Deutschland, Italien, Irland, Australien und einige US-Bundesstaaten), wird beim ersten Aufruf von Erwachseneninhalten ein Ondato-Selfie genutzt, manchmal mit Ausweis', [['fanvue', 'av']]],
+  ['Steuer', 'Umsatz- oder vergleichbare Steuer kann hinzukommen und wird vor der Bestätigung angezeigt', [['onlyfans', 'tax']], 'MwSt. oder Umsatzsteuer wird je nach Wohnort addiert und vor der Zahlung gezeigt', [['fanvue', 'vat']]],
+];
+const faqs = [
+  { q: 'Ist Fanvue günstiger als OnlyFans?', a: 'Den Preis setzt auf beiden Seiten der Creator. Die erlaubte Spanne beginnt bei Fanvue etwas niedriger (3,99 statt 4,99 USD) und reicht höher (100 statt 50 USD im Monat). OnlyFans erlaubt außerdem kostenlose Creator-Konten und Bundles bis 250 USD. Dein tatsächlicher Preis ist, was dieser Creator verlangt, plus die an der Kasse gezeigte Steuer.' },
+  { q: 'Was ist auf dem Kontoauszug diskreter?', a: 'OnlyFans dokumentiert „OnlyFans“, „OF“ oder „OnlyFans.com“. Fanvue dokumentiert „FANVUE“ oder „SHIFT HOLDINGS LTD“, ohne Creator-Namen. Keine der beiden Seiten verbirgt, dass eine Zahlung stattfand.' },
+  { q: 'Werden Gratis-Tests zu bezahlten Abos?', a: 'Bei OnlyFans verlängern sich Gratis-Tests von Creatorn nicht automatisch. Bei Fanvue wird der Test ohne Kündigung zum bezahlten Tarif; Fanvue erinnert 24 Stunden vorher per E-Mail.' },
+  { q: 'Bekomme ich eine Rückerstattung?', a: 'OnlyFans erklärt Abos, Trinkgelder, Streams, bezahlte Beiträge und Nachrichten für nicht erstattbar, außer bei einem Verstoß gegen die AGB. Fanvue behandelt die meisten Zahlungen ebenfalls als endgültig, prüft aber einige Zugangs- oder Abrechnungsprobleme und nennt Fälle, die nicht erstattet werden.' },
+];
+const jsonld = [
+  { '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: lang, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+    about: [of, fv].map((p) => ({ '@type': 'WebApplication', name: p.name, url: (p as any).home, applicationCategory: 'LifestyleApplication' })),
+    mainEntity: { '@type': 'ItemList', numberOfItems: 2, itemListElement: [of, fv].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } },
+  { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="OnlyFans vs Fanvue: Preise und Abrechnung" description="OnlyFans vs Fanvue: Preisspannen, Verlängerung, Tests, Buchungstext, Erstattung und Altersprüfung aus offiziellen Hilfeseiten."
+  crumbs={[{ name: CATS_L[lang].fan.name, href: CATS_L[lang].fan.hub }, { name: 'OnlyFans vs Fanvue', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">Fan-Plattformen · Vergleich</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">Auf beiden Seiten setzen Creator den Abopreis, und beide verlängern automatisch, wenn du nicht kündigst oder eine dokumentierte Ausnahme greift. Erlaubte Preisspannen, Buchungstexte, Testregeln und Identitätsprüfungen sind nicht dieselben.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: SITE.author })}></span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">Recherchierter Vergleich anhand offizieller Hilfeseiten. Die Fanvue-Artikel zu Abos und Preisspannen wurden am 29. November 2026 erneut gelesen. OnlyFans-Hilfeartikel waren an diesem Tag bereits geprüft; ein späterer Abruf derselben URLs lieferte eine Challenge-Seite, die Texte wurden also nicht ein zweites Mal gelesen. Preise, die ein Creator nicht gesetzt hat, erfinden wir nicht.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Kurz entschieden</h2>
+      <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="verdict"><strong>OnlyFans passt, wenn…</strong><p class="small">du eine dokumentierte USD-Preisspanne, kostenlose Creator-Konten und Gratis-Tests ohne automatische Verlängerung willst. Erstattungen sind eng begrenzt. Bewertung: {of.score.toFixed(1)}/10.</p></div>
+        <div class="verdict"><strong>Fanvue passt, wenn…</strong><p class="small">du Abrechnung in Landeswährung, eine 24-Stunden-Test-Erinnerung, einen Buchungstext ohne Creator-Namen und dokumentierte Fan-Anonymität willst. Bewertung: {fv.score.toFixed(1)}/10.</p></div>
+      </div>
+    </section>
+    <section style="margin-bottom:28px"><h2>Im direkten Vergleich</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">OnlyFans vs Fanvue</caption>
+        <thead><tr><th scope="col">Thema</th><th scope="col">OnlyFans</th><th scope="col">Fanvue</th></tr></thead>
+        <tbody>{rows.map(([topic, a, as, b, bs]) => <tr><th scope="row">{topic}</th><td>{a}{as.map(([p, f]) => <Src p={p} f={f} />)}</td><td>{b}{bs.map(([p, f]) => <Src p={p} f={f} />)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">Den Betrag setzt der Creator, plus die an der Kasse gezeigte Steuer. „Nicht dokumentiert“ heißt, wir haben es auf den vorliegenden offiziellen Seiten nicht gefunden.</p>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>Preise und Verlängerung</h2>
+      <p>OnlyFans erlaubt Creatorn 4,99 bis 50 USD im Monat, ein Gratis-Konto oder Mehrmonatspakete bis 250 USD.<Src p="onlyfans" f="price" /> Preise werden in USD angezeigt und abgebucht; Zahlungsanbieter können Umrechnungsgebühren aufschlagen, und zum Bezahlen braucht es eine gültige Karte.<Src p="onlyfans" f="usd" /> Abos verlängern sich automatisch, außer du schaltest die Verlängerung aus, es war eine Gratis-Testphase, eine Zahlung wurde abgelehnt oder der Creator hat den Preis erhöht.<Src p="onlyfans" f="renew" /> Gratis-Tests von Creatorn verlängern sich nicht automatisch; rabattierte Abos laufen zum vollen Preis weiter, wenn die Verlängerung an bleibt.<Src p="onlyfans" f="trials" /> Siehe <a href="/de/guides/how-much-does-onlyfans-cost/">OnlyFans-Kosten</a>.</p>
+      <p>Fanvue-Creator können 3,99 bis 100 USD im Monat festlegen und auch Bundles verkaufen.<Src p="fanvue" f="subprice" /> Manche bieten 3-, 6- oder 12-Monats-Bundles zum Vorauszahlungsrabatt an.<Src p="fanvue" f="bundles" /> Die Abrechnung läuft in 30-Tage-Zyklen und verlängert sich automatisch, wenn du nicht kündigst; Fans werden in Landeswährung belastet.<Src p="fanvue" f="cycle" /><Src p="fanvue" f="currency" /> Erhöht ein Creator den Preis, gilt das nie ohne deine Zustimmung: du stimmst zu, oder die Verlängerung wird ausgeschaltet.<Src p="fanvue" f="pricechange" /> Fanvue mailt 24 Stunden, bevor ein Gratis-Test zum bezahlten Abo wird.<Src p="fanvue" f="reminder" /></p>
+      <h2>Kontoauszug, Erstattung und Identität</h2>
+      <p>OnlyFans nennt auf dem Kontoauszug „OnlyFans“, „OF“ oder „OnlyFans.com“.<Src p="onlyfans" f="statement" /> Fanvue nennt „FANVUE“ oder „SHIFT HOLDINGS LTD“, ohne Creator-Namen.<Src p="fanvue" f="statement" /></p>
+      <p>OnlyFans erklärt Abos, Trinkgelder, Streams, bezahlte Beiträge und Nachrichten für nicht erstattbar, außer bei einem Verstoß gegen die AGB.<Src p="onlyfans" f="refund" /><Src p="onlyfans" f="cancel" /> Fanvue behandelt Zahlungen ebenfalls grundsätzlich als endgültig, prüft aber Fälle wie Doppelbuchungen oder nicht zugängliche Inhalte und antwortet innerhalb von fünf Werktagen.<Src p="fanvue" f="refund" /> Nicht erstattet werden unter anderem zu spät gekündigte Verlängerungen, umgewandelte Tests, Trinkgelder, bereits geöffnetes Pay-per-View und Abos bei Creatorn, deren KI-Label beim Abschluss sichtbar war.<Src p="fanvue" f="norefund" /></p>
+      <p>OnlyFans verlangt Angaben zur Alters- und Identitätsprüfung, bevor du ein Konto eröffnest.<Src p="onlyfans" f="age" /> Fanvue gibt Fans einen zufälligen Nutzernamen, ohne Klarname und Foto, und Creator sehen weder E-Mail noch Kartendaten noch den Kaufverlauf.<Src p="fanvue" f="anon" /> Wo es vorgeschrieben ist, nutzt Fanvue beim ersten Aufruf von Erwachseneninhalten ein Ondato-Selfie, manchmal mit Ausweis.<Src p="fanvue" f="av" /> Beide addieren Steuern, wo sie anfallen, und zeigen die Summe vor der Bestätigung.<Src p="onlyfans" f="tax" /><Src p="fanvue" f="vat" /></p>
+    </div>
+    <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Bewertungen und Quellen</h2><PlatformCard p={of} /><PlatformCard p={fv} /></section>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Häufige Fragen</h2>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p class="small muted">Mehr: <a href="/de/reviews/onlyfans/">OnlyFans-Test</a> · <a href="/de/reviews/fanvue/">Fanvue-Test</a> · <a href="/de/compare/fansly-vs-onlyfans/">Fansly vs OnlyFans</a> · <a href="/de/alternatives/onlyfans/">OnlyFans-Alternativen</a>.</p>
+    </section>
+  </div>
+</Base>

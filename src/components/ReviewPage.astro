@@ -4,7 +4,7 @@ import Mono from './Mono.astro';
 import ScoreBars from './ScoreBars.astro';
 import CtaButton from './CtaButton.astro';
 import Figure from './Figure.astro';
-import { DATA, SITE, byCat, byId, abs, facts, testedAccount, type Cat } from '../lib/data';
+import { DATA, SITE, byCat, byId, abs, facts, testedAccount, isActiveAffiliate, officialUrl, type Cat } from '../lib/data';
 import { localeFromPath, CATS_L, locPath, detailUrlL, platCopy, factText, criteriaLabel, signalLabel, qualitySignalsL, fmtDateL, fmtMonthYear, t } from '../lib/i18n';
 interface QF { label: string; value: string }
 interface Toc { id: string; label: string }
@@ -36,6 +36,8 @@ const contactHref = locPath('/contact/', lang);
 const methodLink = `<a href="${howHref}">${t(lang, 'publishedMethod')}</a>`;
 const howLink = `<a href="${howHref}">${t(lang, 'howWeRate')}</a>`;
 const tested = testedAccount(id);
+const activeAff = isActiveAffiliate(id);
+const official = officialUrl(id);
 const disc = tested
   ? t(lang, 'reviewDiscTested', { name: p.name, date: fmtMonthYear(tested.date, lang), link: howLink })
   : t(lang, 'reviewDisc', { name: p.name, link: howLink });
@@ -88,5 +90,9 @@ const bars = DATA.criteria.map((cr) => `${criteriaLabel(cr.key, lang)} ${(p.brea
       </div>
     </div>
   </div>
-  <div class="sticky-cta"><div><strong>{p.name} · {p.score.toFixed(1)}/10</strong><small>{t(lang, 'stickyAd')}</small></div><a class="btn btn-cta" href={`/go/${p.id}/`} rel="sponsored nofollow noopener" target="_blank" data-umami-event="outbound-click" data-umami-event-platform={p.id} data-umami-event-slot="review-sticky" data-umami-event-page={url}>{t(lang, 'visitSite')}</a></div>
+  {activeAff ? (
+    <div class="sticky-cta"><div><strong>{p.name} · {p.score.toFixed(1)}/10</strong><small>{t(lang, 'stickyAd')}</small></div><a class="btn btn-cta" href={`/go/${p.id}/`} rel="sponsored nofollow noopener" target="_blank" data-umami-event="outbound-click" data-umami-event-platform={p.id} data-umami-event-slot="review-sticky" data-umami-event-page={url}>{t(lang, 'visitSite')}</a></div>
+  ) : official ? (
+    <div class="sticky-cta"><div><strong>{p.name} · {p.score.toFixed(1)}/10</strong><small>{t(lang, 'officialSticky')}</small></div><a class="btn btn-ghost" href={official} rel="nofollow noopener" target="_blank">{t(lang, 'officialSite', { name: p.name })}</a></div>
+  ) : null}
 </Base>

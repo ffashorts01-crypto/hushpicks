@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import Src from '../../components/Src.astro';
+import PlatformCard from '../../components/PlatformCard.astro';
+import { SITE, byId, abs, maxChecked } from '../../lib/data';
+import { localeFromPath, CATS_L, locPath, detailUrlL, fmtDateL, t } from '../../lib/i18n';
+const of = byId('onlyfans');
+const fv = byId('fanvue');
+const lang = localeFromPath(Astro.url.pathname);
+const url = Astro.url.pathname;
+const checked = maxChecked(['onlyfans', 'fanvue']);
+const h1 = 'OnlyFans vs Fanvue: prices, billing and refunds';
+const rows: [string, string, [string, string][], string, [string, string][]][] = [
+  ['Creator price range', 'Creators can charge $4.99–$50 a month, run a free account, or sell multi-month bundles up to $250', [['onlyfans', 'price']], 'Creators can set $3.99–$100 a month and can also sell bundles', [['fanvue', 'subprice']]],
+  ['Bundles', 'Multi-month bundles can cost up to $250', [['onlyfans', 'price']], 'Some creators offer 3, 6 or 12-month bundles paid upfront at a discount', [['fanvue', 'bundles']]],
+  ['Currency', 'Prices are shown and charged in USD; providers may add conversion fees', [['onlyfans', 'usd']], 'Fans are billed in their local currency', [['fanvue', 'currency']]],
+  ['Renewals', 'Subscriptions renew automatically unless you switch off auto-renew, it was a free trial, a payment failed, or the creator raised the price', [['onlyfans', 'renew']], 'Billed in 30-day cycles and renew automatically unless you cancel. A creator price rise never applies without your agreement', [['fanvue', 'cycle'], ['fanvue', 'pricechange']]],
+  ['Free trials', 'Creator free trials do not auto-renew; discounted subscriptions renew at full price unless auto-renew is turned off', [['onlyfans', 'trials']], 'If you do not cancel, a trial converts to a paid plan. Fanvue emails fans 24 hours before that happens', [['fanvue', 'cycle'], ['fanvue', 'reminder']]],
+  ['Statement', 'Charges show as “OnlyFans”, “OF” or “OnlyFans.com”', [['onlyfans', 'statement']], 'Charges show as “FANVUE” or “SHIFT HOLDINGS LTD”, with no creator name', [['fanvue', 'statement']]],
+  ['Refunds', 'Subscriptions, tips, streams, paid posts and paid messages are non-refundable unless the Terms were violated', [['onlyfans', 'refund']], 'Generally non-refundable, but Fanvue reviews cases such as double charges or content you could not access. Renewals you missed, converted trials, tips, accessed PPV and AI-labelled creators you already knew about are not refundable', [['fanvue', 'refund'], ['fanvue', 'norefund']]],
+  ['Cancel', 'Unsubscribe on the Following page; access lasts until the period ends', [['onlyfans', 'cancel']], 'Cancel in Settings > Payments & Subscriptions > Manage My Subscriptions by the day before renewal; access lasts to the end of the paid period', [['fanvue', 'cancel']]],
+  ['Identity', 'You must provide information to confirm age and identity before opening an account', [['onlyfans', 'age']], 'Fans get a random username and display name and never need a real name or photo', [['fanvue', 'anon']]],
+  ['Age checks on content', 'Not documented as a separate selfie or ID flow on the help pages we hold, beyond the identity check to open an account', [['onlyfans', 'age']], 'In places that require it (including the UK, France, Germany, Italy, Ireland, Australia and some US states), an Ondato selfie, sometimes with ID, is used when you first view adult content', [['fanvue', 'av']]],
+  ['Tax', 'Sales or indirect tax may be added and is shown before you confirm', [['onlyfans', 'tax']], 'VAT or sales tax is added depending on where you live and shown before you pay', [['fanvue', 'vat']]],
+];
+const faqs = [
+  { q: 'Is Fanvue cheaper than OnlyFans?', a: 'The creator sets the price on both. Fanvue’s allowed range starts slightly lower ($3.99 vs $4.99) and goes higher ($100 vs $50 a month). OnlyFans also allows free creator accounts and bundles up to $250. Your actual price is whatever that creator charges, plus tax shown at checkout.' },
+  { q: 'Which is more discreet on a bank statement?', a: 'OnlyFans documents that charges appear as “OnlyFans”, “OF” or “OnlyFans.com”. Fanvue documents “FANVUE” or “SHIFT HOLDINGS LTD”, with no creator name. Neither hides that a payment was made.' },
+  { q: 'Do free trials turn into paid subscriptions?', a: 'On OnlyFans, creator free trials do not auto-renew. On Fanvue, a trial converts to a paid plan unless you cancel; Fanvue emails a reminder 24 hours before.' },
+  { q: 'Can I get a refund?', a: 'OnlyFans says subscriptions, tips, streams, paid posts and paid messages are non-refundable unless the Terms of Service were violated. Fanvue also treats most payments as final, but says it reviews some access or billing problems, and lists cases it will not refund.' },
+];
+const jsonld = [
+  { '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: lang, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+    about: [of, fv].map((p) => ({ '@type': 'WebApplication', name: p.name, url: (p as any).home, applicationCategory: 'LifestyleApplication' })),
+    mainEntity: { '@type': 'ItemList', numberOfItems: 2, itemListElement: [of, fv].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } },
+  { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="OnlyFans vs Fanvue: Prices and Billing" description="OnlyFans vs Fanvue: creator price ranges, renewals, trials, bank-statement names, refunds and age checks, taken from official help pages."
+  crumbs={[{ name: CATS_L[lang].fan.name, href: CATS_L[lang].fan.hub }, { name: 'OnlyFans vs Fanvue', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">Fan platforms · comparison</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">Both sites let creators set a subscription price, and both renew automatically unless you cancel or a documented exception applies. The allowed price ranges, statement names, trial rules and identity checks are not the same.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: SITE.author })}></span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">Research-based comparison from official help pages. Fanvue’s subscription and price-range articles were re-read on 29 November 2026. OnlyFans help articles were already checked that day; a later fetch of the same help URLs returned a challenge page, so we did not re-read the bodies a second time. We do not invent prices that a creator has not set.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>At a glance</h2>
+      <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="verdict"><strong>OnlyFans fits if…</strong><p class="small">you want a documented USD price range, free creator accounts, and free trials that do not auto-renew. Refunds are tightly limited. Score: {of.score.toFixed(1)}/10.</p></div>
+        <div class="verdict"><strong>Fanvue fits if…</strong><p class="small">you want billing in local currency, a 24-hour trial reminder, a statement without the creator’s name, and a documented fan-anonymity policy. Score: {fv.score.toFixed(1)}/10.</p></div>
+      </div>
+    </section>
+    <section style="margin-bottom:28px"><h2>Side by side</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">OnlyFans vs Fanvue</caption>
+        <thead><tr><th scope="col">Topic</th><th scope="col">OnlyFans</th><th scope="col">Fanvue</th></tr></thead>
+        <tbody>{rows.map(([topic, a, as, b, bs]) => <tr><th scope="row">{topic}</th><td>{a}{as.map(([p, f]) => <Src p={p} f={f} />)}</td><td>{b}{bs.map(([p, f]) => <Src p={p} f={f} />)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">The amount you pay is set by the creator, plus any tax shown at checkout. “Not documented” means we did not find it on the official pages we hold.</p>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>Prices and renewals</h2>
+      <p>OnlyFans lets creators charge between $4.99 and $50 a month, run a free account, or sell multi-month bundles up to $250.<Src p="onlyfans" f="price" /> Prices are shown and charged in USD; payment providers may add conversion fees, and a valid card is required to pay.<Src p="onlyfans" f="usd" /> Subscriptions renew automatically unless you turn auto-renew off, the subscription was a free trial, a payment was declined, or the creator raised the price.<Src p="onlyfans" f="renew" /> Creator free trials do not auto-renew; discounted subscriptions renew at full price unless you switch auto-renew off.<Src p="onlyfans" f="trials" /> See <a href="/guides/how-much-does-onlyfans-cost/">how much OnlyFans costs</a>.</p>
+      <p>Fanvue creators can set $3.99 to $100 a month and can also sell bundles.<Src p="fanvue" f="subprice" /> Some offer 3, 6 or 12-month bundles paid upfront at a discount.<Src p="fanvue" f="bundles" /> Billing runs in 30-day cycles and renews automatically unless you cancel; fans are billed in local currency.<Src p="fanvue" f="cycle" /><Src p="fanvue" f="currency" /> If a creator changes the price, it never goes up without your agreement: you either opt in, or auto-renew is turned off.<Src p="fanvue" f="pricechange" /> Fanvue emails fans 24 hours before a free trial converts to a paid plan.<Src p="fanvue" f="reminder" /></p>
+      <h2>Statements, refunds and identity</h2>
+      <p>OnlyFans says card statements show “OnlyFans”, “OF” or “OnlyFans.com”.<Src p="onlyfans" f="statement" /> Fanvue says charges appear as “FANVUE” or “SHIFT HOLDINGS LTD”, with no creator name.<Src p="fanvue" f="statement" /></p>
+      <p>OnlyFans treats subscriptions, tips, streams, paid posts and paid messages as non-refundable unless the Terms of Service were violated.<Src p="onlyfans" f="refund" /><Src p="onlyfans" f="cancel" /> Fanvue also treats payments as generally final, but says it reviews cases such as double charges or content you could not access, and replies within five business days.<Src p="fanvue" f="refund" /> It lists non-refundable cases too: renewals you did not cancel in time, trials that converted, tips, pay-per-view you already accessed, and subscriptions to creators whose AI label was visible when you subscribed.<Src p="fanvue" f="norefund" /></p>
+      <p>OnlyFans requires information to confirm age and identity before you open an account.<Src p="onlyfans" f="age" /> Fanvue says fans get a random username and never need a real name or photo, and that creators cannot see your email, card details or purchase history.<Src p="fanvue" f="anon" /> In countries that require it, Fanvue uses an Ondato selfie (sometimes an ID) when you first view adult content.<Src p="fanvue" f="av" /> Both add tax where it applies and show the total before you confirm.<Src p="onlyfans" f="tax" /><Src p="fanvue" f="vat" /></p>
+    </div>
+    <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Scores and sources</h2><PlatformCard p={of} /><PlatformCard p={fv} /></section>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Questions people ask</h2>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p class="small muted">More: <a href="/reviews/onlyfans/">OnlyFans review</a> · <a href="/reviews/fanvue/">Fanvue review</a> · <a href="/compare/fansly-vs-onlyfans/">Fansly vs OnlyFans</a> · <a href="/alternatives/onlyfans/">OnlyFans alternatives</a>.</p>
+    </section>
+  </div>
+</Base>

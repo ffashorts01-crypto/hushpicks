@@ -25,6 +25,14 @@ export const testedAccount = (id: string): TestedAccount | undefined => {
 };
 export const goHref = (id: string) => `/go/${id}/`;
 export const affiliate = (id: string) => (affiliates.links as Record<string, any>)[id];
+export const isActiveAffiliate = (id: string) => {
+  const a = affiliate(id) as { status?: string; url?: string } | undefined;
+  return Boolean(a && a.status === 'active' && a.url && a.url !== 'TODO');
+};
+export const officialUrl = (id: string) => {
+  const a = affiliate(id) as { fallback?: string } | undefined;
+  return a?.fallback;
+};
 export const fact = (p: Platform, id: string) => (p.fact_index as Record<string, { text: string; source: string }>)[id];
 export const facts = (p: Platform) => Object.entries(p.fact_index as Record<string, { text: string; source: string }>).map(([id, f]) => ({ id, ...f }));
 export const abs = (path: string) => new URL(path, SITE.url).href;
@@ -32,10 +40,22 @@ export const fmtDate = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateStr
 
 // Published review pages; links and ItemList URLs point here when a review exists.
 // Auto-generated articles (pipeline/run.mjs) live in src/data/auto/*.json.
+export type AutoLocale = {
+  keyword: string; crumb: string;
+  title: string; description: string; h1: string; lead: string; card: string;
+  sections: { h2: string; body: string[] }[]; faq: { q: string; a: string }[];
+};
 export type AutoArticle = {
   path: string; type: 'review' | 'compare' | 'alternatives' | 'guide'; cat: Cat; platforms: string[]; crumb: string; published: string; checked: string;
   title: string; description: string; h1: string; lead: string; card: string; sections: { h2: string; body: string[] }[]; faq: { q: string; a: string }[]; cta: string[];
+  locales?: { de?: AutoLocale; ru?: AutoLocale };
 };
+export function articleView(a: AutoArticle, lang: 'en' | 'de' | 'ru' = 'en'): Omit<AutoArticle, 'locales'> & AutoLocale {
+  if (lang === 'en' || !a.locales?.[lang]) {
+    return { ...a, keyword: (a as AutoArticle & { keyword?: string }).keyword ?? a.crumb };
+  }
+  return { ...a, ...a.locales[lang] };
+}
 const autoMods = import.meta.glob('../data/auto/*.json', { eager: true, import: 'default' });
 export const AUTO: AutoArticle[] = (Object.values(autoMods) as AutoArticle[]).sort((a, b) => a.published.localeCompare(b.published) || a.path.localeCompare(b.path));
 const MANUAL_REVIEWS: Record<string, string> = {
@@ -56,6 +76,8 @@ export const detailUrl = (p: Platform): string => REVIEWS[p.id] ?? `${CATS[p.cat
 export const GUIDES: Record<Cat, { href: string; title: string; blurb: string }[]> = {
   ai: [
     { href: '/best/free-ai-girlfriend-apps/', title: 'Free AI girlfriend apps', blurb: 'What each app lets you do without paying.' },
+    { href: '/guides/ai-girlfriend-no-signup/', title: 'AI girlfriend apps with no sign-up', blurb: 'What official pages say about accounts vs chatting without registering.' },
+    { href: '/compare/candy-ai-vs-nomi/', title: 'Candy AI vs Nomi', blurb: 'Free limits, published prices, tokens or credits, and refunds.' },
     { href: '/reviews/candy-ai/', title: 'Candy AI review', blurb: 'Prices, tokens, refunds and privacy, with sources.' },
     { href: '/alternatives/candy-ai/', title: 'Candy AI alternatives', blurb: 'Replika, Kindroid and Nomi compared with Candy AI.' },
     { href: '/reviews/replika/', title: 'Replika review', blurb: 'Free Use, Pro, Ultra and Platinum, privacy and refunds.' },
@@ -65,6 +87,7 @@ export const GUIDES: Record<Cat, { href: string; title: string; blurb: string }[
   ],
   fan: [
     { href: '/compare/fansly-vs-onlyfans/', title: 'Fansly vs OnlyFans', blurb: 'Billing, renewals, refunds and privacy side by side.' },
+    { href: '/compare/onlyfans-vs-fanvue/', title: 'OnlyFans vs Fanvue', blurb: 'Price ranges, renewals, statements, refunds and age checks.' },
     { href: '/reviews/fanvue/', title: 'Fanvue review', blurb: 'Renewals, refunds, AI creators and privacy for fans.' },
     { href: '/reviews/onlyfans/', title: 'OnlyFans review', blurb: 'Prices, renewals, tax, refunds and privacy for subscribers.' },
     { href: '/reviews/fansly/', title: 'Fansly review', blurb: 'Following, tiers, refunds, fees and age checks.' },
@@ -75,6 +98,7 @@ export const GUIDES: Record<Cat, { href: string; title: string; blurb: string }[
     { href: '/reviews/stripchat/', title: 'Stripchat review', blurb: 'Free access, tokens, Ultimate and privacy.' },
     { href: '/reviews/chaturbate/', title: 'Chaturbate review', blurb: 'Supporter membership, token payments, refunds and age checks.' },
     { href: '/compare/stripchat-vs-chaturbate/', title: 'Stripchat vs Chaturbate', blurb: 'Free access, tokens, memberships and refunds side by side.' },
+    { href: '/compare/chaturbate-vs-livejasmin/', title: 'Chaturbate vs LiveJasmin', blurb: 'Tokens versus credits, memberships and what official pages document.' },
   ],
   dating: [
     { href: '/reviews/ashley-madison/', title: 'Ashley Madison review', blurb: 'Credits, discretion tools, refunds and who it suits.' },

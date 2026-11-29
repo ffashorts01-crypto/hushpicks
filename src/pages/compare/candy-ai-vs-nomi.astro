@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import Src from '../../components/Src.astro';
+import PlatformCard from '../../components/PlatformCard.astro';
+import { SITE, byId, abs, maxChecked } from '../../lib/data';
+import { localeFromPath, CATS_L, locPath, detailUrlL, fmtDateL, t } from '../../lib/i18n';
+const ca = byId('candy-ai');
+const nm = byId('nomi');
+const lang = localeFromPath(Astro.url.pathname);
+const url = Astro.url.pathname;
+const checked = maxChecked(['candy-ai', 'nomi']);
+const h1 = 'Candy AI vs Nomi: prices, free limits and refunds';
+const rows: [string, string, [string, string][], string, [string, string][]][] = [
+  ['Free plan', '5 messages in total, 1 custom character, 1 image', [['candy-ai', 'free']], 'The official wiki describes an indefinite free plan with 50 messages a day', [['nomi', 'free']]],
+  ['Paid plans', 'Premium and Premium Plus', [['candy-ai', 'paid'], ['candy-ai', 'plus']], 'US App Store: Standard Plan $15.99, Quarterly $39.99, Yearly $99.99; Launch Plan Monthly $9.99 and Yearly $59.99', [['nomi', 'iap']]],
+  ['Published prices', 'Shown from Germany on 29 Nov 2026: €3.99/month (12 months), €8.99/month (3 months), or €9.99 the first month then €13.99/month', [['candy-ai', 'price']], 'Same App Store listing, re-checked 29 November 2026. What Launch includes versus Standard is not labelled on that listing', [['nomi', 'iap']]],
+  ['Credits / tokens', 'Tokens pay for images, video, voice and private packs', [['candy-ai', 'tokens']], 'Credit packs from $4.99 (40 credits) to $99.99 (1,800 credits), plus $9.99 (100), $19.99 (225) and $49.99 (600)', [['nomi', 'iap']]],
+  ['Refunds', 'Within 24 hours, card payments only, at most 20 tokens used; EU/UK 14-day withdrawal on the first purchase', [['candy-ai', 'refund'], ['candy-ai', 'euwithdraw']], 'Payments are non-refundable except at Nomi’s discretion; no refunds for unused time, partial months or downgrades', [['nomi', 'refund']]],
+  ['Cancel', 'My Profile > Settings > Unsubscribe; plans cannot be paused', [['candy-ai', 'cancelhow'], ['candy-ai', 'nopause']], 'Cancel where you bought it; benefits last until the end of the period. Deleting the app does not cancel', [['nomi', 'cancel']]],
+  ['After downgrade', 'Unused tokens may stay on the account but are hidden on the free plan, according to a help article (the Terms say unused tokens expire when a cancelled plan ends)', [['candy-ai', 'tokenshelp'], ['candy-ai', 'tokensterms']], 'One-to-one chats continue; group chats, video, voice messages and calls become read-only', [['nomi', 'downgrade']]],
+  ['Statement', 'Charges show as “EverAI”', [['candy-ai', 'billing']], 'Not documented on the official pages we re-read today', []],
+  ['App', 'Web; we did not find an official iOS app in the US App Store', [], 'Official iOS app by AI GLIMPSE INC, rated 18+', [['nomi', 'app']]],
+];
+const faqs = [
+  { q: 'Which is cheaper, Candy AI or Nomi?', a: 'It depends on the plan and the store. Candy AI, viewed from Germany on 29 November 2026, showed €3.99 a month on the 12-month plan, or €9.99 then €13.99 on the monthly plan. Nomi’s US App Store lists a Standard Plan at $15.99 a month, $39.99 a quarter or $99.99 a year, and a Launch Plan at $9.99 a month or $59.99 a year. Candy AI also sells tokens on top of the subscription.' },
+  { q: 'Which has the better free plan?', a: 'Nomi’s official wiki describes 50 messages a day with no end date. Candy AI allows only 5 messages in total. We retried the Nomi wiki on 29 November 2026 and it did not load, so that free-plan wording still rests on the earlier official-wiki check (28 November 2026).' },
+  { q: 'Can I get a refund?', a: 'Candy AI generally refunds within 24 hours for card payments if no more than 20 tokens were used, and EU/UK customers have a 14-day withdrawal right on the first purchase. Nomi’s refund policy, re-read on 29 November 2026, says payments are non-refundable except at Nomi’s discretion, with no refunds for unused time or partial months.' },
+  { q: 'Does Nomi have an official app?', a: 'Yes, an official iOS app rated 18+ in the US App Store. We did not find an official Candy AI iOS app there.' },
+];
+const jsonld = [
+  { '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: lang, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+    about: [ca, nm].map((p) => ({ '@type': 'WebApplication', name: p.name, url: (p as any).home, applicationCategory: 'LifestyleApplication' })),
+    mainEntity: { '@type': 'ItemList', numberOfItems: 2, itemListElement: [ca, nm].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } },
+  { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="Candy AI vs Nomi: Prices and Refunds" description="Candy AI vs Nomi: free limits, published prices, tokens or credit packs, cancellation and refunds, with official sources and the dates we checked them."
+  crumbs={[{ name: CATS_L[lang].ai.name, href: CATS_L[lang].ai.hub }, { name: 'Candy AI vs Nomi', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">AI companions · comparison</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">Candy AI sells a tight free allowance plus a euro subscription and tokens. Nomi lists dollar plans and credit packs in the US App Store and describes a much larger free daily cap on its official wiki. Refund rules are also very different.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: SITE.author })}></span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">Research-based comparison. Candy AI prices come from candy.ai/subscriptions, opened from Germany on 29 November 2026. Nomi’s App Store prices and refund policy were re-read the same day. Nomi’s official wiki (free-plan wording) did not load on that retry; we say so below rather than invent a new figure.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>At a glance</h2>
+      <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="verdict"><strong>Candy AI fits if…</strong><p class="small">you want a documented EU withdrawal right, an “EverAI” statement name, and the 12-month price shown from Germany at €3.99 a month. The free plan is very small. Score: {ca.score.toFixed(1)}/10.</p></div>
+        <div class="verdict"><strong>Nomi fits if…</strong><p class="small">you want a documented official iOS app and a large daily free cap (per the wiki). Refunds are only at Nomi’s discretion. Score: {nm.score.toFixed(1)}/10.</p></div>
+      </div>
+    </section>
+    <section style="margin-bottom:28px"><h2>Side by side</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Candy AI vs Nomi</caption>
+        <thead><tr><th scope="col">Topic</th><th scope="col">Candy AI</th><th scope="col">Nomi</th></tr></thead>
+        <tbody>{rows.map(([topic, a, as, b, bs]) => <tr><th scope="row">{topic}</th><td>{a}{as.map(([p, f]) => <Src p={p} f={f} />)}</td><td>{b}{bs.map(([p, f]) => <Src p={p} f={f} />)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">“Not documented” means we did not find it on the official pages we checked. Nomi’s free-plan wording still relies on the official wiki check of 28 November 2026.</p>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>Prices and free access</h2>
+      <p>Candy AI’s free plan allows 5 messages in total, one custom character and one image.<Src p="candy-ai" f="free" /> Premium, shown from Germany on 29 November 2026, was €3.99 a month on the 12-month plan, €8.99 a month on the 3-month plan, or €9.99 the first month then €13.99.<Src p="candy-ai" f="price" /> Paid plans include unlimited chat and 100 tokens a month; Premium Plus lists 330 tokens, 20 memory slots and 5 chat clones, without a public price.<Src p="candy-ai" f="paid" /><Src p="candy-ai" f="plus" /> Tokens pay for images, video, voice and private packs.<Src p="candy-ai" f="tokens" /> See <a href="/guides/candy-ai-pricing/">Candy AI pricing</a>.</p>
+      <p>Nomi’s official wiki describes an indefinite free plan with 50 messages a day.<Src p="nomi" f="free" /> We could not reload that wiki page on 29 November 2026 (the request timed out), so we do not treat that sentence as re-verified today. The US App Store listing, re-read the same day, shows Standard Plan $15.99, Standard Plan Quarterly $39.99, Standard Plan Yearly $99.99, Launch Plan Monthly $9.99, Launch Plan Yearly $59.99, and credit packs from $4.99 (40 credits) to $99.99 (1,800 credits).<Src p="nomi" f="iap" /> The listing does not say what Launch includes compared with Standard. After a downgrade, one-to-one chats continue while group chats, video and voice become read-only.<Src p="nomi" f="downgrade" /></p>
+      <h2>Refunds and cancellation</h2>
+      <p>Candy AI generally allows a refund within 24 hours for card payments if no more than 20 tokens were used, plus a 14-day withdrawal right in the EU and UK on the first purchase, reduced by what you already used.<Src p="candy-ai" f="refund" /><Src p="candy-ai" f="euwithdraw" /> You cancel under My Profile &gt; Settings &gt; Unsubscribe; plans cannot be paused.<Src p="candy-ai" f="cancelhow" /><Src p="candy-ai" f="nopause" /> Card statements show “EverAI”.<Src p="candy-ai" f="billing" /></p>
+      <p>Nomi’s refund policy, re-read on 29 November 2026, says customers are not eligible for refunds for buyer’s remorse, lack of use or dissatisfaction, and that all payments are non-refundable except at Nomi’s discretion, including unused time, partial months and downgrades.<Src p="nomi" f="refund" /> Subscriptions are cancelled on the platform where they were bought; deleting the app does not cancel them.<Src p="nomi" f="cancel" /> We did not find a documented statement descriptor on the official pages we re-read today.</p>
+    </div>
+    <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Scores and sources</h2><PlatformCard p={ca} /><PlatformCard p={nm} /></section>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Questions people ask</h2>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p class="small muted">More: <a href="/reviews/candy-ai/">Candy AI review</a> · <a href="/compare/candy-ai-vs-replika/">Candy AI vs Replika</a> · <a href="/alternatives/candy-ai/">Candy AI alternatives</a> · <a href="/best/free-ai-girlfriend-apps/">Free AI girlfriend apps</a>.</p>
+    </section>
+  </div>
+</Base>

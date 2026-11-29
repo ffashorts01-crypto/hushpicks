@@ -1,0 +1,80 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Src from '../../../components/Src.astro';
+import PlatformCard from '../../../components/PlatformCard.astro';
+import { SITE, byId, abs, maxChecked } from '../../../lib/data';
+import { localeFromPath, CATS_L, locPath, detailUrlL, fmtDateL, t } from '../../../lib/i18n';
+const of = byId('onlyfans');
+const fv = byId('fanvue');
+const lang = localeFromPath(Astro.url.pathname);
+const url = Astro.url.pathname;
+const checked = maxChecked(['onlyfans', 'fanvue']);
+const h1 = 'OnlyFans или Fanvue: цены, оплата и возвраты';
+const rows: [string, string, [string, string][], string, [string, string][]][] = [
+  ['Диапазон цен автора', 'Авторы могут брать 4,99–50 USD в месяц, вести бесплатный аккаунт или продавать пакеты на несколько месяцев до 250 USD', [['onlyfans', 'price']], 'Авторы могут ставить 3,99–100 USD в месяц и также продавать пакеты', [['fanvue', 'subprice']]],
+  ['Пакеты', 'Пакеты на несколько месяцев могут стоить до 250 USD', [['onlyfans', 'price']], 'Некоторые авторы предлагают пакеты на 3, 6 или 12 месяцев с оплатой сразу со скидкой', [['fanvue', 'bundles']]],
+  ['Валюта', 'Цены показывают и списывают в USD; провайдер может добавить комиссию за конвертацию', [['onlyfans', 'usd']], 'С фанатов списывают в местной валюте', [['fanvue', 'currency']]],
+  ['Продление', 'Подписки продлеваются автоматически, если не выключить автопродление, это не был бесплатный пробный период, платёж не отклонили или автор не поднял цену', [['onlyfans', 'renew']], 'Списание циклами по 30 дней, продление автоматически, если не отменить. Повышение цены автором не действует без вашего согласия', [['fanvue', 'cycle'], ['fanvue', 'pricechange']]],
+  ['Пробный период', 'Бесплатные пробные периоды авторов не продлеваются сами; скидочные подписки продлеваются по полной цене, если автопродление не выключить', [['onlyfans', 'trials']], 'Если не отменить, пробный период становится платной подпиской. Fanvue пишет письмо за 24 часа до этого', [['fanvue', 'cycle'], ['fanvue', 'reminder']]],
+  ['Выписка', 'Списания отображаются как «OnlyFans», «OF» или «OnlyFans.com»', [['onlyfans', 'statement']], 'Списания отображаются как «FANVUE» или «SHIFT HOLDINGS LTD», без имени автора', [['fanvue', 'statement']]],
+  ['Возврат', 'Подписки, чаевые, трансляции, платные посты и сообщения не возвращаются, кроме случаев нарушения условий', [['onlyfans', 'refund']], 'В целом не возвращаются, но Fanvue рассматривает двойные списания или недоступный контент. Вовремя не отменённое продление, истёкший пробный период, чаевые, уже открытый PPV и авторы с видимой ИИ-меткой не возвращаются', [['fanvue', 'refund'], ['fanvue', 'norefund']]],
+  ['Отмена', 'Отписаться на странице Following; доступ остаётся до конца периода', [['onlyfans', 'cancel']], 'Отмена в Settings > Payments & Subscriptions > Manage My Subscriptions не позднее дня до продления; доступ остаётся до конца оплаченного периода', [['fanvue', 'cancel']]],
+  ['Личность', 'Перед открытием аккаунта нужно предоставить данные для подтверждения возраста и личности', [['onlyfans', 'age']], 'Фанаты получают случайное имя пользователя и не обязаны указывать настоящее имя или фото', [['fanvue', 'anon']]],
+  ['Проверка возраста на контенте', 'На имеющихся страницах помощи отдельного сценария с селфи или документом, кроме проверки личности при регистрации, не указано', [['onlyfans', 'age']], 'Там, где это требуется (включая Великобританию, Францию, Германию, Италию, Ирландию, Австралию и некоторые штаты США), при первом просмотре взрослого контента используют селфи Ondato, иногда с документом', [['fanvue', 'av']]],
+  ['Налог', 'Налог с продаж или аналогичный может добавляться и показывается до подтверждения', [['onlyfans', 'tax']], 'НДС или налог с продаж добавляется в зависимости от страны и показывается до оплаты', [['fanvue', 'vat']]],
+];
+const faqs = [
+  { q: 'Fanvue дешевле OnlyFans?', a: 'Цену на обеих площадках задаёт автор. Допустимый диапазон Fanvue начинается чуть ниже (3,99 против 4,99 USD) и поднимается выше (100 против 50 USD в месяц). На OnlyFans также бывают бесплатные аккаунты авторов и пакеты до 250 USD. Фактическая цена — то, что берёт конкретный автор, плюс налог, показанный на кассе.' },
+  { q: 'Где выписка более дискретная?', a: 'OnlyFans указывает «OnlyFans», «OF» или «OnlyFans.com». Fanvue указывает «FANVUE» или «SHIFT HOLDINGS LTD», без имени автора. Ни одна площадка не скрывает сам факт платежа.' },
+  { q: 'Пробный период превращается в платную подписку?', a: 'На OnlyFans бесплатные пробные периоды авторов сами не продлеваются. На Fanvue пробный период становится платным, если его не отменить; Fanvue присылает письмо за 24 часа.' },
+  { q: 'Можно ли вернуть деньги?', a: 'OnlyFans считает подписки, чаевые, трансляции, платные посты и сообщения невозвращаемыми, кроме нарушения условий. Fanvue тоже считает большинство платежей окончательными, но рассматривает некоторые проблемы с доступом или списанием и перечисляет случаи, когда возврата не будет.' },
+];
+const jsonld = [
+  { '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: lang, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+    about: [of, fv].map((p) => ({ '@type': 'WebApplication', name: p.name, url: (p as any).home, applicationCategory: 'LifestyleApplication' })),
+    mainEntity: { '@type': 'ItemList', numberOfItems: 2, itemListElement: [of, fv].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } },
+  { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="OnlyFans или Fanvue: цены и оплата" description="OnlyFans или Fanvue: диапазоны цен авторов, продление, пробные периоды, выписка, возвраты и проверка возраста — по официальным справкам."
+  crumbs={[{ name: CATS_L[lang].fan.name, href: CATS_L[lang].fan.hub }, { name: 'OnlyFans или Fanvue', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">Фан-платформы · сравнение</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">На обеих площадках цену подписки задаёт автор, и обе продлевают её автоматически, если вы не отмените её или не сработает задокументированное исключение. Допустимые цены, текст выписки, правила пробного периода и проверка личности различаются.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: SITE.author })}></span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">Исследовательское сравнение по официальным страницам помощи. Статьи Fanvue о подписке и диапазоне цен повторно прочитаны 29 ноября 2026 года. Статьи помощи OnlyFans уже проверялись в тот день; поздний запрос тех же URL вернул страницу-проверку, тексты второй раз не читались. Цены, которые не задал автор, мы не придумываем.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Короткий ответ</h2>
+      <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="verdict"><strong>OnlyFans подойдёт, если…</strong><p class="small">нужен задокументированный диапазон цен в USD, бесплатные аккаунты авторов и пробные периоды без автопродления. Возвраты сильно ограничены. Оценка: {of.score.toFixed(1)}/10.</p></div>
+        <div class="verdict"><strong>Fanvue подойдёт, если…</strong><p class="small">нужна оплата в местной валюте, напоминание за 24 часа до конца пробного периода, выписка без имени автора и задокументированная анонимность фаната. Оценка: {fv.score.toFixed(1)}/10.</p></div>
+      </div>
+    </section>
+    <section style="margin-bottom:28px"><h2>Рядом</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">OnlyFans или Fanvue</caption>
+        <thead><tr><th scope="col">Тема</th><th scope="col">OnlyFans</th><th scope="col">Fanvue</th></tr></thead>
+        <tbody>{rows.map(([topic, a, as, b, bs]) => <tr><th scope="row">{topic}</th><td>{a}{as.map(([p, f]) => <Src p={p} f={f} />)}</td><td>{b}{bs.map(([p, f]) => <Src p={p} f={f} />)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">Сумму задаёт автор, плюс налог, показанный на кассе. «Не указано» значит, что на имеющихся официальных страницах мы этого не нашли.</p>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>Цены и продление</h2>
+      <p>На OnlyFans авторы могут брать от 4,99 до 50 USD в месяц, вести бесплатный аккаунт или продавать пакеты на несколько месяцев до 250 USD.<Src p="onlyfans" f="price" /> Цены показывают и списывают в USD; платёжный провайдер может добавить комиссию за конвертацию, для оплаты нужна действующая карта.<Src p="onlyfans" f="usd" /> Подписки продлеваются автоматически, если не выключить автопродление, это не был бесплатный пробный период, платёж не отклонили или автор не поднял цену.<Src p="onlyfans" f="renew" /> Бесплатные пробные периоды авторов сами не продлеваются; скидочные подписки продлеваются по полной цене, если автопродление не выключить.<Src p="onlyfans" f="trials" /> См. <a href="/ru/guides/how-much-does-onlyfans-cost/">сколько стоит OnlyFans</a>.</p>
+      <p>Авторы Fanvue могут ставить от 3,99 до 100 USD в месяц и продавать пакеты.<Src p="fanvue" f="subprice" /> Некоторые предлагают пакеты на 3, 6 или 12 месяцев с оплатой сразу со скидкой.<Src p="fanvue" f="bundles" /> Списание идёт циклами по 30 дней и продлевается автоматически, если не отменить; с фанатов берут местную валюту.<Src p="fanvue" f="cycle" /><Src p="fanvue" f="currency" /> Если автор меняет цену, она не растёт без вашего согласия: вы либо соглашаетесь, либо автопродление отключают.<Src p="fanvue" f="pricechange" /> Fanvue пишет письмо за 24 часа до того, как пробный период станет платной подпиской.<Src p="fanvue" f="reminder" /></p>
+      <h2>Выписка, возвраты и личность</h2>
+      <p>OnlyFans указывает в выписке «OnlyFans», «OF» или «OnlyFans.com».<Src p="onlyfans" f="statement" /> Fanvue указывает «FANVUE» или «SHIFT HOLDINGS LTD», без имени автора.<Src p="fanvue" f="statement" /></p>
+      <p>OnlyFans считает подписки, чаевые, трансляции, платные посты и сообщения невозвращаемыми, кроме нарушения условий.<Src p="onlyfans" f="refund" /><Src p="onlyfans" f="cancel" /> Fanvue тоже считает платежи в целом окончательными, но рассматривает случаи вроде двойного списания или недоступного контента и отвечает в течение пяти рабочих дней.<Src p="fanvue" f="refund" /> Не возвращаются в том числе вовремя не отменённое продление, истёкший пробный период, чаевые, уже открытый платный контент и подписки на авторов, у которых ИИ-метка была видна в момент оформления.<Src p="fanvue" f="norefund" /></p>
+      <p>OnlyFans требует данные для подтверждения возраста и личности до открытия аккаунта.<Src p="onlyfans" f="age" /> Fanvue даёт фанатам случайное имя, без настоящего имени и фото, и авторы не видят почту, данные карты и историю покупок.<Src p="fanvue" f="anon" /> Там, где это требуется, Fanvue при первом просмотре взрослого контента использует селфи Ondato, иногда с документом.<Src p="fanvue" f="av" /> Обе площадки добавляют налог, где он применяется, и показывают итог до подтверждения.<Src p="onlyfans" f="tax" /><Src p="fanvue" f="vat" /></p>
+    </div>
+    <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Оценки и источники</h2><PlatformCard p={of} /><PlatformCard p={fv} /></section>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Частые вопросы</h2>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p class="small muted">Ещё: <a href="/ru/reviews/onlyfans/">обзор OnlyFans</a> · <a href="/ru/reviews/fanvue/">обзор Fanvue</a> · <a href="/ru/compare/fansly-vs-onlyfans/">Fansly или OnlyFans</a> · <a href="/ru/alternatives/onlyfans/">аналоги OnlyFans</a>.</p>
+    </section>
+  </div>
+</Base>

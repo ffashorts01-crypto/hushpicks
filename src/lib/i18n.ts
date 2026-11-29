@@ -1,9 +1,9 @@
 // Locale helpers, UI copy and locale overlays for platform facts.
 // English stays at the root; German lives under /de/, Russian under /ru/, with the same slugs.
-// Auto-generated articles remain English-only (no localized counterparts yet).
+// Auto-generated articles in src/data/auto/*.json get /de/<path>/ and /ru/<path>/ when locales.de / locales.ru are present.
 import copyDe from '../data/copy_de.json';
 import copyRu from '../data/copy_ru.json';
-import { CATS, DATA, GUIDES, reviewUrl, detailUrl, type Cat, type Platform } from './data';
+import { CATS, DATA, GUIDES, AUTO, reviewUrl, detailUrl, type Cat, type Platform } from './data';
 
 export type Lang = 'en' | 'de' | 'ru';
 export const LANGS: Lang[] = ['en', 'de', 'ru'];
@@ -49,6 +49,10 @@ export const LOCALIZED_DE = new Set<string>([
   '/compare/candy-ai-vs-replika/',
   '/compare/adultfriendfinder-vs-ashley-madison/',
   '/tools/token-calculator/',
+  '/compare/chaturbate-vs-livejasmin/',
+  '/compare/candy-ai-vs-nomi/',
+  '/compare/onlyfans-vs-fanvue/',
+  '/guides/ai-girlfriend-no-signup/',
 ]);
 
 export const LOCALIZED_RU = new Set<string>([
@@ -86,9 +90,21 @@ export const LOCALIZED_RU = new Set<string>([
   '/compare/stripchat-vs-chaturbate/',
   '/compare/adultfriendfinder-vs-ashley-madison/',
   '/tools/token-calculator/',
+  '/alternatives/replika/',
+  '/compare/candy-ai-vs-replika/',
+  '/compare/chaturbate-vs-livejasmin/',
+  '/compare/candy-ai-vs-nomi/',
+  '/compare/onlyfans-vs-fanvue/',
+  '/guides/ai-girlfriend-no-signup/',
 ]);
 
 const LOCALIZED: Record<'de' | 'ru', Set<string>> = { de: LOCALIZED_DE, ru: LOCALIZED_RU };
+
+for (const a of AUTO) {
+  const en = `/${a.path}/`;
+  if (a.locales?.de) LOCALIZED_DE.add(en);
+  if (a.locales?.ru) LOCALIZED_RU.add(en);
+}
 
 export function localeFromPath(pathname: string): Lang {
   const m = pathname.match(/^\/(de|ru)(?=\/|$)/);
@@ -291,11 +307,15 @@ export const GUIDES_L: Record<Lang, Record<Cat, { href: string; title: string; b
       { href: '/de/guides/candy-ai-pricing/', title: 'Candy AI Kosten', blurb: 'Premium-Tarife, Tokens, Erstattung und Widerruf in der EU.' },
       { href: '/de/guides/replika-pricing/', title: 'Replika Kosten', blurb: 'Free Use, Pro, Ultra, Platinum, Web- und Store-Preise.' },
       { href: '/de/compare/candy-ai-vs-replika/', title: 'Candy AI vs Replika', blurb: 'Preise, Tokens gegen Store-Abos, Erstattung und Datenschutz.' },
+      { href: '/de/compare/candy-ai-vs-nomi/', title: 'Candy AI vs Nomi', blurb: 'Gratis-Limits, veröffentlichte Preise, Tokens und Erstattung.' },
+      { href: '/de/alternatives/replika/', title: 'Replika-Alternativen', blurb: 'Candy AI, Nomi und Kindroid bei Preisen, Gratis-Tarifen und Datenschutz.' },
+      { href: '/de/guides/ai-girlfriend-no-signup/', title: 'KI-Freundin ohne Anmeldung', blurb: 'Was offizielle Seiten zur Registrierung wirklich sagen.' },
       { href: '/de/alternatives/character-ai/', title: 'Character-AI-Alternativen', blurb: 'Begleiter-Apps mit mehr Speicher, Stimme und Bildern.' },
     ],
     fan: [
       { href: '/de/alternatives/onlyfans/', title: 'OnlyFans-Alternativen', blurb: 'Fansly, Fanvue und LoyalFans aus Sicht von Abonnentinnen und Abonnenten.' },
       { href: '/de/compare/fansly-vs-onlyfans/', title: 'Fansly vs OnlyFans', blurb: 'Verlängerung, Erstattung, Gebühren und Altersprüfung im Vergleich.' },
+      { href: '/de/compare/onlyfans-vs-fanvue/', title: 'OnlyFans vs Fanvue', blurb: 'Preisspannen, Verlängerung, Buchungstext, Erstattung und Altersprüfung.' },
       { href: '/de/reviews/fansly/', title: 'Fansly-Test', blurb: 'Tarifstufen, Inaktivitätsgebühr, Erstattung und Ondato in Deutschland.' },
       { href: '/de/reviews/fanvue/', title: 'Fanvue-Test', blurb: 'Landeswährung, Test-Erinnerung, KI-Labels und Buchungstext.' },
       { href: '/de/guides/how-much-does-onlyfans-cost/', title: 'OnlyFans-Kosten', blurb: 'Abo-Spanne, Trinkgeld, Limits, Steuer und Bundles.' },
@@ -305,6 +325,7 @@ export const GUIDES_L: Record<Lang, Record<Cat, { href: string; title: string; b
       { href: '/de/reviews/stripchat/', title: 'Stripchat-Test', blurb: 'Kostenloses Zuschauen, Tokens, Ultimate und Datenschutz.' },
       { href: '/de/reviews/chaturbate/', title: 'Chaturbate-Test', blurb: 'Supporter-Mitgliedschaft, Token-Zahlung, Rückerstattung und Altersprüfung.' },
       { href: '/de/compare/stripchat-vs-chaturbate/', title: 'Stripchat vs Chaturbate', blurb: 'Tokens, Mitgliedschaften, Erstattung und Buchungstexte.' },
+      { href: '/de/compare/chaturbate-vs-livejasmin/', title: 'Chaturbate vs LiveJasmin', blurb: 'Tokens gegen Credits, Mitgliedschaften und dokumentierte Regeln.' },
     ],
     dating: [
       { href: '/de/reviews/ashley-madison/', title: 'Ashley-Madison-Test', blurb: 'Credits, App-Store-Pakete, diskrete Abrechnung und Datenschutz.' },
@@ -321,9 +342,14 @@ export const GUIDES_L: Record<Lang, Record<Cat, { href: string; title: string; b
       { href: '/ru/alternatives/character-ai/', title: 'Аналоги Character AI', blurb: 'Приложения-компаньоны с памятью, голосом и меньшими ограничениями.' },
       { href: '/ru/guides/candy-ai-pricing/', title: 'Цены Candy AI', blurb: 'Тарифы, токены и возвраты с ценами, которые видны сегодня.' },
       { href: '/ru/guides/replika-pricing/', title: 'Цены Replika', blurb: 'Что входит в каждый уровень и что указано в App Store.' },
+      { href: '/ru/alternatives/replika/', title: 'Аналоги Replika', blurb: 'Candy AI, Nomi и Kindroid: цены, бесплатные тарифы и данные.' },
+      { href: '/ru/compare/candy-ai-vs-replika/', title: 'Candy AI или Replika', blurb: 'Цены, токены и подписки в магазинах, возвраты и данные.' },
+      { href: '/ru/compare/candy-ai-vs-nomi/', title: 'Candy AI или Nomi', blurb: 'Бесплатные лимиты, цены, токены и возвраты.' },
+      { href: '/ru/guides/ai-girlfriend-no-signup/', title: 'ИИ-девушка без регистрации', blurb: 'Что официальные страницы говорят о необходимости аккаунта.' },
     ],
     fan: [
       { href: '/ru/compare/fansly-vs-onlyfans/', title: 'Fansly или OnlyFans', blurb: 'Оплата, продление, возвраты и приватность рядом.' },
+      { href: '/ru/compare/onlyfans-vs-fanvue/', title: 'OnlyFans или Fanvue', blurb: 'Цены, продление, выписка, возвраты и проверка возраста.' },
       { href: '/ru/reviews/fanvue/', title: 'Обзор Fanvue', blurb: 'Продление, возвраты, ИИ-авторы и приватность для фанатов.' },
       { href: '/ru/reviews/onlyfans/', title: 'Обзор OnlyFans', blurb: 'Цены, продление, налоги, возвраты и данные для подписчиков.' },
       { href: '/ru/reviews/fansly/', title: 'Обзор Fansly', blurb: 'Following, уровни, возвраты, комиссии и проверка возраста.' },
@@ -334,6 +360,7 @@ export const GUIDES_L: Record<Lang, Record<Cat, { href: string; title: string; b
       { href: '/ru/reviews/stripchat/', title: 'Обзор Stripchat', blurb: 'Бесплатный просмотр, токены, Ultimate и конфиденциальность.' },
       { href: '/ru/reviews/chaturbate/', title: 'Обзор Chaturbate', blurb: 'Членство Supporter, оплата токенов, возвраты и проверка возраста.' },
       { href: '/ru/compare/stripchat-vs-chaturbate/', title: 'Stripchat или Chaturbate', blurb: 'Бесплатный доступ, токены, членства и возвраты рядом.' },
+      { href: '/ru/compare/chaturbate-vs-livejasmin/', title: 'Chaturbate или LiveJasmin', blurb: 'Токены и кредиты, членства и то, что есть в официальных справках.' },
     ],
     dating: [
       { href: '/ru/reviews/ashley-madison/', title: 'Обзор Ashley Madison', blurb: 'Кредиты, инструменты дискретности, возвраты и кому подходит.' },
@@ -466,6 +493,23 @@ export const UI = {
     footerStripchat: 'Stripchat review',
     footerFanvue: 'Fanvue review',
     footerFanslyVs: 'Fansly vs OnlyFans',
+    articleDisc: 'Research-based article: we did not test these services ourselves. Everything below comes from each platform\'s own pricing pages, help center, policies and US App Store listing, linked as "source". Prices and rules change and can differ by country. Buttons marked "Ad" are partner links and may earn us a commission; this never changes our scores.',
+    articleTypeReview: 'review',
+    articleTypeCompare: 'comparison',
+    articleTypeAlternatives: 'alternatives',
+    articleTypeGuide: 'guide',
+    atAGlance: 'At a glance',
+    questionsAsk: 'Questions people ask',
+    whereNext: 'Where to go next',
+    officialPartner: 'Official sites, via our partner links (they may earn us a commission at no cost to you):',
+    relatedReviews: 'Related reviews',
+    officialSite: 'Official {name} site',
+    officialNewTab: ' (opens in a new tab)',
+    officialSticky: 'Official site · no partner link',
+    inRanking: 'in our ranking',
+    catOverview: '{cat} overview',
+    nameReview: '{name} review',
+    nameInRanking: '{name} in our ranking',
     verdict: 'Verdict',
   },
   de: {
@@ -589,6 +633,23 @@ export const UI = {
     footerStripchat: 'Stripchat-Test',
     footerFanvue: 'Fanvue-Test',
     footerFanslyVs: 'Fansly vs OnlyFans',
+    articleDisc: 'Recherchebasierter Artikel: wir haben diese Dienste nicht selbst getestet. Alles unten stammt von den Preis- und Hilfeseiten, Richtlinien und dem US-App-Store-Eintrag der jeweiligen Plattform, verlinkt als „Quelle“. Preise und Regeln ändern sich und können je nach Land abweichen. Mit „Anzeige“ gekennzeichnete Buttons sind Partnerlinks und können uns eine Provision einbringen; das ändert unsere Bewertungen nicht.',
+    articleTypeReview: 'Test',
+    articleTypeCompare: 'Vergleich',
+    articleTypeAlternatives: 'Alternativen',
+    articleTypeGuide: 'Ratgeber',
+    atAGlance: 'Auf einen Blick',
+    questionsAsk: 'Häufige Fragen',
+    whereNext: 'Wie es weitergeht',
+    officialPartner: 'Offizielle Seiten über unsere Partnerlinks (sie können uns ohne Mehrkosten für dich eine Provision einbringen):',
+    relatedReviews: 'Ähnliche Testberichte',
+    officialSite: 'Offizielle Seite von {name}',
+    officialNewTab: ' (öffnet in einem neuen Tab)',
+    officialSticky: 'Offizielle Seite · kein Partnerlink',
+    inRanking: 'in unserer Rangliste',
+    catOverview: '{cat}: Überblick',
+    nameReview: '{name}-Test',
+    nameInRanking: '{name} in unserer Rangliste',
     verdict: 'Urteil',
   },
   ru: {
@@ -712,6 +773,23 @@ export const UI = {
     footerStripchat: 'Обзор Stripchat',
     footerFanvue: 'Обзор Fanvue',
     footerFanslyVs: 'Fansly или OnlyFans',
+    articleDisc: 'Статья на основе открытых источников: мы сами эти сервисы не тестировали. Всё ниже взято со страниц тарифов, справок, политик и из американского App Store каждой платформы, со ссылкой «источник». Цены и правила меняются и могут отличаться в зависимости от страны. Кнопки с пометкой «Реклама» — партнёрские ссылки, за них мы можем получить комиссию; на оценки это не влияет.',
+    articleTypeReview: 'обзор',
+    articleTypeCompare: 'сравнение',
+    articleTypeAlternatives: 'аналоги',
+    articleTypeGuide: 'гид',
+    atAGlance: 'Кратко',
+    questionsAsk: 'Частые вопросы',
+    whereNext: 'Что дальше',
+    officialPartner: 'Официальные сайты по нашим партнёрским ссылкам (за них мы можем получить комиссию, для вас это ничего не стоит):',
+    relatedReviews: 'Похожие обзоры',
+    officialSite: 'Официальный сайт {name}',
+    officialNewTab: ' (откроется в новой вкладке)',
+    officialSticky: 'Официальный сайт · без партнёрской ссылки',
+    inRanking: 'в нашем рейтинге',
+    catOverview: '{cat}: обзор',
+    nameReview: 'Обзор {name}',
+    nameInRanking: '{name} в нашем рейтинге',
     verdict: 'Вердикт',
   },
 } as const;
@@ -787,6 +865,17 @@ export function qualitySignalsL(cat: Cat, lang: Lang): Record<string, string> {
 }
 
 export function guidesFor(cat: Cat, lang: Lang): { href: string; title: string; blurb: string }[] {
-  if (lang !== 'en' && GUIDES_L[lang][cat]?.length) return GUIDES_L[lang][cat];
-  return GUIDES[cat];
+  if (lang === 'en') return GUIDES[cat];
+  const base = GUIDES_L[lang][cat] ?? [];
+  const seen = new Set(base.map((g) => g.href));
+  const out = [...base];
+  for (const a of AUTO) {
+    if (a.cat !== cat || !a.locales?.[lang]) continue;
+    const href = locPath(`/${a.path}/`, lang);
+    if (seen.has(href)) continue;
+    seen.add(href);
+    const loc = a.locales[lang]!;
+    out.push({ href, title: loc.crumb || loc.h1, blurb: loc.card });
+  }
+  return out;
 }

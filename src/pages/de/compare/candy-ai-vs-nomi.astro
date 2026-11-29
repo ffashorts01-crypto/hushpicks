@@ -1,0 +1,77 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Src from '../../../components/Src.astro';
+import PlatformCard from '../../../components/PlatformCard.astro';
+import { SITE, byId, abs, maxChecked } from '../../../lib/data';
+import { localeFromPath, CATS_L, locPath, detailUrlL, fmtDateL, t } from '../../../lib/i18n';
+const ca = byId('candy-ai');
+const nm = byId('nomi');
+const lang = localeFromPath(Astro.url.pathname);
+const url = Astro.url.pathname;
+const checked = maxChecked(['candy-ai', 'nomi']);
+const h1 = 'Candy AI vs Nomi: Preise, Gratis-Limits und Erstattung';
+const rows: [string, string, [string, string][], string, [string, string][]][] = [
+  ['Gratis-Tarif', 'Insgesamt 5 Nachrichten, 1 eigene Figur, 1 Bild', [['candy-ai', 'free']], 'Die offizielle Wiki beschreibt einen unbefristeten Gratis-Tarif mit 50 Nachrichten am Tag', [['nomi', 'free']]],
+  ['Bezahlte Tarife', 'Premium und Premium Plus', [['candy-ai', 'paid'], ['candy-ai', 'plus']], 'US App Store: Standard Plan 15,99 USD, Quarterly 39,99 USD, Yearly 99,99 USD; Launch Plan Monthly 9,99 USD und Yearly 59,99 USD', [['nomi', 'iap']]],
+  ['Veröffentlichte Preise', 'Aus Deutschland am 29.11.2026: 3,99 €/Monat (12 Monate), 8,99 €/Monat (3 Monate) oder 9,99 € im ersten Monat, danach 13,99 €', [['candy-ai', 'price']], 'Dieselbe App-Store-Liste, erneut geprüft am 29. November 2026. Was Launch gegenüber Standard enthält, steht dort nicht', [['nomi', 'iap']]],
+  ['Tokens / Credits', 'Tokens zahlen Bilder, Video, Stimme und private Pakete', [['candy-ai', 'tokens']], 'Credit-Pakete von 4,99 USD (40 Credits) bis 99,99 USD (1.800 Credits), dazu 9,99 USD (100), 19,99 USD (225) und 49,99 USD (600)', [['nomi', 'iap']]],
+  ['Erstattung', 'Innerhalb von 24 Stunden, nur Karte, höchstens 20 Tokens; 14-tägiges Widerrufsrecht in der EU/im UK beim Erstkauf', [['candy-ai', 'refund'], ['candy-ai', 'euwithdraw']], 'Zahlungen sind nicht erstattbar, außer nach Ermessen von Nomi; keine Erstattung für ungenutzte Zeit, anteilige Monate oder Downgrades', [['nomi', 'refund']]],
+  ['Kündigen', 'My Profile > Settings > Unsubscribe; kein Pausieren', [['candy-ai', 'cancelhow'], ['candy-ai', 'nopause']], 'Dort kündigen, wo du gekauft hast; Vorteile bleiben bis Periodenende. Die App zu löschen kündigt nicht', [['nomi', 'cancel']]],
+  ['Nach dem Downgrade', 'Ungenutzte Tokens können laut Hilfeartikel auf dem Konto bleiben, sind im Gratis-Tarif aber verborgen (die AGB sagen, ungenutzte Tokens verfallen, wenn ein gekündigtes Abo endet)', [['candy-ai', 'tokenshelp'], ['candy-ai', 'tokensterms']], 'Einzelchats laufen weiter; Gruppenchats, Video, Sprachnachrichten und Anrufe werden schreibgeschützt', [['nomi', 'downgrade']]],
+  ['Kontoauszug', 'Abbuchungen erscheinen als „EverAI“', [['candy-ai', 'billing']], 'Auf den heute erneut gelesenen offiziellen Seiten nicht dokumentiert', []],
+  ['App', 'Web; eine offizielle iOS-App im US App Store haben wir nicht gefunden', [], 'Offizielle iOS-App von AI GLIMPSE INC, im US App Store 18+', [['nomi', 'app']]],
+];
+const faqs = [
+  { q: 'Was ist günstiger, Candy AI oder Nomi?', a: 'Es kommt auf Tarif und Store an. Candy AI zeigte aus Deutschland am 29. November 2026 3,99 € im Monat im 12-Monats-Tarif oder 9,99 €, danach 13,99 € im Monatstarif. Der US App Store listet bei Nomi den Standard Plan mit 15,99 USD im Monat, 39,99 USD im Quartal oder 99,99 USD im Jahr und den Launch Plan mit 9,99 USD im Monat oder 59,99 USD im Jahr. Candy AI verkauft zusätzlich Tokens.' },
+  { q: 'Welcher Gratis-Tarif ist besser?', a: 'Die offizielle Nomi-Wiki beschreibt 50 Nachrichten am Tag ohne Enddatum. Candy AI erlaubt insgesamt nur 5 Nachrichten. Die Nomi-Wiki haben wir am 29. November 2026 erneut aufgerufen, sie lud nicht; die Formulierung zum Gratis-Tarif stützt sich deshalb weiter auf die frühere Wiki-Prüfung vom 28. November 2026.' },
+  { q: 'Bekomme ich eine Rückerstattung?', a: 'Candy AI erstattet in der Regel innerhalb von 24 Stunden bei Kartenzahlung und höchstens 20 verbrauchten Tokens; in der EU und im UK gilt beim Erstkauf ein 14-tägiges Widerrufsrecht. Die Erstattungsrichtlinie von Nomi, erneut gelesen am 29. November 2026, schließt Erstattungen außer nach Ermessen aus, auch für ungenutzte Zeit oder anteilige Monate.' },
+  { q: 'Hat Nomi eine offizielle App?', a: 'Ja, eine offizielle iOS-App mit 18+ im US App Store. Eine offizielle Candy-AI-iOS-App haben wir dort nicht gefunden.' },
+];
+const jsonld = [
+  { '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: lang, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+    about: [ca, nm].map((p) => ({ '@type': 'WebApplication', name: p.name, url: (p as any).home, applicationCategory: 'LifestyleApplication' })),
+    mainEntity: { '@type': 'ItemList', numberOfItems: 2, itemListElement: [ca, nm].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } },
+  { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="Candy AI vs Nomi: Preise und Erstattung" description="Candy AI vs Nomi: Gratis-Limits, veröffentlichte Preise, Tokens oder Credit-Pakete, Kündigung und Erstattung, mit offiziellen Quellen und Prüfterminen."
+  crumbs={[{ name: CATS_L[lang].ai.name, href: CATS_L[lang].ai.hub }, { name: 'Candy AI vs Nomi', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">KI-Begleiter · Vergleich</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">Candy AI verkauft ein knappes Gratis-Kontingent plus ein Abo in Euro und Tokens. Nomi listet Dollar-Tarife und Credit-Pakete im US App Store und beschreibt in der offiziellen Wiki ein deutlich größeres tägliches Gratis-Limit. Auch die Erstattungsregeln unterscheiden sich stark.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: SITE.author })}></span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">Recherchierter Vergleich. Die Candy-AI-Preise stammen von candy.ai/subscriptions, geöffnet aus Deutschland am 29. November 2026. App-Store-Preise und Erstattungsrichtlinie von Nomi wurden am selben Tag erneut gelesen. Die offizielle Nomi-Wiki (Gratis-Tarif) lud bei diesem Versuch nicht; das sagen wir unten, statt eine neue Zahl zu erfinden.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Kurz entschieden</h2>
+      <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+        <div class="verdict"><strong>Candy AI passt, wenn…</strong><p class="small">du ein dokumentiertes Widerrufsrecht in der EU, den Buchungstext „EverAI“ und den aus Deutschland gezeigten 12-Monats-Preis von 3,99 € im Monat willst. Der Gratis-Tarif ist sehr knapp. Bewertung: {ca.score.toFixed(1)}/10.</p></div>
+        <div class="verdict"><strong>Nomi passt, wenn…</strong><p class="small">du eine offizielle iOS-App und ein großes tägliches Gratis-Limit (laut Wiki) willst. Erstattungen stehen nur im Ermessen von Nomi. Bewertung: {nm.score.toFixed(1)}/10.</p></div>
+      </div>
+    </section>
+    <section style="margin-bottom:28px"><h2>Im direkten Vergleich</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Candy AI vs Nomi</caption>
+        <thead><tr><th scope="col">Thema</th><th scope="col">Candy AI</th><th scope="col">Nomi</th></tr></thead>
+        <tbody>{rows.map(([topic, a, as, b, bs]) => <tr><th scope="row">{topic}</th><td>{a}{as.map(([p, f]) => <Src p={p} f={f} />)}</td><td>{b}{bs.map(([p, f]) => <Src p={p} f={f} />)}</td></tr>)}</tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:8px">„Nicht dokumentiert“ heißt, wir haben es auf den geprüften offiziellen Seiten nicht gefunden. Die Formulierung zum Nomi-Gratis-Tarif stützt sich weiter auf die Wiki-Prüfung vom 28. November 2026.</p>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>Preise und Gratis-Zugang</h2>
+      <p>Der Gratis-Tarif von Candy AI erlaubt insgesamt 5 Nachrichten, eine eigene Figur und ein Bild.<Src p="candy-ai" f="free" /> Premium wurde aus Deutschland am 29. November 2026 mit 3,99 € im Monat im 12-Monats-Tarif, 8,99 € im Monat im 3-Monats-Tarif oder 9,99 € im ersten Monat, danach 13,99 €, angezeigt.<Src p="candy-ai" f="price" /> Bezahlte Tarife enthalten unbegrenzten Chat und 100 Tokens im Monat; Premium Plus nennt 330 Tokens, 20 Speicherplätze und 5 Chat-Klone, ohne öffentlichen Preis.<Src p="candy-ai" f="paid" /><Src p="candy-ai" f="plus" /> Tokens braucht es für Bilder, Video, Stimme und private Pakete.<Src p="candy-ai" f="tokens" /> Siehe <a href="/de/guides/candy-ai-pricing/">Candy AI Kosten</a>.</p>
+      <p>Die offizielle Nomi-Wiki beschreibt einen unbefristeten Gratis-Tarif mit 50 Nachrichten am Tag.<Src p="nomi" f="free" /> Diese Wiki-Seite konnten wir am 29. November 2026 nicht erneut laden (Zeitüberschreitung), deshalb gilt der Satz nicht als heute erneut geprüft. Die US-App-Store-Liste, am selben Tag erneut gelesen, zeigt Standard Plan 15,99 USD, Quarterly 39,99 USD, Yearly 99,99 USD, Launch Plan Monthly 9,99 USD, Launch Plan Yearly 59,99 USD und Credit-Pakete von 4,99 USD (40 Credits) bis 99,99 USD (1.800 Credits).<Src p="nomi" f="iap" /> Die Liste sagt nicht, was Launch gegenüber Standard enthält. Nach einem Downgrade laufen Einzelchats weiter, Gruppenchats, Video und Stimme werden schreibgeschützt.<Src p="nomi" f="downgrade" /></p>
+      <h2>Erstattung und Kündigung</h2>
+      <p>Candy AI erlaubt in der Regel eine Erstattung innerhalb von 24 Stunden bei Kartenzahlung und höchstens 20 verbrauchten Tokens, plus ein 14-tägiges Widerrufsrecht in der EU und im UK beim Erstkauf, gekürzt um das bereits Genutzte.<Src p="candy-ai" f="refund" /><Src p="candy-ai" f="euwithdraw" /> Gekündigt wird unter My Profile &gt; Settings &gt; Unsubscribe; ein Pausieren ist nicht möglich.<Src p="candy-ai" f="cancelhow" /><Src p="candy-ai" f="nopause" /> Auf dem Kontoauszug steht „EverAI“.<Src p="candy-ai" f="billing" /></p>
+      <p>Die Erstattungsrichtlinie von Nomi, erneut gelesen am 29. November 2026, schließt Erstattungen wegen Reue, Nichtnutzung oder Unzufriedenheit aus und erklärt Zahlungen außer nach Ermessen von Nomi für nicht erstattbar, auch für ungenutzte Zeit, anteilige Monate und Downgrades.<Src p="nomi" f="refund" /> Gekündigt wird auf der Plattform des Kaufs; das Löschen der App kündigt nicht.<Src p="nomi" f="cancel" /> Einen dokumentierten Buchungstext haben wir auf den heute erneut gelesenen offiziellen Seiten nicht gefunden.</p>
+    </div>
+    <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Bewertungen und Quellen</h2><PlatformCard p={ca} /><PlatformCard p={nm} /></section>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Häufige Fragen</h2>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p class="small muted">Mehr: <a href="/de/reviews/candy-ai/">Candy-AI-Test</a> · <a href="/de/compare/candy-ai-vs-replika/">Candy AI vs Replika</a> · <a href="/de/alternatives/candy-ai/">Candy-AI-Alternativen</a> · <a href="/de/best/free-ai-girlfriend-apps/">Kostenlose KI-Freundin-Apps</a>.</p>
+    </section>
+  </div>
+</Base>

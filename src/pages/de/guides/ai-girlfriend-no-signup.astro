@@ -1,0 +1,72 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Src from '../../../components/Src.astro';
+import { SITE, byId, abs, maxChecked } from '../../../lib/data';
+import { localeFromPath, CATS_L, locPath, detailUrlL, fmtDateL, t } from '../../../lib/i18n';
+const order = ['nomi', 'replika', 'kindroid', 'candy-ai'] as const;
+const ps = order.map((id) => byId(id));
+const lang = localeFromPath(Astro.url.pathname);
+const url = Astro.url.pathname;
+const checked = maxChecked([...order]);
+const h1 = 'Kostenlose KI-Freundin ohne Anmeldung: was offizielle Seiten wirklich sagen';
+const faqs = [
+  { q: 'Gibt es eine kostenlose KI-Freundin ohne Anmeldung?', a: 'Für Candy AI, Replika, Nomi und Kindroid dokumentieren die geprüften offiziellen Seiten keinen Weg, dauerhaft privat zu chatten, ohne ein Konto anzulegen. „Ohne Anmeldung“ wird in Suchergebnissen oft mit „ohne Kreditkarte“ oder mit einem Gratis-Tarif verwechselt, der trotzdem ein Konto braucht. Die Gratis-Tarife nach der Registrierung stehen in einem eigenen Ranking.' },
+  { q: 'Kann ich Candy AI ohne Registrierung starten?', a: 'Die offizielle Abo-Seite, geöffnet aus Deutschland am 29. November 2026, zeigt Tarif-Buttons, die ein Registrierungsfenster öffnen. Einen dokumentierten Gäste- oder kontofreien Chat haben wir auf dieser Seite nicht gefunden.' },
+  { q: 'Funktioniert Kindroid ohne Konto?', a: 'Die offiziellen Docs beschreiben eine einmalige Vorschau für ein neues Konto, danach wird das Konto schreibgeschützt, bis du ein Abo abschließt. Diese Formulierung setzt ein Konto voraus. Diese Docs haben wir am 29. November 2026 nicht erneut gelesen (letzte Prüfung: 28. November 2026).' },
+  { q: 'Wo vergleiche ich die Gratis-Tarife selbst?', a: 'Auf unserer Seite zu kostenlosen KI-Freundin-Apps, die auflistet, was jede App ohne Bezahlung erlaubt, nachdem du ein Konto hast.' },
+];
+const jsonld = [
+  { '@type': 'WebPage', name: h1, url: abs(url), dateModified: checked, inLanguage: lang, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@id': SITE.url + '/#org' },
+    mainEntity: { '@type': 'ItemList', numberOfItems: ps.length, itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(detailUrlL(p, lang)) })) } },
+  { '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="KI-Freundin ohne Anmeldung: was dokumentiert ist" description="Geht Candy AI, Replika, Nomi oder Kindroid ohne Anmeldung? Wir haben offizielle Seiten geprüft und trennen das vom Ranking der Gratis-Tarife."
+  crumbs={[{ name: CATS_L[lang].ai.name, href: CATS_L[lang].ai.hub }, { name: 'KI-Freundin ohne Anmeldung', href: url }]} jsonld={jsonld}>
+  <div class="wrap">
+    <div class="rev-head" style="grid-template-columns:1fr">
+      <div>
+        <p class="eyebrow">KI-Begleiter · Konto gegen Gästenutzung</p>
+        <h1>{h1}</h1>
+        <p class="lead muted" style="font-size:1.1rem">Wer nach einer „kostenlosen KI-Freundin ohne Anmeldung“ sucht, will meist chatten, ohne ein Konto anzulegen. Das ist eine andere Frage als ein Gratis-Tarif nach der Registrierung. Diese Seite hält fest, was offizielle Seiten zum Konto sagen. Die Nachrichtenlimits nach der Anmeldung stehen im Ranking der <a href="/de/best/free-ai-girlfriend-apps/">kostenlosen KI-Freundin-Apps</a>.</p>
+        <div class="byline"><span class="avatar" aria-hidden="true"></span><span set:html={t(lang, 'byTeam', { author: SITE.author })}></span><span>·</span><span>{t(lang, 'factsChecked', { date: fmtDateL(checked, lang) })}</span><span>·</span><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></div>
+        <p class="disc">Recherchierter Leitfaden: für die vier von uns bewerteten Apps haben wir keinen dokumentierten Chat ohne Konto gefunden. Dritte „Ohne-Anmeldung“-Chatseiten, die wir nicht geprüft haben, listen wir nicht. Fehlende Dokumentation bleibt als solche stehen.</p>
+      </div>
+    </div>
+    <section style="margin-bottom:28px"><h2>Konto-Pflicht im Überblick</h2>
+      <div class="tbl-wrap"><table class="cmp"><caption class="sr-only">Ob offizielle Seiten eine Nutzung ohne Konto dokumentieren</caption>
+        <thead><tr><th scope="col">App</th><th scope="col">Dokumentierter Chat ohne Konto?</th><th scope="col">Was offizielle Seiten sagen</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nomi</th><td>Auf den heute erneut gelesenen Seiten nicht dokumentiert</td><td>Die Erstattungsrichtlinie beschreibt einen Gratis-Tarif nach dem Downgrade eines bestehenden Kontos. Die offizielle Wiki (Gratis-Tarif, 50 Nachrichten am Tag) lud am 29. November 2026 nicht</td></tr>
+          <tr><th scope="row">Replika</th><td>Nicht dokumentiert</td><td>Die Hilfe beschreibt Tarife und die Kontolöschung in der App oder unter my.replika.com und setzt damit ein Konto voraus</td></tr>
+          <tr><th scope="row">Kindroid</th><td>Nicht dokumentiert</td><td>Die Docs beschreiben eine einmalige Vorschau für ein neues Konto, danach ein schreibgeschütztes Konto bis zum Abo</td></tr>
+          <tr><th scope="row">Candy AI</th><td>Nicht dokumentiert</td><td>Die Abo-Seite, geöffnet aus Deutschland am 29. November 2026, zeigt Tarif-Buttons, die ein Registrierungsfenster öffnen</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <div class="prose" style="padding-bottom:20px">
+      <h2>Was „ohne Anmeldung“ oft vermischt</h2>
+      <p>Hinter derselben Suche stecken drei verschiedene Dinge:</p>
+      <ul>
+        <li><strong>Gar kein Konto</strong> — als Gast chatten, ohne Login. Das konnten wir für Candy AI, Replika, Nomi und Kindroid auf offiziellen Seiten nicht belegen.</li>
+        <li><strong>Keine Kreditkarte</strong> — einen Gratis-Tarif nach der Registrierung starten, ohne Zahlungsdaten. Das ist nicht dasselbe wie ohne Anmeldung.</li>
+        <li><strong>Ein Gratis-Kontingent nach der Anmeldung</strong> — tägliche oder einmalige Limits, verglichen in unserem <a href="/de/best/free-ai-girlfriend-apps/">Gratis-Tarif-Ranking</a>.</li>
+      </ul>
+      <h2>Candy AI</h2>
+      <p>Die offizielle Abo-Seite, geöffnet aus Deutschland am 29. November 2026, zeigt „Get Started“-Buttons, die ein Registrierungsfenster öffnen. Einen dokumentierten Gäste-Chat oder den Satz, man könne ohne Konto Nachrichten senden, haben wir dort nicht gefunden.<Src p="candy-ai" f="price" /> Der Gratis-Tarif selbst (insgesamt 5 Nachrichten) steht im Hilfe-Center und gehört trotzdem zu einem Nutzerkonto.<Src p="candy-ai" f="free" /></p>
+      <h2>Replika</h2>
+      <p>Die Replika-Hilfe dokumentiert den Tarif Free Use und bezahlte Stufen und erklärt, dass Konten in der App oder unter my.replika.com gelöscht werden.<Src p="replika" f="plans" /><Src p="replika" f="delete" /> Diese Seiten setzen ein bestehendes Konto voraus. Einen dokumentierten Weg ohne Konto haben wir nicht gefunden. Diese Hilfeartikel waren am 29. November 2026 bereits geprüft.</p>
+      <h2>Nomi</h2>
+      <p>Die offizielle Erstattungsrichtlinie von Nomi, erneut gelesen am 29. November 2026, spricht vom Downgrade „deines Kontos“ auf den Gratis-Tarif, danach laufen Einzelchats weiter.<Src p="nomi" f="downgrade" /><Src p="nomi" f="refund" /> Das ist ein Konto mit Gratis-Tarif, keine Nutzung ohne Anmeldung. Die offizielle Wiki beschreibt einen unbefristeten Gratis-Tarif mit 50 Nachrichten am Tag,<Src p="nomi" f="free" /> aber diese Wiki-Seite lud am 29. November 2026 nicht. Die US-App-Store-Liste, am selben Tag erneut gelesen, gilt für eine App, die sich in ein Nomi-Konto einloggt.<Src p="nomi" f="app" /></p>
+      <h2>Kindroid</h2>
+      <p>Die offiziellen Abo-Docs von Kindroid sagen, es gibt keinen dauerhaften Gratis-Tarif: jede Person bekommt eine einmalige Vorschau für ein neues Konto (50 Nachrichten, in manchen Regionen 15, plus ein kleines Selfie- und Audio-Kontingent), danach wird das Konto schreibgeschützt, bis du ein Abo abschließt.<Src p="kindroid" f="nofree" /> „Vorschau für ein neues Konto“ ist das Gegenteil von ohne Anmeldung. Diese Seite haben wir zuletzt am 28. November 2026 gelesen und heute nicht erneut geöffnet.</p>
+      <h2>Warum wir keine anderen „Ohne-Anmeldung“-Seiten listen</h2>
+      <p>Suchergebnisse verweisen oft auf unbenannte Web-Chat-Demos, die wir nicht bewertet, nicht geprüft und deren Altersprüfung, Datenschutz oder Preise wir nicht gelesen haben. Diese Website behandelt nur Plattformen nach unserer veröffentlichten Methode. Dokumentiert eine offizielle Seite später einen Gästezugang für eine der Apps oben, aktualisieren wir diesen Leitfaden.</p>
+    </div>
+    <section class="prose" style="padding-bottom:36px">
+      <h2>Häufige Fragen</h2>
+      {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p class="small muted">Siehe auch: <a href="/de/best/free-ai-girlfriend-apps/">Kostenlose KI-Freundin-Apps</a> · <a href="/de/best/ai-girlfriend-apps/">Beste KI-Freundin-Apps</a> · <a href="/de/compare/candy-ai-vs-nomi/">Candy AI vs Nomi</a> · <a href="/de/alternatives/replika/">Replika-Alternativen</a>.</p>
+    </section>
+  </div>
+</Base>

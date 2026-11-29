@@ -1509,6 +1509,11 @@
           "text": "Optional two-factor authentication with an authenticator app.",
           "source": "https://help.fanvue.com/en/articles/17505253-two-factor-authentication-2fa",
           "checked": "2026-11-29"
+        },
+        "subprice": {
+          "text": "Creators can set a monthly subscription price from $3.99 to $100, and can also sell subscriptions in bundles.",
+          "source": "https://help.fanvue.com/en/articles/7860744-how-do-i-set-or-change-my-subscription-price",
+          "checked": "2026-11-29"
         }
       }
     },

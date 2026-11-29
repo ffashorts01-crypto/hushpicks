@@ -1,6 +1,4 @@
 ---
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource-variable/fraunces/wght.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -9,11 +7,18 @@ import Consent from '../components/Consent.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE, abs } from '../lib/data';
 import { localeFromPath, pairPaths, locPath, t, OG_LOCALE, LANGS, type Lang } from '../lib/i18n';
+import RelatedBlock from '../components/RelatedBlock.astro';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import interCyrillic from '@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url';
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
 
 interface Crumb { name: string; href: string }
 interface Props { title: string; description: string; crumbs?: Crumb[]; jsonld?: object[]; noindex?: boolean; stickyCta?: boolean; ogType?: string; lang?: Lang }
 const { title, description, crumbs = [], jsonld = [], noindex = false, ogType = 'website' } = Astro.props;
 const lang: Lang = Astro.props.lang ?? localeFromPath(Astro.url.pathname);
+if (lang === 'ru') await import('../styles/fonts-ru.css');
+else await import('../styles/fonts-latin.css');
+const preloads = lang === 'ru' ? [interCyrillic, interLatin] : [interLatin, frauncesLatin];
 const ogImage = SITE.url + '/og-default.png';
 const canonical = abs(Astro.url.pathname);
 const pair = pairPaths(Astro.url.pathname);
@@ -34,6 +39,7 @@ const umami = SITE.analytics.umami;
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {preloads.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
   <title>{title}</title>
   <meta name="description" content={description} />
   {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
@@ -69,7 +75,7 @@ const umami = SITE.analytics.umami;
   <div class="disclosure-bar"><div class="wrap"><span>{t(lang, 'disclosure')}</span> <a href={locPath('/affiliate-disclosure/', lang)}>{t(lang, 'disclosureLink')}</a></div></div>
   <Header />
   {crumbs.length > 0 && <Breadcrumbs crumbs={crumbs} />}
-  <main id="main"><slot /></main>
+  <main id="main"><slot /><RelatedBlock /></main>
   <Footer />
   <AgeGate />
   <Consent enabled={Boolean(umami.enabled && umami.websiteId)} />
