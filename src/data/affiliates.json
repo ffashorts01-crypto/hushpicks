@@ -76,10 +76,10 @@
     "stripchat": {
       "name": "Stripchat",
       "go": "https://hushpicks.com/go/stripchat/",
-      "url": "TODO",
+      "url": "https://go.whitetrafsa.com?userId=6e63248465fd7120a0918d93a305b182871960ca1cd568d6b132afc1700c40de",
       "fallback": "https://stripchat.com/",
-      "network": "TODO",
-      "status": "todo",
+      "network": "Stripcash",
+      "status": "active",
       "subid_param": "TODO"
     },
     "chaturbate": {
