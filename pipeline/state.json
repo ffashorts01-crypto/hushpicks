@@ -29,6 +29,20 @@
         "ru": 0.0314
       },
       "cost_usd": 0.095
+    },
+    {
+      "ts": "2026-11-30T08:51:14.430Z",
+      "path": "alternatives/chaturbate",
+      "status": "published",
+      "title": "Chaturbate Alternatives: Top Cam Sites Compared (2026)",
+      "locales": [
+        "de"
+      ],
+      "loc_cost_usd": {
+        "de": 0.0186,
+        "ru": 0
+      },
+      "cost_usd": 0.0319
     }
   ]
 }
