@@ -33,10 +33,10 @@
     },
     {
       "id": "inactive",
-      "text": "An inactive status fee of $5 a month can be taken from the Fansly Wallet (not your card) after a long period without use, until the wallet is empty or you log in again.",
+      "text": "An inactive status charge of $5 a month may be applied if your account has no activity for 12 consecutive months. The fee is deducted only from your Fansly Wallet, not from your saved payment method, and repeats monthly until the balance reaches $0 or you log back in.",
       "source": "https://help.fansly.com/en/articles/12328836-what-is-an-inactive-status-charge",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "av",
@@ -85,7 +85,7 @@
       "text": "Fansly says your payment details are not stored on Fansly and payments go through third-party processors; 2FA with an authenticator app is available.",
       "source": "https://help.fansly.com/en/articles/10544579-is-my-account-information-secure",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "length",

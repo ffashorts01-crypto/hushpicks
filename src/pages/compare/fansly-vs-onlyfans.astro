@@ -18,7 +18,7 @@ const rows: [string, string, [string, string][], string, [string, string][]][] =
   ['Age verification', 'Ondato selfie (sometimes ID) in the UK, Australia, Brazil, Germany and several US states', [['fansly', 'av']], 'Age and identity confirmed before opening an account', [['onlyfans', 'age']]],
   ['Bank statement', 'Not documented', [], '"OnlyFans", "OF" or "OnlyFans.com"', [['onlyfans', 'statement']]],
   ['Account security', 'Payment details not stored on Fansly; 2FA with an authenticator app', [['fansly', 'nostore']], 'Not documented in the sources we checked', []],
-  ['Inactive fee', '$5 a month from the Fansly Wallet after long inactivity (not your card)', [['fansly', 'inactive']], 'None documented', []],
+  ['Inactive fee', '$5 a month from the Fansly Wallet after 12 months with no activity (not your card)', [['fansly', 'inactive']], 'None documented', []],
   ['Discovery', 'Personalised For You Page', [['fansly', 'fyp']], 'Not documented in the sources we checked', []],
   ['Delete account', 'Not documented in the sources we checked', [], 'In Settings; cannot be undone', [['onlyfans', 'delete']]],
 ];
@@ -58,7 +58,7 @@ const jsonld = [{ '@type': 'WebPage', name: h1, url: abs(url), dateModified: che
       <h2>Refunds and disputes</h2>
       <p>OnlyFans says all subscriptions are non-refundable.<Src p="onlyfans" f="cancel" /> Fansly purchases are generally final too, but a subscription may be refunded to your Fansly balance if a creator fails to deliver promised content and blocks you, and other cases can go to support for review.<Src p="fansly" f="refund" /> To dispute a charge, Fansly asks you to email support with the transaction ID, date, amount and evidence.<Src p="fansly" f="dispute" /></p>
       <h2>Privacy and fees</h2>
-      <p>OnlyFans states that card statements show "OnlyFans", "OF" or "OnlyFans.com".<Src p="onlyfans" f="statement" /> We could not find Fansly's statement name documented. Fansly says your payment details are not stored on Fansly and offers 2FA with an authenticator app.<Src p="fansly" f="nostore" /> One Fansly-specific cost: after a long period without use, a $5 monthly inactive status fee can be taken from your Fansly Wallet balance, not your card.<Src p="fansly" f="inactive" /></p>
+      <p>OnlyFans states that card statements show "OnlyFans", "OF" or "OnlyFans.com".<Src p="onlyfans" f="statement" /> We could not find Fansly's statement name documented. Fansly says your payment details are not stored on Fansly and offers 2FA with an authenticator app.<Src p="fansly" f="nostore" /> One Fansly-specific cost: after 12 consecutive months with no activity, a $5 monthly inactive status fee can be taken from your Fansly Wallet balance, not your card.<Src p="fansly" f="inactive" /></p>
       <h2>What you keep</h2>
       <p>On Fansly, media you buy cannot be downloaded but stays viewable in your Media Collection;<Src p="fansly" f="collection" /> content you received in return for a tip may not stay available.<Src p="fansly" f="tipcontent" /></p>
     </div>

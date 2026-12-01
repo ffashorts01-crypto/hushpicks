@@ -260,7 +260,7 @@
         "tiers": "Es kann mehrere Stufen geben; ein Wechsel startet die neue Stufe zum vollen Preis und verwirkt die restliche Laufzeit der alten.",
         "renew": "Auto-Renew ist standardmäßig an und lässt sich pro Abo ausschalten; der Zugang bleibt bis zum Ende des Zeitraums.",
         "usd": "Alle Käufe und Trinkgelder werden in USD angezeigt und verarbeitet.",
-        "inactive": "Eine Inaktivitätsgebühr von 5 USD im Monat kann nach längerer Nichtnutzung aus dem Fansly-Wallet (nicht von der Karte) abgezogen werden, bis das Wallet leer ist oder du dich wieder anmeldest.",
+        "inactive": "Eine Inaktivitätsgebühr von 5 USD im Monat kann anfallen, wenn ein Konto 12 Monate in Folge keine Aktivität hat. Die Gebühr wird nur aus dem Fansly-Wallet abgezogen, nicht von der hinterlegten Zahlungsmethode, und wiederholt sich monatlich, bis das Guthaben 0 USD erreicht oder du dich wieder anmeldest.",
         "av": "Eine Altersprüfung über Ondato (Live-Selfie, manchmal Ausweis) ist im Vereinigten Königreich, in Australien, Brasilien und Deutschland sowie in mehreren US-Bundesstaaten nötig; Fansly erhält nur die Bestätigung.",
         "fyp": "Eine personalisierte For-You-Seite empfiehlt Creatorinnen und Creator über die bereits gefolgten hinaus.",
         "collection": "Gekaufte Medien können nicht heruntergeladen werden, bleiben aber in deiner Media Collection sichtbar.",

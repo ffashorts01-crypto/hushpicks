@@ -20,7 +20,7 @@ const rows: [string, string, [string, string][], string, [string, string][]][] =
   ['Altersprüfung', 'Ondato-Selfie (manchmal Ausweis) in DE, UK, Australien, Brasilien und mehreren US-Bundesstaaten', [['fansly', 'av']], 'Alter und Identität vor der Kontoeröffnung bestätigt', [['onlyfans', 'age']]],
   ['Kontoauszug', 'Nicht dokumentiert', [], '„OnlyFans“, „OF“ oder „OnlyFans.com“', [['onlyfans', 'statement']]],
   ['Kontosicherheit', 'Zahlungsdaten nicht bei Fansly gespeichert; 2FA mit Authenticator-App', [['fansly', 'nostore']], 'In den geprüften Quellen nicht dokumentiert', []],
-  ['Inaktivitätsgebühr', '5 USD im Monat aus dem Fansly-Wallet nach längerer Nichtnutzung (nicht von der Karte)', [['fansly', 'inactive']], 'Keine dokumentiert', []],
+  ['Inaktivitätsgebühr', '5 USD im Monat aus dem Fansly-Wallet nach 12 Monaten ohne Aktivität (nicht von der Karte)', [['fansly', 'inactive']], 'Keine dokumentiert', []],
   ['Entdeckung', 'Personalisierte For-You-Seite', [['fansly', 'fyp']], 'In den geprüften Quellen nicht dokumentiert', []],
   ['Konto löschen', 'In den geprüften Quellen nicht dokumentiert', [], 'In den Einstellungen; unwiderruflich', [['onlyfans', 'delete']]],
 ];
@@ -68,7 +68,7 @@ const jsonld = [
       <h2>Rückerstattung und Einwände</h2>
       <p>OnlyFans sagt, alle Abos seien nicht erstattungsfähig.<Src p="onlyfans" f="cancel" /> Auch Fansly-Käufe sind in der Regel endgültig, ein Abo kann aber auf das Fansly-Guthaben erstattet werden, wenn zugesagte Inhalte ausbleiben und du blockiert wirst; andere Fälle kann der Support prüfen.<Src p="fansly" f="refund" /> Für einen Einwand verlangt Fansly eine E-Mail an den Support mit Transaktions-ID, Datum, Betrag und Belegen.<Src p="fansly" f="dispute" /></p>
       <h2>Datenschutz und Gebühren</h2>
-      <p>OnlyFans gibt an, auf dem Kontoauszug stünden „OnlyFans“, „OF“ oder „OnlyFans.com“.<Src p="onlyfans" f="statement" /> Den Buchungstext von Fansly haben wir nicht dokumentiert gefunden. Fansly sagt, Zahlungsdaten würden nicht bei Fansly gespeichert, und bietet 2FA mit Authenticator-App.<Src p="fansly" f="nostore" /> Eine Fansly-spezifische Kostenstelle: nach längerer Nichtnutzung kann eine monatliche Inaktivitätsgebühr von 5 USD aus dem Fansly-Wallet gezogen werden, nicht von der Karte.<Src p="fansly" f="inactive" /> In Deutschland prüft Fansly das Alter über Ondato.</p>
+      <p>OnlyFans gibt an, auf dem Kontoauszug stünden „OnlyFans“, „OF“ oder „OnlyFans.com“.<Src p="onlyfans" f="statement" /> Den Buchungstext von Fansly haben wir nicht dokumentiert gefunden. Fansly sagt, Zahlungsdaten würden nicht bei Fansly gespeichert, und bietet 2FA mit Authenticator-App.<Src p="fansly" f="nostore" /> Eine Fansly-spezifische Kostenstelle: nach 12 Monaten in Folge ohne Aktivität kann eine monatliche Inaktivitätsgebühr von 5 USD aus dem Fansly-Wallet gezogen werden, nicht von der Karte.<Src p="fansly" f="inactive" /> In Deutschland prüft Fansly das Alter über Ondato.</p>
       <h2>Was dir bleibt</h2>
       <p>Bei Fansly lassen sich gekaufte Medien nicht herunterladen, bleiben aber in der Media Collection sichtbar;<Src p="fansly" f="collection" /> Inhalte für ein Trinkgeld können wieder verschwinden.<Src p="fansly" f="tipcontent" /></p>
     </div>

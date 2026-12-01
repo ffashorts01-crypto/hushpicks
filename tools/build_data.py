@@ -442,7 +442,7 @@ sig("fanvue", S1=["delete"], S3=["av"], S4=["anon","twofa"], T1=["cancel"], T2=[
 PL("fanvue")["pros"]=[("Price never goes up without your agreement","pricechange"),("Reminder 24 hours before a trial converts","reminder"),("Anonymous fan profiles, optional 2FA","anon,twofa"),("Billed in local currency, several payment options","currency,pay")]
 PL("fanvue")["cons"]=[("Mostly non-refundable; refunds are case-by-case","refund,norefund"),("Transaction fee and VAT can be added on top of the creator's price","vat"),("No PayPal","pay"),("AI creators sit alongside human creators; check the AI tag","aitag")]
 
-setf("fansly","inactive","An inactive status fee of $5 a month can be taken from the Fansly Wallet (not your card) after a long period without use, until the wallet is empty or you log in again.")
+setf("fansly","inactive","An inactive status charge of $5 a month may be applied if your account has no activity for 12 consecutive months. The fee is deducted only from your Fansly Wallet, not from your saved payment method, and repeats monthly until the balance reaches $0 or you log back in.")
 setf("fansly","av","Age verification through Ondato (live selfie, sometimes ID) is required in the UK, Australia, Brazil and Germany and in several US states; Fansly receives only the confirmation.")
 addf("fansly",
  F("refund","Purchases are generally final; a subscription may be refunded to your Fansly balance if a creator fails to deliver promised content and blocks you, and other cases can be sent to support for case-by-case review.","fs_refund",d=D2),

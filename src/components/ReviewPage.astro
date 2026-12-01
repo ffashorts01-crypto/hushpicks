@@ -11,8 +11,9 @@ interface Toc { id: string; label: string }
 interface Props {
   id: string; title: string; description: string; h1: string; lead: string; skipIf: string;
   quick: QF[]; toc: Toc[]; appCategory: string; offers?: { price: string; priceCurrency: string; note?: string }; published: string;
+  faqs?: { q: string; a: string }[];
 }
-const { id, title, description, h1, lead, skipIf, quick, toc, appCategory, offers, published } = Astro.props;
+const { id, title, description, h1, lead, skipIf, quick, toc, appCategory, offers, published, faqs } = Astro.props;
 const lang = localeFromPath(Astro.url.pathname);
 const p = byId(id) as any;
 const c = CATS_L[lang][p.category as Cat];
@@ -31,6 +32,12 @@ const jsonld = [{
   itemReviewed, reviewRating: { '@type': 'Rating', ratingValue: p.score, bestRating: 10, worstRating: 1 },
   reviewBody: description,
 }];
+if (faqs?.length) {
+  jsonld.push({
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
 const howHref = locPath('/how-we-rate/', lang);
 const contactHref = locPath('/contact/', lang);
 const methodLink = `<a href="${howHref}">${t(lang, 'publishedMethod')}</a>`;

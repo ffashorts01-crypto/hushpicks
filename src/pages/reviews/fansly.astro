@@ -2,55 +2,68 @@
 import ReviewPage from '../../components/ReviewPage.astro';
 import Src from '../../components/Src.astro';
 const P = 'fansly';
+const faqs = [
+  { q: 'Is Fansly safe?', a: 'Fansly’s help center says payment details are never saved on Fansly and that payments go through third-party processors. Two-factor authentication with an authenticator app is available. Only the profile details you choose to share are visible to others; Fansly says personal data is encrypted and not shared. Where the law requires an age check, verification is done by Ondato, and Fansly receives only the confirmation. Official help pages we checked do not publish a bank-statement billing descriptor, so if a charge looks unfamiliar, start with your Fansly transaction history and, if needed, email support with the transaction ID, date, amount and evidence. Also watch the $5 monthly inactivity fee on wallet balances.' },
+  { q: 'What is the Fansly inactivity fee?', a: 'Fansly’s help center says an inactive status charge may be applied if your account has no activity for 12 consecutive months. The fee is $5 a month, taken only from your Fansly Wallet, not from your saved payment method, and it repeats until the balance reaches $0 or you log back in. The same article says you can avoid it by logging in from time to time, making a purchase or sending a tip, or keeping an active subscription. We checked this on the official help page on 1 December 2026.' },
+  { q: 'How does Fansly billing work?', a: 'All purchases and tips are shown and processed in US dollars. Each creator sets subscription prices and can offer several tiers, first-month promotions, private codes and multi-month plans. Auto-renew is on by default and can be switched off per subscription; access continues to the end of the period. Most subscriptions run from calendar day to calendar day, and the end date is shown at checkout and on your Subscriptions page. Switching tier starts the new one at full price and you lose the time left on the old one.' },
+  { q: 'Are Fansly prices in USD?', a: 'Yes. All purchases and tips are shown and processed in US dollars.' },
+  { q: 'Is following on Fansly free?', a: 'Yes. Following is free; you pay only when you subscribe or buy media.' },
+  { q: 'Can I get a refund on Fansly?', a: 'Usually not. Purchases are generally final. The documented exception is a subscription refunded to your Fansly balance if a creator fails to deliver promised content and blocks you; other cases are reviewed by support.' },
+  { q: 'Fansly or OnlyFans?', a: 'On both platforms creators set the price and billing is in US dollars. Fansly offers free following, multiple tiers, first-month deals and a For You discovery feed, plus a documented refund-to-balance path if a creator fails to deliver promised content and blocks you. After 12 months with no activity, Fansly may take a $5 monthly fee from your wallet, not your card. OnlyFans documents a $4.99–$50 price range, that charges appear as “OnlyFans”, “OF” or “OnlyFans.com”, and that subscriptions are non-refundable; it also documents account deletion in Settings, which we did not find on Fansly’s help pages.' },
+];
 ---
 <ReviewPage id={P} published="2026-11-29" appCategory="SocialNetworkingApplication"
-  title="Fansly Review for Fans (2026): Is It Safe? How It Works"
-  description="Fansly reviewed for fans: free following, tiers, auto-renew, USD billing, the inactive fee, refunds, age checks and account security, from its help center."
-  h1="Fansly review for fans: how it works and is it safe?"
-  lead="Fansly is a fan subscription platform where following is free and creators sell tiers, promotions and individual media. Here is what its help center says about paying, renewals, refunds, fees and privacy."
+  title="Fansly Review 2026: Prices, Fees, Safety & Is It Worth It?"
+  description="Is Fansly worth it in 2026? Official pages on USD prices, the $5 inactivity fee after 12 months, auto-renew, refunds, privacy and whether it is safe."
+  h1="Fansly review 2026: prices, fees, safety and is it worth it?"
+  lead="Fansly is a fan subscription platform where following is free and creators sell tiers, promotions and individual media. Here is what its help center says about prices, billing, the $5 inactivity fee, refunds and privacy."
   skipIf="you want refunds as a matter of course, billing in your own currency or tiers you can switch without losing time."
+  faqs={faqs}
   quick={[
     { label: 'Following', value: 'Free; subscribing is paid and set by each creator' },
     { label: 'Tiers and deals', value: 'Multiple tiers, first-month promos, private codes, multi-month plans' },
     { label: 'Currency', value: 'USD for all purchases and tips' },
     { label: 'Auto-renew', value: 'On by default; switch off per subscription' },
-    { label: 'Inactive fee', value: '$5 a month from the Fansly Wallet after long inactivity' },
+    { label: 'Inactive fee', value: '$5 a month from the Fansly Wallet after 12 months with no activity' },
     { label: 'Refunds', value: 'Generally final; some cases refunded to your Fansly balance' },
     { label: 'Age checks', value: 'Ondato selfie (sometimes ID) in the UK, Australia, Brazil, Germany and several US states' },
     { label: 'Security', value: 'Card details not stored on Fansly; 2FA available' },
   ]}
-  toc={[{ id: 'quick', label: 'Quick facts' }, { id: 'proscons', label: 'Pros and cons' }, { id: 'how', label: 'How Fansly works' }, { id: 'pay', label: 'Paying and renewals' }, { id: 'fees', label: 'Fees and limits' }, { id: 'safety', label: 'Safety and privacy' }, { id: 'refunds', label: 'Refunds' }, { id: 'faq', label: 'FAQ' }]}>
+  toc={[{ id: 'quick', label: 'Quick facts' }, { id: 'proscons', label: 'Pros and cons' }, { id: 'how', label: 'How Fansly works' }, { id: 'pay', label: 'Paying and renewals' }, { id: 'fees', label: 'Fees and limits' }, { id: 'safety', label: 'Safety and privacy' }, { id: 'refunds', label: 'Refunds' }, { id: 'vs', label: 'Fansly vs OnlyFans' }, { id: 'faq', label: 'FAQ' }]}>
 
   <section id="how"><h2>How Fansly works for fans</h2>
     <p>Following a creator is free; subscribing is paid, and each creator sets the perks and prices.<Src p={P} f="follow" /> A personalised For You Page recommends creators beyond the ones you follow.<Src p={P} f="fyp" /> Media you buy cannot be downloaded but stays viewable in your collection.<Src p={P} f="collection" /> Content you receive in return for a tip may not stay available.<Src p={P} f="tipcontent" /></p>
   </section>
 
-  <section id="pay"><h2>Paying, tiers and renewals</h2>
+  <section id="pay"><h2>How Fansly billing works</h2>
     <p>All purchases and tips are shown and processed in US dollars.<Src p={P} f="usd" /> Creators can offer several tiers. If you switch tier, the new one starts at full price and you lose the time left on the old one.<Src p={P} f="tiers" /> Creators can also run first-month promotions, private discount codes and multi-month plans paid upfront; promotions show the regular price that follows.<Src p={P} f="deals" /></p>
     <p>Auto-renew is on by default and can be switched off per subscription; access continues to the end of the period.<Src p={P} f="renew" /> Most subscriptions run from calendar day to calendar day, and the end date is shown at checkout and on your Subscriptions page.<Src p={P} f="length" /></p>
   </section>
 
-  <section id="fees"><h2>Fees to know about</h2>
-    <p>Fansly can take an inactive status fee of $5 a month from your Fansly Wallet (not your card) after a long period without use, until the wallet is empty or you log in again.<Src p={P} f="inactive" /> If you keep money in the wallet, log in now and then or spend it down.</p>
+  <section id="fees"><h2>The Fansly inactivity fee</h2>
+    <p>Fansly’s help center says an inactive status charge may be applied if your account has no activity for 12 consecutive months. The fee is $5 a month, deducted only from your Fansly Wallet, not from your saved payment method, and it repeats until the balance reaches $0 or you log back in.<Src p={P} f="inactive" /> The same article says you can avoid it by logging in from time to time, making a purchase or sending a tip, or keeping an active subscription. If you keep money in the wallet, log in now and then or spend it down. We checked the official help page on 1 December 2026.</p>
   </section>
 
-  <section id="safety"><h2>Safety, privacy and age checks</h2>
+  <section id="safety"><h2>Is Fansly safe? Privacy, payments and scams</h2>
     <ul>
-      <li><strong>Payments.</strong> Fansly says your payment details are not stored on Fansly; payments go through third-party processors. Two-factor authentication with an authenticator app is available.<Src p={P} f="nostore" /></li>
-      <li><strong>Age verification.</strong> In the UK, Australia, Brazil and Germany and in several US states you verify through Ondato with a live selfie, sometimes an ID; Fansly receives only the confirmation.<Src p={P} f="av" /></li>
+      <li><strong>Payments.</strong> Fansly says your payment information is never saved on Fansly; all payments go through third-party processors. Two-factor authentication with an authenticator app is available.<Src p={P} f="nostore" /></li>
+      <li><strong>Privacy.</strong> The same help article says only the profile details you choose to share are visible to others, and that personal data is encrypted, stored securely and not shared.<Src p={P} f="nostore" /></li>
+      <li><strong>Billing descriptor.</strong> We did not find a documented bank-statement name on the official help pages we checked, so we do not invent one. If a charge looks unfamiliar, check your Fansly transaction history first.</li>
+      <li><strong>Age verification.</strong> In the UK, Australia, Brazil and Germany and in several US states you verify through Ondato with a live selfie, sometimes an ID; Fansly receives only the confirmation. Ondato, according to Fansly, does not store the selfie or ID beyond the check.<Src p={P} f="av" /><Src p={P} f="nostore" /></li>
     </ul>
-    <p>We did not find a documented billing descriptor or self-serve account deletion on the pages we checked, so those count as not met in the score.</p>
+    <p>We also did not find self-serve account deletion on the pages we checked, so that item counts as not met in the score. For a charge you do not recognise, email support with the transaction ID, date, amount and evidence.<Src p={P} f="dispute" /></p>
   </section>
 
   <section id="refunds"><h2>Refunds and disputes</h2>
     <p>Purchases are generally final. A subscription may be refunded to your Fansly balance if a creator fails to deliver promised content and blocks you, and other cases can go to support for case-by-case review.<Src p={P} f="refund" /> To dispute a charge, email support with the transaction ID, date, amount and evidence.<Src p={P} f="dispute" /></p>
   </section>
 
+  <section id="vs"><h2>Fansly vs OnlyFans in short</h2>
+    <p>Creators set prices on both platforms, and both bill in US dollars. Fansly lets you follow for free, offers multiple tiers and first-month deals, and has a For You feed for discovery. It also documents a refund to your Fansly balance if a creator fails to deliver promised content and blocks you. After 12 months with no activity, a $5 monthly fee may be taken from your wallet, not your card.<Src p={P} f="inactive" /> OnlyFans documents a $4.99–$50 monthly range, that statements show “OnlyFans”, “OF” or “OnlyFans.com”, and that subscriptions are non-refundable; account deletion is documented in Settings, which we did not find on Fansly’s help pages. For the full side-by-side, see our <a href="/compare/fansly-vs-onlyfans/">Fansly vs OnlyFans comparison</a>.</p>
+  </section>
+
   <section id="faq"><h2>Questions people ask</h2>
-    <details><summary>Is Fansly safe?</summary><p>Fansly uses third-party payment processors, offers 2FA and verifies age through Ondato where the law requires it. Watch the $5 monthly inactive fee on wallet balances.</p></details>
-    <details><summary>Are Fansly prices in USD?</summary><p>Yes. All purchases and tips are shown and processed in US dollars.</p></details>
-    <details><summary>Is following on Fansly free?</summary><p>Yes. Following is free; you pay only when you subscribe or buy media.</p></details>
-    <details><summary>Can I get a refund on Fansly?</summary><p>Usually not. The documented exception is a creator who fails to deliver promised content and blocks you; other cases are reviewed by support.</p></details>
-    <details><summary>Fansly or OnlyFans?</summary><p>See our <a href="/compare/fansly-vs-onlyfans/">Fansly vs OnlyFans comparison</a> and the <a href="/reviews/onlyfans/">OnlyFans review</a>.</p></details>
+    {faqs.slice(0, 6).map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    <details><summary>{faqs[6].q}</summary><p>{faqs[6].a} See our <a href="/compare/fansly-vs-onlyfans/">Fansly vs OnlyFans comparison</a> and the <a href="/reviews/onlyfans/">OnlyFans review</a>.</p></details>
   </section>
 </ReviewPage>
