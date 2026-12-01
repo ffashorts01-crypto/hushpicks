@@ -43,6 +43,21 @@
         "ru": 0
       },
       "cost_usd": 0.0319
+    },
+    {
+      "ts": "2026-12-01T09:43:46.304Z",
+      "path": "alternatives/ashley-madison",
+      "status": "published",
+      "title": "Ashley Madison Alternatives: Price & Privacy (2026)",
+      "locales": [
+        "de",
+        "ru"
+      ],
+      "loc_cost_usd": {
+        "de": 0.0133,
+        "ru": 0.0174
+      },
+      "cost_usd": 0.068
     }
   ]
 }
