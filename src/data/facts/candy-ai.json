@@ -1,77 +1,77 @@
 {
   "platform": "candy-ai",
   "name": "Candy AI",
-  "checked": "2026-11-29",
+  "checked": "2026-12-01",
   "facts": [
     {
       "id": "price",
-      "text": "Premium shown in EUR on 29 Nov 2026 (viewed from Germany): 12 months at €3.99/month, 3 months at €8.99/month, or 1 month at €9.99 for the first month, then €13.99/month.",
+      "text": "Premium shown in EUR on 1 Dec 2026 (viewed from Germany): 12 months at €3.99/month, 3 months at €8.99/month, or 1 month at €9.99 for the first month, then €13.99/month.",
       "source": "https://candy.ai/subscriptions",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "paid",
       "text": "Paid plans include unlimited chat and 100 tokens per month; yearly subscribers receive their 100 tokens monthly, not all at once.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/44102896051481-What-can-I-do-as-a-paid-user",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "plus",
       "text": "Premium Plus lists 330 tokens per month, 20 memory slots, 5 chat clones and 10% bonus tokens on top-ups for quarterly and yearly plans.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/55659274151961-What-is-Premium-Plus",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "free",
       "text": "Free users can send up to 5 messages in total (across all characters), create one custom character and generate one image.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/44221410602649-What-can-I-do-as-a-free-user",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "tokens",
       "text": "Tokens pay for image and video generation, creating a custom AI, listening to voice messages, voice calls (beta) and private content packs.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/44107152413721-What-can-I-do-with-tokens",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "refund",
       "text": "Refunds can generally be requested within 24 hours of payment if no more than 20 tokens were used; only card payments qualify.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/31412767929881-Am-I-eligible-for-a-refund",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "billing",
       "text": "Card statements show the charge as \"EverAI\".",
       "source": "https://everai.zendesk.com/hc/en-us/articles/37774302428057-What-s-the-charge-in-the-billing-statement",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "pay",
       "text": "Accepted payment methods include credit and debit cards, cryptocurrency, Apple Pay, Google Pay and bank transfer (Volt, Pix).",
       "source": "https://everai.zendesk.com/hc/en-us/articles/37064851811737-What-are-the-accepted-payment-methods",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "delete",
       "text": "Accounts can be deleted in Settings (\"Danger Zone\"); some data is kept for legally mandated periods.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/44221693958169-How-can-I-delete-my-account-with-you",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "cancel",
       "text": "Cancelling stops renewals and Premium stays active to the end of the billing period; a refund is a separate request.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/63174958446617-Does-Canceling-My-Subscription-Automatically-Give-Me-a-Refund",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "scale",
@@ -85,98 +85,98 @@
       "text": "Candy AI is operated by EverAI Limited, registered in Malta under company number C107181.",
       "source": "https://candy.ai/terms-of-service",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "cancelhow",
       "text": "You cancel under My Profile > Settings > Unsubscribe.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/31412787067289-How-do-I-cancel-my-subscription",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "nopause",
       "text": "Subscriptions cannot be paused, only cancelled.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/58410808564633-Can-I-pause-my-subscription",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "euwithdraw",
       "text": "EU and UK residents may withdraw within 14 days of the first purchase; the refund is reduced in proportion to what was already used, and the right does not apply to renewals.",
       "source": "https://candy.ai/terms-of-service",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "tokenrefund",
       "text": "Separately bought token packages can be refunded only within 24 hours, only if unused and only for card payments.",
       "source": "https://candy.ai/terms-of-service",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "tokensterms",
       "text": "The Terms of Service say unused tokens expire when a cancelled subscription ends and do not carry over to a new subscription.",
       "source": "https://candy.ai/terms-of-service",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "tokenshelp",
       "text": "A help-center article says cancelling does not delete your token balance, which stays on the account but is hidden while you are on the free plan.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/61543100180121-Do-I-lose-my-content-and-tokens-after-I-cancel-my-subscription-and-my-account-goes-back-to-the-Free-service",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "topup",
       "text": "Extra tokens can be bought at any time from the tokens page.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/44222011761305-What-if-I-run-out-of-tokens-before-the-end-of-the-month",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "proactive",
       "text": "Characters in \"Realistic\" chat mode can send photos, voice notes and videos without being asked; this can be switched off in the chat.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/61541831061145-Why-does-my-AI-proactively-send-photos-voice-notes-and-videos-even-if-I-didn-t-request-them",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "persona",
       "text": "\"Create Your Persona\" lets you describe yourself so characters refer to you consistently.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/64284894876313-What-is-Create-Your-Persona",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "norecover",
       "text": "Deleted conversations cannot be recovered.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/59631283142041-Can-I-recover-accidentally-deleted-conversations",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "delmedia",
       "text": "Generated images and videos can be deleted one by one from the Collection.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/64284254089497-How-can-I-delete-images-and-videos-I-generated",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "delcancel",
       "text": "Deleting the account before the renewal date also cancels an active subscription.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/48427415348761-I-ve-deleted-my-account-Why-do-you-keep-on-charging-me",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "langs",
       "text": "The site officially supports English and French.",
       "source": "https://everai.zendesk.com/hc/en-us/articles/59118716494233-Can-Candy-ai-be-used-in-Japanese-or-French",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     }
   ]
 }

@@ -378,6 +378,7 @@ U.update({
  "fv_aidetect":"https://help.fanvue.com/en/articles/14290142-how-do-i-know-if-a-creator-is-ai",
  "fv_delete":"https://help.fanvue.com/en/articles/14186002-how-to-edit-or-delete-my-fan-account",
  "fv_av":"https://help.fanvue.com/en/articles/14184584-age-verification-on-fanvue",
+ "fv_subprice":"https://help.fanvue.com/en/articles/7860744-how-do-i-set-or-change-my-subscription-price",
  "fv_vat":"https://help.fanvue.com/en/articles/7860519-vat-for-fans-what-it-is-and-when-you-pay-it",
  "fv_2fa":"https://help.fanvue.com/en/articles/17505253-two-factor-authentication-2fa",
  "fs_refund":"https://help.fansly.com/en/articles/10544590-requesting-a-refund",
@@ -408,7 +409,7 @@ addf("candy-ai",
  F("delcancel","Deleting the account before the renewal date also cancels an active subscription.","candy_delcharge",d=D2),
  F("langs","The site officially supports English and French.","candy_lang",d=D2),
 )
-setf("candy-ai","price","Premium shown in EUR on 29 Nov 2026 (viewed from Germany): 12 months at €3.99/month, 3 months at €8.99/month, or 1 month at €9.99 for the first month, then €13.99/month.")
+setf("candy-ai","price","Premium shown in EUR on 1 Dec 2026 (viewed from Germany): 12 months at €3.99/month, 3 months at €8.99/month, or 1 month at €9.99 for the first month, then €13.99/month.")
 PL("candy-ai")["cons"]=[("Free tier is only 5 messages in total","free"),("Images, voice and video draw on a limited token allowance","paid,tokens"),("Terms and help center disagree on whether unused tokens survive cancellation","tokensterms,tokenshelp"),("No official iOS app found in the US App Store","")]
 
 addf("stripchat",
@@ -560,6 +561,15 @@ _today={l.split("URL: ",1)[1].strip() for f in glob.glob(os.path.join(os.path.di
 for _p in P:
     for _f in _p["facts"]:
         if _f["source"] in _today: _f["checked"]=D2
+    _p["checked"]=max(_f["checked"] for _f in _p["facts"])
+
+PL("fanvue")["facts"].append(F("subprice","Creators can set a monthly subscription price from $3.99 to $100, and can also sell subscriptions in bundles.","fv_subprice",d="2026-12-01"))
+# Monthly refresh 2026-12-01: facts re-read against their source today with unchanged content (see tools/verified_2026-12-01.json).
+D3="2026-12-01"
+_v={tuple(k) for k in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"verified_2026-12-01.json")))}
+for _p in P:
+    for _f in _p["facts"]:
+        if (_p["id"],_f["id"]) in _v: _f["checked"]=D3
     _p["checked"]=max(_f["checked"] for _f in _p["facts"])
 
 SH={'candy-ai': ('€9.99 first month, then €13.99/mo (EUR display)', '5 messages in total', '"EverAI"'), 'replika': ('$7.99–$14.99 monthly items (US App Store)', 'Free Use tier', 'Not documented'), 'nomi': ('$15.99/mo Standard (US App Store)', '50 messages per day', 'Not documented'), 'kindroid': ('$15.99/mo (US App Store); web usually cheaper', 'One-time preview, then read-only', 'Not documented'), 'onlyfans': ('Creator-set: $4.99–$50/mo, or free pages', 'Free creator pages exist', '"OnlyFans", "OF" or "OnlyFans.com"'), 'fansly': ('Creator-set, charged in USD', 'Free following', 'Not documented'), 'fanvue': ('Creator-set, billed in local currency', 'Creator trials with 24h reminder', '"FANVUE" or "SHIFT HOLDINGS LTD"'), 'loyalfans': ('Creator-set; 30-day access per subscription', 'Free posts; card needed for trials', 'Not documented'), 'stripchat': ('Tokens; prices shown in your account, vary by country', 'Free to watch', 'Paymentico or another provider'), 'chaturbate': ('Supporter $19.95/mo; tokens bought separately', 'Not confirmed in official help', 'Not documented'), 'livejasmin': ('Credits; Premium from a 27.99-credit purchase', 'Free Chat area', '"JWSbill.com" or "CCbill.com"'), 'ashley-madison': ('Credit packages, $14.99–$249.99 (US App Store)', 'Daily Winks and Private Key requests', 'Discreet descriptor'), 'adultfriendfinder': ('Gold for 1, 3 or 12 months; price at checkout', 'Free sign-up', '"FFNHelp.com*FRIENDF"'), 'feeld': ('Majestic $29.99 per 30 days (US App Store)', 'Core features free', 'Not documented')}

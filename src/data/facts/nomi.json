@@ -1,56 +1,56 @@
 {
   "platform": "nomi",
   "name": "Nomi",
-  "checked": "2026-11-28",
+  "checked": "2026-12-01",
   "facts": [
     {
       "id": "iap",
       "text": "US App Store in-app purchases: Standard Plan $15.99, Standard Plan Quarterly $39.99, Standard Plan Yearly $99.99; Launch Plan Monthly $9.99 and Yearly $59.99; credit packs from $4.99 (40 credits) to $99.99 (1,800 credits).",
       "source": "https://apps.apple.com/us/app/nomi-ai-companion-with-a-soul/id6450270929",
       "source_type": "app_store",
-      "checked": "2026-11-28"
+      "checked": "2026-12-01"
     },
     {
       "id": "free",
       "text": "Nomi's wiki describes an indefinite free plan with 50 messages per day.",
       "source": "https://wiki.nomi.ai/Does_Nomi_offer_refunds%3F",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-12-01"
     },
     {
       "id": "refund",
       "text": "Payments are non-refundable except at Nomi's discretion; no refunds for unused time, partial months or downgrades.",
       "source": "https://nomi.ai/refund-policy/",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-12-01"
     },
     {
       "id": "downgrade",
       "text": "After downgrading to free, one-on-one chats continue, while group chats, video creation, voice messages and calls become read-only.",
       "source": "https://nomi.ai/refund-policy/",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-12-01"
     },
     {
       "id": "cancel",
       "text": "Subscriptions renew automatically; cancelling keeps benefits until the end of the period. Cancel where you bought it; deleting the app does not cancel. Web purchases are cancelled in the Subscription tab.",
       "source": "https://nomi.ai/cancellation-policy/",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-12-01"
     },
     {
       "id": "features",
       "text": "App Store description lists short- and long-term memory, selfies, voice messages, group chat and customizable backstories.",
       "source": "https://apps.apple.com/us/app/nomi-ai-companion-with-a-soul/id6450270929",
       "source_type": "app_store",
-      "checked": "2026-11-28"
+      "checked": "2026-12-01"
     },
     {
       "id": "app",
       "text": "iOS app sold by AI GLIMPSE INC, rated 18+ in the US App Store.",
       "source": "https://apps.apple.com/us/app/nomi-ai-companion-with-a-soul/id6450270929",
       "source_type": "app_store",
-      "checked": "2026-11-28"
+      "checked": "2026-12-01"
     }
   ]
 }

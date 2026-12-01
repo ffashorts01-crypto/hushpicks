@@ -1,7 +1,7 @@
 {
   "platform": "ashley-madison",
   "name": "Ashley Madison",
-  "checked": "2026-11-29",
+  "checked": "2026-12-01",
   "facts": [
     {
       "id": "credits",
@@ -57,21 +57,21 @@
       "text": "The site lists photo encryption, permission-based private image sharing, a stealth mode on iOS and anonymous billing.",
       "source": "https://www.ashleymadison.com/",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "operator",
       "text": "Operated by Ruby Life Inc.; the site says it has been running since 2002.",
       "source": "https://www.ashleymadison.com/",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "inclusive",
       "text": "The site addresses singles, open relationships, polyamory and ethical non-monogamy as well as married members.",
       "source": "https://www.ashleymadison.com/",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "creditsuse",

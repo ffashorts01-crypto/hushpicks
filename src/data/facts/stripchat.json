@@ -1,56 +1,56 @@
 {
   "platform": "stripchat",
   "name": "Stripchat",
-  "checked": "2026-11-29",
+  "checked": "2026-12-01",
   "facts": [
     {
       "id": "free",
       "text": "Stripchat describes itself as free to use in any browser; tokens are optional.",
       "source": "https://support.stripchat.com/hc/en-us/articles/4410728046481-What-is-Stripchat-and-is-it-free-to-use",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "tokens",
       "text": "Tokens pay for tips and for Private, Exclusive Private, Spy and Group shows and model albums.",
       "source": "https://support.stripchat.com/hc/en-us/articles/4410728004113-What-are-Stripchat-tokens-and-why-do-I-need-them",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "cost",
       "text": "Token packages and prices depend on country and payment method and are shown after clicking the plus button; bigger packages carry bigger discounts.",
       "source": "https://support.stripchat.com/hc/en-us/articles/4410727942545-How-much-does-a-token-cost",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "ultimate",
       "text": "Ultimate membership adds invisible mode, anonymous tips, unlimited private messages and stream previews; it can be monthly or annual (annual includes 2 free months) and does not include tokens.",
       "source": "https://support.stripchat.com/hc/en-us/articles/4410734551057-What-is-Ultimate-subscription-and-how-can-I-become-an-Ultimate-member",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "refund",
       "text": "Refund requests must arrive within 48 hours of the disputed event; Private shows over 5 minutes are not fully refundable.",
       "source": "https://support.stripchat.com/hc/en-us/articles/12809525558417-Tokens-Refund-Policy",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "descriptor",
       "text": "Card charges may appear under Paymentico or another payment provider rather than Stripchat.",
       "source": "https://support.stripchat.com/hc/en-us/articles/51423609884433-Why-does-Paymentico-appear-on-my-bank-statement",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "cards",
       "text": "Visa, Mastercard, Maestro, Discover, Diners Club and JCB are accepted, including prepaid and virtual cards.",
       "source": "https://support.stripchat.com/hc/en-us/articles/4410734519825-Can-I-buy-tokens-with-a-debit-prepaid-virtual-card",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "deactivate",
@@ -64,77 +64,77 @@
       "text": "Two-factor authentication is available for user accounts.",
       "source": "https://support.stripchat.com/hc/en-us/articles/4410727918481-Two-factor-authentication-how-to-set-it-up",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "av",
       "text": "Where local law requires it, explicit content stays blurred until you verify your age by video selfie, ID or another method through a partner; Stripchat says it receives only the pass result.",
       "source": "https://support.stripchat.com/hc/en-us/articles/52485210391185-How-to-complete-age-verification",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "paymethods",
       "text": "Depending on country, tokens can be bought by card, PayPal, paysafecard, Alipay/UPI, Sofort, mobile billing, gift cards or cryptocurrency.",
       "source": "https://support.stripchat.com/hc/en-us/articles/4410727944977-How-to-buy-Stripchat-tokens-purchase-guide",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "packages",
       "text": "Package sizes depend on your location and personal offers, and prices can vary by payment method.",
       "source": "https://support.stripchat.com/hc/en-us/articles/4410727944977-How-to-buy-Stripchat-tokens-purchase-guide",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "giveaway",
       "text": "Every hour 50 free tokens go to 10 users with a verified email who join the giveaway; prizes must be claimed within 10 minutes.",
       "source": "https://support.stripchat.com/hc/en-us/articles/4410727906577-I-did-not-receive-free-tokens-token-giveaway-when-I-signed-up",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "pchat",
       "text": "Private chat is available during a Private show; with Ultimate you can message any model at any time.",
       "source": "https://support.stripchat.com/hc/en-us/articles/53400881352209-How-does-Private-chat-with-models-work",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "vr",
       "text": "VR streams run in a headset's own browser at vr.stripchat.com; Meta Quest headsets and Apple Vision Pro are among the recommended devices.",
       "source": "https://support.stripchat.com/hc/en-us/articles/15270406972945-How-to-enjoy-VR-on-our-platform",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "ultpromo",
       "text": "Some card-paid token packages include 7 free days of Ultimate for users who never had it.",
       "source": "https://support.stripchat.com/hc/en-us/articles/4410734480913-Ultimate-Subscription-Promotion",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "nocoupons",
       "text": "Stripchat does not issue discount coupons; eligible discounts appear in your account and seasonal promotions are announced by email.",
       "source": "https://support.stripchat.com/hc/en-us/articles/50548484955793-Do-you-offer-token-discounts",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "signup",
       "text": "Creating an account is free; a single-use password is emailed at sign-up.",
       "source": "https://support.stripchat.com/hc/en-us/articles/4410734571537-How-can-I-create-a-user-account",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "tiprefund",
       "text": "Tips are refunded only if there was a clear agreement on the request and amount, and Spy shows are not covered by the refund policy.",
       "source": "https://support.stripchat.com/hc/en-us/articles/12809525558417-Tokens-Refund-Policy",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     }
   ]
 }

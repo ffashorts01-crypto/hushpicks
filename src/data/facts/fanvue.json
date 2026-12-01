@@ -1,63 +1,63 @@
 {
   "platform": "fanvue",
   "name": "Fanvue",
-  "checked": "2026-11-29",
+  "checked": "2026-12-01",
   "facts": [
     {
       "id": "cycle",
       "text": "Subscriptions bill in 30-day cycles and renew automatically unless you cancel; renewal and trial end dates are listed under Settings > Payments & Subscriptions > Manage My Subscriptions. The subscribe pop-up shows the price, renewal cycle and any trial or discount terms.",
       "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-12-01"
     },
     {
       "id": "bundles",
       "text": "Some creators offer 3, 6 or 12-month bundles paid upfront at a discount.",
       "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-12-01"
     },
     {
       "id": "reminder",
       "text": "Fanvue emails fans 24 hours before a free trial converts to a paid subscription.",
       "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-12-01"
     },
     {
       "id": "pricechange",
       "text": "When a creator changes price, fans either opt in to the new price or their auto-renewal is turned off; the price never rises without agreement.",
       "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-12-01"
     },
     {
       "id": "currency",
       "text": "Fans are billed in their local currency.",
       "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-12-01"
     },
     {
       "id": "pay",
       "text": "Accepted: Visa and Mastercard (credit/debit), Apple Pay, Google Pay, PIX (Brazil) and Wallet credits (top-up by card, Apple Pay or crypto). Not accepted: PayPal, Discover, bank transfers.",
       "source": "https://help.fanvue.com/en/articles/7860539-payment-methods-on-fanvue",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-12-01"
     },
     {
       "id": "statement",
       "text": "All charges appear as \"FANVUE\" or \"SHIFT HOLDINGS LTD\", with no creator name.",
       "source": "https://help.fanvue.com/en/articles/10476796-how-does-fanvue-show-up-on-my-bank-statement",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-12-01"
     },
     {
       "id": "ppv",
       "text": "Pay-per-view purchases stay accessible after a subscription ends unless the creator deletes them.",
       "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-12-01"
     },
     {
       "id": "ai",
@@ -71,42 +71,42 @@
       "text": "Free to join; 18+ only.",
       "source": "https://www.fanvue.com/",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2026-12-01"
     },
     {
       "id": "refund",
       "text": "Payments are generally non-refundable, but Fanvue reviews cases such as double charges, content you could not access, content clearly different from its description or an undelivered custom request, and replies within 5 business days.",
       "source": "https://help.fanvue.com/en/articles/7860540-can-i-get-a-refund",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "norefund",
       "text": "Not refundable: renewals you did not cancel in time, trials that converted, tips, pay-per-view you accessed, and subscriptions to creators whose AI label was visible when you subscribed.",
       "source": "https://help.fanvue.com/en/articles/7860540-can-i-get-a-refund",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "chargeback",
       "text": "Fanvue says raising a chargeback with your bank leads to the account being banned.",
       "source": "https://help.fanvue.com/en/articles/7860540-can-i-get-a-refund",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "cancel",
       "text": "Cancel in Settings > Payments & Subscriptions > Manage My Subscriptions, by the day before renewal; access continues to the end of the paid period.",
       "source": "https://help.fanvue.com/en/articles/7860541-how-do-i-cancel-a-subscription",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "anon",
       "text": "Fans get a random username and display name and never need a real name or photo; creators cannot see your email, card details or purchase history.",
       "source": "https://help.fanvue.com/en/articles/7860544-can-i-be-an-anonymous-fan-on-fanvue",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "aitag",
@@ -120,35 +120,35 @@
       "text": "Fan accounts can be deleted in Settings > Account; active subscriptions end immediately and you have 30 days to request a copy of your data.",
       "source": "https://help.fanvue.com/en/articles/14186002-how-to-edit-or-delete-my-fan-account",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "av",
       "text": "Age checks use an Ondato selfie (sometimes an ID) when you first view adult content in places that require it, currently including the UK, France, Germany, Italy, Ireland, Australia and some US states; Fanvue keeps only the result and date.",
       "source": "https://help.fanvue.com/en/articles/14184584-age-verification-on-fanvue",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "vat",
       "text": "VAT or sales tax is added depending on where you live and shown before you pay; Fanvue's UK example turns a $10.00 price into $12.04 with a $0.20 transaction fee and 20% VAT.",
       "source": "https://help.fanvue.com/en/articles/7860519-vat-for-fans-what-it-is-and-when-you-pay-it",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "twofa",
       "text": "Optional two-factor authentication with an authenticator app.",
       "source": "https://help.fanvue.com/en/articles/17505253-two-factor-authentication-2fa",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2026-12-01"
     },
     {
       "id": "subprice",
       "text": "Creators can set a monthly subscription price from $3.99 to $100, and can also sell subscriptions in bundles.",
       "source": "https://help.fanvue.com/en/articles/7860744-how-do-i-set-or-change-my-subscription-price",
-      "checked": "2026-11-29",
-      "source_type": "official"
+      "source_type": "official",
+      "checked": "2026-12-01"
     }
   ]
 }
