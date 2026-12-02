@@ -2,7 +2,9 @@ name = "hushpicks"
 pages_build_output_dir = "dist"
 compatibility_date = "2025-11-01"
 
+# DISABLED until Analytics Engine is enabled once in the dashboard (deploy fails with error 10089 otherwise):
+#   https://dash.cloudflare.com/c8acd4ec6b566fc03896b8a8efb8b1f4/workers/analytics-engine  -> Enable. Then uncomment the 3 lines below.
 # Click log for /go/<partner>/ (functions/go/[[path]].js). Read it with scripts/clicks-report.mjs.
-[[analytics_engine_datasets]]
-binding = "CLICKS"
-dataset = "hushpicks_clicks"
+# [[analytics_engine_datasets]]
+# binding = "CLICKS"
+# dataset = "hushpicks_clicks"
