@@ -23,7 +23,7 @@ export const testedAccount = (id: string): TestedAccount | undefined => {
   const e = (testedAccountsData as Record<string, { testedAccount?: boolean; date: string }>)[id];
   return e?.testedAccount ? { testedAccount: true, date: e.date } : undefined;
 };
-export const goHref = (id: string) => `/go/${id}/`;
+export const goHref = (id: string, from = '', pos = '') => `/go/${id}/` + (from || pos ? `?from=${encodeURIComponent(from)}&pos=${encodeURIComponent(pos)}` : '');
 export const affiliate = (id: string) => (affiliates.links as Record<string, any>)[id];
 export const isActiveAffiliate = (id: string) => {
   const a = affiliate(id) as { status?: string; url?: string } | undefined;

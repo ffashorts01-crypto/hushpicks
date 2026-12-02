@@ -1,0 +1,8 @@
+name = "hushpicks"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-11-01"
+
+# Click log for /go/<partner>/ (functions/go/[[path]].js). Read it with scripts/clicks-report.mjs.
+[[analytics_engine_datasets]]
+binding = "CLICKS"
+dataset = "hushpicks_clicks"

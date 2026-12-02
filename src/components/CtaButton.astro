@@ -10,7 +10,7 @@ const official = officialUrl(id);
 ---
 {active ? (
   <>
-    <a class="btn btn-cta" href={goHref(id)} rel="sponsored nofollow noopener" target="_blank"
+    <a class="btn btn-cta" href={goHref(id, page, slot)} rel="sponsored nofollow noopener" target="_blank"
       data-umami-event="outbound-click" data-umami-event-platform={id} data-umami-event-slot={slot} data-umami-event-page={page}
       style={full ? 'width:100%' : undefined}>{t(lang, 'visit', { name })} <span aria-hidden="true">↗</span><span class="sr-only">{t(lang, 'sponsoredNewTab')}</span></a>
     <span class="sp-note">{t(lang, 'adNote')}</span>
