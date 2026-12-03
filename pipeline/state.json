@@ -58,6 +58,18 @@
         "ru": 0.0174
       },
       "cost_usd": 0.068
+    },
+    {
+      "ts": "2026-12-03T09:46:19.162Z",
+      "path": "alternatives/adultfriendfinder",
+      "status": "published",
+      "title": "AdultFriendFinder Alternatives (2026): Price & Privacy",
+      "locales": [],
+      "loc_cost_usd": {
+        "de": 0.0044,
+        "ru": 0.0144
+      },
+      "cost_usd": 0.0363
     }
   ]
 }
