@@ -1,0 +1,215 @@
+{
+  "path": "compare/feeld-vs-ashley-madison",
+  "type": "compare",
+  "cat": "dating",
+  "platforms": [
+    "feeld",
+    "ashley-madison"
+  ],
+  "crumb": "Feeld vs Ashley Madison",
+  "keyword": "feeld vs ashley madison",
+  "published": "2026-12-04",
+  "checked": "2026-12-01",
+  "title": "Feeld vs Ashley Madison (2026): Pricing, Privacy & Billing",
+  "description": "Compare Feeld and Ashley Madison on pricing models, billing discretion, privacy tools, and refund policies to choose the right platform.",
+  "h1": "Feeld vs Ashley Madison: A Side-by-Side Comparison of Costs and Privacy (2026)",
+  "lead": "Feeld operates on a subscription model with a free core tier, while Ashley Madison uses a credit-based system for messaging. This comparison details the differences in billing, privacy controls, and account management for both platforms based on documented facts.",
+  "card": "Neutral Feeld & Ashley Madison pricing, privacy, billing breakdown for informed decisions.",
+  "sections": [
+    {
+      "h2": "Pricing Models and Free Access",
+      "body": [
+        "Feeld offers a free tier called Core, which allows users to download and use basic features without payment.[[feeld.free]] To access advanced tools like unlimited likes and incognito mode, users must purchase a Majestic membership.[[feeld.majestic]] The US App Store lists Majestic at $29.99 for 30 days, $49.99 for 90 days, or $149.99 for one year.[[feeld.iap]] Single Pings are also available for $2.99.[[feeld.iap]]",
+        "Ashley Madison does not offer free trials or a completely free messaging experience.[[ashley-madison.credits]] New members receive an Introductory Package of 100 credits, but further interaction requires purchasing more credits.[[ashley-madison.credits]] US App Store prices for credit packages range from $41.99 to $93.99 for introductory options and up to $120.99 for premium packages.[[ashley-madison.iap]] Apple does not disclose the exact number of credits included in each price tier.[[ashley-madison.iap]]",
+        "While Feeld charges a recurring fee for full access, Ashley Madison charges per action, such as sending messages or Winks.[[ashley-madison.creditsuse]] Feeld states it is always ad-free, whereas Ashley Madison includes free daily Winks and Private Key requests for all members.[[feeld.adfree]][[ashley-madison.freeperks]] After a first message, further non-priority messages to the same member are free on Ashley Madison.[[ashley-madison.creditsuse]]"
+      ]
+    },
+    {
+      "h2": "Billing Discretion and Payment Methods",
+      "body": [
+        "Ashley Madison emphasizes discreet billing, stating that card charges use a descriptor that does not mention the brand name.[[ashley-madison.descriptor]] However, payments made via Apple Pay, Google Pay, or iTunes may display the service name, and banks can override discreet descriptors.[[ashley-madison.descriptor]] Accepted payment methods include major credit cards, PayPal, Google Pay in the US, and money orders in the US and Canada.[[ashley-madison.pay]] Third-party cards are not allowed.[[ashley-madison.pay]]",
+        "Feeld processes payments through app stores for its Majestic membership, with single Pings available for $2.99.[[feeld.iap]] The sources we checked do not document specific billing descriptors for Feeld transactions.[[feeld.iap]] Unlike Ashley Madison, which accepts direct credit card and PayPal payments on its site, Feeld’s primary documented payment path is via iOS in-app purchases.[[feeld.app]][[ashley-madison.pay]]"
+      ]
+    },
+    {
+      "h2": "Privacy Features and Data Control",
+      "body": [
+        "Feeld provides technical privacy tools such as screenshot prevention for chat images, incognito mode to hide profiles from the feed, and view-once videos.[[feeld.privacy]] Users can also set photo timers to control how long images remain visible.[[feeld.privacy]]",
+        "Ashley Madison lists photo encryption, permission-based private image sharing, and a stealth mode for iOS devices as part of its privacy suite.[[ashley-madison.privacy]] The platform also supports anonymous billing descriptors to protect user identity on statements.[[ashley-madison.privacy]] Priority Messages, which cost credits, are switched on by default but can be changed.[[ashley-madison.priority]] A Collect Message lets the recipient pay the credits to read and reply if they accept.[[ashley-madison.collect]]"
+      ]
+    },
+    {
+      "h2": "Refunds, Cancellations, and Account Deletion",
+      "body": [
+        "Feeld allows users to delete their accounts directly in the app under Settings > App Settings.[[feeld.delete]] However, deleting the app or account does not automatically cancel a Majestic subscription purchased through an app store, which must be managed separately.[[feeld.delete]] The sources we checked do not specify a refund policy for Feeld subscriptions.",
+        "Ashley Madison states that purchases are generally final and there are no refunds for unused subscription time or credits.[[ashley-madison.refunds]] Refunds for App Store purchases must be requested through Apple, while e-Transfers and money orders are non-refundable.[[ashley-madison.refunddetail]] Statutory cooling-off rights may apply where local law permits, resulting in prorated refunds to eligible payment methods.[[ashley-madison.refunddetail]]",
+        "Ashley Madison members can choose between temporary deactivation and full deletion.[[ashley-madison.deactivation]] Deactivated data is retained for 12 months to allow for reactivation, whereas full deletion removes the profile permanently.[[ashley-madison.deactivation]] Feeld’s documentation confirms account deletion but does not specify a data retention period for deactivated accounts.[[feeld.delete]] Auto-Credit Top-Up refills credits when the balance drops to 12 or fewer, using the most recent package bought.[[ashley-madison.topup]]"
+      ]
+    },
+    {
+      "h2": "Who Each Platform Suits",
+      "body": [
+        "Feeld reports a community size of over 14 million people and offers an iOS app rated 18+ in the US App Store.[[feeld.scale]][[feeld.app]] Its subscription model suits users who prefer predictable monthly costs and unlimited likes once upgraded.[[feeld.majestic]]",
+        "Ashley Madison addresses singles, married individuals, and those in open relationships or polyamorous arrangements.[[ashley-madison.inclusive]] Its credit-based system may suit users who prefer paying only for specific interactions rather than a recurring subscription.[[ashley-madison.creditsuse]] The site is operated by Ruby Life Inc. and says it has been running since 2002.[[ashley-madison.operator]] For more context, see our [Ashley Madison review](/reviews/ashley-madison/) or browse [adult dating](/adult-dating/) options."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Feeld free to use?",
+      "a": "Feeld is free to download and use with its Core features, but advanced options like incognito mode require a paid Majestic membership.[[feeld.free]][[feeld.majestic]]"
+    },
+    {
+      "q": "Does Ashley Madison offer refunds?",
+      "a": "Purchases are generally final with no refunds for unused credits or time, though statutory cooling-off rights may apply in some regions.[[ashley-madison.refunds]][[ashley-madison.refunddetail]]"
+    },
+    {
+      "q": "Can I hide my profile on Feeld?",
+      "a": "Yes, Feeld offers an incognito mode that hides your profile from the general feed, along with screenshot prevention for chat images.[[feeld.privacy]]"
+    },
+    {
+      "q": "How does Ashley Madison billing appear on statements?",
+      "a": "Card charges use a discreet descriptor that does not mention Ashley Madison, although Apple Pay or bank overrides may reveal the name.[[ashley-madison.descriptor]]"
+    }
+  ],
+  "cta": [
+    "feeld",
+    "ashley-madison"
+  ],
+  "model": "qwen3.7-plus",
+  "generated": "2026-12-04T08:38:34.335Z",
+  "locales": {
+    "de": {
+      "keyword": "feeld vs ashley madison",
+      "crumb": "Feeld vs Ashley Madison",
+      "title": "Feeld vs Ashley Madison (2026): Kosten, Datenschutz",
+      "description": "Vergleiche Feeld und Ashley Madison bei Preismodellen, diskreter Abrechnung, Datenschutz-Tools und Rückerstattungen, um die passende Plattform zu wählen.",
+      "h1": "Feeld vs Ashley Madison: Direkter Vergleich von Kosten und Datenschutz (2026)",
+      "lead": "Feeld arbeitet mit einem Abo-Modell und einer kostenlosen Basisstufe, während Ashley Madison ein kreditbasiertes System für Nachrichten nutzt. Dieser Vergleich zeigt die Unterschiede bei Abrechnung, Datenschutz und Kontoverwaltung auf Basis geprüfter Fakten.",
+      "card": "Neutraler Überblick zu Preisen, Datenschutz und Abrechnung bei Feeld & Ashley Madison.",
+      "sections": [
+        {
+          "h2": "Preismodelle und kostenloser Zugang",
+          "body": [
+            "Feeld bietet eine kostenlose Stufe namens Core, die es Nutzern ermöglicht, die App herunterzuladen und grundlegende Funktionen ohne Zahlung zu nutzen.[[feeld.free]] Für erweiterte Tools wie unbegrenzte Likes und den Inkognito-Modus musst du eine Majestic-Mitgliedschaft erwerben.[[feeld.majestic]] Im US App Store kostet Majestic 29.99 $ für 30 Tage, 49.99 $ für 90 Tage oder 149.99 $ für ein Jahr.[[feeld.iap]] Einzelne Pings sind ebenfalls für 2.99 $ erhältlich.[[feeld.iap]]",
+            "Ashley Madison bietet keine kostenlosen Testversionen oder ein vollständig kostenloses Nachrichtenerlebnis.[[ashley-madison.credits]] Neue Mitglieder erhalten ein Einführungspaket mit 100 Credits, aber für weitere Interaktionen müssen zusätzliche Credits gekauft werden.[[ashley-madison.credits]] Die Preise für Credit-Pakete im US App Store reichen von 41.99 $ bis 93.99 $ für Einführungsangebote und bis zu 120.99 $ für Premium-Pakete.[[ashley-madison.iap]] Apple gibt nicht genau an, wie viele Credits in jeder Preisstufe enthalten sind.[[ashley-madison.iap]]",
+            "Während Feeld eine wiederkehrende Gebühr für den vollen Zugang erhebt, berechnet Ashley Madison pro Aktion, wie dem Senden von Nachrichten oder Winks.[[ashley-madison.creditsuse]] Feeld gibt an, stets werbefrei zu sein, wohingegen Ashley Madison allen Mitgliedern tägliche kostenlose Winks und Anfragen für Private Keys bietet.[[feeld.adfree]][[ashley-madison.freeperks]] Nach der ersten Nachricht sind weitere Nicht-Prioritäts-Nachrichten an dasselbe Mitglied bei Ashley Madison kostenlos.[[ashley-madison.creditsuse]]"
+          ]
+        },
+        {
+          "h2": "Diskrete Abrechnung und Zahlungsmethoden",
+          "body": [
+            "Ashley Madison legt Wert auf diskrete Abrechnung und gibt an, dass Kartenbelastungen einen Descriptor verwenden, der den Markennamen nicht erwähnt.[[ashley-madison.descriptor]] Zahlungen über Apple Pay, Google Pay oder iTunes können jedoch den Dienstnamen anzeigen, und Banken können diskrete Descriptoren überschreiben.[[ashley-madison.descriptor]] Zu den akzeptierten Zahlungsmethoden gehören gängige Kreditkarten, PayPal, Google Pay in den USA sowie Geldanweisungen in den USA und Kanada.[[ashley-madison.pay]] Drittanbieter-Karten sind nicht erlaubt.[[ashley-madison.pay]]",
+            "Feeld wickelt Zahlungen für die Majestic-Mitgliedschaft über App-Stores ab, wobei einzelne Pings für 2.99 $ verfügbar sind.[[feeld.iap]] Die Quellen, die wir geprüft haben, dokumentieren keine spezifischen Abrechnungsdescriptoren für Feeld-Transaktionen.[[feeld.iap]] Im Gegensatz zu Ashley Madison, das direkte Kreditkarten- und PayPal-Zahlungen auf seiner Website akzeptiert, ist der primär dokumentierte Zahlungsweg bei Feeld der In-App-Kauf über iOS.[[feeld.app]][[ashley-madison.pay]]"
+          ]
+        },
+        {
+          "h2": "Datenschutzfunktionen und Datenkontrolle",
+          "body": [
+            "Feeld bietet technische Datenschutz-Tools wie Screenshot-Schutz für Chat-Bilder, einen Inkognito-Modus, um Profile aus dem Feed auszublenden, und Videos, die nur einmal angesehen werden können.[[feeld.privacy]] Nutzer können auch Fototimer einstellen, um zu steuern, wie lange Bilder sichtbar bleiben.[[feeld.privacy]]",
+            "Ashley Madison führt Foto-Verschlüsselung, private Bildfreigabe mit Berechtigung und einen Stealth-Modus für iOS-Geräte als Teil seiner Datenschutz-Suite auf.[[ashley-madison.privacy]] Die Plattform unterstützt zudem anonyme Abrechnungsdescriptoren, um die Identität der Nutzer auf Kontoauszügen zu schützen.[[ashley-madison.privacy]] Prioritätsnachrichten, die Credits kosten, sind standardmäßig aktiviert, können aber geändert werden.[[ashley-madison.priority]] Eine Sammel-Nachricht ermöglicht es dem Empfänger, die Credits zum Lesen und Antworten zu bezahlen, wenn er zustimmt.[[ashley-madison.collect]]"
+          ]
+        },
+        {
+          "h2": "Rückerstattungen, Kündigungen und Kontolöschung",
+          "body": [
+            "Feeld ermöglicht es Nutzern, ihre Konten direkt in der App unter Einstellungen > App-Einstellungen zu löschen.[[feeld.delete]] Das Löschen der App oder des Kontos storniert jedoch nicht automatisch ein über einen App-Store gekauftes Majestic-Abo, das separat verwaltet werden muss.[[feeld.delete]] Die Quellen, die wir geprüft haben, nennen keine spezifische Rückerstattungsrichtlinie für Feeld-Abos.",
+            "Ashley Madison gibt an, dass Käufe im Allgemeinen endgültig sind und es keine Rückerstattungen für nicht genutzte Abo-Zeit oder Credits gibt.[[ashley-madison.refunds]] Rückerstattungen für App-Store-Käufe müssen über Apple beantragt werden, während E-Transfers und Geldanweisungen nicht erstattungsfähig sind.[[ashley-madison.refunddetail]] Gesetzliche Widerrufsrechte können gelten, wo das lokale Recht dies zulässt, was zu anteiligen Rückerstattungen auf berechtigte Zahlungsmethoden führt.[[ashley-madison.refunddetail]]",
+            "Mitglieder von Ashley Madison können zwischen vorübergehender Deaktivierung und vollständiger Löschung wählen.[[ashley-madison.deactivation]] Deaktivierte Daten werden 12 Monate lang aufbewahrt, um eine Reaktivierung zu ermöglichen, während die vollständige Löschung das Profil dauerhaft entfernt.[[ashley-madison.deactivation]] Die Dokumentation von Feeld bestätigt die Kontolöschung, nennt aber keinen Zeitraum für die Aufbewahrung von Daten deaktivierter Konten.[[feeld.delete]] Auto-Credit-Auffüllung füllt Credits auf, wenn der Saldo auf 12 oder weniger fällt, wobei das zuletzt gekaufte Paket verwendet wird.[[ashley-madison.topup]]"
+          ]
+        },
+        {
+          "h2": "Für wen eignet sich welche Plattform?",
+          "body": [
+            "Feeld berichtet von einer Community-Größe von über 14 Millionen Menschen und bietet eine iOS-App, die im US App Store als 18+ eingestuft ist.[[feeld.scale]][[feeld.app]] Sein Abo-Modell eignet sich für Nutzer, die vorhersehbare monatliche Kosten und nach dem Upgrade unbegrenzte Likes bevorzugen.[[feeld.majestic]]",
+            "Ashley Madison richtet sich an Singles, verheiratete Personen und solche in offenen Beziehungen oder polyamoren Arrangements.[[ashley-madison.inclusive]] Sein kreditbasiertes System kann für Nutzer geeignet sein, die lieber nur für bestimmte Interaktionen zahlen statt ein wiederkehrendes Abo abzuschließen.[[ashley-madison.creditsuse]] Die Site wird von Ruby Life Inc. betrieben und gibt an, seit 2002 aktiv zu sein.[[ashley-madison.operator]]"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ist Feeld kostenlos nutzbar?",
+          "a": "Feeld ist kostenlos herunterladbar und mit seinen Core-Funktionen nutzbar, aber erweiterte Optionen wie der Inkognito-Modus erfordern eine bezahlte Majestic-Mitgliedschaft.[[feeld.free]][[feeld.majestic]]"
+        },
+        {
+          "q": "Bietet Ashley Madison Rückerstattungen an?",
+          "a": "Käufe sind im Allgemeinen endgültig und es gibt keine Rückerstattungen für nicht genutzte Credits oder Zeit, obwohl gesetzliche Widerrufsrechte in einigen Regionen gelten können.[[ashley-madison.refunds]][[ashley-madison.refunddetail]]"
+        },
+        {
+          "q": "Kann ich mein Profil auf Feeld verstecken?",
+          "a": "Ja, Feeld bietet einen Inkognito-Modus, der dein Profil aus dem allgemeinen Feed ausblendet, sowie einen Screenshot-Schutz für Chat-Bilder.[[feeld.privacy]]"
+        },
+        {
+          "q": "Wie erscheint die Ashley-Madison-Abrechnung auf Kontoauszügen?",
+          "a": "Kartenbelastungen verwenden einen diskreten Descriptor, der Ashley Madison nicht erwähnt, obwohl Apple Pay oder Bank-Überschreibungen den Namen offenlegen können.[[ashley-madison.descriptor]]"
+        }
+      ]
+    },
+    "ru": {
+      "keyword": "feeld или ashley madison",
+      "crumb": "Feeld против Ashley Madison",
+      "title": "Feeld или Ashley Madison (2026): цены, приватность и оплата",
+      "description": "Сравнение Feeld и Ashley Madison: модели оплаты, конфиденциальность списаний, инструменты приватности и политика возвратов. Выберите подходящую платформу.",
+      "h1": "Feeld или Ashley Madison: сравнение стоимости и приватности (2026)",
+      "lead": "Feeld работает по модели подписки с бесплатным базовым уровнем, тогда как Ashley Madison использует систему кредитов для обмена сообщениями. Это сравнение подробно описывает различия в биллинге, настройках конфиденциальности и управлении аккаунтом на обеих платформах, основываясь на проверенных фактах.",
+      "card": "Нейтральный разбор цен, приватности и условий оплаты Feeld и Ashley Madison для взвешенного выбора.",
+      "sections": [
+        {
+          "h2": "Модели ценообразования и бесплатный доступ",
+          "body": [
+            "Feeld предлагает бесплатный тариф Core, который позволяет пользователям скачивать приложение и использовать базовые функции без оплаты.[[feeld.free]] Для доступа к расширенным инструментам, таким как неограниченные лайки и режим инкогнито, необходимо приобрести подписку Majestic.[[feeld.majestic]] В американском App Store стоимость Majestic составляет $29.99 за 30 дней, $49.99 за 90 дней или $149.99 за один год.[[feeld.iap]] Также доступны разовые покупки Pings по цене $2.99.[[feeld.iap]]",
+            "Ashley Madison не предоставляет бесплатных пробных периодов или полностью бесплатного опыта общения.[[ashley-madison.credits]] Новые участники получают стартовый пакет из 100 кредитов, но для дальнейшего взаимодействия требуется покупка дополнительных кредитов.[[ashley-madison.credits]] Цены на пакеты кредитов в американском App Store варьируются от $41.99 до $93.99 для стартовых опций и достигают $120.99 для премиум-пакетов.[[ashley-madison.iap]] Apple не раскрывает точное количество кредитов, входящих в каждый ценовой уровень.[[ashley-madison.iap]]",
+            "В то время как Feeld взимает регулярную плату за полный доступ, Ashley Madison берет оплату за каждое действие, например, за отправку сообщений или Winks.[[ashley-madison.creditsuse]] Feeld заявляет, что платформа всегда свободна от рекламы, тогда как Ashley Madison включает бесплатные ежедневные Winks и запросы Private Key для всех участников.[[feeld.adfree]][[ashley-madison.freeperks]] После первого сообщения дальнейшие неприоритетные сообщения тому же участнику на Ashley Madison бесплатны.[[ashley-madison.creditsuse]]"
+          ]
+        },
+        {
+          "h2": "Конфиденциальность списаний и способы оплаты",
+          "body": [
+            "Ashley Madison делает акцент на дискретном биллинге, указывая, что в описании транзакции по карте не упоминается название бренда.[[ashley-madison.descriptor]] Однако платежи через Apple Pay, Google Pay или iTunes могут отображать название сервиса, а банки могут игнорировать настройки скрытого описания.[[ashley-madison.descriptor]] Принимаются основные кредитные карты, PayPal, Google Pay (в США) и денежные переводы (в США и Канаде).[[ashley-madison.pay]] Использование карт третьих лиц запрещено.[[ashley-madison.pay]]",
+            "Feeld обрабатывает платежи через магазины приложений для подписки Majestic, при этом разовые Pings доступны за $2.99.[[feeld.iap]] Источники, которые мы проверили, не документируют конкретные описания биллинга для транзакций Feeld.[[feeld.iap]] В отличие от Ashley Madison, которая принимает прямые платежи по кредитным картам и PayPal на своем сайте, основной документированный путь оплаты Feeld — это внутриприложенные покупки iOS.[[feeld.app]][[ashley-madison.pay]]"
+          ]
+        },
+        {
+          "h2": "Функции приватности и контроль данных",
+          "body": [
+            "Feeld предоставляет технические инструменты конфиденциальности, такие как запрет скриншотов для изображений в чате, режим инкогнито для скрытия профиля из общей ленты и видео с одноразовым просмотром.[[feeld.privacy]] Пользователи также могут устанавливать таймеры для фото, чтобы контролировать, как долго изображения остаются видимыми.[[feeld.privacy]]",
+            "Ashley Madison указывает шифрование фотографий, обмен私人ными изображениями на основе разрешений и скрытый режим для устройств iOS как часть своего набора инструментов приватности.[[ashley-madison.privacy]] Платформа также поддерживает анонимные описания в биллинге для защиты идентичности пользователя в выписках.[[ashley-madison.privacy]] Приоритетные сообщения (Priority Messages), которые стоят кредитов, включены по умолчанию, но это можно изменить.[[ashley-madison.priority]] Функция Collect Message позволяет получателю оплатить кредиты за чтение и ответ, если он согласится.[[ashley-madison.collect]]"
+          ]
+        },
+        {
+          "h2": "Возвраты, отмена подписки и удаление аккаунта",
+          "body": [
+            "Feeld позволяет пользователям удалять свои аккаунты напрямую в приложении через Настройки > Настройки приложения.[[feeld.delete]] Однако удаление приложения или аккаунта не отменяет автоматически подписку Majestic, купленную через магазин приложений, которую необходимо управлять отдельно.[[feeld.delete]]",
+            "Ashley Madison заявляет, что покупки обычно являются окончательными, и возвраты за неиспользованное время подписки или кредиты не предусмотрены.[[ashley-madison.refunds]] Возвраты за покупки в App Store необходимо запрашивать через Apple, а электронные переводы и денежные заказы не подлежат возврату.[[ashley-madison.refunddetail]] Законодательные права на охлаждение могут применяться там, где это допускает местное законодательство, что приводит к пропорциональным возвратам на соответствующие способы оплаты.[[ashley-madison.refunddetail]]",
+            "Участники Ashley Madison могут выбрать между временной деактивацией и полным удалением.[[ashley-madison.deactivation]] Данные деактивированных аккаунтов хранятся 12 месяцев для возможности реактивации, тогда как полное удаление навсегда убирает профиль.[[ashley-madison.deactivation]] Документация Feeld подтверждает возможность удаления аккаунта, но не указывает срок хранения данных для деактивированных аккаунтов.[[feeld.delete]] Функция Auto-Credit Top-Up пополняет кредиты, когда баланс падает до 12 или менее, используя последний купленный пакет.[[ashley-madison.topup]]"
+          ]
+        },
+        {
+          "h2": "Кому подходит каждая платформа",
+          "body": [
+            "Feeld сообщает о размере сообщества более 14 миллионов человек и предлагает приложение для iOS с рейтингом 18+ в американском App Store.[[feeld.scale]][[feeld.app]] Модель подписки подходит пользователям, которые предпочитают предсказуемые ежемесячные расходы и неограниченные лайки после обновления.[[feeld.majestic]]",
+            "Ashley Madison ориентирована на одиноких людей, состоящих в браке, а также тех, кто находится в открытых отношениях или полиамурных союзах.[[ashley-madison.inclusive]] Система на основе кредитов может подойти пользователям, которые предпочитают платить только за конкретные взаимодействия, а не за регулярную подписку.[[ashley-madison.creditsuse]] Сайт управляется компанией Ruby Life Inc. и, по их заявлениям, работает с 2002 года.[[ashley-madison.operator]]"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Можно ли пользоваться Feeld бесплатно?",
+          "a": "Feeld можно бесплатно скачать и использовать с функциями тарифа Core, но расширенные опции, такие как режим инкогнито, требуют платной подписки Majestic.[[feeld.free]][[feeld.majestic]]"
+        },
+        {
+          "q": "Предлагает ли Ashley Madison возврат средств?",
+          "a": "Покупки обычно являются окончательными, возвраты за неиспользованные кредиты или время не предусмотрены, хотя в некоторых регионах могут действовать законодательные права на охлаждение.[[ashley-madison.refunds]][[ashley-madison.refunddetail]]"
+        },
+        {
+          "q": "Могу ли я скрыть свой профиль в Feeld?",
+          "a": "Да, Feeld предлагает режим инкогнито, который скрывает ваш профиль из общей ленты, а также защиту от скриншотов для изображений в чате.[[feeld.privacy]]"
+        },
+        {
+          "q": "Как отображаются списания Ashley Madison в выписке?",
+          "a": "Платежи по карте используют дискретное описание, в котором не упоминается Ashley Madison, хотя Apple Pay или настройки банка могут раскрыть название.[[ashley-madison.descriptor]]"
+        }
+      ]
+    }
+  }
+}

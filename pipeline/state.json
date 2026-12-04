@@ -70,6 +70,21 @@
         "ru": 0.0144
       },
       "cost_usd": 0.0363
+    },
+    {
+      "ts": "2026-12-04T08:42:13.510Z",
+      "path": "compare/feeld-vs-ashley-madison",
+      "status": "published",
+      "title": "Feeld vs Ashley Madison (2026): Pricing, Privacy & Billing",
+      "locales": [
+        "de",
+        "ru"
+      ],
+      "loc_cost_usd": {
+        "de": 0.0129,
+        "ru": 0.0133
+      },
+      "cost_usd": 0.0752
     }
   ]
 }
