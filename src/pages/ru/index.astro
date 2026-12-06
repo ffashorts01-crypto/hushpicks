@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import RankRow from '../../components/RankRow.astro';
+import PopularLinks from '../../components/PopularLinks.astro';
 import { DATA, SITE, byCat, type Cat } from '../../lib/data';
 import { CATS_L, locPath, fmtDateL, criteriaLabel, t } from '../../lib/i18n';
 const lang = 'ru' as const;
@@ -38,6 +39,8 @@ const jsonld = [{ '@type': 'WebSite', '@id': SITE.url + '/#website', name: SITE.
       </div>
     </div></section>
   ))}
+  <PopularLinks />
+
 
   <section class="block"><div class="wrap">
     <div class="sec-head"><div><h2>{t(lang, 'howWeRate')}</h2><p class="muted" style="margin:0">Шесть взвешенных критериев, опубликованный чек-лист и никаких заявлений «мы сами всё попробовали», если это не так.</p></div><a href={locPath('/how-we-rate/', lang)}>К методике →</a></div>

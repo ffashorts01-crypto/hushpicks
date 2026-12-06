@@ -1,6 +1,8 @@
 ---
 import { CATS_L, localeFromPath, locPath, fmtDateL, t } from '../lib/i18n';
 import { SITE } from '../lib/data';
+import { entryLinks } from '../lib/related';
+import { FOOTER_POPULAR } from '../lib/pages';
 const lang = localeFromPath(Astro.url.pathname);
 const cats = Object.values(CATS_L[lang]);
 const reviews = lang === 'de'
@@ -25,6 +27,7 @@ const reviews = lang === 'de'
       { href: '/reviews/fanvue/', label: t(lang, 'footerFanvue') },
       { href: '/compare/fansly-vs-onlyfans/', label: t(lang, 'footerFanslyVs') },
     ];
+const popular = entryLinks(FOOTER_POPULAR, lang);
 ---
 <footer class="site">
   <div class="wrap">
@@ -38,6 +41,7 @@ const reviews = lang === 'de'
       <div><h2>{t(lang, 'footerReviews')}</h2><ul>
         {reviews.map((r) => <li><a href={r.href}>{r.label}</a></li>)}
       </ul></div>
+      {popular.length > 0 && <div><h2>{t(lang, 'footGuides')}</h2><ul>{popular.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul></div>}
       <div><h2>{t(lang, 'footerAboutH')}</h2><ul>
         <li><a href={locPath('/about/', lang)}>{t(lang, 'aboutUs')}</a></li>
         <li><a href={locPath('/how-we-rate/', lang)}>{t(lang, 'howWeRate')}</a></li>

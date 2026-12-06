@@ -1,0 +1,41 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import Src from '../../../components/Src.astro';
+import ExtSrc from '../../../components/ExtSrc.astro';
+import TokenTable from '../../../components/TokenTable.astro';
+---
+<GuidePage cat="cam" crumbName="Chaturbate vs CamSoda" published="2026-12-06" pick="chaturbate"
+  title="Chaturbate vs CamSoda 2026: Token-Preise & Gebühren"
+  description="Chaturbate vs CamSoda aus offiziellen Seiten: fünf CamSoda-Tokenpakete (9,99-249,99 USD), Chaturbate-Überweisungskurs, Supporter, Altersprüfung."
+  h1="Chaturbate vs CamSoda: Token-Preise, Mitgliedschaft und Altersprüfung (2026)"
+  lead="Chaturbate und CamSoda arbeiten beide mit Tokens. CamSoda veröffentlicht die vollständige Liste seiner fünf Tokenpakete; Chaturbate nennt einen Wert für 200 Tokens und einen Überweisungskurs. Diese Seite stellt die Zahlen gegenüber, die jede Plattform selbst veröffentlicht."
+  sources={[['chaturbate', 'supporter'], ['chaturbate', 'pay'], ['chaturbate', 'vat'], ['chaturbate', 'refund'], ['chaturbate', 'deactivate'], ['chaturbate', 'av'], ['chaturbate', 'tickets']]}
+  extraSources={[{ name: 'Chaturbate', text: 'Offizieller Wert von 200 Tokens: 20,99 USD (Artikel zur Supporter-Mitgliedschaft).', url: 'https://support.chaturbate.com/hc/en-us/articles/360038443751-What-is-a-supporter-membership', checked: '2026-11-29' }, { name: 'CamSoda', text: 'Fünf Tokenpakete von 100 Tokens für 9,99 USD bis 3.100 Tokens für 249,99 USD; Tokens sind für Models 0,05 USD wert.', url: 'https://camsoda.zendesk.com/hc/en-us/articles/47005742992915-How-much-is-a-token-and-what-are-the-token-packages-available', checked: '2026-12-06' }, { name: 'CamSoda', text: 'Altersprüfung nach der Anmeldung, wo das Recht sie verlangt; die Optionen hängen vom Standort ab.', url: 'https://camsodamodelsupport.zendesk.com/hc/en-us/articles/49691953860627-Why-do-I-need-to-age-verify-myself-to-access-CamSoda', checked: '2026-12-06' }]}
+  related={[{ href: '/de/reviews/chaturbate/', label: 'Chaturbate-Test' }, { href: '/de/compare/stripchat-vs-chaturbate/', label: 'Stripchat vs Chaturbate' }, { href: '/de/compare/chaturbate-vs-livejasmin/', label: 'Chaturbate vs LiveJasmin' }, { href: '/de/alternatives/chaturbate/', label: 'Chaturbate-Alternativen' }, { href: '/de/tools/token-rechner/', label: 'Token-Preisrechner' }, { href: '/de/best/cam-sites/', label: 'Beste Cam-Seiten' }]}
+  faqs={[
+    { q: 'Ist CamSoda günstiger als Chaturbate?', a: 'Bei ähnlichem Betrag liegen die veröffentlichten Zahlen nah beieinander. Das 210-Token-Paket von CamSoda kostet 19,99 USD, Chaturbate nennt für 200 Tokens einen Wert von 20,99 USD. Bei 250 USD kostet das 3.100-Token-Paket von CamSoda 249,99 USD, eine Überweisung an Chaturbate wird mit 0,08 USD pro Token gutgeschrieben, das sind 3.125 Tokens. <a class="src" href="https://support.chaturbate.com/hc/en-us/articles/360036511091-How-do-I-buy-tokens" rel="nofollow noopener" target="_blank">Quelle</a> Chaturbate veröffentlicht seine Kartenpakete nicht, entscheidend ist also der Preis an der Kasse.' },
+    { q: 'Was kostet ein CamSoda-Token?', a: 'Die veröffentlichten Pakete von CamSoda liegen zwischen 0,100 USD pro Token (100 Tokens für 9,99 USD) und etwa 0,081 USD (3.100 Tokens für 249,99 USD). Für Models ist ein Token 0,05 USD wert. <a class="src" href="https://camsoda.zendesk.com/hc/en-us/articles/47005742992915-How-much-is-a-token-and-what-are-the-token-packages-available" rel="nofollow noopener" target="_blank">Quelle</a>' },
+    { q: 'Kann ich bei Chaturbate mit Krypto zahlen?', a: 'Ja. Chaturbate akzeptiert Kryptowährung ab 250 Tokens, Überweisung ab 250 USD und beglaubigten Scheck oder Zahlungsanweisung ab 160 USD, außerdem Visa, Mastercard und Discover. <a class="src" href="https://support.chaturbate.com/hc/en-us/articles/360036511091-How-do-I-buy-tokens" rel="nofollow noopener" target="_blank">Quelle</a>' },
+    { q: 'Muss ich mein Alter verifizieren?', a: 'Das hängt vom Standort ab. Besucher aus Deutschland werden vor dem Zutritt zu Chaturbate zur Altersprüfung aufgefordert. <a class="src" href="https://chaturbate.com/" rel="nofollow noopener" target="_blank">Quelle</a> CamSoda verlangt die Prüfung dort, wo das Recht es vorschreibt. <a class="src" href="https://camsodamodelsupport.zendesk.com/hc/en-us/articles/49691953860627-Why-do-I-need-to-age-verify-myself-to-access-CamSoda" rel="nofollow noopener" target="_blank">Quelle</a>' },
+  ]}>
+
+  <h2>Kurzantwort</h2>
+  <ul>
+    <li><strong>Chaturbate</strong> passt, wenn du eine Mitgliedschaft mit veröffentlichtem Preis willst (Supporter, 19,95 USD im Monat) und neben Karte auch per Krypto, Überweisung oder Scheck und Zahlungsanweisung zahlen möchtest.<Src p="chaturbate" f="supporter" /><Src p="chaturbate" f="pay" /></li>
+    <li><strong>CamSoda</strong> passt, wenn du vor der Registrierung eine vollständige Token-Preisliste lesen willst: fünf Pakete, von 100 Tokens für 9,99 USD bis 3.100 Tokens für 249,99 USD.<ExtSrc s="camsoda" f="packages" /></li>
+    <li>Zu Erstattung, Buchungstext und Kontoschließung fanden wir in offiziellen Quellen nur die Regeln von Chaturbate; siehe unten.</li>
+  </ul>
+  <h2>Token-Preise im Vergleich</h2>
+  <p>Beide Tabellen nutzen nur Zahlen, die die Plattformen selbst veröffentlichen. Die Preise pro Token sind unsere eigene Division von Preis durch Tokens.</p>
+  <TokenTable ids={["chaturbate", "camsoda"]} />
+  <p>Am unteren Ende kostet das 210-Token-Paket von CamSoda 19,99 USD, während Chaturbate für 200 Tokens einen Wert von 20,99 USD nennt. Am oberen Ende werden 250 USD per Überweisung bei Chaturbate mit 0,08 USD pro Token gutgeschrieben, also 3.125 Tokens,<Src p="chaturbate" f="pay" /> gegenüber 3.100 Tokens für 249,99 USD bei CamSoda. Die Kartenpakete von Chaturbate sind nicht veröffentlicht, und je nach Region kann der Preis die Mehrwertsteuer enthalten.<Src p="chaturbate" f="vat" /> Die Tabelle von CamSoda ist in US-Dollar, eine Aussage zur Mehrwertsteuer fanden wir nicht; maßgeblich ist der Preis an der Kasse.</p>
+  <h2>Mitgliedschaft und Extras</h2>
+  <p>Chaturbate Supporter kostet 19,95 USD im Monat und bringt eine werbefreie Oberfläche, private Nachrichten, anonymes Trinkgeld, Raumvorschauen und einen einmaligen Bonus von 200 Tokens.<Src p="chaturbate" f="supporter" /> Manche Broadcaster verkaufen außerdem Ticket-Shows, bezahlt mit der verlangten Token-Zahl als Trinkgeld.<Src p="chaturbate" f="tickets" /> Einen Mitgliedschaftspreis von CamSoda fanden wir auf den offiziellen Seiten, die wir öffnen konnten, nicht und behaupten dazu nichts.</p>
+  <h2>Erstattung, Abrechnung und Kontoschließung</h2>
+  <p>Chaturbate leitet Abrechnungsfragen und Erstattungen an eine Billing-Telefonhotline, Erstattungen im Zusammenhang mit einem Broadcaster laufen über ein Support-Ticket; Trinkgeld ist freiwillig.<Src p="chaturbate" f="refund" /> Konten lassen sich über einen Link auf der Startseite deaktivieren; seit mehr als 120 Tagen deaktivierte Konten können nicht reaktiviert werden.<Src p="chaturbate" f="deactivate" /> Erstattungsregeln, Buchungstext und Löschschritte von CamSoda fanden wir auf den lesbaren offiziellen Seiten nicht und nennen sie deshalb nicht. Prüfe sie vor dem Kauf.</p>
+  <h2>Altersprüfung</h2>
+  <p>Besucher aus Deutschland werden vor dem Zutritt zu Chaturbate zur Altersprüfung (Gesichtsscan oder AgeKey) aufgefordert.<Src p="chaturbate" f="av" /> CamSoda verlangt die Prüfung nach der Anmeldung dort, wo das Recht es vorschreibt; die Optionen hängen vom Standort ab: kostenlose Kreditkartenprüfung, Gesichtsscan, Ausweisprüfung, Yoti Digital ID oder eine Live-Videoprüfung mit einem Mitarbeiter.<ExtSrc s="camsoda" f="ageverify" /></p>
+  <h2>Was passt zu dir?</h2>
+  <p>Wenn transparente Token-Preise am wichtigsten sind, zeigt CamSoda seine ganze Liste. Wenn du einen klaren Mitgliedschaftspreis und mehr Zahlungswege willst, dokumentiert Chaturbate mehr. Kaufe in beiden Fällen zuerst das kleinste Paket und lies die Erstattungsregeln, bevor du aufstockst. Eine dritte Option findest du in <a href="/de/compare/stripchat-vs-chaturbate/">Stripchat vs Chaturbate</a>.</p>
+
+</GuidePage>

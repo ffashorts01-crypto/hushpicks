@@ -4,13 +4,13 @@ import QuickBox from './QuickBox.astro';
 import CtaButton from './CtaButton.astro';
 import { SITE, abs, pfact, byId, type Cat } from '../lib/data';
 import { localeFromPath, CATS_L, locPath, factText, fmtDateL, t } from '../lib/i18n';
-interface Props { cat: Cat; title: string; description: string; h1: string; lead: string; crumbName: string; published: string; sources: [string, string][]; related: { href: string; label: string }[]; pick?: string; faqs?: { q: string; a: string }[]; sourceNote?: string }
-const { cat, title, description, h1, lead, crumbName, published, sources, related, pick, faqs, sourceNote } = Astro.props;
+interface Props { cat: Cat; title: string; description: string; h1: string; lead: string; crumbName: string; published: string; sources: [string, string][]; related: { href: string; label: string }[]; pick?: string; faqs?: { q: string; a: string }[]; sourceNote?: string; extraSources?: { name: string; text: string; url: string; checked: string }[] }
+const { cat, title, description, h1, lead, crumbName, published, sources, related, pick, faqs, sourceNote, extraSources = [] } = Astro.props;
 const lang = localeFromPath(Astro.url.pathname);
 const c = CATS_L[lang][cat];
 const url = Astro.url.pathname;
 const used = sources.map(([p, f]) => ({ p, f, name: byId(p).name, ...pfact(p, f) }));
-const checked = used.map((u) => u.checked).sort().at(-1)!;
+const checked = [...used.map((u) => u.checked), ...extraSources.map((u) => u.checked)].sort().at(-1)!;
 const jsonld = [{ '@type': 'Article', headline: h1, url: abs(url), datePublished: published, dateModified: checked, inLanguage: lang,
   author: { '@type': 'Organization', name: SITE.author, url: SITE.url + locPath('/about/', lang) }, publisher: { '@id': SITE.url + '/#org' }, image: abs('/og-default.png') }] as object[];
 if (faqs?.length) jsonld.push({ '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) });
@@ -34,7 +34,8 @@ if (faqs?.length) jsonld.push({ '@type': 'FAQPage', mainEntity: faqs.map((f) => 
     <section class="prose" style="padding-bottom:36px">
       <h2 id="sources">{t(lang, 'sources')}</h2>
       {sourceNote && <p class="small muted" set:html={sourceNote}></p>}
-      <ul>{used.map((u) => <li>{u.name}: {factText(u.p, u.f, lang, u.text)} <a href={u.source} rel="nofollow noopener" target="_blank">{t(lang, 'source')}</a> <span class="small muted">{t(lang, 'checkedOn', { date: fmtDateL(u.checked, lang) })}</span></li>)}</ul>
+      <ul>{used.map((u) => <li>{u.name}: {factText(u.p, u.f, lang, u.text)} <a href={u.source} rel="nofollow noopener" target="_blank">{t(lang, 'source')}</a> <span class="small muted">{t(lang, 'checkedOn', { date: fmtDateL(u.checked, lang) })}</span></li>)}
+        {extraSources.map((u) => <li>{u.name}: {u.text} <a href={u.url} rel="nofollow noopener" target="_blank">{t(lang, 'source')}</a> <span class="small muted">{t(lang, 'checkedOn', { date: fmtDateL(u.checked, lang) })}</span></li>)}</ul>
       <h2>{t(lang, 'keepReading')}</h2>
       <ul>{related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul>
     </section>

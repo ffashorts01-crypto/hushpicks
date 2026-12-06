@@ -1,0 +1,41 @@
+---
+import GuidePage from '../../components/GuidePage.astro';
+import Src from '../../components/Src.astro';
+import ExtSrc from '../../components/ExtSrc.astro';
+import TokenTable from '../../components/TokenTable.astro';
+---
+<GuidePage cat="cam" crumbName="Stripchat vs CamSoda" published="2026-12-06" pick="stripchat"
+  title="Stripchat vs CamSoda (2026): Token Packs & Refunds"
+  description="Stripchat vs CamSoda from official pages: Stripchat's example packs vs CamSoda's five token packs, free access, refunds, age checks."
+  h1="Stripchat vs CamSoda: token packs, refunds and age checks compared (2026)"
+  lead="Stripchat and CamSoda both sell tokens in packs. CamSoda publishes a fixed list of five; Stripchat publishes an example table and says live prices depend on your country and payment method. Here are both side by side, using only each site's own pages."
+  sources={[['stripchat', 'free'], ['stripchat', 'cost'], ['stripchat', 'packages'], ['stripchat', 'ultimate'], ['stripchat', 'giveaway'], ['stripchat', 'refund'], ['stripchat', 'descriptor'], ['stripchat', 'twofa'], ['stripchat', 'av']]}
+  extraSources={[{ name: 'Stripchat', text: 'Official example table of token packs (200 tokens for $20.99 up to 12,570 for $999.99); live packs depend on country and payment method.', url: 'https://support.stripchat.com/hc/en-us/articles/4410727786769-How-much-does-Stripchat-pay-payout-percentage-explained', checked: '2026-11-29' }, { name: 'CamSoda', text: 'Five token packages from 100 tokens for $9.99 to 3,100 tokens for $249.99; tokens are worth $0.05 to models.', url: 'https://camsoda.zendesk.com/hc/en-us/articles/47005742992915-How-much-is-a-token-and-what-are-the-token-packages-available', checked: '2026-12-06' }, { name: 'CamSoda', text: 'Age verification after sign-up where local law requires it; options vary by location.', url: 'https://camsodamodelsupport.zendesk.com/hc/en-us/articles/49691953860627-Why-do-I-need-to-age-verify-myself-to-access-CamSoda', checked: '2026-12-06' }]}
+  related={[{ href: '/reviews/stripchat/', label: 'Stripchat review' }, { href: '/guides/stripchat-christmas-deals/', label: 'Stripchat Christmas deals 2026' }, { href: '/compare/stripchat-vs-chaturbate/', label: 'Stripchat vs Chaturbate' }, { href: '/compare/stripchat-vs-livejasmin/', label: 'Stripchat vs LiveJasmin' }, { href: '/tools/token-calculator/', label: 'Token price calculator' }, { href: '/best/cam-sites/', label: 'Best cam sites' }]}
+  faqs={[
+    { q: 'Is Stripchat or CamSoda cheaper?', a: 'On the published figures CamSoda lists slightly more tokens for similar money: 210 tokens for $19.99 against Stripchat\'s example of 200 for $20.99, and 1,205 for $99.99 against 1,100 for $96.99. Stripchat\'s table is an example, and real prices depend on country, payment method and personal offers. <a class="src" href="https://support.stripchat.com/hc/en-us/articles/4410727942545-How-much-does-a-token-cost" rel="nofollow noopener" target="_blank">source</a> <a class="src" href="https://support.stripchat.com/hc/en-us/articles/4410727944977-How-to-buy-Stripchat-tokens-purchase-guide" rel="nofollow noopener" target="_blank">source</a> Check the price at checkout.' },
+    { q: 'Is Stripchat free to use?', a: 'Stripchat describes itself as free to use in any browser, with tokens optional. <a class="src" href="https://support.stripchat.com/hc/en-us/articles/4410728046481-What-is-Stripchat-and-is-it-free-to-use" rel="nofollow noopener" target="_blank">source</a> We did not find a comparable statement in the CamSoda pages we could read.' },
+    { q: 'How long do I have to ask for a refund?', a: 'Stripchat requires refund requests within 48 hours of the disputed event, and Private shows over 5 minutes are not fully refundable. <a class="src" href="https://support.stripchat.com/hc/en-us/articles/12809525558417-Tokens-Refund-Policy" rel="nofollow noopener" target="_blank">source</a> We could not find CamSoda\'s refund rules in its official pages.' },
+    { q: 'Is there a Stripchat deal for Christmas?', a: 'Stripchat has announced holiday offers from 23 December 2026. See our <a href="/guides/stripchat-christmas-deals/">Stripchat Christmas deals</a> page for what was announced.' },
+  ]}>
+
+  <h2>Short answer</h2>
+  <ul>
+    <li><strong>Pick Stripchat</strong> if you want to browse free in any browser, use two-factor authentication and have a documented 48-hour refund window.<Src p="stripchat" f="free" /><Src p="stripchat" f="twofa" /><Src p="stripchat" f="refund" /></li>
+    <li><strong>Pick CamSoda</strong> if you prefer a short, fixed price list you can read before signing up: five packs from 100 tokens for $9.99 to 3,100 tokens for $249.99.<ExtSrc s="camsoda" f="packages" /></li>
+    <li>Stripchat has announced holiday offers from 23 December; see the <a href="/guides/stripchat-christmas-deals/">Christmas deals page</a>.</li>
+  </ul>
+  <h2>Token packs side by side</h2>
+  <p>Both tables use only figures the sites publish themselves. Per-token prices are our own division of price by tokens.</p>
+  <TokenTable ids={["stripchat", "camsoda"]} />
+  <p>At comparable sizes CamSoda lists slightly more tokens for similar money: 210 tokens for $19.99 against Stripchat's example of 200 for $20.99, 550 for $49.99 against 540 for $49.99, and 1,205 for $99.99 against 1,100 for $96.99. Stripchat's list goes much higher, up to 12,570 tokens for $999.99, while CamSoda's largest pack is 3,100. Stripchat says packages and prices depend on your country and payment method and are shown after you click the plus button, with bigger packages carrying bigger discounts,<Src p="stripchat" f="cost" /> so treat its table as an example, not a quote.</p>
+  <h2>Memberships and free tokens</h2>
+  <p>Stripchat Ultimate adds invisible mode, anonymous tips, unlimited private messages and stream previews; it can be monthly or annual and does not include tokens.<Src p="stripchat" f="ultimate" /> Every hour 50 free tokens go to 10 users with a verified email who join the giveaway.<Src p="stripchat" f="giveaway" /> We did not find a CamSoda membership price or giveaway in the official pages we could open, so we make no claim about either.</p>
+  <h2>Refunds, billing and security</h2>
+  <p>Stripchat refund requests must arrive within 48 hours of the disputed event.<Src p="stripchat" f="refund" /> Card charges may appear under Paymentico or another payment provider rather than Stripchat,<Src p="stripchat" f="descriptor" /> and two-factor authentication is available.<Src p="stripchat" f="twofa" /> We could not find CamSoda's refund rules, statement name or security options in the official pages we could read, so we do not state them. Check them before you buy.</p>
+  <h2>Age checks</h2>
+  <p>Where local law requires it, Stripchat keeps explicit content blurred until you verify your age through a partner, and says it receives only the pass result.<Src p="stripchat" f="av" /> CamSoda asks you to verify after sign-up where local law requires it, with options that vary by location: a free credit-card check, a face scan, an ID check, Yoti Digital ID or a live video check with an agent.<ExtSrc s="camsoda" f="ageverify" /></p>
+  <h2>Which should you choose?</h2>
+  <p>If you want documented refund, billing and security rules, Stripchat publishes more. If you want a short price list with no guesswork about pack sizes, CamSoda is simpler to read. Start with a small pack either way. For another angle see <a href="/compare/stripchat-vs-chaturbate/">Stripchat vs Chaturbate</a>.</p>
+
+</GuidePage>

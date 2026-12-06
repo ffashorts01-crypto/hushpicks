@@ -1,0 +1,14 @@
+---
+// Home-page block linking to comparisons, alternatives and pricing guides that have few other inbound links.
+import { entryLinks } from '../lib/related';
+import { localeFromPath, t } from '../lib/i18n';
+import { POPULAR } from '../lib/pages';
+const lang = localeFromPath(Astro.url.pathname);
+const links = entryLinks(POPULAR, lang);
+---
+{links.length > 0 && (
+  <section class="block alt"><div class="wrap" style="width:100%">
+    <div class="sec-head"><div><h2>{t(lang, 'footGuides')}</h2></div></div>
+    <ul class="pop-grid">{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+  </div></section>
+)}

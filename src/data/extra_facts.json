@@ -58,5 +58,23 @@
         "checked": "2026-11-29"
       }
     ]
+  },
+  "camsoda": {
+    "name": "CamSoda",
+    "home": "https://www.camsoda.com/",
+    "facts": [
+      {
+        "id": "packages",
+        "text": "CamSoda lists five token packages: 100 tokens for $9.99, 210 for $19.99, 550 for $49.99, 1205 for $99.99 and 3100 for $249.99; tokens are worth $0.05 to models.",
+        "source": "https://camsoda.zendesk.com/hc/en-us/articles/47005742992915-How-much-is-a-token-and-what-are-the-token-packages-available",
+        "checked": "2026-12-06"
+      },
+      {
+        "id": "ageverify",
+        "text": "Where local law requires it, CamSoda asks you to verify your age after sign-up; options (availability varies by location) are a free credit-card check, face scan, ID check, Yoti Digital ID or a live ID check.",
+        "source": "https://camsodamodelsupport.zendesk.com/hc/en-us/articles/49691953860627-Why-do-I-need-to-age-verify-myself-to-access-CamSoda",
+        "checked": "2026-12-06"
+      }
+    ]
   }
 }

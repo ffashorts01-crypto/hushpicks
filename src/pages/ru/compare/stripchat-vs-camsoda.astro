@@ -1,0 +1,41 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import Src from '../../../components/Src.astro';
+import ExtSrc from '../../../components/ExtSrc.astro';
+import TokenTable from '../../../components/TokenTable.astro';
+---
+<GuidePage cat="cam" crumbName="Stripchat vs CamSoda" published="2026-12-06" pick="stripchat"
+  title="Stripchat или CamSoda (2026): пакеты токенов"
+  description="Stripchat и CamSoda по официальным данным: примерные пакеты Stripchat и пять пакетов CamSoda, бесплатный доступ, возвраты, проверка возраста."
+  h1="Stripchat или CamSoda: пакеты токенов, возвраты и проверка возраста (2026)"
+  lead="Stripchat и CamSoda продают токены пакетами. CamSoda публикует фиксированный список из пяти; Stripchat даёт примерную таблицу и пишет, что реальные цены зависят от страны и способа оплаты. Ниже оба сайта рядом, только по их собственным страницам."
+  sources={[['stripchat', 'free'], ['stripchat', 'cost'], ['stripchat', 'packages'], ['stripchat', 'ultimate'], ['stripchat', 'giveaway'], ['stripchat', 'refund'], ['stripchat', 'descriptor'], ['stripchat', 'twofa'], ['stripchat', 'av']]}
+  extraSources={[{ name: 'Stripchat', text: 'Официальная примерная таблица пакетов токенов (от 200 токенов за 20,99 USD до 12 570 за 999,99 USD); реальные пакеты зависят от страны и способа оплаты.', url: 'https://support.stripchat.com/hc/en-us/articles/4410727786769-How-much-does-Stripchat-pay-payout-percentage-explained', checked: '2026-11-29' }, { name: 'CamSoda', text: 'Пять пакетов токенов: от 100 токенов за 9,99 USD до 3100 токенов за 249,99 USD; для моделей токен стоит 0,05 USD.', url: 'https://camsoda.zendesk.com/hc/en-us/articles/47005742992915-How-much-is-a-token-and-what-are-the-token-packages-available', checked: '2026-12-06' }, { name: 'CamSoda', text: 'Проверка возраста после регистрации там, где её требует закон; варианты зависят от места.', url: 'https://camsodamodelsupport.zendesk.com/hc/en-us/articles/49691953860627-Why-do-I-need-to-age-verify-myself-to-access-CamSoda', checked: '2026-12-06' }]}
+  related={[{ href: '/ru/reviews/stripchat/', label: 'Обзор Stripchat' }, { href: '/ru/guides/stripchat-christmas-deals/', label: 'Акции Stripchat на Рождество 2026' }, { href: '/ru/compare/stripchat-vs-chaturbate/', label: 'Stripchat или Chaturbate' }, { href: '/ru/compare/stripchat-vs-livejasmin/', label: 'Stripchat или LiveJasmin' }, { href: '/ru/tools/token-calculator/', label: 'Калькулятор цен на токены' }, { href: '/ru/best/cam-sites/', label: 'Лучшие вебкам-сайты' }]}
+  faqs={[
+    { q: 'Что дешевле, Stripchat или CamSoda?', a: 'По опубликованным цифрам CamSoda при похожей сумме даёт чуть больше токенов: 210 за 19,99 USD против примера Stripchat в 200 за 20,99 USD и 1205 за 99,99 USD против 1100 за 96,99 USD. Таблица Stripchat — пример, а реальные цены зависят от страны, способа оплаты и персональных предложений. <a class="src" href="https://support.stripchat.com/hc/en-us/articles/4410727942545-How-much-does-a-token-cost" rel="nofollow noopener" target="_blank">источник</a> <a class="src" href="https://support.stripchat.com/hc/en-us/articles/4410727944977-How-to-buy-Stripchat-tokens-purchase-guide" rel="nofollow noopener" target="_blank">источник</a> Проверяйте цену на кассе.' },
+    { q: 'Stripchat бесплатный?', a: 'Stripchat описывает себя как бесплатный в любом браузере, токены необязательны. <a class="src" href="https://support.stripchat.com/hc/en-us/articles/4410728046481-What-is-Stripchat-and-is-it-free-to-use" rel="nofollow noopener" target="_blank">источник</a> Подобного заявления на читаемых страницах CamSoda мы не нашли.' },
+    { q: 'Сколько времени есть на запрос возврата?', a: 'Stripchat принимает запросы на возврат в течение 48 часов после спорного события; Private-шоу дольше 5 минут возвращаются не полностью. <a class="src" href="https://support.stripchat.com/hc/en-us/articles/12809525558417-Tokens-Refund-Policy" rel="nofollow noopener" target="_blank">источник</a> Правила возврата CamSoda на официальных страницах мы не нашли.' },
+    { q: 'Есть ли у Stripchat акция на Рождество?', a: 'Stripchat объявил праздничные предложения с 23 декабря 2026 года. Что именно объявлено, написано на странице <a href="/ru/guides/stripchat-christmas-deals/">Акции Stripchat на Рождество</a>.' },
+  ]}>
+
+  <h2>Короткий ответ</h2>
+  <ul>
+    <li><strong>Stripchat</strong> подойдёт, если хочется смотреть бесплатно в любом браузере, включить двухфакторную защиту и иметь задокументированное окно возврата 48 часов.<Src p="stripchat" f="free" /><Src p="stripchat" f="twofa" /><Src p="stripchat" f="refund" /></li>
+    <li><strong>CamSoda</strong> подойдёт, если нужен короткий фиксированный прайс до регистрации: пять пакетов от 100 токенов за 9,99 USD до 3100 токенов за 249,99 USD.<ExtSrc s="camsoda" f="packages" /></li>
+    <li>Stripchat объявил праздничные предложения с 23 декабря; см. страницу <a href="/ru/guides/stripchat-christmas-deals/">акций на Рождество</a>.</li>
+  </ul>
+  <h2>Пакеты токенов рядом</h2>
+  <p>В обеих таблицах только цифры, которые сайты публикуют сами. Цену за токен мы считаем сами: цена делится на число токенов.</p>
+  <TokenTable ids={["stripchat", "camsoda"]} />
+  <p>В сопоставимых размерах CamSoda даёт чуть больше токенов за похожие деньги: 210 за 19,99 USD против примера Stripchat в 200 за 20,99 USD, 550 за 49,99 USD против 540 за 49,99 USD и 1205 за 99,99 USD против 1100 за 96,99 USD. Список Stripchat идёт гораздо выше, до 12 570 токенов за 999,99 USD, а самый большой пакет CamSoda — 3100. Stripchat пишет, что пакеты и цены зависят от страны и способа оплаты и появляются после нажатия на плюс, а большие пакеты дешевле в пересчёте на токен;<Src p="stripchat" f="cost" /> таблицу стоит считать примером, а не предложением.</p>
+  <h2>Подписка и бесплатные токены</h2>
+  <p>Stripchat Ultimate добавляет невидимый режим, анонимные чаевые, неограниченные личные сообщения и превью трансляций; она бывает месячной или годовой и токены не включает.<Src p="stripchat" f="ultimate" /> Каждый час 50 бесплатных токенов получают 10 пользователей с подтверждённой почтой, участвующих в розыгрыше.<Src p="stripchat" f="giveaway" /> Цену подписки или розыгрыш у CamSoda на официальных страницах, которые удалось открыть, мы не нашли и ничего об этом не утверждаем.</p>
+  <h2>Возвраты, выписка и безопасность</h2>
+  <p>Запрос на возврат в Stripchat должен прийти в течение 48 часов после спорного события.<Src p="stripchat" f="refund" /> Списания по карте могут отображаться как Paymentico или другой платёжный провайдер, а не Stripchat,<Src p="stripchat" f="descriptor" /> и доступна двухфакторная аутентификация.<Src p="stripchat" f="twofa" /> Правила возврата CamSoda, название в выписке и настройки безопасности мы на читаемых официальных страницах не нашли, поэтому их не приводим. Проверьте их до покупки.</p>
+  <h2>Проверка возраста</h2>
+  <p>Там, где этого требует закон, Stripchat держит откровенный контент размытым, пока вы не подтвердите возраст через партнёра; сайт пишет, что получает только результат проверки.<Src p="stripchat" f="av" /> CamSoda просит пройти проверку после регистрации там, где этого требует закон; варианты зависят от места: бесплатная проверка банковской картой, скан лица, проверка документа, Yoti Digital ID или живая видеопроверка с оператором.<ExtSrc s="camsoda" f="ageverify" /></p>
+  <h2>Что выбрать</h2>
+  <p>Если нужны задокументированные правила возврата, оплаты и безопасности, больше публикует Stripchat. Если нужен короткий прайс без догадок о размерах пакетов, CamSoda проще читать. В любом случае начните с небольшого пакета. Ещё один ракурс — <a href="/ru/compare/stripchat-vs-chaturbate/">Stripchat или Chaturbate</a>.</p>
+
+</GuidePage>

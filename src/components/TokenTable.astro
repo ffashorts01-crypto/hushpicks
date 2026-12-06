@@ -1,0 +1,39 @@
+---
+// Token pack tables for two platforms, straight from src/data/token_prices.json (official figures only).
+import prices from '../data/token_prices.json';
+import { localeFromPath } from '../lib/i18n';
+interface Props { ids: [string, string] }
+const { ids } = Astro.props;
+const lang = localeFromPath(Astro.url.pathname);
+const loc = lang === 'ru' ? 'ru-RU' : lang === 'de' ? 'de-DE' : 'en-US';
+const L = {
+  en: { pack: 'Pack', tokens: 'Tokens', price: 'Price', per: 'Per token', tokensWord: 'tokens', wire: 'Wire transfer, $250 minimum', note: 'Note' },
+  de: { pack: 'Paket', tokens: 'Tokens', price: 'Preis', per: 'Pro Token', tokensWord: 'Tokens', wire: 'Überweisung, mindestens 250 USD', note: 'Hinweis' },
+  ru: { pack: 'Пакет', tokens: 'Токены', price: 'Цена', per: 'За токен', tokensWord: 'токенов', wire: 'Банковский перевод, минимум 250 USD', note: 'Примечание' },
+}[lang];
+const usd = (n: number, d = 2) => n.toLocaleString(loc, { style: 'currency', currency: 'USD', minimumFractionDigits: d, maximumFractionDigits: d });
+const num = (n: number) => n.toLocaleString(loc);
+const pick = (r: Record<string, any>, k: string) => r[`${k}_${lang}`] ?? r[`${k}_en`];
+const blocks = ids.map((id) => {
+  const p = (prices.platforms as any[]).find((x) => x.id === id);
+  const rows = (p.packages as any[]).map((k) => ({ label: k.label_en ? pick(k, 'label') : `${num(k.tokens)} ${L.tokensWord}`, tokens: k.tokens, price: k.price, per: k.price / k.tokens }));
+  const rates = ((p.rates ?? []) as any[]).map((r) => ({ label: pick(r, 'label'), per: r.perToken }));
+  return { name: p.name as string, rows, rates, note: pick(p, 'packagesKindNote') as string };
+});
+---
+<div class="stack">
+  {blocks.map((b) => (
+    <div style="margin-bottom:18px">
+      <h3>{b.name}</h3>
+      <div class="tbl-wrap"><table class="cmp">
+        <caption class="sr-only">{b.name}</caption>
+        <thead><tr><th scope="col">{L.pack}</th><th scope="col">{L.tokens}</th><th scope="col">{L.price}</th><th scope="col">{L.per}</th></tr></thead>
+        <tbody>
+          {b.rows.map((r) => <tr><th scope="row">{r.label}</th><td class="num">{num(r.tokens)}</td><td class="num">{usd(r.price)}</td><td class="num">{usd(r.per, 3)}</td></tr>)}
+          {b.rates.map((r) => <tr><th scope="row">{r.label}</th><td class="num">—</td><td class="num">—</td><td class="num">{usd(r.per, 3)}</td></tr>)}
+        </tbody>
+      </table></div>
+      <p class="small muted" style="margin-top:6px">{b.note}</p>
+    </div>
+  ))}
+</div>
