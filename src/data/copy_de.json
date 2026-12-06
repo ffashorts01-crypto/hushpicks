@@ -465,7 +465,10 @@
         "priority": "Priority Messages (bevorzugte Zustellung mit Lesebestätigung) kosten Credits und sind standardmäßig an; das lässt sich ändern.",
         "topup": "Auto-Credit Top-Up füllt Credits nach, wenn das Guthaben auf 12 oder weniger fällt, mit dem zuletzt gekauften Paket (dem 200-Credit-Paket, wenn zuvor das Introductory Package mit 100 Credits gekauft wurde).",
         "collect": "Eine Collect Message lässt die empfangende Person die Credits zahlen, um zu lesen und zu antworten, sofern sie zustimmt.",
-        "refunddetail": "App-Store-Käufe werden nur über Apple erstattet; e-Transfers und Money Orders sind nicht erstattungsfähig; wo eine gesetzliche Widerrufsfrist gilt, geht eine anteilige Erstattung an eine erstattungsfähige Zahlungsmethode wie eine Karte."
+        "refunddetail": "App-Store-Käufe werden nur über Apple erstattet; e-Transfers und Money Orders sind nicht erstattungsfähig; wo eine gesetzliche Widerrufsfrist gilt, geht eine anteilige Erstattung an eine erstattungsfähige Zahlungsmethode wie eine Karte.",
+        "appstore": "Der US App Store listet die Ashley-Madison-App als kostenlos mit In-App-Käufen, ab 18, mit 4,1 Sternen aus 79 Tsd. Bewertungen (gelesen am 6. Dez. 2026). Die Beschreibung nennt Discreet Match, Stealth Mode für iOS, Foto-Maskierung, diskrete Abrechnung, Profilverifizierung sowie Melde- und Blockierfunktionen.",
+        "gplay": "Google Play listet die Ashley-Madison-App als kostenlos mit In-App-Käufen, ab 18 (USK), mit 2,3 Sternen aus 21,4 Tsd. Bewertungen und über 1 Mio. Downloads (gelesen am 6. Dez. 2026). Laut Eintrag erscheinen Kartenbelastungen als „AMDA“ statt Ashley Madison, sofern Bank oder Kartenfirma das nicht ändern.",
+        "settlement": "Im Dezember 2016 einigte sich der Eigentümer von AshleyMadison.com mit der FTC sowie 13 Bundesstaaten und dem District of Columbia wegen des Hacks vom Juli 2015, bei dem Mitgliederdaten offengelegt wurden. Die Untersuchung fand lasche Sicherheit, irreführende Sicherheitsversprechen, eine unvollständige „Full Delete“-Option und gefälschte weibliche „Engager-Profile“, mit denen Credits verkauft wurden. Der Eigentümer zahlte sofort 1.657.000 USD (der Rest eines Urteils über 17,5 Mio. USD wurde ausgesetzt) und sagte ein stärkeres Datensicherheitsprogramm und den Verzicht auf Fake-Profile zu."
       }
     },
     "adultfriendfinder": {

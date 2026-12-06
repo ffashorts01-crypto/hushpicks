@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaButton from './CtaButton.astro';
+import QuickBox from './QuickBox.astro';
 import { SITE, byId, type AutoArticle } from '../lib/data';
-import { renderInline, blocks, citedFacts, mapMdHrefs } from '../lib/article';
-import { localeFromPath, CATS_L, locPath, hasLocale, detailUrlL, fmtDateL, t, type Lang } from '../lib/i18n';
+import { renderInline, blocks, citedFacts, mapMdHrefs, plain } from '../lib/article';
+import { localeFromPath, CATS_L, locPath, hasLocale, detailUrlL, fmtDateL, platCopy, t, type Lang } from '../lib/i18n';
 interface Props { a: AutoArticle; lang?: Lang }
 const { a } = Astro.props;
 const lang: Lang = Astro.props.lang ?? localeFromPath(Astro.url.pathname);
@@ -30,7 +31,8 @@ const plats = a.platforms.map((id) => byId(id));
 const all = [...sections.flatMap((s) => s.body), ...faq.flatMap((f) => [f.a])];
 const used = citedFacts(all).map(([p, f]) => ({ p, f, name: byId(p).name, ...(byId(p).fact_index as any)[f] as { text: string; source: string; checked: string } }));
 const jsonld = [{ '@type': 'Article', headline: h1, url: SITE.url + url, datePublished: a.published, dateModified: a.checked, inLanguage: lang,
-  author: { '@type': 'Organization', name: SITE.author, url: SITE.url + locPath('/about/', lang) }, publisher: { '@id': SITE.url + '/#org' }, image: SITE.url + '/og-default.png' }];
+  author: { '@type': 'Organization', name: SITE.author, url: SITE.url + locPath('/about/', lang) }, publisher: { '@id': SITE.url + '/#org' }, image: SITE.url + '/og-default.png' }] as object[];
+if (faq.length) jsonld.push({ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })) });
 ---
 <Base title={title} description={description} lang={lang} crumbs={[{ name: c.name, href: c.hub }, { name: crumb, href: url }]} jsonld={jsonld} ogType="article">
   <div class="wrap">
@@ -43,13 +45,14 @@ const jsonld = [{ '@type': 'Article', headline: h1, url: SITE.url + url, datePub
         <p class="disc">{t(lang, 'articleDisc')}</p>
       </div>
     </div>
+    {a.pick && <QuickBox id={a.pick} slot="article-pick" heading={t(lang, 'ourPick')} note={t(lang, 'pickNote')} />}
     <section style="margin-bottom:24px"><h2>{t(lang, 'atAGlance')}</h2>
       <div class="tbl-wrap stack"><table class="cmp">
         <caption class="sr-only">{h1}</caption>
         <thead><tr><th scope="col">{t(lang, 'platform')}</th><th scope="col">{t(lang, 'score')}</th><th scope="col">{t(lang, 'price')}</th><th scope="col">{t(lang, 'freeCol')}</th><th scope="col">{t(lang, 'statementShort')}</th></tr></thead>
         <tbody>{plats.map((p) => (<tr>
           <td data-l={t(lang, 'platform')}><a href={detailUrlL(p, lang).split('#')[0]}>{p.name}</a></td><td data-l={t(lang, 'score')} class="num">{p.score.toFixed(1)}</td>
-          <td data-l={t(lang, 'price')}>{p.price_short}</td><td data-l={t(lang, 'freeCol')}>{p.free_short}</td><td data-l={t(lang, 'statementShort')}>{p.billing_short}</td></tr>))}</tbody>
+          <td data-l={t(lang, 'price')}>{platCopy(p, lang).price_short}</td><td data-l={t(lang, 'freeCol')}>{platCopy(p, lang).free_short}</td><td data-l={t(lang, 'statementShort')}>{platCopy(p, lang).billing_short}</td></tr>))}</tbody>
       </table></div>
     </section>
     <div class="prose" style="padding-bottom:12px">

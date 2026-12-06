@@ -1,3 +1,4 @@
+import { NEW_PAGES } from './pages';
 import platformsData from '../data/platforms.json';
 import affiliates from '../data/affiliates.json';
 import site from '../data/site.json';
@@ -46,7 +47,7 @@ export type AutoLocale = {
   sections: { h2: string; body: string[] }[]; faq: { q: string; a: string }[];
 };
 export type AutoArticle = {
-  path: string; type: 'review' | 'compare' | 'alternatives' | 'guide'; cat: Cat; platforms: string[]; crumb: string; published: string; checked: string;
+  path: string; type: 'review' | 'compare' | 'alternatives' | 'guide'; cat: Cat; platforms: string[]; pick?: string; crumb: string; published: string; checked: string;
   title: string; description: string; h1: string; lead: string; card: string; sections: { h2: string; body: string[] }[]; faq: { q: string; a: string }[]; cta: string[];
   locales?: { de?: AutoLocale; ru?: AutoLocale };
 };
@@ -106,6 +107,7 @@ export const GUIDES: Record<Cat, { href: string; title: string; blurb: string }[
     { href: '/compare/adultfriendfinder-vs-ashley-madison/', title: 'AdultFriendFinder vs Ashley Madison', blurb: 'Free features, payments, privacy and billing compared.' },
   ],
 };
+for (const np of NEW_PAGES) GUIDES[np.cat].push({ href: np.en, title: np.title.en, blurb: np.blurb.en });
 for (const a of AUTO) GUIDES[a.cat].push({ href: `/${a.path}/`, title: a.crumb, blurb: a.card });
 export const pfact = (pid: string, fid: string) => {
   const p = byId(pid);

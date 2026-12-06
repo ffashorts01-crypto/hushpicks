@@ -1,5 +1,6 @@
 // Automatic "related reviews" links from the content catalog. Do not hand-pick per page.
 import { AUTO, REVIEWS, type Cat } from './data';
+import { NEW_PAGES } from './pages';
 import { localeFromPath, enPath, locPath, hasLocale, CATS_L, t, type Lang } from './i18n';
 
 export type RelatedLink = { href: string; label: string };
@@ -45,6 +46,8 @@ export const CONTENT: Entry[] = [
   { en: '/best/hookup-sites/', cat: 'dating', platforms: ['ashley-madison', 'adultfriendfinder', 'feeld'], type: 'list', title: { en: 'Best hookup sites', de: 'Beste Hookup-Seiten', ru: 'Лучшие сайты знакомств' } },
   { en: '/tools/token-calculator/', cat: 'cam', platforms: ['chaturbate', 'stripchat'], type: 'tool', title: { en: 'Token price calculator', de: 'Token-Rechner', ru: 'Калькулятор токенов' } },
 ];
+
+CONTENT.push(...NEW_PAGES.map((n) => ({ en: n.en, cat: n.cat, platforms: n.platforms, type: n.type, title: n.title })));
 
 const AUTO_ENTRIES: Entry[] = AUTO.filter((a) => !CONTENT.some((e) => e.en === `/${a.path}/`)).map((a) => ({
   en: `/${a.path}/`,
@@ -107,6 +110,29 @@ export function relatedFor(pathname: string, limit = 6): RelatedLink[] {
     if (out.length < 3) push(c.hub, c.name);
   }
   return out.slice(0, limit);
+}
+
+/** Comparison / alternatives / guide / list pages that cover a platform, localized, for "more on X" blocks and the footer. */
+export function guidesForPlatform(platformId: string, lang: Lang, exclude = ''): RelatedLink[] {
+  const out: RelatedLink[] = [];
+  for (const e of ALL) {
+    if (!e.platforms.includes(platformId) || e.type === 'review' || e.type === 'tool') continue;
+    if (!hasLocale(e.en, lang)) continue;
+    const href = locPath(e.en, lang);
+    if (href === exclude) continue;
+    out.push({ href, label: e.title[lang] || e.title.en });
+  }
+  return out;
+}
+
+export function entryLinks(paths: string[], lang: Lang): RelatedLink[] {
+  const out: RelatedLink[] = [];
+  for (const en of paths) {
+    const e = findMe(en);
+    if (!e || !hasLocale(en, lang)) continue;
+    out.push({ href: locPath(en, lang), label: e.title[lang] || e.title.en });
+  }
+  return out;
 }
 
 export function relatedHeading(lang: Lang): string {

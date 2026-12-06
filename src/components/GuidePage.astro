@@ -1,16 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
+import QuickBox from './QuickBox.astro';
+import CtaButton from './CtaButton.astro';
 import { SITE, abs, pfact, byId, type Cat } from '../lib/data';
 import { localeFromPath, CATS_L, locPath, factText, fmtDateL, t } from '../lib/i18n';
-interface Props { cat: Cat; title: string; description: string; h1: string; lead: string; crumbName: string; published: string; sources: [string, string][]; related: { href: string; label: string }[] }
-const { cat, title, description, h1, lead, crumbName, published, sources, related } = Astro.props;
+interface Props { cat: Cat; title: string; description: string; h1: string; lead: string; crumbName: string; published: string; sources: [string, string][]; related: { href: string; label: string }[]; pick?: string; faqs?: { q: string; a: string }[]; sourceNote?: string }
+const { cat, title, description, h1, lead, crumbName, published, sources, related, pick, faqs, sourceNote } = Astro.props;
 const lang = localeFromPath(Astro.url.pathname);
 const c = CATS_L[lang][cat];
 const url = Astro.url.pathname;
 const used = sources.map(([p, f]) => ({ p, f, name: byId(p).name, ...pfact(p, f) }));
 const checked = used.map((u) => u.checked).sort().at(-1)!;
 const jsonld = [{ '@type': 'Article', headline: h1, url: abs(url), datePublished: published, dateModified: checked, inLanguage: lang,
-  author: { '@type': 'Organization', name: SITE.author, url: SITE.url + locPath('/about/', lang) }, publisher: { '@id': SITE.url + '/#org' }, image: abs('/og-default.png') }];
+  author: { '@type': 'Organization', name: SITE.author, url: SITE.url + locPath('/about/', lang) }, publisher: { '@id': SITE.url + '/#org' }, image: abs('/og-default.png') }] as object[];
+if (faqs?.length) jsonld.push({ '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })) });
 ---
 <Base title={title} description={description} crumbs={[{ name: c.name, href: c.hub }, { name: crumbName, href: url }]} jsonld={jsonld} ogType="article">
   <div class="wrap">
@@ -23,9 +26,14 @@ const jsonld = [{ '@type': 'Article', headline: h1, url: abs(url), datePublished
         <p class="disc">{t(lang, 'guideDisc')}</p>
       </div>
     </div>
-    <div class="prose" style="padding-bottom:12px"><slot /></div>
+    {pick && <QuickBox id={pick} slot="guide-pick" heading={t(lang, 'ourPick')} />}
+    <div class="prose" style="padding-bottom:12px"><slot />
+      {faqs && faqs.length > 0 && <><h2>{t(lang, 'questionsAsk')}</h2>{faqs.map((f) => <details><summary>{f.q}</summary><p set:html={f.a}></p></details>)}</>}
+      {pick && <p><CtaButton id={pick} name={byId(pick).name} slot="guide-end" /></p>}
+    </div>
     <section class="prose" style="padding-bottom:36px">
       <h2 id="sources">{t(lang, 'sources')}</h2>
+      {sourceNote && <p class="small muted" set:html={sourceNote}></p>}
       <ul>{used.map((u) => <li>{u.name}: {factText(u.p, u.f, lang, u.text)} <a href={u.source} rel="nofollow noopener" target="_blank">{t(lang, 'source')}</a> <span class="small muted">{t(lang, 'checkedOn', { date: fmtDateL(u.checked, lang) })}</span></li>)}</ul>
       <h2>{t(lang, 'keepReading')}</h2>
       <ul>{related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}</ul>

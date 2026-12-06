@@ -1,6 +1,7 @@
 // Locale helpers, UI copy and locale overlays for platform facts.
 // English stays at the root; German lives under /de/, Russian under /ru/, with the same slugs.
 // Auto-generated articles in src/data/auto/*.json get /de/<path>/ and /ru/<path>/ when locales.de / locales.ru are present.
+import { NEW_PAGES } from './pages';
 import copyDe from '../data/copy_de.json';
 import copyRu from '../data/copy_ru.json';
 import { CATS, DATA, GUIDES, AUTO, reviewUrl, detailUrl, type Cat, type Platform } from './data';
@@ -104,6 +105,10 @@ for (const a of AUTO) {
   const en = `/${a.path}/`;
   if (a.locales?.de) LOCALIZED_DE.add(en);
   if (a.locales?.ru) LOCALIZED_RU.add(en);
+}
+for (const np of NEW_PAGES) {
+  if (np.locales.includes('de')) LOCALIZED_DE.add(np.en);
+  if (np.locales.includes('ru')) LOCALIZED_RU.add(np.en);
 }
 
 export function localeFromPath(pathname: string): Lang {
@@ -370,6 +375,12 @@ export const GUIDES_L: Record<Lang, Record<Cat, { href: string; title: string; b
   },
 };
 
+for (const np of NEW_PAGES) {
+  for (const l of ['de', 'ru'] as const) {
+    if (np.locales.includes(l)) GUIDES_L[l][np.cat].push({ href: `/${l}${np.en}`, title: np.title[l], blurb: np.blurb[l] });
+  }
+}
+
 type UiKey = keyof typeof UI.en;
 export const UI = {
   en: {
@@ -511,6 +522,11 @@ export const UI = {
     nameReview: '{name} review',
     nameInRanking: '{name} in our ranking',
     verdict: 'Verdict',
+    quickVerdict: 'Quick verdict',
+    moreGuides: 'Comparisons and guides for {name}',
+    ourPick: 'Our pick',
+    pickNote: 'Our top pick in this comparison',
+    footGuides: 'Popular comparisons',
   },
   de: {
     skip: 'Zum Inhalt springen',
@@ -651,6 +667,11 @@ export const UI = {
     nameReview: '{name}-Test',
     nameInRanking: '{name} in unserer Rangliste',
     verdict: 'Urteil',
+    quickVerdict: 'Kurzurteil',
+    moreGuides: 'Vergleiche und Ratgeber zu {name}',
+    ourPick: 'Unsere Empfehlung',
+    pickNote: 'Unsere Top-Empfehlung in diesem Vergleich',
+    footGuides: 'Beliebte Vergleiche',
   },
   ru: {
     skip: 'К содержанию',
@@ -791,6 +812,11 @@ export const UI = {
     nameReview: 'Обзор {name}',
     nameInRanking: '{name} в нашем рейтинге',
     verdict: 'Вердикт',
+    quickVerdict: 'Краткий вердикт',
+    moreGuides: 'Сравнения и гайды: {name}',
+    ourPick: 'Наш выбор',
+    pickNote: 'Наш главный выбор в этом сравнении',
+    footGuides: 'Популярные сравнения',
   },
 } as const;
 

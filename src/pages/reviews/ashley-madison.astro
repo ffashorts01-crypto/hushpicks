@@ -6,13 +6,14 @@ const P = 'ashley-madison';
 ---
 <ReviewPage id={P} published="2026-11-29" appCategory="SocialNetworkingApplication"
   offers={{ price: '0', priceCurrency: 'USD', note: 'Free to join; messaging uses paid credit packages.' }}
-  title="Ashley Madison Review (2026): Credits, Cost, Privacy"
-  description="Ashley Madison reviewed from its help center: how credits work, what is free, App Store package prices, discreet billing, refunds and privacy tools."
-  h1="Ashley Madison review: credits, cost, privacy and reputation"
-  lead="Ashley Madison is a discreet dating site that runs on credits rather than a monthly fee. Here is how the credit system works, what you can do for free, what packages cost in the App Store and which privacy tools it documents."
+  title="Ashley Madison Review (2026): App, Cost, Discretion"
+  description="Ashley Madison reviewed: how credits work, app ratings, App Store prices, discreet billing, the 2015 breach settlement, refunds and alternatives."
+  h1="Ashley Madison review: app, credits, cost, privacy and reputation"
+  lead="Ashley Madison markets itself as a discreet dating app and site that runs on credits rather than a monthly fee. Here is how the credits work, what is free, what the app stores say, what packages cost, which privacy tools it documents and what regulators found in 2016."
   skipIf="you want a free trial, a flat monthly price or refunds for credits you did not use."
   quick={[
     { label: 'Joining', value: 'Free; no free trial' },
+    { label: 'App', value: 'Free download with in-app purchases; 18+. 4.1 stars from 79K ratings (US App Store), 2.3 stars from 21.4K reviews (Google Play)' },
     { label: 'Free daily', value: 'Winks, Private Key requests, Favorites, Discover' },
     { label: 'Paid with credits', value: 'Messages, extra Winks and Private Key requests, Priority Messages' },
     { label: 'First purchase', value: 'Introductory Package of 100 credits' },
@@ -21,7 +22,7 @@ const P = 'ashley-madison';
     { label: 'Refunds', value: 'Generally final; cooling-off rights where local law gives them' },
     { label: 'Operator', value: 'Ruby Life Inc., running since 2002' },
   ]}
-  toc={[{ id: 'quick', label: 'Quick facts' }, { id: 'proscons', label: 'Pros and cons' }, { id: 'credits', label: 'How credits work' }, { id: 'cost', label: 'What it costs' }, { id: 'privacy', label: 'Privacy and discretion' }, { id: 'refunds', label: 'Refunds' }, { id: 'who', label: 'Who it suits' }, { id: 'faq', label: 'FAQ' }]}>
+  toc={[{ id: 'quick', label: 'Quick facts' }, { id: 'proscons', label: 'Pros and cons' }, { id: 'credits', label: 'How credits work' }, { id: 'cost', label: 'What it costs' }, { id: 'app', label: 'The app' }, { id: 'privacy', label: 'Privacy and discretion' }, { id: 'reputation', label: 'Reputation and 2015 breach' }, { id: 'refunds', label: 'Refunds' }, { id: 'who', label: 'Who it suits' }, { id: 'faq', label: 'FAQ' }]}>
 
   <section id="credits"><h2>How Ashley Madison credits work</h2>
     <p>Membership is free, but credits are needed to send messages, and to send Winks and Private Key requests beyond the free daily ones. After a first message, further non-priority messages to the same member are free.<Src p={P} f="creditsuse" /> Free daily Winks, free daily Private Key requests, unlimited Favorites and access to Discover are included for all members.<Src p={P} f="freeperks" /></p>
@@ -34,12 +35,22 @@ const P = 'ashley-madison';
     <p>Accepted payments include major credit cards (prepaid too), PayPal, Google Pay in the US and money orders in the US and Canada; third-party cards are not allowed.<Src p={P} f="pay" /></p>
   </section>
 
+  <section id="app"><h2>The Ashley Madison app</h2>
+    <p>The US App Store lists the app as free to download with in-app purchases, rated 18+, with 4.1 stars from 79K ratings (read 6 December 2026). The listing names Discreet Match, Stealth Mode for iOS, private photo masking, discreet billing, profile verification and report and block tools.<Src p={P} f="appstore" /> Google Play lists it as free with in-app purchases, rated 18+ (USK), with 2.3 stars from 21.4K reviews and more than a million downloads. Its listing says card charges appear as "AMDA" rather than Ashley Madison unless your bank or card company changes it.<Src p={P} f="gplay" /></p>
+    <p>The gap between the two ratings is worth noting: the two stores show different user scores, and neither tells you how well the credit system suits you. Read <a href="/guides/ashley-madison-cost/">how much Ashley Madison costs</a> before buying anything in the app.</p>
+  </section>
+
   <section id="privacy"><h2>Privacy and discretion</h2>
     <ul>
       <li><strong>Billing.</strong> Card charges use a discreet descriptor that does not mention Ashley Madison. Apple Pay, Google Pay or iTunes may show the name, and banks can override descriptors.<Src p={P} f="descriptor" /></li>
       <li><strong>Photos.</strong> The site lists photo encryption, permission-based private image sharing (Private Keys) and a stealth mode on iOS.<Src p={P} f="privacy" /></li>
       <li><strong>Leaving.</strong> You can deactivate temporarily or delete fully; deactivated data is kept for 12 months so you can come back.<Src p={P} f="deactivation" /></li>
     </ul>
+  </section>
+
+  <section id="reputation"><h2>Reputation and the 2015 breach</h2>
+    <p>In July 2015 the site was hacked and member data was published online. In December 2016 its owner settled with the FTC, 13 states and the District of Columbia. The investigation found lax security, misleading security claims, an incomplete "Full Delete" option and fake female "engager profiles" used to sell credits. The owner paid $1,657,000 immediately, the rest of a $17.5 million judgment was suspended, and it agreed to a stronger data-security program and not to create fake profiles.<Src p={P} f="settlement" /></p>
+    <p>That history is a reason to think about what you share, whatever the site does today. We do not rate or promise how secure it is now; we only report what the site documents (above) and what regulators found.</p>
   </section>
 
   <section id="refunds"><h2>Refunds</h2>
@@ -55,6 +66,9 @@ const P = 'ashley-madison';
     <details><summary>How much does Ashley Madison cost?</summary><p>It sells credit packages rather than a monthly plan. In the US App Store, packages ranged from $41.99 to $120.99 on 29 November 2026. Web prices appear after sign-up.</p></details>
     <details><summary>Will Ashley Madison show on my statement?</summary><p>Card charges use a discreet descriptor without the name, but Apple Pay, Google Pay or iTunes may show it, and banks can override descriptors.</p></details>
     <details><summary>Can I get my credits refunded?</summary><p>Generally not, except where a statutory cooling-off period applies; App Store purchases go through Apple.</p></details>
-    <details><summary>How does it compare with AdultFriendFinder?</summary><p>See <a href="/compare/adultfriendfinder-vs-ashley-madison/">AdultFriendFinder vs Ashley Madison</a> and the <a href="/best/hookup-sites/">best hookup sites</a> ranking.</p></details>
+    <details><summary>Is there an Ashley Madison app?</summary><p>Yes, for iPhone and Android. It is free to download with in-app purchases and rated 18+. The US App Store shows 4.1 stars from 79K ratings and Google Play shows 2.3 stars from 21.4K reviews (6 December 2026).</p></details>
+    <details><summary>Is Ashley Madison a discreet dating app?</summary><p>It markets itself that way and documents billing under a discreet name (the Google Play listing says "AMDA"), photo privacy tools and an iOS Stealth Mode. Apple Pay, Google Pay or iTunes may show the name, and banks can override descriptors. The site was also hacked in 2015, so share only what you are comfortable with.</p></details>
+    <details><summary>What happened in the 2015 Ashley Madison breach?</summary><p>Member data was published online. In December 2016 the owner settled with the FTC and 13 states plus the District of Columbia, paying $1,657,000 immediately and agreeing to a stronger data-security program.</p></details>
+    <details><summary>How does it compare with AdultFriendFinder?</summary><p>See <a href="/compare/adultfriendfinder-vs-ashley-madison/">AdultFriendFinder vs Ashley Madison</a>, <a href="/compare/feeld-vs-ashley-madison/">Feeld vs Ashley Madison</a>, our <a href="/alternatives/ashley-madison/">Ashley Madison alternatives</a> and the <a href="/best/hookup-sites/">best hookup sites</a> ranking.</p></details>
   </section>
 </ReviewPage>

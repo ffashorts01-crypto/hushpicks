@@ -6,13 +6,14 @@ const P = 'ashley-madison';
 ---
 <ReviewPage id={P} published="2026-11-29" appCategory="SocialNetworkingApplication"
   offers={{ price: '0', priceCurrency: 'USD', note: 'Kostenlos beitreten; Nachrichten laufen über bezahlte Credit-Pakete.' }}
-  title="Ashley-Madison-Test 2026: Credits, Kosten, Diskretion"
-  description="Ashley Madison aus dem Hilfecenter: so funktionieren Credits, was gratis ist, App-Store-Pakete, diskrete Abrechnung, Erstattung und Datenschutz-Tools."
-  h1="Ashley-Madison-Test: Credits, Kosten, Diskretion und Ruf"
-  lead="Ashley Madison ist eine diskrete Dating-Seite, die mit Credits statt mit einem Monatsabo arbeitet. So funktioniert das Credit-System, was du kostenlos tun kannst, was Pakete im App Store kosten und welche Datenschutz-Tools dokumentiert sind."
+  title="Ashley-Madison-Test 2026: App, Kosten, Diskretion"
+  description="Ashley Madison im Test: Credits, App-Bewertungen, App-Store-Preise, diskrete Abrechnung, Einigung nach dem Hack 2015, Erstattung, Alternativen."
+  h1="Ashley-Madison-Test: App, Credits, Kosten, Diskretion und Ruf"
+  lead="Ashley Madison versteht sich als diskrete Dating-App und -Seite, die mit Credits statt mit einem Monatsabo arbeitet. So funktionieren die Credits, was gratis ist, was die App-Stores zeigen, was Pakete kosten, welche Datenschutz-Tools dokumentiert sind und was Behörden 2016 festgestellt haben."
   skipIf="du einen Gratis-Test, einen festen Monatspreis oder Erstattungen für ungenutzte Credits willst."
   quick={[
     { label: 'Beitritt', value: 'Kostenlos; kein Gratis-Test' },
+    { label: 'App', value: 'Gratis-Download mit In-App-Käufen; ab 18. 4,1 Sterne aus 79 Tsd. Bewertungen (US App Store), 2,3 Sterne aus 21,4 Tsd. Bewertungen (Google Play)' },
     { label: 'Täglich kostenlos', value: 'Winks, Private-Key-Anfragen, Favorites, Discover' },
     { label: 'Mit Credits bezahlt', value: 'Nachrichten, zusätzliche Winks und Private-Key-Anfragen, Priority Messages' },
     { label: 'Erster Kauf', value: 'Introductory Package mit 100 Credits' },
@@ -21,7 +22,7 @@ const P = 'ashley-madison';
     { label: 'Rückerstattung', value: 'In der Regel endgültig; Widerrufsrecht, wo es das lokale Recht gibt' },
     { label: 'Betreiber', value: 'Ruby Life Inc., seit 2002' },
   ]}
-  toc={[{ id: 'quick', label: 'Kurzüberblick' }, { id: 'proscons', label: 'Vor- und Nachteile' }, { id: 'credits', label: 'So funktionieren Credits' }, { id: 'cost', label: 'Was es kostet' }, { id: 'privacy', label: 'Datenschutz und Diskretion' }, { id: 'refunds', label: 'Rückerstattung' }, { id: 'who', label: 'Für wen es passt' }, { id: 'faq', label: 'FAQ' }]}>
+  toc={[{ id: 'quick', label: 'Kurzüberblick' }, { id: 'proscons', label: 'Vor- und Nachteile' }, { id: 'credits', label: 'So funktionieren Credits' }, { id: 'cost', label: 'Was es kostet' }, { id: 'app', label: 'Die App' }, { id: 'privacy', label: 'Datenschutz und Diskretion' }, { id: 'reputation', label: 'Ruf und Hack 2015' }, { id: 'refunds', label: 'Rückerstattung' }, { id: 'who', label: 'Für wen es passt' }, { id: 'faq', label: 'FAQ' }]}>
 
   <section id="credits"><h2>So funktionieren Ashley-Madison-Credits</h2>
     <p>Die Mitgliedschaft ist kostenlos, aber für Nachrichten brauchst du Credits, ebenso für Winks und Private-Key-Anfragen über das tägliche Gratis-Kontingent hinaus. Nach einer ersten Nachricht sind weitere Nicht-Priority-Nachrichten an dieselbe Person kostenlos.<Src p={P} f="creditsuse" /> Tägliche Gratis-Winks, tägliche Gratis-Private-Key-Anfragen, unbegrenzt Favorites und Zugang zu Discover gelten für alle Mitglieder.<Src p={P} f="freeperks" /></p>
@@ -34,12 +35,22 @@ const P = 'ashley-madison';
     <p>Akzeptiert werden unter anderem gängige Kreditkarten (auch Prepaid), PayPal, Google Pay in den USA und Zahlungsanweisungen in den USA und Kanada; Karten Dritter sind nicht erlaubt.<Src p={P} f="pay" /></p>
   </section>
 
+  <section id="app"><h2>Die Ashley-Madison-App</h2>
+    <p>Der US App Store listet die App als kostenlos mit In-App-Käufen, ab 18, mit 4,1 Sternen aus 79 Tsd. Bewertungen (gelesen am 6. Dezember 2026). Die Beschreibung nennt Discreet Match, Stealth Mode für iOS, Foto-Maskierung, diskrete Abrechnung, Profilverifizierung sowie Melde- und Blockierfunktionen.<Src p={P} f="appstore" /> Google Play listet sie als kostenlos mit In-App-Käufen, ab 18 (USK), mit 2,3 Sternen aus 21,4 Tsd. Bewertungen und über einer Million Downloads. Laut Eintrag erscheinen Kartenbelastungen als „AMDA“ statt Ashley Madison, sofern Bank oder Kartenfirma das nicht ändern.<Src p={P} f="gplay" /></p>
+    <p>Die beiden Bewertungen weichen deutlich ab, und keine sagt dir, wie gut das Credit-System zu dir passt. Lies <a href="/de/guides/ashley-madison-cost/">was Ashley Madison kostet</a>, bevor du in der App etwas kaufst.</p>
+  </section>
+
   <section id="privacy"><h2>Datenschutz und Diskretion</h2>
     <ul>
       <li><strong>Abrechnung.</strong> Kartenbelastungen nutzen einen diskreten Buchungstext ohne den Namen Ashley Madison. Apple Pay, Google Pay oder iTunes können den Namen zeigen, und Banken können Buchungstexte überschreiben.<Src p={P} f="descriptor" /></li>
       <li><strong>Fotos.</strong> Die Seite nennt Foto-Verschlüsselung, das Teilen privater Bilder nur mit Erlaubnis (Private Keys) und einen Stealth-Modus unter iOS.<Src p={P} f="privacy" /></li>
       <li><strong>Verlassen.</strong> Du kannst das Konto vorübergehend deaktivieren oder vollständig löschen; deaktivierte Daten bleiben 12 Monate erhalten, damit du zurückkehren kannst.<Src p={P} f="deactivation" /></li>
     </ul>
+  </section>
+
+  <section id="reputation"><h2>Ruf und der Hack von 2015</h2>
+    <p>Im Juli 2015 wurde die Seite gehackt, Mitgliederdaten wurden online veröffentlicht. Im Dezember 2016 einigte sich der Eigentümer mit der FTC, 13 Bundesstaaten und dem District of Columbia. Die Untersuchung fand lasche Sicherheit, irreführende Sicherheitsversprechen, eine unvollständige „Full Delete“-Option und gefälschte weibliche „Engager-Profile“, mit denen Credits verkauft wurden. Der Eigentümer zahlte sofort 1.657.000 USD, der Rest eines Urteils über 17,5 Mio. USD wurde ausgesetzt, und er sagte ein stärkeres Datensicherheitsprogramm und den Verzicht auf Fake-Profile zu.<Src p={P} f="settlement" /></p>
+    <p>Diese Vorgeschichte ist ein Grund, darüber nachzudenken, was du teilst – unabhängig davon, was die Seite heute tut. Wir bewerten nicht, wie sicher sie heute ist, und versprechen nichts; wir berichten nur, was die Seite dokumentiert (oben) und was Behörden festgestellt haben.</p>
   </section>
 
   <section id="refunds"><h2>Rückerstattung</h2>
@@ -55,6 +66,9 @@ const P = 'ashley-madison';
     <details><summary>Was kostet Ashley Madison?</summary><p>Es verkauft Credit-Pakete statt eines Monatstarifs. Im US App Store lagen die Pakete am 29. November 2026 zwischen 41,99 und 120,99 USD. Web-Preise erscheinen nach der Anmeldung.</p></details>
     <details><summary>Steht Ashley Madison auf meinem Kontoauszug?</summary><p>Kartenbelastungen nutzen einen diskreten Buchungstext ohne den Namen, Apple Pay, Google Pay oder iTunes können ihn aber zeigen, und Banken können Buchungstexte überschreiben.</p></details>
     <details><summary>Kann ich Credits zurückerhalten?</summary><p>In der Regel nicht, außer in einer gesetzlichen Widerrufsfrist; App-Store-Käufe laufen über Apple.</p></details>
+    <details><summary>Gibt es eine Ashley-Madison-App?</summary><p>Ja, für iPhone und Android. Sie ist kostenlos mit In-App-Käufen und ab 18. Der US App Store zeigt 4,1 Sterne aus 79 Tsd. Bewertungen, Google Play 2,3 Sterne aus 21,4 Tsd. Bewertungen (6. Dezember 2026).</p></details>
+    <details><summary>Ist Ashley Madison eine diskrete Dating-App?</summary><p>Sie vermarktet sich so und dokumentiert eine Abrechnung unter diskretem Namen (laut Google-Play-Eintrag „AMDA“), Foto-Datenschutz-Tools und einen Stealth Mode für iOS. Apple Pay, Google Pay oder iTunes können den Namen zeigen, und Banken können Buchungstexte überschreiben. Die Seite wurde 2015 außerdem gehackt, teile also nur, womit du dich wohlfühlst.</p></details>
+    <details><summary>Was geschah beim Ashley-Madison-Hack 2015?</summary><p>Mitgliederdaten wurden online veröffentlicht. Im Dezember 2016 einigte sich der Eigentümer mit der FTC sowie 13 Bundesstaaten und dem District of Columbia, zahlte sofort 1.657.000 USD und sagte ein stärkeres Datensicherheitsprogramm zu.</p></details>
     <details><summary>Wie schneidet es gegen AdultFriendFinder ab?</summary><p>Siehe <a href="/de/compare/adultfriendfinder-vs-ashley-madison/">AdultFriendFinder vs Ashley Madison</a> und den Vergleich der <a href="/de/best/hookup-sites/">Hookup-Seiten</a>.</p></details>
   </section>
 </ReviewPage>
