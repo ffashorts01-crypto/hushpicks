@@ -1,6 +1,6 @@
 {
   "attempts": {
-    "guides/stripchat-token-prices": 1
+    "guides/stripchat-token-prices": 2
   },
   "log": [
     {
@@ -94,6 +94,14 @@
       "status": "skipped",
       "reason": "budget: provider content filter rejected the input (data_inspection_failed)",
       "attempt": 1,
+      "cost_usd": 0
+    },
+    {
+      "ts": "2026-12-06T08:15:59.385Z",
+      "path": "guides/stripchat-token-prices",
+      "status": "skipped",
+      "reason": "budget: provider content filter rejected the input (data_inspection_failed)",
+      "attempt": 2,
       "cost_usd": 0
     }
   ]
