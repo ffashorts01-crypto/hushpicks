@@ -118,6 +118,20 @@
         "ru": 0.013
       },
       "cost_usd": 0.0476
+    },
+    {
+      "ts": "2026-12-08T08:36:50.493Z",
+      "path": "guides/are-ai-girlfriends-safe",
+      "status": "published",
+      "title": "Are AI Girlfriends Safe? Billing & Privacy Guide (2026)",
+      "locales": [
+        "ru"
+      ],
+      "loc_cost_usd": {
+        "de": 0.0149,
+        "ru": 0.014
+      },
+      "cost_usd": 0.0508
     }
   ]
 }

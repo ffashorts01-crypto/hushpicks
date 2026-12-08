@@ -1,0 +1,167 @@
+{
+  "path": "guides/are-ai-girlfriends-safe",
+  "type": "guide",
+  "cat": "ai",
+  "platforms": [
+    "candy-ai",
+    "replika",
+    "nomi",
+    "kindroid"
+  ],
+  "crumb": "Are AI girlfriend apps safe?",
+  "keyword": "are ai girlfriends safe",
+  "published": "2026-12-08",
+  "checked": "2026-12-01",
+  "title": "Are AI Girlfriends Safe? Billing & Privacy Guide (2026)",
+  "description": "Check documented billing names, refund windows, and data deletion policies for Candy AI, Replika, Nomi, and Kindroid before subscribing.",
+  "h1": "Are AI Girlfriends Safe? A Guide to Billing, Privacy, and Cancellation (2026)",
+  "lead": "Safety in AI companion apps depends on documented billing practices, data retention policies, and cancellation ease. We review the specific terms for Candy AI, Replika, Nomi, and Kindroid to help you avoid surprise charges and manage your privacy.",
+  "card": "Compare billing names, refund rules, and data deletion for top AI girlfriend apps.",
+  "sections": [
+    {
+      "h2": "What to Check Before Subscribing",
+      "body": [
+        "When evaluating whether an AI companion service fits your needs, focus on concrete areas like how charges appear on bank statements, how easy it is to cancel, and what happens to your data after deletion.[[candy-ai.billing]]",
+        "Billing descriptors vary by platform. For example, Candy AI charges appear as \"EverAI\" on card statements.[[candy-ai.billing]] Other services do not document their statement names in the sources we checked.",
+        "Refund policies are strict for most digital subscriptions. Candy AI allows refund requests within 24 hours if fewer than 20 tokens were used and payment was made by card.[[candy-ai.refund]] Replika states there are no refunds for partial-month periods.[[replika.refund]] Nomi payments are non-refundable except at the company's discretion.[[nomi.refund]] Kindroid considers refunds case by case but generally treats all sales as final.[[kindroid.refund]]"
+      ]
+    },
+    {
+      "h2": "Cancellation and Renewal Rules",
+      "body": [
+        "Cancelling a subscription does not always mean an immediate stop to service or a refund, as most platforms keep access active until the end of the current billing period.[[candy-ai.cancel]][[nomi.cancel]]",
+        "- Candy AI users cancel under My Profile > Settings > Unsubscribe, and Premium stays active until the period ends.[[candy-ai.cancel]][[candy-ai.cancelhow]]",
+        "- Replika subscriptions must be changed or cancelled through the marketplace where they were purchased, such as the Apple App Store.[[replika.refund]]",
+        "- Nomi subscriptions renew automatically, and deleting the app does not cancel the billing; users must cancel via the Subscription tab on web or through their app store.[[nomi.cancel]]",
+        "- Kindroid web subscriptions are managed at Profile > Billing, while app store subscriptions are handled through the respective store.[[kindroid.cancel]]"
+      ]
+    },
+    {
+      "h2": "Data Retention and Deletion Policies",
+      "body": [
+        "Policies differ significantly between providers regarding how long data is kept and if it can be recovered.[[replika.retention]]",
+        "Replika keeps text history for 24 months and photos, videos, and voice messages for 12 months while an account is open.[[replika.retention]] After deletion, profile data is removed within 60 days.[[replika.retention]]",
+        "Candy AI allows account deletion in Settings under the \"Danger Zone\", though some data is retained for legally mandated periods.[[candy-ai.delete]] Deleted conversations on Candy AI cannot be recovered.[[candy-ai.norecover]]",
+        "Kindroid allows read-only accounts to view, export, and delete content even after a subscription ends.[[kindroid.export]] Nomi does not document specific data retention periods in the sources we checked."
+      ]
+    },
+    {
+      "h2": "Free Trials and Hidden Costs",
+      "body": [
+        "Some services offer free tiers with message limits, while others use trial periods that convert to paid subscriptions automatically if not cancelled.[[candy-ai.free]][[kindroid.trial]]",
+        "Candy AI offers a free option with up to 5 messages in total across all characters.[[candy-ai.free]] Nomi provides an indefinite free plan with 50 messages per day.[[nomi.free]]",
+        "Kindroid does not have an ongoing free tier; new users get a one-time preview of 50 messages (or 15 in some regions) before the account becomes read-only.[[kindroid.nofree]] Its 3-day trial requires a payment method and converts to a subscription unless cancelled.[[kindroid.trial]]",
+        "Replika offers a Free Use tier alongside its paid Pro, Ultra, and Platinum programs.[[replika.plans]] Prices for Replika are shown in the app and relevant store, with US App Store monthly items listed at $7.99 and $14.99.[[replika.iap]]"
+      ]
+    },
+    {
+      "h2": "Platform-Specific Safety Features",
+      "body": [
+        "Beyond billing, some apps include features that affect user experience and privacy control, such as proactive messaging or memory settings.[[candy-ai.proactive]]",
+        "Candy AI characters in \"Realistic\" mode can send photos, voice notes, and videos without being asked, though this can be switched off in chat settings.[[candy-ai.proactive]] Users can also create a persona so characters refer to them consistently.[[candy-ai.persona]]",
+        "Replika Pro allows users to set relationship status to Romantic Partner and unblurs romantic selfies.[[replika.prodetail]] Ultra adds smarter replies and the ability to save memories.[[replika.ultra]]",
+        "Nomi features include short- and long-term memory, selfies, and group chats.[[nomi.features]] Kindroid lists long-term memory, real-time voice calls, and live video calls as key features.[[kindroid.features]]"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I get a refund if I cancel my AI girlfriend subscription?",
+      "a": "Refunds are rare. Candy AI allows requests within 24 hours if under 20 tokens were used.[[candy-ai.refund]] Replika does not refund partial months.[[replika.refund]] Nomi and Kindroid generally treat sales as final or refund only at their discretion.[[nomi.refund]][[kindroid.refund]]"
+    },
+    {
+      "q": "How do I hide AI girlfriend charges on my bank statement?",
+      "a": "Candy AI bills appear as \"EverAI\".[[candy-ai.billing]] Statement names for Replika, Nomi, and Kindroid are not documented in the sources we checked."
+    },
+    {
+      "q": "Does deleting the app cancel my subscription?",
+      "a": "No. Deleting the app does not cancel billing for Nomi.[[nomi.cancel]] You must cancel through the app store or the platform's billing settings for Candy AI, Replika, and Kindroid.[[candy-ai.cancelhow]][[replika.refund]][[kindroid.cancel]]"
+    },
+    {
+      "q": "Is my chat history deleted when I close my account?",
+      "a": "Not immediately. Replika retains text for 24 months and media for 12 months.[[replika.retention]] Candy AI keeps some data for legal reasons.[[candy-ai.delete]] Kindroid allows exports from read-only accounts.[[kindroid.export]]"
+    }
+  ],
+  "cta": [
+    "candy-ai",
+    "replika"
+  ],
+  "model": "qwen3.7-plus",
+  "generated": "2026-12-08T08:33:03.779Z",
+  "locales": {
+    "ru": {
+      "keyword": "ии девушка безопасность",
+      "crumb": "Безопасны ли приложения с ИИ-девушками?",
+      "title": "ИИ девушка безопасность: billing и приватность (2026)",
+      "description": "Сравните условия Candy AI, Replika, Nomi и Kindroid: возврат средств, удаление данных и скрытые платежи. Факты из источников.",
+      "h1": "Безопасность ИИ-девушек: гид по платежам, приватности и отмене подписки (2026)",
+      "lead": "Безопасность приложений с ИИ-компаньонами зависит от прозрачности биллинга, политик хранения данных и простоты отмены подписки. Мы изучили условия Candy AI, Replika, Nomi и Kindroid, чтобы помочь вам избежать неожиданных списаний и контролировать конфиденциальность.",
+      "card": "Сравнение имен в выписках, правил возврата и удаления данных в топ-приложениях.",
+      "sections": [
+        {
+          "h2": "Что проверить перед подпиской",
+          "body": [
+            "При оценке сервиса ИИ-компаньонов обратите внимание на то, как отображаются платежи в банковской выписке, насколько легко отменить подписку и что происходит с данными после удаления аккаунта.[[candy-ai.billing]]",
+            "Наименования платежей различаются в зависимости от платформы. Например, списания Candy AI отображаются в выписке как \"EverAI\".[[candy-ai.billing]]",
+            "Политика возврата средств для цифровых подписок обычно строгая. Candy AI принимает запросы на возврат в течение 24 часов, если было использовано менее 20 токенов и оплата произведена картой.[[candy-ai.refund]] Replika указывает, что возврат за неполный месяц не производится.[[replika.refund]] Платежи Nomi не подлежат возврату, кроме случаев по усмотрению компании.[[nomi.refund]] Kindroid рассматривает каждый случай индивидуально, но обычно считает все продажи окончательными.[[kindroid.refund]]"
+          ]
+        },
+        {
+          "h2": "Правила отмены и продления",
+          "body": [
+            "Отмена подписки не всегда означает немедленное прекращение доступа или возврат денег, так как большинство платформ сохраняют доступ до конца текущего расчетного периода.[[candy-ai.cancel]][[nomi.cancel]]",
+            "- Пользователи Candy AI отменяют подписку через My Profile > Settings > Unsubscribe, при этом Premium остается активным до конца периода.[[candy-ai.cancel]][[candy-ai.cancelhow]]",
+            "- Подписки Replika необходимо изменять или отменять через маркетплейс, где они были приобретены, например, через Apple App Store.[[replika.refund]]",
+            "- Подписки Nomi продлеваются автоматически, а удаление приложения не отменяет списания; пользователям нужно отменить подписку через вкладку Subscription на сайте или через магазин приложений.[[nomi.cancel]]",
+            "- Веб-подписки Kindroid управляются в разделе Profile > Billing, а подписки через магазины приложений обрабатываются через соответствующий магазин.[[kindroid.cancel]]"
+          ]
+        },
+        {
+          "h2": "Хранение и удаление данных",
+          "body": [
+            "Политики провайдеров значительно различаются в вопросах сроков хранения данных и возможности их восстановления.[[replika.retention]]",
+            "Replika хранит историю текстовых сообщений 24 месяца, а фото, видео и голосовые сообщения — 12 месяцев, пока аккаунт открыт.[[replika.retention]] После удаления данные профиля удаляются в течение 60 дней.[[replika.retention]]",
+            "Candy AI позволяет удалить аккаунт в настройках в разделе \"Danger Zone\", хотя некоторые данные сохраняются в течение сроков, требуемых законом.[[candy-ai.delete]] Удаленные разговоры в Candy AI восстановить нельзя.[[candy-ai.norecover]]",
+            "Kindroid позволяет аккаунтам только для чтения просматривать, экспортировать и удалять контент даже после окончания подписки.[[kindroid.export]]"
+          ]
+        },
+        {
+          "h2": "Бесплатные пробные версии и скрытые расходы",
+          "body": [
+            "Некоторые сервисы предлагают бесплатные тарифы с лимитами сообщений, другие используют пробные периоды, которые автоматически превращаются в платные подписки, если их не отменить.[[candy-ai.free]][[kindroid.trial]]",
+            "Candy AI предлагает бесплатный вариант с лимитом до 5 сообщений суммарно для всех персонажей.[[candy-ai.free]] Nomi предоставляет бессрочный бесплатный план с 50 сообщениями в день.[[nomi.free]]",
+            "У Kindroid нет постоянного бесплатного тарифа; новые пользователи получают одноразовый_preview_ из 50 сообщений (или 15 в некоторых регионах), после чего аккаунт становится доступным только для чтения.[[kindroid.nofree]] Его 3-дневный пробный период требует указания платежных данных и конвертируется в подписку, если не отменен.[[kindroid.trial]]",
+            "Replika предлагает тариф Free Use вместе с платными программами Pro, Ultra и Platinum.[[replika.plans]] Цены на Replika указаны в приложении и соответствующем магазине, ежемесячные позиции в US App Store стоят $7.99 и $14.99.[[replika.iap]]"
+          ]
+        },
+        {
+          "h2": "Функции безопасности конкретных платформ",
+          "body": [
+            "Помимо биллинга, некоторые приложения включают функции, влияющие на пользовательский опыт и контроль конфиденциальности, такие как проактивные сообщения или настройки памяти.[[candy-ai.proactive]]",
+            "Персонажи Candy AI в режиме \"Realistic\" могут отправлять фото, голосовые заметки и видео без запроса, хотя эту функцию можно отключить в настройках чата.[[candy-ai.proactive]] Пользователи также могут создать персону, чтобы персонажи обращались к ним последовательно.[[candy-ai.persona]]",
+            "Replika Pro позволяет пользователям устанавливать статус отношений как Romantic Partner и разблокирует романтические селфи.[[replika.prodetail]] Ultra добавляет более умные ответы и возможность сохранять воспоминания.[[replika.ultra]]",
+            "Функции Nomi включают краткосрочную и долгосрочную память, селфи и групповые чаты.[[nomi.features]] Kindroid указывает долгосрочную память, голосовые звонки в реальном времени и видеозвонки в качестве ключевых функций.[[kindroid.features]]"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Можно ли получить возврат средств при отмене подписки на ИИ-девушку?",
+          "a": "Возвраты редки. Candy AI принимает запросы в течение 24 часов, если использовано менее 20 токенов.[[candy-ai.refund]] Replika не возвращает средства за неполные месяцы.[[replika.refund]] Nomi и Kindroid обычно считают продажи окончательными или возвращают средства только по своему усмотрению.[[nomi.refund]][[kindroid.refund]]"
+        },
+        {
+          "q": "Как скрыть платежи за ИИ-девушку в банковской выписке?",
+          "a": "Платежи Candy AI отображаются как \"EverAI\".[[candy-ai.billing]]"
+        },
+        {
+          "q": "Отменяет ли удаление приложения мою подписку?",
+          "a": "Нет. Удаление приложения не отменяет списания для Nomi.[[nomi.cancel]] Для Candy AI, Replika и Kindroid необходимо отменить подписку через магазин приложений или настройки биллинга платформы.[[candy-ai.cancelhow]][[replika.refund]][[kindroid.cancel]]"
+        },
+        {
+          "q": "Удаляется ли история чата при закрытии аккаунта?",
+          "a": "Не сразу. Replika хранит текст 24 месяца, а медиафайлы — 12 месяцев.[[replika.retention]] Candy AI сохраняет некоторые данные по юридическим причинам.[[candy-ai.delete]] Kindroid позволяет экспортировать данные из аккаунтов только для чтения.[[kindroid.export]]"
+        }
+      ]
+    }
+  }
+}
