@@ -132,6 +132,21 @@
         "ru": 0.014
       },
       "cost_usd": 0.0508
+    },
+    {
+      "ts": "2026-12-09T09:10:45.570Z",
+      "path": "guides/are-cam-sites-safe",
+      "status": "published",
+      "title": "Are Cam Sites Safe? Billing, Privacy & Refund Checks (2026)",
+      "locales": [
+        "de",
+        "ru"
+      ],
+      "loc_cost_usd": {
+        "de": 0.0129,
+        "ru": 0.0239
+      },
+      "cost_usd": 0.0486
     }
   ]
 }

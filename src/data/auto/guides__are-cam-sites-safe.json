@@ -1,0 +1,210 @@
+{
+  "path": "guides/are-cam-sites-safe",
+  "type": "guide",
+  "cat": "cam",
+  "platforms": [
+    "stripchat",
+    "chaturbate",
+    "livejasmin"
+  ],
+  "crumb": "Are cam sites safe?",
+  "keyword": "are cam sites safe",
+  "published": "2026-12-09",
+  "checked": "2026-12-01",
+  "title": "Are Cam Sites Safe? Billing, Privacy & Refund Checks (2026)",
+  "description": "Learn what to check before paying on a cam site: statement descriptors, age verification, refund windows and account deletion options.",
+  "h1": "Are Cam Sites Safe? A Guide to Billing, Privacy and Account Controls",
+  "lead": "Safety on adult streaming platforms depends on documented controls like two-factor authentication, clear billing descriptors and defined refund policies. We review verified features for Stripchat, Chaturbate and LiveJasmin to help you manage payments and privacy.",
+  "card": "Check billing descriptors, refund rules and privacy tools before subscribing to any cam site.",
+  "sections": [
+    {
+      "h2": "How to Check Billing Transparency",
+      "body": [
+        "Stripchat states that card charges may appear under Paymentico or another payment provider rather than the site name itself.[[stripchat.descriptor]] LiveJasmin transactions appear as JWSbill.com or CCbill.com depending on the payment provider used.[[livejasmin.descriptor]] For Chaturbate, the specific statement descriptor is not documented in the sources we checked.",
+        "Payment methods vary by platform and region. Stripchat accepts Visa, Mastercard, Maestro, Discover, Diners Club and JCB, including prepaid and virtual cards.[[stripchat.cards]] Depending on the country, tokens can also be bought via PayPal, paysafecard, Alipay/UPI, Sofort, mobile billing, gift cards or cryptocurrency.[[stripchat.paymethods]] Chaturbate allows token purchases by Visa, Mastercard or Discover card, cryptocurrency, wire transfer or certified check and money order.[[chaturbate.pay]]"
+      ]
+    },
+    {
+      "h2": "Understanding Refund Policies and Windows",
+      "body": [
+        "Stripchat requires that refund requests arrive within 48 hours of the disputed event.[[stripchat.refund]] Private shows lasting over five minutes are not fully refundable on Stripchat, and tips are refunded only if there was a clear agreement on the request and amount.[[stripchat.refund]][[stripchat.tiprefund]] Spy shows are not covered by the refund policy on Stripchat.[[stripchat.tiprefund]]",
+        "Chaturbate directs billing questions and refunds to a billing support phone line, while refunds related to broadcaster interactions go through a support ticket.[[chaturbate.refund]] Tips on Chaturbate are described as voluntary.[[chaturbate.refund]] LiveJasmin uses per-second billing for private chats, but specific refund windows for these interactions are not documented in the sources we checked.[[livejasmin.persecond]]"
+      ]
+    },
+    {
+      "h2": "Account Deactivation and Data Removal",
+      "body": [
+        "Stripchat allows accounts to be deactivated in Settings and Privacy, with permanent deletion available as a separate process.[[stripchat.deactivate]] LiveJasmin members can delete their data via Privacy Settings using the \"Forget My Data\" option.[[livejasmin.forget]]",
+        "Chaturbate accounts can be disabled from a link on the home page.[[chaturbate.deactivate]] However, accounts disabled for more than 120 days cannot be reactivated on Chaturbate.[[chaturbate.deactivate]] Subscription management also differs: Chaturbate Supporter memberships are managed in My Profile > Memberships, with an email confirming the end date.[[chaturbate.cancel]] Fan club memberships on Chaturbate are cancelled in the same section, with a confirmation email showing when access ends.[[chaturbate.fanclub]] LiveJasmin Pro Membership has a 30-day free trial and is charged every 30 days unless cancelled.[[livejasmin.pro]]"
+      ]
+    },
+    {
+      "h2": "Age Verification and Security Features",
+      "body": [
+        "Stripchat states that where local law requires it, explicit content stays blurred until you verify your age by video selfie, ID or another method through a partner.[[stripchat.av]] Stripchat says it receives only the pass result from these verification partners.[[stripchat.av]] Visitors from Germany are asked to verify their age via face scan or AgeKey before entering Chaturbate.[[chaturbate.av]] Similarly, visitors from Germany are told local law requires age verification on LiveJasmin.[[livejasmin.av]]",
+        "Two-factor authentication is available for user accounts on Stripchat.[[stripchat.twofa]] The availability of two-factor authentication on Chaturbate and LiveJasmin is not documented in the sources we checked."
+      ]
+    },
+    {
+      "h2": "Cost Structures and Free Options",
+      "body": [
+        "Stripchat describes itself as free to use in any browser, with tokens being optional for tips and private shows.[[stripchat.free]] Token packages and prices on Stripchat depend on country and payment method and are shown after clicking the plus button.[[stripchat.cost]] Ultimate membership on Stripchat adds invisible mode, anonymous tips and unlimited private messages, but does not include tokens.[[stripchat.ultimate]]",
+        "Chaturbate offers a Supporter membership for $19.95/month, which adds an ad-free interface, private messages and a one-time bonus of 200 tokens.[[chaturbate.supporter]] Whether Chaturbate has a confirmed free option is not documented in official help sources.[[chaturbate.supporter]] LiveJasmin Basic membership includes unlimited chat in the Free Chat area.[[livejasmin.basic]] Buying at least 27.99 credits on LiveJasmin makes you a Premium member with private chat and offline messages.[[livejasmin.premium]] LiveJasmin also features SmartBuy, which can automatically top up credits when the balance falls to 7 credits, though this can be switched off in settings.[[livejasmin.smartbuy]]"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do cam sites show their name on bank statements?",
+      "a": "Not always. Stripchat charges may appear under Paymentico or another provider.[[stripchat.descriptor]] LiveJasmin transactions appear as JWSbill.com or CCbill.com.[[livejasmin.descriptor]] The statement descriptor for Chaturbate is not documented in the sources we checked."
+    },
+    {
+      "q": "Can I get a refund for a private show?",
+      "a": "Policies are strict. On Stripchat, private shows over 5 minutes are not fully refundable and requests must arrive within 48 hours.[[stripchat.refund]] Chaturbate handles refunds via phone or support tickets, noting tips are voluntary.[[chaturbate.refund]] Specific refund rules for LiveJasmin private chats are not documented in the sources we checked."
+    },
+    {
+      "q": "How do I delete my account on these sites?",
+      "a": "Stripchat allows deactivation in Settings and permanent deletion separately.[[stripchat.deactivate]] LiveJasmin offers a \"Forget My Data\" option in Privacy Settings.[[livejasmin.forget]] Chaturbate accounts can be disabled via a home page link, but cannot be reactivated after 120 days.[[chaturbate.deactivate]]"
+    },
+    {
+      "q": "Is age verification required to watch?",
+      "a": "It depends on location. Stripchat blurs explicit content until age verification is complete where local law requires it.[[stripchat.av]] Visitors from Germany must verify age on Chaturbate and LiveJasmin.[[chaturbate.av]][[livejasmin.av]] Requirements for other regions are not documented in the sources we checked."
+    }
+  ],
+  "cta": [
+    "stripchat",
+    "chaturbate"
+  ],
+  "model": "qwen3.7-plus",
+  "generated": "2026-12-09T09:05:53.437Z",
+  "locales": {
+    "de": {
+      "keyword": "cam seiten sicherheit",
+      "crumb": "Sind Cam-Seiten sicher?",
+      "title": "Cam Seiten Sicherheit: Billing & Datenschutz Check (2026)",
+      "description": "Prüfe Abrechnungsbezeichnungen, Altersverifikation & Widerrufsoptionen vor Cam-Plattform-Zahlung. Faktenbasierter Guide für mehr Kontrolle.",
+      "h1": "Cam Seiten Sicherheit: Ein Guide zu Billing, Datenschutz und Kontoeinstellungen",
+      "lead": "Die Sicherheit auf Adult-Streaming-Plattformen hängt von dokumentierten Kontrollmechanismen wie Zwei-Faktor-Authentifizierung, klaren Abrechnungsbezeichnungen und definierten Erstattungsrichtlinien ab. Wir prüfen verifizierte Funktionen von Stripchat, Chaturbate und LiveJasmin, damit du Zahlungen und Privatsphäre besser verwalten kannst.",
+      "card": "Prüfe Abrechnungsbezeichnungen, Erstattungsregeln und Datenschutz-Tools, bevor du ein Abo abschließt.",
+      "sections": [
+        {
+          "h2": "So prüfst du die Transparenz der Abrechnung",
+          "body": [
+            "Stripchat gibt an, dass Kartenbelastungen unter Paymentico oder einem anderen Zahlungsanbieter erscheinen können, statt unter dem Namen der Seite selbst.[[stripchat.descriptor]] LiveJasmin-Transaktionen erscheinen als JWSbill.com oder CCbill.com, abhängig vom verwendeten Zahlungsanbieter.[[livejasmin.descriptor]] Für Chaturbate ist die spezifische Abrechnungsbezeichnung in den von uns geprüften Quellen nicht dokumentiert.",
+            "Die Zahlungsmethoden variieren je nach Plattform und Region. Stripchat akzeptiert Visa, Mastercard, Maestro, Discover, Diners Club und JCB, einschließlich Prepaid- und virtuellen Karten.[[stripchat.cards]] Je nach Land können Token auch über PayPal, paysafecard, Alipay/UPI, Sofort, Mobilfunkabrechnung, Geschenkkarten oder Kryptowährung gekauft werden.[[stripchat.paymethods]] Chaturbate ermöglicht Token-Käufe per Visa-, Mastercard- oder Discover-Karte, Kryptowährung, Überweisung oder zertifiziertem Scheck und Money Order.[[chaturbate.pay]]"
+          ]
+        },
+        {
+          "h2": "Erstattungsrichtlinien und Fristen verstehen",
+          "body": [
+            "Stripchat verlangt, dass Erstattungsanfragen innerhalb von 48 Stunden nach dem strittigen Ereignis eingehen.[[stripchat.refund]] Private Shows, die länger als fünf Minuten dauern, sind bei Stripchat nicht vollständig erstattungsfähig, und Trinkgelder werden nur erstattet, wenn eine klare Vereinbarung über die Anfrage und den Betrag bestand.[[stripchat.refund]][[stripchat.tiprefund]] Spy-Shows sind von der Erstattungsrichtlinie bei Stripchat ausgenommen.[[stripchat.tiprefund]]",
+            "Chaturbate verweist Rechnungsfragen und Erstattungen an eine telefonische Billing-Support-Hotline, während Erstattungen im Zusammenhang mit Interaktionen mit Broadcastern über ein Support-Ticket abgewickelt werden.[[chaturbate.refund]] Trinkgelder auf Chaturbate werden als freiwillig beschrieben.[[chaturbate.refund]] LiveJasmin verwendet eine sekundenweise Abrechnung für private Chats, aber spezifische Erstattungsfristen für diese Interaktionen sind in den von uns geprüften Quellen nicht dokumentiert.[[livejasmin.persecond]]"
+          ]
+        },
+        {
+          "h2": "Kontodeaktivierung und Datenlöschung",
+          "body": [
+            "Stripchat ermöglicht die Deaktivierung von Konten in den Einstellungen und der Privatsphäre, wobei die permanente Löschung als separater Prozess verfügbar ist.[[stripchat.deactivate]] LiveJasmin-Mitglieder können ihre Daten über die Privatsphäre-Einstellungen mithilfe der Option \"Meine Daten vergessen\" löschen.[[livejasmin.forget]]",
+            "Chaturbate-Konten können über einen Link auf der Startseite deaktiviert werden.[[chaturbate.deactivate]] Konten, die jedoch länger als 120 Tage deaktiviert sind, können bei Chaturbate nicht reaktiviert werden.[[chaturbate.deactivate]] Das Abonnement-Management unterscheidet sich ebenfalls: Chaturbate Supporter-Mitgliedschaften werden unter Mein Profil > Mitgliedschaften verwaltet, wobei eine E-Mail das Enddatum bestätigt.[[chaturbate.cancel]] Fan-Club-Mitgliedschaften auf Chaturbate werden im selben Bereich gekündigt, wobei eine Bestätigungs-E-Mail anzeigt, wann der Zugang endet.[[chaturbate.fanclub]] Die LiveJasmin Pro-Mitgliedschaft hat eine 30-tägige kostenlose Testphase und wird alle 30 Tage berechnet, sofern sie nicht gekündigt wird.[[livejasmin.pro]]"
+          ]
+        },
+        {
+          "h2": "Altersverifikation und Sicherheitsfunktionen",
+          "body": [
+            "Stripchat gibt an, dass explizite Inhalte dort, wo es das lokale Gesetz vorschreibt, so lange unscharf bleiben, bis du dein Alter per Video-Selfie, Ausweis oder einer anderen Methode über einen Partner verifizierst.[[stripchat.av]] Stripchat sagt, dass es von diesen Verifizierungspartnern nur das Ergebnis \"bestanden\" erhält.[[stripchat.av]] Besucher aus Deutschland werden aufgefordert, ihr Alter via Gesichtsscan oder AgeKey zu verifizieren, bevor sie Chaturbate betreten.[[chaturbate.av]] Ebenso wird Besuchern aus Deutschland mitgeteilt, dass das lokale Gesetz auf LiveJasmin eine Altersverifikation erfordert.[[livejasmin.av]]",
+            "Zwei-Faktor-Authentifizierung ist für Benutzerkonten auf Stripchat verfügbar.[[stripchat.twofa]] Die Verfügbarkeit der Zwei-Faktor-Authentifizierung auf Chaturbate und LiveJasmin ist in den von uns geprüften Quellen nicht dokumentiert."
+          ]
+        },
+        {
+          "h2": "Kostenstrukturen und kostenlose Optionen",
+          "body": [
+            "Stripchat beschreibt sich selbst als kostenlos nutzbar in jedem Browser, wobei Token optional für Trinkgelder und private Shows sind.[[stripchat.free]] Token-Pakete und Preise auf Stripchat hängen vom Land und der Zahlungsmethode ab und werden nach Klick auf das Plus-Symbol angezeigt.[[stripchat.cost]] Die Ultimate-Mitgliedschaft auf Stripchat fügt einen unsichtbaren Modus, anonyme Trinkgelder und unbegrenzte private Nachrichten hinzu, enthält aber keine Token.[[stripchat.ultimate]]",
+            "Chaturbate bietet eine Supporter-Mitgliedschaft für $19.95/Monat an, die eine werbefreie Oberfläche, private Nachrichten und einen einmaligen Bonus von 200 Token hinzufügt.[[chaturbate.supporter]] Ob Chaturbate eine bestätigte kostenlose Option hat, ist in offiziellen Hilfequellen nicht dokumentiert.[[chaturbate.supporter]] Die LiveJasmin Basic-Mitgliedschaft beinhaltet unbegrenzten Chat im Bereich Free Chat.[[livejasmin.basic]] Der Kauf von mindestens 27.99 Credits auf LiveJasmin macht dich zum Premium-Mitglied mit privatem Chat und Offline-Nachrichten.[[livejasmin.premium]] LiveJasmin bietet zudem SmartBuy, das Credits automatisch auflädt, wenn der Saldo auf 7 Credits fällt, obwohl dies in den Einstellungen abgeschaltet werden kann.[[livejasmin.smartbuy]]"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Zeigen Cam-Seiten ihren Namen auf Kontoauszügen?",
+          "a": "Nicht immer. Stripchat-Belastungen können unter Paymentico oder einem anderen Anbieter erscheinen.[[stripchat.descriptor]] LiveJasmin-Transaktionen erscheinen als JWSbill.com oder CCbill.com.[[livejasmin.descriptor]] Die Abrechnungsbezeichnung für Chaturbate ist in den von uns geprüften Quellen nicht dokumentiert."
+        },
+        {
+          "q": "Kann ich eine Erstattung für eine private Show erhalten?",
+          "a": "Die Richtlinien sind streng. Bei Stripchat sind private Shows über 5 Minuten nicht vollständig erstattungsfähig und Anfragen müssen innerhalb von 48 Stunden eingehen.[[stripchat.refund]] Chaturbate wickelt Erstattungen telefonisch oder per Support-Ticket ab und weist darauf hin, dass Trinkgelder freiwillig sind.[[chaturbate.refund]] Spezifische Erstattungsregeln für LiveJasmin-Private-Chats sind in den von uns geprüften Quellen nicht dokumentiert."
+        },
+        {
+          "q": "Wie lösche ich mein Konto auf diesen Seiten?",
+          "a": "Stripchat erlaubt die Deaktivierung in den Einstellungen und die permanente Löschung separat.[[stripchat.deactivate]] LiveJasmin bietet eine Option \"Meine Daten vergessen\" in den Privatsphäre-Einstellungen.[[livejasmin.forget]] Chaturbate-Konten können über einen Link auf der Startseite deaktiviert werden, können aber nach 120 Tagen nicht reaktiviert werden.[[chaturbate.deactivate]]"
+        },
+        {
+          "q": "Ist eine Altersverifikation zum Zuschauen erforderlich?",
+          "a": "Das hängt vom Standort ab. Stripchat macht explizite Inhalte unscharf, bis die Altersverifikation abgeschlossen ist, wo es das lokale Gesetz vorschreibt.[[stripchat.av]] Besucher aus Deutschland müssen ihr Alter auf Chaturbate und LiveJasmin verifizieren.[[chaturbate.av]][[livejasmin.av]] Anforderungen für andere Regionen sind in den von uns geprüften Quellen nicht dokumentiert."
+        }
+      ]
+    },
+    "ru": {
+      "keyword": "вебкам сайты безопасность",
+      "crumb": "Безопасность вебкам-сайтов",
+      "title": "Вебкам сайты безопасность: проверки 2026",
+      "description": "Что проверить перед оплатой на вебкам-сайте: дескрипторы в выписке, верификацию возраста, сроки возврата и удаление аккаунта.",
+      "h1": "Безопасность на вебкам-сайтах: гид по платежам, приватности и настройкам аккаунта",
+      "lead": "Безопасность на платформах для взрослых зависит от документально подтвержденных функций, таких как двухфакторная аутентификация, понятные описания платежей и четкая политика возвратов. Мы изучили проверенные функции Stripchat, Chaturbate и LiveJasmin, чтобы помочь вам управлять платежами и конфиденциальностью. Подробнее о лучших платформах читайте в нашем обзоре [лучших вебкам-сайтов](/ru/best/cam-sites/).",
+      "card": "Проверьте дескрипторы, правила возврата и инструменты приватности до подписки.",
+      "sections": [
+        {
+          "h2": "Как проверить прозрачность платежей",
+          "body": [
+            "Stripchat указывает, что списания с карты могут отображаться под именем Paymentico или другого платежного провайдера, а не под названием самого сайта.[[stripchat.descriptor]] Транзакции LiveJasmin отображаются как JWSbill.com или CCbill.com в зависимости от используемого платежного провайдера.[[livejasmin.descriptor]] Для Chaturbate конкретный дескриптор в выписке не задокументирован в источниках, которые мы проверили.",
+            "Способы оплаты зависят от платформы и региона. Stripchat принимает Visa, Mastercard, Maestro, Discover, Diners Club и JCB, включая предоплаченные и виртуальные карты.[[stripchat.cards]] В зависимости от страны токены также можно купить через PayPal, paysafecard, Alipay/UPI, Sofort, мобильный платеж, подарочные карты или криптовалюту.[[stripchat.paymethods]] Chaturbate позволяет покупать токены картой Visa, Mastercard или Discover, криптовалютой, банковским переводом или сертифицированным чеком и денежным приказом.[[chaturbate.pay]] Ознакомьтесь также с [альтернативами Chaturbate](/ru/alternatives/chaturbate/)."
+          ]
+        },
+        {
+          "h2": "Политика возвратов и сроки",
+          "body": [
+            "Stripchat требует, чтобы запросы на возврат поступали в течение 48 часов после оспариваемого события.[[stripchat.refund]] Приватные шоу длительностью более пяти минут не подлежат полному возврату на Stripchat, а чаевые возвращаются только при наличии четкого соглашения о запросе и сумме.[[stripchat.refund]][[stripchat.tiprefund]] Шпионские шоу не покрываются политикой возврата на Stripchat.[[stripchat.tiprefund]]",
+            "Chaturbate направляет вопросы по биллингу и возврату средств на телефонную линию поддержки, тогда как возвраты, связанные с взаимодействием с моделями, оформляются через тикет в службе поддержки.[[chaturbate.refund]] Чаевые на Chaturbate описываются как добровольные.[[chaturbate.refund]] LiveJasmin использует посекундную тарификацию для приватных чатов, но конкретные сроки возврата средств для таких взаимодействий не задокументированы в источниках, которые мы проверили.[[livejasmin.persecond]]"
+          ]
+        },
+        {
+          "h2": "Деактивация аккаунта и удаление данных",
+          "body": [
+            "Stripchat позволяет деактивировать аккаунты в разделе «Настройки и конфиденциальность», при этом постоянное удаление доступно как отдельный процесс.[[stripchat.deactivate]] Участники LiveJasmin могут удалить свои данные через настройки конфиденциальности, используя опцию «Забыть мои данные».[[livejasmin.forget]]",
+            "Аккаунты Chaturbate можно отключить по ссылке на главной странице.[[chaturbate.deactivate]] Однако аккаунты, отключенные более чем на 120 дней, не могут быть реактивированы на Chaturbate.[[chaturbate.deactivate]] Управление подписками также отличается: членство Supporter на Chaturbate управляется в разделе «Мой профиль» > «Членства», с письмом, подтверждающим дату окончания.[[chaturbate.cancel]] Членство в фан-клубах на Chaturbate отменяется в том же разделе, с письмом подтверждения, указывающим, когда доступ заканчивается.[[chaturbate.fanclub]] Пробная версия Pro Membership на LiveJasmin длится 30 дней, после чего плата взимается каждые 30 дней, если подписка не отменена.[[livejasmin.pro]]"
+          ]
+        },
+        {
+          "h2": "Верификация возраста и функции безопасности",
+          "body": [
+            "Stripchat заявляет, что там, где этого требует местное законодательство, контент откровенного характера остается размытым до тех пор, пока вы не подтвердите свой возраст с помощью видеоселфи, удостоверения личности или другого метода через партнера.[[stripchat.av]] Stripchat сообщает, что получает от этих партнеров по верификации только результат проверки (пройдена/не пройдена).[[stripchat.av]] Посетителям из Германии предлагается подтвердить возраст через сканирование лица или AgeKey перед входом на Chaturbate.[[chaturbate.av]] Аналогично, посетителям из Германии сообщают, что местное законодательство требует подтверждения возраста на LiveJasmin.[[livejasmin.av]]",
+            "Двухфакторная аутентификация доступна для пользовательских аккаунтов на Stripchat.[[stripchat.twofa]] Наличие двухфакторной аутентификации на Chaturbate и LiveJasmin не задокументировано в источниках, которые мы проверили."
+          ]
+        },
+        {
+          "h2": "Структура затрат и бесплатные опции",
+          "body": [
+            "Stripchat позиционирует себя как бесплатный сервис для использования в любом браузере, при этом токены являются опциональными для чаевых и приватных шоу.[[stripchat.free]] Пакеты токенов и цены на Stripchat зависят от страны и способа оплаты и отображаются после нажатия кнопки «плюс».[[stripchat.cost]] Членство Ultimate на Stripchat добавляет невидимый режим, анонимные чаевые и неограниченное количество личных сообщений, но не включает токены.[[stripchat.ultimate]]",
+            "Chaturbate предлагает членство Supporter за $19.95/месяц, которое добавляет интерфейс без рекламы, личные сообщения и разовый бонус в размере 200 токенов.[[chaturbate.supporter]] Наличие подтвержденной бесплатной опции на Chaturbate не задокументировано в официальных справочных источниках.[[chaturbate.supporter]] Базовое членство LiveJasmin включает неограниченный чат в зоне Free Chat.[[livejasmin.basic]] Покупка как минимум 27.99 кредитов на LiveJasmin делает вас Premium-участником с доступом к приватному чату и офлайн-сообщениям.[[livejasmin.premium]] LiveJasmin также предлагает функцию SmartBuy, которая может автоматически пополнять кредиты, когда баланс падает до 7 кредитов, хотя эту функцию можно отключить в настройках.[[livejasmin.smartbuy]]"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Отображается ли название вебкам-сайта в банковской выписке?",
+          "a": "Не всегда. Списания Stripchat могут отображаться под именем Paymentico или другого провайдера.[[stripchat.descriptor]] Транзакции LiveJasmin отображаются как JWSbill.com или CCbill.com.[[livejasmin.descriptor]] Дескриптор в выписке для Chaturbate не задокументирован в источниках, которые мы проверили."
+        },
+        {
+          "q": "Могу ли я получить возврат средств за приватное шоу?",
+          "a": "Политики строги. На Stripchat приватные шоу длительностью более 5 минут не подлежат полному возврату, а запросы должны поступить в течение 48 часов.[[stripchat.refund]] Chaturbate обрабатывает возвраты по телефону или через тикеты поддержки, отмечая, что чаевые являются добровольными.[[chaturbate.refund]] Конкретные правила возврата для приватных чатов LiveJasmin не задокументированы в источниках, которые мы проверили."
+        },
+        {
+          "q": "Как удалить мой аккаунт на этих сайтах?",
+          "a": "Stripchat позволяет деактивировать аккаунт в настройках, а постоянное удаление выполняется отдельно.[[stripchat.deactivate]] LiveJasmin предлагает опцию «Забыть мои данные» в настройках конфиденциальности.[[livejasmin.forget]] Аккаунты Chaturbate можно отключить через ссылку на главной странице, но их нельзя реактивировать спустя 120 дней.[[chaturbate.deactivate]]"
+        },
+        {
+          "q": "Требуется ли верификация возраста для просмотра?",
+          "a": "Это зависит от местоположения. Stripchat размывает контент откровенного характера до завершения верификации возраста там, где этого требует местное законодательство.[[stripchat.av]] Посетители из Германии должны подтвердить возраст на Chaturbate и LiveJasmin.[[chaturbate.av]][[livejasmin.av]] Требования для других регионов не задокументированы в источниках, которые мы проверили."
+        }
+      ]
+    }
+  }
+}
