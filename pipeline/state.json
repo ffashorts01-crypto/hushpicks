@@ -147,6 +147,21 @@
         "ru": 0.0239
       },
       "cost_usd": 0.0486
+    },
+    {
+      "ts": "2026-12-10T09:14:53.566Z",
+      "path": "guides/are-hookup-sites-safe",
+      "status": "published",
+      "title": "Are Hookup Sites Safe? Billing & Privacy Checks (2026)",
+      "locales": [
+        "de",
+        "ru"
+      ],
+      "loc_cost_usd": {
+        "de": 0.0141,
+        "ru": 0.0094
+      },
+      "cost_usd": 0.0402
     }
   ]
 }
