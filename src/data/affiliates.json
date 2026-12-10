@@ -4,10 +4,10 @@
     "candy-ai": {
       "name": "Candy AI",
       "go": "https://hushpicks.com/go/candy-ai/",
-      "url": "TODO",
+      "url": "https://candyai.gg/home2?via=xb0pha",
       "fallback": "https://candy.ai/",
-      "network": "TODO",
-      "status": "todo",
+      "network": "Candy.ai Affiliates",
+      "status": "active",
       "subid_param": "TODO"
     },
     "replika": {

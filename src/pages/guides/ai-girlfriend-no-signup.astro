@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Src from '../../components/Src.astro';
+import CtaButton from '../../components/CtaButton.astro';
 import { SITE, byId, abs, maxChecked } from '../../lib/data';
 import { localeFromPath, CATS_L, locPath, detailUrlL, fmtDateL, t } from '../../lib/i18n';
 const order = ['nomi', 'replika', 'kindroid', 'candy-ai'] as const;
@@ -54,6 +55,7 @@ const jsonld = [
       </ul>
       <h2>Candy AI</h2>
       <p>The official subscriptions page, opened from Germany on 29 November 2026, shows “Get Started” plan buttons that trigger a registration modal. We did not find a documented guest chat or a statement that you can send messages without creating an account.<Src p="candy-ai" f="price" /> The free plan itself (5 messages in total) is described in the help centre and still belongs to a user account.<Src p="candy-ai" f="free" /></p>
+      <p><CtaButton id="candy-ai" name="Candy AI" slot="guide-candy" /></p>
       <h2>Replika</h2>
       <p>Replika’s help documents a Free Use plan and paid tiers, and explains that accounts are deleted in the app or at my.replika.com.<Src p="replika" f="plans" /><Src p="replika" f="delete" /> Those pages assume you already have an account. We did not find a documented way to use Replika without one. Those help articles were already checked on 29 November 2026.</p>
       <h2>Nomi</h2>
