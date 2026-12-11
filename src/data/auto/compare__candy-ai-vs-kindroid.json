@@ -1,0 +1,209 @@
+{
+  "path": "compare/candy-ai-vs-kindroid",
+  "type": "compare",
+  "cat": "ai",
+  "platforms": [
+    "candy-ai",
+    "kindroid"
+  ],
+  "crumb": "Candy AI vs Kindroid",
+  "keyword": "candy ai vs kindroid",
+  "published": "2026-12-11",
+  "checked": "2026-12-01",
+  "title": "Candy AI vs Kindroid: Price, Free Access & Billing (2026)",
+  "description": "Compare Candy AI and Kindroid on pricing, free trials, refunds, and privacy. See which AI companion suits your budget and data needs in 2026.",
+  "h1": "Candy AI vs Kindroid: Side-by-Side Comparison of Costs and Features",
+  "lead": "Candy AI offers five free messages; Kindroid gives a one-time preview.[[candy-ai.free]][[kindroid.nofree]] Candy AI starts at €9.99 for the first month; Kindroid is $15.99 per month in the US App Store.[[candy-ai.price]][[kindroid.iap]] This comparison covers billing, refunds, and account controls to help choose between these AI companion services.",
+  "card": "Candy AI vs Kindroid: pricing, limits, refunds, privacy for 2026.",
+  "sections": [
+    {
+      "h2": "Pricing and Payment Methods",
+      "body": [
+        "Candy AI displays its Premium subscription in Euros, offering a first-month rate of €9.99 that rises to €13.99 per month thereafter.[[candy-ai.price]] Longer commitments reduce the monthly cost to €8.99 for three months or €3.99 for twelve months.[[candy-ai.price]] The service accepts credit and debit cards, cryptocurrency, Apple Pay, Google Pay, and bank transfers via Volt and Pix.[[candy-ai.pay]] Charges appear on card statements as \"EverAI\".[[candy-ai.billing]]",
+        "Kindroid shows exact pricing at checkout, noting that web purchases are usually cheaper than app store transactions.[[kindroid.checkout]] In the US App Store, the standard subscription costs $15.99 per month, $42.99 for three months, or $159.99 annually.[[kindroid.iap]] Additional Ultra and MAX add-ons are priced at $28.99 and $68.99 respectively.[[kindroid.iap]] It is not documented in the sources we checked which specific payment methods Kindroid accepts on its web platform."
+      ]
+    },
+    {
+      "h2": "Free Access and Trial Options",
+      "body": [
+        "Candy AI allows free users to send up to five messages in total across all characters.[[candy-ai.free]] Free accounts can also create one custom character and generate one image.[[candy-ai.free]]",
+        "Kindroid does not have an ongoing free tier.[[kindroid.nofree]] New users receive a one-time preview that includes 50 messages (or 15 in some regions), five selfies, 5,000 audio credits, and access to up to two Kindroids.[[kindroid.nofree]] After this preview is exhausted, the account becomes read-only until a subscription is purchased.[[kindroid.nofree]] A separate three-day trial exists that requires a payment method and converts to a paid plan unless cancelled.[[kindroid.trial]] An email reminder is sent one day before this trial converts.[[kindroid.trial]]"
+      ]
+    },
+    {
+      "h2": "Refunds and Cancellation Policies",
+      "body": [
+        "Candy AI permits refund requests within 24 hours of payment if no more than 20 tokens were used and the payment was made by card.[[candy-ai.refund]] EU and UK residents may withdraw from their purchase within 14 days, though the refund amount is reduced proportionally based on usage.[[candy-ai.euwithdraw]] Subscriptions cannot be paused, only cancelled via My Profile > Settings > Unsubscribe.[[candy-ai.nopause]][[candy-ai.cancelhow]] Cancelling stops future renewals but keeps Premium active until the billing period ends.[[candy-ai.cancel]]",
+        "Kindroid states that all sales are generally final, with refunds considered on a case-by-case basis.[[kindroid.refund]] Web subscriptions are managed under Profile > Billing, while app store subscriptions must be handled through the respective store.[[kindroid.cancel]] It is not documented in the sources we checked if Kindroid offers a statutory withdrawal period for EU users."
+      ]
+    },
+    {
+      "h2": "Privacy, Data Control and Account Deletion",
+      "body": [
+        "Candy AI accounts can be deleted in the Settings \"Danger Zone\", although some data is retained for legally mandated periods.[[candy-ai.delete]] Deleting an account before the renewal date also cancels any active subscription.[[candy-ai.delcancel]] Users can delete generated images and videos individually from their Collection, but deleted conversations cannot be recovered.[[candy-ai.delmedia]][[candy-ai.norecover]] The operator is EverAI Limited, registered in Malta.[[candy-ai.operator]]",
+        "Kindroid allows read-only accounts to view, export, and delete their content even without an active subscription.[[kindroid.export]] The iOS app is sold by Beautifully Incorporated and is rated 18+ in the US App Store.[[kindroid.app]] It is not documented in the sources we checked how Kindroid handles account deletion or data retention after cancellation."
+      ]
+    },
+    {
+      "h2": "Features and Token Systems",
+      "body": [
+        "Candy AI uses a token system for image and video generation, voice calls, and private content packs.[[candy-ai.tokens]] Paid plans include 100 tokens per month, while Premium Plus offers 330 tokens, 20 memory slots, and five chat clones.[[candy-ai.paid]][[candy-ai.plus]] Unused tokens expire when a cancelled subscription ends and do not carry over, according to the Terms of Service.[[candy-ai.tokensterms]] However, a help-center article states that cancelling does not delete the token balance, which remains hidden on free accounts.[[candy-ai.tokenshelp]] Characters in \"Realistic\" mode can send media proactively, a feature that can be switched off.[[candy-ai.proactive]]",
+        "Kindroid features long-term memory, real-time voice calls, live video calls, AI selfies, and fully customizable characters.[[kindroid.features]] It is not documented in the sources we checked if Kindroid uses a token system or if its media generation limits are tied to specific usage caps."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which service is cheaper, Candy AI or Kindroid?",
+      "a": "Candy AI lists a first-month price of €9.99, rising to €13.99 monthly, with annual plans averaging €3.99 per month.[[candy-ai.price]] Kindroid’s US App Store price is $15.99 per month, with annual plans costing $159.99.[[kindroid.iap]] Kindroid notes that web prices are usually lower than app store rates.[[kindroid.checkout]] Direct currency conversion depends on current exchange rates."
+    },
+    {
+      "q": "Can I use Candy AI or Kindroid for free?",
+      "a": "Candy AI offers a free tier with five total messages, one custom character, and one image generation.[[candy-ai.free]] Kindroid provides a one-time new-account preview with 50 messages (or 15 in some regions) before requiring a subscription.[[kindroid.nofree]] Kindroid also offers a three-day trial that requires a payment method.[[kindroid.trial]]"
+    },
+    {
+      "q": "How do I cancel my subscription for each service?",
+      "a": "For Candy AI, go to My Profile > Settings > Unsubscribe to stop renewals.[[candy-ai.cancelhow]] For Kindroid, manage web subscriptions at Profile > Billing or use your app store settings for mobile purchases.[[kindroid.cancel]] Cancelling Candy AI does not pause the subscription but lets it run until the period ends.[[candy-ai.cancel]]"
+    },
+    {
+      "q": "Are refunds available if I change my mind?",
+      "a": "Candy AI allows refund requests within 24 hours if fewer than 20 tokens were used and payment was by card.[[candy-ai.refund]] EU/UK users have a 14-day withdrawal right with proportional deductions.[[candy-ai.euwithdraw]] Kindroid generally considers all sales final, reviewing refunds case by case.[[kindroid.refund]]"
+    }
+  ],
+  "cta": [
+    "candy-ai",
+    "kindroid"
+  ],
+  "model": "qwen3.7-plus",
+  "generated": "2026-12-11T08:58:29.721Z",
+  "locales": {
+    "de": {
+      "keyword": "candy ai vs kindroid",
+      "crumb": "Candy AI vs Kindroid",
+      "title": "Candy AI vs Kindroid: Preise & Features (2026)",
+      "description": "Vergleiche Candy AI und Kindroid bei Kosten, Gratis-Tests, Erstattung und Datenschutz. Finde den passenden KI-Begleiter für dein Budget in 2026.",
+      "h1": "Candy AI vs Kindroid: Direkter Vergleich von Kosten und Funktionen",
+      "lead": "Candy AI bietet fünf kostenlose Nachrichten; Kindroid gewährt eine einmalige Vorschau.[[candy-ai.free]][[kindroid.nofree]] Candy AI startet mit €9.99 im ersten Monat; Kindroid kostet im US App Store $15.99 pro Monat.[[candy-ai.price]][[kindroid.iap]] Dieser Vergleich deckt Abrechnung, Erstattungen und Kontoeinstellungen ab, um die Wahl zwischen diesen KI-Begleitern zu erleichtern.",
+      "card": "Candy AI vs Kindroid: Preise, Limits, Erstattung und Datenschutz für 2026.",
+      "sections": [
+        {
+          "h2": "Preise und Zahlungsmethoden",
+          "body": [
+            "Candy AI zeigt das Premium-Abo in Euro an, mit einem Einstiegspreis von €9.99 für den ersten Monat, der danach auf €13.99 pro Monat steigt.[[candy-ai.price]] Längere Laufzeiten senken die monatlichen Kosten auf €8.99 für drei Monate oder €3.99 für zwölf Monate.[[candy-ai.price]] Der Dienst akzeptiert Kredit- und Debitkarten, Kryptowährungen, Apple Pay, Google Pay sowie Banküberweisungen via Volt und Pix.[[candy-ai.pay]] Die Abbuchungen erscheinen auf dem Kontoauszug als \"EverAI\".[[candy-ai.billing]]",
+            "Kindroid zeigt die genauen Preise an der Kasse an und weist darauf hin, dass Web-Käufe meist günstiger sind als Transaktionen über App-Stores.[[kindroid.checkout]] Im US App Store kostet das Standard-Abo $15.99 pro Monat, $42.99 für drei Monate oder $159.99 jährlich.[[kindroid.iap]] Zusätzliche Ultra- und MAX-Add-ons kosten jeweils $28.99 und $68.99.[[kindroid.iap]] In den Quellen, die wir geprüft haben, ist nicht dokumentiert, welche spezifischen Zahlungsmethoden Kindroid auf seiner Webplattform akzeptiert."
+          ]
+        },
+        {
+          "h2": "Kostenloser Zugang und Testoptionen",
+          "body": [
+            "Candy AI erlaubt kostenlosen Nutzern, insgesamt bis zu fünf Nachrichten über alle Charaktere hinweg zu senden.[[candy-ai.free]] Kostenlose Konten können zudem einen benutzerdefinierten Charakter erstellen und ein Bild generieren.[[candy-ai.free]]",
+            "Kindroid hat kein dauerhaft kostenloses Abo.[[kindroid.nofree]] Neue Nutzer erhalten eine einmalige Vorschau, die 50 Nachrichten (oder 15 in einigen Regionen), fünf Selfies, Audio-Credits und Zugriff auf bis zu zwei Kindroids umfasst.[[kindroid.nofree]] Nachdem diese Vorschau aufgebraucht ist, wird das Konto schreibgeschützt, bis ein Abo gekauft wird.[[kindroid.nofree]] Es gibt eine separate dreitägige Testphase, die eine Zahlungsmethode erfordert und in einen bezahlten Plan übergeht, wenn sie nicht gekündigt wird.[[kindroid.trial]] Eine E-Mail-Erinnerung wird einen Tag vor Ablauf dieser Testphase gesendet.[[kindroid.trial]]"
+          ]
+        },
+        {
+          "h2": "Erstattungen und Kündigungsrichtlinien",
+          "body": [
+            "Candy AI erlaubt Erstattungsanfragen innerhalb von 24 Stunden nach der Zahlung, wenn nicht mehr als 20 Tokens verbraucht wurden und die Zahlung per Karte erfolgte.[[candy-ai.refund]] Einwohner der EU und des UK können ihren Kauf innerhalb von 14 Tagen widerrufen, wobei der Erstattungsbetrag anteilig basierend auf der Nutzung gekürzt wird.[[candy-ai.euwithdraw]] Abos können nicht pausiert, sondern nur über Mein Profil > Einstellungen > Abbestellen gekündigt werden.[[candy-ai.nopause]][[candy-ai.cancelhow]] Die Kündigung stoppt zukünftige Verlängerungen, lässt das Premium-Abo aber bis zum Ende des Abrechnungszeitraums aktiv.[[candy-ai.cancel]]",
+            "Kindroid gibt an, dass alle Verkäufe generell endgültig sind, wobei Erstattungen von Fall zu Fall geprüft werden.[[kindroid.refund]] Web-Abos werden unter Profil > Abrechnung verwaltet, während App-Store-Abos über den jeweiligen Store abgewickelt werden müssen.[[kindroid.cancel]] In den Quellen, die wir geprüft haben, ist nicht dokumentiert, ob Kindroid ein gesetzliches Widerrufsrecht für EU-Nutzer anbietet."
+          ]
+        },
+        {
+          "h2": "Datenschutz, Datenkontrolle und Kontolöschung",
+          "body": [
+            "Candy AI-Konten können in der \"Gefahrenzone\" der Einstellungen gelöscht werden, obwohl einige Daten aus gesetzlichen Gründen für bestimmte Zeiträume aufbewahrt werden.[[candy-ai.delete]] Das Löschen eines Kontos vor dem Verlängerungsdatum kündigt auch jedes aktive Abo.[[candy-ai.delcancel]] Nutzer können generierte Bilder und Videos einzeln aus ihrer Sammlung löschen, aber gelöschte Konversationen können nicht wiederhergestellt werden.[[candy-ai.delmedia]][[candy-ai.norecover]] Der Betreiber ist EverAI Limited, registriert in Malta.[[candy-ai.operator]]",
+            "Kindroid erlaubt schreibgeschützten Konten, ihre Inhalte auch ohne aktives Abo anzusehen, zu exportieren und zu löschen.[[kindroid.export]] Die iOS-App wird von Beautifully Incorporated verkauft und ist im US App Store als 18+ eingestuft.[[kindroid.app]] In den Quellen, die wir geprüft haben, ist nicht dokumentiert, wie Kindroid die Kontolöschung oder Datenaufbewahrung nach einer Kündigung handhabt."
+          ]
+        },
+        {
+          "h2": "Funktionen und Token-Systeme",
+          "body": [
+            "Candy AI nutzt ein Token-System für die Generierung von Bildern und Videos, Sprachanrufe und private Content-Pakete.[[candy-ai.tokens]] Bezahlte Pläne beinhalten 100 Tokens pro Monat, während Premium Plus 330 Tokens, 20 Speicherplätze und fünf Chat-Klone bietet.[[candy-ai.paid]][[candy-ai.plus]] Nicht genutzte Tokens verfallen, wenn ein gekündigtes Abo endet, und werden nicht übertragen, laut den Nutzungsbedingungen.[[candy-ai.tokensterms]] Ein Hilfe-Center-Artikel besagt jedoch, dass die Kündigung das Token-Guthaben nicht löscht, welches auf kostenlosen Konten verborgen bleibt.[[candy-ai.tokenshelp]] Charaktere im \"Realistic\"-Modus können Medien proaktiv senden, eine Funktion, die abgeschaltet werden kann.[[candy-ai.proactive]]",
+            "Kindroid bietet Langzeitgedächtnis, Echtzeit-Sprachanrufe, Live-Videoanrufe, KI-Selfies und vollständig anpassbare Charaktere.[[kindroid.features]] In den Quellen, die wir geprüft haben, ist nicht dokumentiert, ob Kindroid ein Token-System verwendet oder ob seine Grenzen für die Mediengenerierung an spezifische Nutzungslimits geknüpft sind."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Welcher Dienst ist günstiger, Candy AI oder Kindroid?",
+          "a": "Candy AI listet einen Preis von €9.99 für den ersten Monat, steigend auf €13.99 monatlich, mit Jahresplänen im Durchschnitt von €3.99 pro Monat.[[candy-ai.price]] Kindroids Preis im US App Store beträgt $15.99 pro Monat, wobei Jahrespläne $159.99 kosten.[[kindroid.iap]] Kindroid weist darauf hin, dass Web-Preise meist niedriger sind als App-Store-Tarife.[[kindroid.checkout]]"
+        },
+        {
+          "q": "Kann ich Candy AI oder Kindroid kostenlos nutzen?",
+          "a": "Candy AI bietet eine kostenlose Stufe mit insgesamt fünf Nachrichten, einem benutzerdefinierten Charakter und einer Bildgenerierung.[[candy-ai.free]] Kindroid bietet eine einmalige Vorschau für neue Konten mit 50 Nachrichten (oder 15 in einigen Regionen), bevor ein Abo erforderlich ist.[[kindroid.nofree]] Kindroid bietet zudem eine dreitägige Testphase, die eine Zahlungsmethode erfordert.[[kindroid.trial]]"
+        },
+        {
+          "q": "Wie kündige ich mein Abo bei jedem Dienst?",
+          "a": "Für Candy AI gehe zu Mein Profil > Einstellungen > Abbestellen, um Verlängerungen zu stoppen.[[candy-ai.cancelhow]] Für Kindroid verwalte Web-Abos unter Profil > Abrechnung oder nutze deine App-Store-Einstellungen für mobile Käufe.[[kindroid.cancel]] Die Kündigung von Candy AI pausiert das Abo nicht, sondern lässt es bis zum Ende des Zeitraums laufen.[[candy-ai.cancel]]"
+        },
+        {
+          "q": "Gibt es Erstattungen, wenn ich es mir anders überlege?",
+          "a": "Candy AI erlaubt Erstattungsanfragen innerhalb von 24 Stunden, wenn weniger als 20 Tokens verbraucht wurden und die Zahlung per Karte erfolgte.[[candy-ai.refund]] EU/UK-Nutzer haben ein 14-tägiges Widerrufsrecht mit anteiligen Abzügen.[[candy-ai.euwithdraw]] Kindroid betrachtet alle Verkäufe generell als endgültig und prüft Erstattungen von Fall zu Fall.[[kindroid.refund]]"
+        }
+      ]
+    },
+    "ru": {
+      "keyword": "candy ai или kindroid",
+      "crumb": "Candy AI vs Kindroid",
+      "title": "Candy AI или Kindroid: цены и функции (2026)",
+      "description": "Сравнение Candy AI и Kindroid: стоимость, пробный доступ, возвраты и конфиденциальность. Узнайте, какой ИИ-компаньон подходит вашему бюджету в 2026 году.",
+      "h1": "Candy AI против Kindroid: сравнение стоимости и функций",
+      "lead": "Candy AI предлагает пять бесплатных сообщений; Kindroid дает разовый предварительный просмотр.[[candy-ai.free]][[kindroid.nofree]] Candy AI начинается от €9.99 за первый месяц; Kindroid стоит $15.99 в месяц в US App Store.[[candy-ai.price]][[kindroid.iap]] Это сравнение охватывает биллинг, возвраты и управление аккаунтом, чтобы помочь выбрать между этими сервисами ИИ-компаньонов.",
+      "card": "Candy AI vs Kindroid: цены, лимиты, возвраты, приватность на 2026 год.",
+      "sections": [
+        {
+          "h2": "Цены и способы оплаты",
+          "body": [
+            "Candy AI отображает свою Premium-подписку в евро, предлагая ставку первого месяца €9.99, которая затем повышается до €13.99 в месяц.[[candy-ai.price]] Более длительные обязательства снижают ежемесячную стоимость до €8.99 за три месяца или €3.99 за двенадцать месяцев.[[candy-ai.price]] Сервис принимает кредитные и дебетовые карты, криптовалюту, Apple Pay, Google Pay и банковские переводы через Volt и Pix.[[candy-ai.pay]] Сборы появляются в выписках по карте как \"EverAI\".[[candy-ai.billing]]",
+            "Kindroid показывает точную цену при оформлении заказа, отмечая, что покупки через веб обычно дешевле транзакций в магазинах приложений.[[kindroid.checkout]] В US App Store стандартная подписка стоит $15.99 в месяц, $42.99 за три месяца или $159.99 ежегодно.[[kindroid.iap]] Дополнительные надстройки Ultra и MAX стоят $28.99 и $68.99 соответственно.[[kindroid.iap]] В источниках, которые мы проверили, не документировано, какие именно способы оплаты Kindroid принимает на своей веб-платформе."
+          ]
+        },
+        {
+          "h2": "Бесплатный доступ и пробные варианты",
+          "body": [
+            "Candy AI позволяет бесплатным пользователям отправить до пяти сообщений всего по всем персонажам.[[candy-ai.free]] Бесплатные аккаунты также могут создать одного пользовательского персонажа и сгенерировать одно изображение.[[candy-ai.free]]",
+            "У Kindroid нет постоянного бесплатного тарифа.[[kindroid.nofree]] Новые пользователи получают разовый предварительный просмотр, который включает 50 сообщений (или 15 в некоторых регионах), пять селфи, 5000 аудио-кредитов и доступ к двум Kindroid.[[kindroid.nofree]] После исчерпания этого просмотра аккаунт становится доступным только для чтения до покупки подписки.[[kindroid.nofree]] Существует отдельная трехдневная пробная версия, требующая способа оплаты и конвертирующаяся в платный план, если ее не отменить.[[kindroid.trial]] Напоминание по электронной почте отправляется за один день до конвертации этой пробной версии.[[kindroid.trial]]"
+          ]
+        },
+        {
+          "h2": "Политика возвратов и отмены",
+          "body": [
+            "Candy AI разрешает запросы на возврат в течение 24 часов после оплаты, если было использовано не более 20 токенов и оплата была произведена картой.[[candy-ai.refund]] Жители ЕС и Великобритании могут отказаться от покупки в течение 14 дней, хотя сумма возврата пропорционально уменьшается в зависимости от использования.[[candy-ai.euwithdraw]] Подписки нельзя приостановить, их можно только отменить через My Profile > Settings > Unsubscribe.[[candy-ai.nopause]][[candy-ai.cancelhow]] Отмена останавливает будущие продления, но сохраняет Premium активным до окончания расчетного периода.[[candy-ai.cancel]]",
+            "Kindroid заявляет, что все продажи обычно являются окончательными, а возвраты рассматриваются в индивидуальном порядке.[[kindroid.refund]] Веб-подписки управляются в разделе Profile > Billing, тогда как подписки в магазинах приложений должны обрабатываться через соответствующий магазин.[[kindroid.cancel]] В источниках, которые мы проверили, не документировано, предлагает ли Kindroid установленный законом период отказа для пользователей из ЕС."
+          ]
+        },
+        {
+          "h2": "Конфиденциальность, контроль данных и удаление аккаунта",
+          "body": [
+            "Аккаунты Candy AI можно удалить в разделе «Danger Zone» настроек, хотя некоторые данные сохраняются в течение legally mandated periods.[[candy-ai.delete]] Удаление аккаунта до даты продления также отменяет любую активную подписку.[[candy-ai.delcancel]] Пользователи могут удалять сгенерированные изображения и видео индивидуально из своей Коллекции, но удаленные разговоры восстановить нельзя.[[candy-ai.delmedia]][[candy-ai.norecover]] Оператором является EverAI Limited, зарегистрированная на Мальте.[[candy-ai.operator]]",
+            "Kindroid позволяет аккаунтам только для чтения просматривать, экспортировать и удалять свой контент даже без активной подписки.[[kindroid.export]] Приложение для iOS продается компанией Beautifully Incorporated и имеет рейтинг 18+ в US App Store.[[kindroid.app]] В источниках, которые мы проверили, не документировано, как Kindroid обрабатывает удаление аккаунта или хранение данных после отмены."
+          ]
+        },
+        {
+          "h2": "Функции и системы токенов",
+          "body": [
+            "Candy AI использует систему токенов для генерации изображений и видео, голосовых звонков и пакетов частного контента.[[candy-ai.tokens]] Платные планы включают 100 токенов в месяц, тогда как Premium Plus предлагает 330 токенов, 20 слотов памяти и пять клонов чата.[[candy-ai.paid]][[candy-ai.plus]] Неиспользованные токены истекают, когда отмененная подписка заканчивается, и не переносятся, согласно Условиям обслуживания.[[candy-ai.tokensterms]] Однако статья в центре помощи утверждает, что отмена не удаляет баланс токенов, который остается скрытым на бесплатных аккаунтах.[[candy-ai.tokenshelp]] Персонажи в режиме «Realistic» могут проактивно отправлять медиафайлы, эту функцию можно отключить.[[candy-ai.proactive]]",
+            "Kindroid обладает долгосрочной памятью, голосовыми звонками в реальном времени, видеозвонками в прямом эфире, ИИ-селфи и полностью настраиваемыми персонажами.[[kindroid.features]] В источниках, которые мы проверили, не документировано, использует ли Kindroid систему токенов или связаны ли его лимиты генерации медиа с конкретными ограничениями использования."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Какой сервис дешевле, Candy AI или Kindroid?",
+          "a": "Candy AI указывает цену первого месяца €9.99, повышающуюся до €13.99 ежемесячно, при этом годовые планы в среднем обходятся в €3.99 в месяц.[[candy-ai.price]] Цена Kindroid в US App Store составляет $15.99 в месяц, а годовые планы стоят $159.99.[[kindroid.iap]] Kindroid отмечает, что веб-цены обычно ниже ставок магазинов приложений.[[kindroid.checkout]] Прямая конвертация валют зависит от текущих обменных курсов."
+        },
+        {
+          "q": "Можно ли использовать Candy AI или Kindroid бесплатно?",
+          "a": "Candy AI предлагает бесплатный тариф с пятью сообщениями всего, одним пользовательским персонажем и одной генерацией изображения.[[candy-ai.free]] Kindroid предоставляет разовый предварительный просмотр нового аккаунта с 50 сообщениями (или 15 в некоторых регионах) перед требованием подписки.[[kindroid.nofree]] Kindroid также предлагает трехдневную пробную версию, требующую способа оплаты.[[kindroid.trial]]"
+        },
+        {
+          "q": "Как отменить подписку на каждый сервис?",
+          "a": "Для Candy AI перейдите в My Profile > Settings > Unsubscribe, чтобы остановить продления.[[candy-ai.cancelhow]] Для Kindroid управляйте веб-подписками в Profile > Billing или используйте настройки магазина приложений для мобильных покупок.[[kindroid.cancel]] Отмена Candy AI не приостанавливает подписку, но позволяет ей действовать до конца периода.[[candy-ai.cancel]]"
+        },
+        {
+          "q": "Доступны ли возвраты, если я изменю свое мнение?",
+          "a": "Candy AI разрешает запросы на возврат в течение 24 часов, если было использовано менее 20 токенов и оплата была произведена картой.[[candy-ai.refund]] Пользователи из ЕС/Великобритании имеют право на отказ в течение 14 дней с пропорциональными вычетами.[[candy-ai.euwithdraw]] Kindroid обычно считает все продажи окончательными, рассматривая возвраты в индивидуальном порядке.[[kindroid.refund]]"
+        }
+      ]
+    }
+  }
+}

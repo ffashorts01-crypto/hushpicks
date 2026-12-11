@@ -162,6 +162,21 @@
         "ru": 0.0094
       },
       "cost_usd": 0.0402
+    },
+    {
+      "ts": "2026-12-11T09:04:24.918Z",
+      "path": "compare/candy-ai-vs-kindroid",
+      "status": "published",
+      "title": "Candy AI vs Kindroid: Price, Free Access & Billing (2026)",
+      "locales": [
+        "de",
+        "ru"
+      ],
+      "loc_cost_usd": {
+        "de": 0.0287,
+        "ru": 0.0178
+      },
+      "cost_usd": 0.0638
     }
   ]
 }
