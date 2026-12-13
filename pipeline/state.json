@@ -1,7 +1,7 @@
 {
   "attempts": {
     "guides/stripchat-token-prices": 2,
-    "compare/replika-vs-kindroid": 1
+    "compare/replika-vs-kindroid": 2
   },
   "log": [
     {
@@ -186,6 +186,14 @@
       "reason": "GUARD: lead missing or longer than 480 chars (now 503)",
       "attempt": 1,
       "cost_usd": 0.0181
+    },
+    {
+      "ts": "2026-12-13T08:59:49.578Z",
+      "path": "compare/replika-vs-kindroid",
+      "status": "skipped",
+      "reason": "GUARD: article too short: 648 words (min 650)",
+      "attempt": 2,
+      "cost_usd": 0.0172
     }
   ]
 }
