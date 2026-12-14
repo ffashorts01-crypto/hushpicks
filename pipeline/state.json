@@ -194,6 +194,18 @@
       "reason": "GUARD: article too short: 648 words (min 650)",
       "attempt": 2,
       "cost_usd": 0.0172
+    },
+    {
+      "ts": "2026-12-14T09:41:06.262Z",
+      "path": "compare/replika-vs-kindroid",
+      "status": "published",
+      "title": "Replika vs Kindroid (2026): Price, Free Access & Billing",
+      "locales": [],
+      "loc_cost_usd": {
+        "de": 0.0143,
+        "ru": 0.0145
+      },
+      "cost_usd": 0.0396
     }
   ]
 }

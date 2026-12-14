@@ -1,0 +1,79 @@
+{
+  "path": "compare/replika-vs-kindroid",
+  "type": "compare",
+  "cat": "ai",
+  "platforms": [
+    "replika",
+    "kindroid"
+  ],
+  "crumb": "Replika vs Kindroid",
+  "keyword": "replika vs kindroid",
+  "published": "2026-12-14",
+  "checked": "2026-12-01",
+  "title": "Replika vs Kindroid (2026): Price, Free Access & Billing",
+  "description": "Compare Replika & Kindroid: pricing, free tiers, refunds, privacy. Find the AI companion for your budget & data needs.",
+  "h1": "Replika vs Kindroid: Side-by-Side Comparison of Costs and Features",
+  "lead": "Replika offers a permanent free tier with optional paid upgrades, while Kindroid provides a limited preview before requiring a subscription.[[replika.plans]][[kindroid.nofree]] Replika’s monthly in-app prices start at $7.99, whereas Kindroid lists its standard monthly subscription at $15.99 in the US App Store.[[replika.iap]][[kindroid.iap]] This guide compares their billing structures, refund policies, and data retention rules to help you decide.",
+  "card": "Direct comparison of Replika and Kindroid pricing, free access limits, and cancellation policies for 2026.",
+  "sections": [
+    {
+      "h2": "Pricing and Subscription Tiers",
+      "body": [
+        "Replika structures its service around a Free Use tier and three paid programs named Pro, Ultra, and Platinum.[[replika.plans]] The US App Store lists specific in-app purchase points of $7.99 and $14.99 for monthly items, alongside annual options at $49.99 and $69.99.[[replika.iap]] A separate \"Replika Platinum\" item is listed at $89.99, though Apple does not label which specific tier corresponds to each price point.[[replika.iap]]",
+        "Kindroid lists a standard subscription at $15.99 per month in the US App Store, with multi-month options at $42.99 for three months and $159.99 for a year.[[kindroid.iap]] The platform also offers two add-on tiers called Ultra and MAX, priced at $28.99 and $68.99 respectively.[[kindroid.iap]] Kindroid states that buying directly on the web is usually cheaper than purchasing through app stores, with exact prices shown at checkout.[[kindroid.checkout]]"
+      ]
+    },
+    {
+      "h2": "Free Access and Trial Options",
+      "body": [
+        "Replika allows users to remain on a Free Use tier indefinitely, providing basic access without a mandatory subscription.[[replika.plans]] Upgrading to Pro unlocks features such as relationship status settings, premium activities, selfies, image generation, voice messaging, background calls, daily gems, and premium voices.[[replika.pro]] The Ultra tier adds smarter replies, self-reflections, and the ability to save and view used memories, and it is sold specifically as an annual plan.[[replika.ultra]]",
+        "Kindroid does not offer an ongoing free tier; instead, new accounts receive a one-time preview consisting of 50 messages (or 15 in some regions), five selfies, 5,000 audio credits, and access to up to two Kindroids.[[kindroid.nofree]] After this preview is exhausted, the account becomes read-only until a subscription is purchased.[[kindroid.nofree]] New users can opt for a three-day trial that requires a payment method and converts to a paid subscription unless cancelled, with an email reminder sent one day before conversion.[[kindroid.trial]]"
+      ]
+    },
+    {
+      "h2": "Billing Management and Refunds",
+      "body": [
+        "Replika states that subscriptions can only be changed or cancelled through the marketplace where they were originally purchased, such as the Apple App Store or Google Play.[[replika.refund]] The company does not provide refunds for partial-month periods.[[replika.refund]]",
+        "Kindroid manages web subscriptions through the Profile > Billing section, while app store subscriptions are handled via the respective store.[[kindroid.cancel]] Refunds are considered on a case-by-case basis, but the general policy states that all sales are final.[[kindroid.refund]] It is not documented in the sources we checked whether Kindroid offers pro-rated refunds for unused time."
+      ]
+    },
+    {
+      "h2": "Privacy and Data Retention",
+      "body": [
+        "Replika keeps text history for 24 months and photos, videos, and voice messages for 12 months while an account is open.[[replika.retention]] Profile data is deleted within 60 days after an account is deleted.[[replika.retention]] Users can delete their accounts permanently via the app or at my.replika.com.[[replika.delete]]",
+        "Kindroid allows users with read-only accounts to view, export, and delete their content.[[kindroid.export]] Specific data retention periods for active or deleted Kindroid accounts are not documented in the sources we checked."
+      ]
+    },
+    {
+      "h2": "Features and Platform Availability",
+      "body": [
+        "Replika Pro enables users to set their relationship status to Romantic Partner, unblur romantic selfies, and access voice messages, background calls, roleplay in voice, AR calls, and premium voices.[[replika.prodetail]] The official iOS app is provided by Luka, Inc. and is rated 18+ in the US App Store, featuring avatar customization and image generation.[[replika.app]]",
+        "Kindroid’s App Store description lists long-term memory, real-time voice calls, live video calls, AI selfies, and fully customizable characters as key features.[[kindroid.features]] The iOS app is sold by Beautifully Incorporated and is also rated 18+ in the US App Store.[[kindroid.app]] For more details on individual platforms, you can read our [Replika review](/reviews/replika/) or explore other options in our guide to [best AI girlfriend apps](/best/ai-girlfriend-apps/)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Replika or Kindroid have a free version?",
+      "a": "Replika offers a permanent Free Use tier with basic features.[[replika.plans]] Kindroid does not have an ongoing free tier; it provides a one-time preview of 50 messages before requiring a subscription.[[kindroid.nofree]]"
+    },
+    {
+      "q": "Can I get a refund if I cancel my subscription?",
+      "a": "Replika does not refund partial-month periods.[[replika.refund]] Kindroid considers refunds case by case but generally states that all sales are final.[[kindroid.refund]]"
+    },
+    {
+      "q": "How do I cancel my subscription for these apps?",
+      "a": "Replika subscriptions must be cancelled through the marketplace where they were bought.[[replika.refund]] Kindroid web subscriptions are managed at Profile > Billing, while app store subscriptions are cancelled through the store.[[kindroid.cancel]]"
+    },
+    {
+      "q": "What happens to my data if I delete my account?",
+      "a": "Replika deletes profile data within 60 days of account deletion and retains text history for 24 months while the account is open.[[replika.retention]] Kindroid allows read-only accounts to export and delete content, but specific retention periods after deletion are not documented in the sources we checked.[[kindroid.export]]"
+    }
+  ],
+  "cta": [
+    "replika",
+    "kindroid"
+  ],
+  "model": "qwen3.7-plus",
+  "generated": "2026-12-14T09:37:35.517Z"
+}
