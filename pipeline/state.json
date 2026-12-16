@@ -221,6 +221,18 @@
         "ru": 0.0132
       },
       "cost_usd": 0.0522
+    },
+    {
+      "ts": "2026-12-16T08:02:50.666Z",
+      "path": "alternatives/nomi",
+      "status": "published",
+      "title": "Nomi Alternatives (2026): Candy AI, Replika & Kindroid",
+      "locales": [],
+      "loc_cost_usd": {
+        "de": 0.0154,
+        "ru": 0.0157
+      },
+      "cost_usd": 0.0635
     }
   ]
 }
