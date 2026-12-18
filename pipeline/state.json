@@ -242,6 +242,18 @@
       "reason": "GUARD: article too short: 597 words (min 650)",
       "attempt": 1,
       "cost_usd": 0.0161
+    },
+    {
+      "ts": "2026-12-18T08:04:13.301Z",
+      "path": "alternatives/stripchat",
+      "status": "published",
+      "title": "Stripchat Alternatives (2026): Chaturbate & LiveJasmin",
+      "locales": [],
+      "loc_cost_usd": {
+        "de": 0.0154,
+        "ru": 0
+      },
+      "cost_usd": 0.0494
     }
   ]
 }
