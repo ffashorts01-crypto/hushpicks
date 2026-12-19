@@ -254,6 +254,20 @@
         "ru": 0
       },
       "cost_usd": 0.0494
+    },
+    {
+      "ts": "2026-12-19T08:00:21.494Z",
+      "path": "alternatives/fanvue",
+      "status": "published",
+      "title": "Fanvue Alternatives (2026): Compare OnlyFans, Fansly & More",
+      "locales": [
+        "ru"
+      ],
+      "loc_cost_usd": {
+        "de": 0.0199,
+        "ru": 0.0132
+      },
+      "cost_usd": 0.0893
     }
   ]
 }
