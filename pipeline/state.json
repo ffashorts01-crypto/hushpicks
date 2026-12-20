@@ -268,6 +268,21 @@
         "ru": 0.0132
       },
       "cost_usd": 0.0893
+    },
+    {
+      "ts": "2026-12-20T07:53:23.587Z",
+      "path": "alternatives/feeld",
+      "status": "published",
+      "title": "Feeld Alternatives: Price, Privacy & Refunds (2026)",
+      "locales": [
+        "de",
+        "ru"
+      ],
+      "loc_cost_usd": {
+        "de": 0.0133,
+        "ru": 0.0189
+      },
+      "cost_usd": 0.0491
     }
   ]
 }

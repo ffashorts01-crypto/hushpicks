@@ -1,0 +1,223 @@
+{
+  "path": "alternatives/feeld",
+  "type": "alternatives",
+  "cat": "dating",
+  "platforms": [
+    "feeld",
+    "ashley-madison",
+    "adultfriendfinder"
+  ],
+  "crumb": "Feeld alternatives",
+  "keyword": "feeld alternatives",
+  "published": "2026-12-20",
+  "checked": "2026-12-06",
+  "title": "Feeld Alternatives: Price, Privacy & Refunds (2026)",
+  "description": "Compare Feeld alternatives like Ashley Madison and AdultFriendFinder on price, discreet billing, refunds and privacy settings to find the right fit.",
+  "h1": "Feeld Alternatives: A Neutral Comparison of Price, Privacy and Policies",
+  "lead": "Users seeking feeld alternatives often look for different pricing models, stricter privacy controls or specific community focuses. This guide compares Feeld with Ashley Madison and AdultFriendFinder based on documented costs, refund policies and account management features.",
+  "card": "Compare Feeld, Ashley Madison and AdultFriendFinder on cost, privacy and refunds.",
+  "sections": [
+    {
+      "h2": "Why Users Seek Feeld Alternatives",
+      "body": [
+        "Feeld offers a free core experience with a paid Majestic membership for advanced features.[[feeld.free]] The Majestic tier adds unlimited likes, incognito mode and the ability to see who liked you.[[feeld.majestic]] In the US App Store, this membership costs $29.99 for 30 days, $49.99 for 90 days or $149.99 for one year.[[feeld.iap]]",
+        "Feeld reports over 14 million users on its homepage.[[feeld.scale]]"
+      ]
+    },
+    {
+      "h2": "Ashley Madison: Credit-Based Model and Discreet Billing",
+      "body": [
+        "New members receive an Introductory Package of 100 credits, but there are no free trials.[[ashley-madison.credits]] Credits are required to send messages, Winks and Private Key requests beyond the free daily allowances.[[ashley-madison.creditsuse]]",
+        "In the US App Store, credit packages range from $41.99 to $93.99 for introductory options and $99.99 to $120.99 for premium packages.[[ashley-madison.iap]] The platform emphasizes discretion, using a billing descriptor that does not mention Ashley Madison on card statements.[[ashley-madison.descriptor]] However, Apple Pay or bank overrides may still display the name.[[ashley-madison.descriptor]]",
+        "Privacy features include photo encryption, permission-based private image sharing and a stealth mode for iOS devices.[[ashley-madison.privacy]] Members can choose temporary deactivation or full deletion, though deactivated data is retained for 12 months for potential reactivation.[[ashley-madison.deactivation]] The site addresses singles, open relationships and ethical non-monogamy.[[ashley-madison.inclusive]] For more details, see our [Ashley Madison review](/reviews/ashley-madison/)."
+      ]
+    },
+    {
+      "h2": "AdultFriendFinder: Subscription Tiers and Account Control",
+      "body": [
+        "AdultFriendFinder offers a free standard membership that includes access to blogs, interest groups and live model shows.[[adultfriendfinder.free]] Paid Gold memberships unlock full access and come in three durations: 1 month, 3 months and 12 months.[[adultfriendfinder.gold]] Prices are displayed at checkout.",
+        "Billing appears as \"FFNHelp.com*FRIENDF\" on statements.[[adultfriendfinder.descriptor]] Users can pause auto-renewal for 1, 2 or 3 months or cancel it entirely via the Billing History section.[[adultfriendfinder.renew]] Payment options include major credit cards, checking accounts, direct debit and gift cards.[[adultfriendfinder.pay]]",
+        "Account management allows users to hide their profile or delete it completely under Settings.[[adultfriendfinder.close]] Privacy preferences control visibility to guests and search engines, as well as photo usage in newsletters.[[adultfriendfinder.privacy]] Age verification is conducted through Yoti where required by law.[[adultfriendfinder.av]]"
+      ]
+    },
+    {
+      "h2": "Comparing Refund Policies and Cancellation",
+      "body": [
+        "Refund policies vary significantly between these platforms. Feeld states that deleting an account does not cancel a Majestic subscription bought through an app store, implying users must manage cancellations via Apple or Google.[[feeld.delete]] Specific refund terms for Feeld are not documented in the sources we checked.",
+        "Ashley Madison states purchases are generally final with no refunds for unused subscription time.[[ashley-madison.refunds]] App Store purchases must be refunded through Apple, while e-Transfers and money orders are non-refundable.[[ashley-madison.refunddetail]] Statutory cooling-off rights may apply depending on local law.[[ashley-madison.refunds]]",
+        "AdultFriendFinder allows users to pause or cancel auto-renewal directly in their account settings.[[adultfriendfinder.renew]] Billing questions for this platform are handled via a toll-free phone line for US and Canada residents.[[adultfriendfinder.billphone]]"
+      ]
+    },
+    {
+      "h2": "Privacy Features and Data Security",
+      "body": [
+        "Feeld includes technical privacy features such as screenshot prevention for chat images, incognito mode to hide profiles from feeds, and view-once videos.[[feeld.privacy]] The platform states it is always ad-free.[[feeld.adfree]]",
+        "Ashley Madison highlights anonymous billing and photo encryption as key privacy measures.[[ashley-madison.privacy]] However, it is important to note that the operator settled with the FTC in 2016 over security practices related to a 2015 data breach.[[ashley-madison.settlement]] The settlement addressed misleading security claims and incomplete deletion options.[[ashley-madison.settlement]]",
+        "AdultFriendFinder provides privacy controls for profile visibility and photo usage in marketing materials.[[adultfriendfinder.privacy]] It also offers voluntary age verification for a badge, in addition to mandatory verification where legally required.[[adultfriendfinder.av]]"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Feeld free to use compared to its alternatives?",
+      "a": "Feeld is free to download and use with core features, while Majestic is the only paid membership.[[feeld.free]] AdultFriendFinder also offers a free standard membership with limited access.[[adultfriendfinder.free]] Ashley Madison allows free daily Winks but requires credits for most communication.[[ashley-madison.freeperks]]"
+    },
+    {
+      "q": "Which alternative offers the most discreet billing?",
+      "a": "Ashley Madison uses a discreet descriptor that does not mention its name on card statements, though bank overrides may occur.[[ashley-madison.descriptor]] AdultFriendFinder bills as \"FFNHelp.com*FRIENDF\".[[adultfriendfinder.descriptor]] Feeld billing descriptors are not documented in the sources we checked."
+    },
+    {
+      "q": "Can I get a refund if I cancel my subscription?",
+      "a": "Ashley Madison states purchases are generally final with no refunds for unused time, except where local law provides cooling-off rights.[[ashley-madison.refunds]] Feeld requires cancellation through the app store, and refund policies are not documented in the sources we checked.[[feeld.delete]] AdultFriendFinder allows cancellation of auto-renewal but refund terms are not explicitly stated in the sources we checked."
+    },
+    {
+      "q": "How do I delete my account on these platforms?",
+      "a": "Feeld accounts can be deleted in the app under Settings > App Settings.[[feeld.delete]] Ashley Madison offers temporary deactivation or full deletion, with data kept for 12 months if deactivated.[[ashley-madison.deactivation]] AdultFriendFinder allows profile hiding or deletion under Settings > Close Account.[[adultfriendfinder.close]]"
+    }
+  ],
+  "cta": [
+    "feeld",
+    "ashley-madison",
+    "adultfriendfinder"
+  ],
+  "model": "qwen3.7-plus",
+  "generated": "2026-12-20T07:48:46.884Z",
+  "locales": {
+    "de": {
+      "keyword": "feeld alternativen",
+      "crumb": "Feeld Alternativen",
+      "title": "Feeld Alternativen 2026: Kosten, Datenschutz & Abo",
+      "description": "Vergleiche Feeld Alternativen wie Ashley Madison und AdultFriendFinder zu Preisen, diskreter Abrechnung und Widerruf. Finde die passende Plattform.",
+      "h1": "Feeld Alternativen: Neutraler Vergleich von Preis, Datenschutz und Richtlinien",
+      "lead": "Nutzer, die nach feeld alternativen suchen, wünschen sich oft andere Preismodelle, strengere Datenschutzeinstellungen oder spezifische Community-Fokusse. Dieser Leitfaden vergleicht Feeld mit Ashley Madison und AdultFriendFinder basierend auf dokumentierten Kosten, Erstattungsrichtlinien und Kontoverwaltungsfunktionen.",
+      "card": "Vergleiche Feeld, Ashley Madison und AdultFriendFinder bei Kosten, Datenschutz und Erstattung.",
+      "sections": [
+        {
+          "h2": "Warum Nutzer nach Feeld Alternativen suchen",
+          "body": [
+            "Feeld bietet eine kostenlose Kern-Erfahrung mit einer bezahlten Majestic-Mitgliedschaft für erweiterte Funktionen.[[feeld.free]] Die Majentic-Stufe fügt unbegrenzte Likes, einen Inkognito-Modus und die Möglichkeit hinzu, zu sehen, wer dich geliked hat.[[feeld.majestic]] Im US App Store kostet diese Mitgliedschaft $29.99 für 30 Tage, $49.99 für 90 Tage oder $149.99 für ein Jahr.[[feeld.iap]]",
+            "Feeld gibt auf seiner Homepage über 14 Millionen Nutzer an.[[feeld.scale]]"
+          ]
+        },
+        {
+          "h2": "Ashley Madison: Kreditbasiertes Modell und diskrete Abrechnung",
+          "body": [
+            "Neue Mitglieder erhalten ein Einführungspaket mit 100 Credits, aber es gibt keine kostenlosen Testversionen.[[ashley-madison.credits]] Credits sind erforderlich, um Nachrichten, Winks und Private-Key-Anfragen über die kostenlosen täglichen Limits hinaus zu senden.[[ashley-madison.creditsuse]]",
+            "Im US App Store reichen Kreditpakete von $41.99 bis $93.99 für Einführungsoptionen und $99.99 bis $120.99 für Premium-Pakete.[[ashley-madison.iap]] Die Plattform legt Wert auf Diskretion und verwendet einen Abrechnungsdeskriptor, der Ashley Madison nicht auf Kontoauszügen erwähnt.[[ashley-madison.descriptor]] Apple Pay oder Bank-Overrides können den Namen jedoch dennoch anzeigen.[[ashley-madison.descriptor]]",
+            "Zu den Datenschutzfunktionen gehören Foto-Verschlüsselung, berechtigungsbasiertes Teilen privater Bilder und ein Stealth-Modus für iOS-Geräte.[[ashley-madison.privacy]] Mitglieder können zwischen vorübergehender Deaktivierung und vollständiger Löschung wählen, wobei deaktivierte Daten für 12 Monate zur möglichen Reaktivierung aufbewahrt werden.[[ashley-madison.deactivation]] Die Seite richtet sich an Singles, offene Beziehungen und ethische Nicht-Monogamie.[[ashley-madison.inclusive]]"
+          ]
+        },
+        {
+          "h2": "AdultFriendFinder: Abo-Stufen und Kontokontrolle",
+          "body": [
+            "AdultFriendFinder bietet eine kostenlose Standard-Mitgliedschaft, die Zugriff auf Blogs, Interessengruppen und Live-Model-Shows umfasst.[[adultfriendfinder.free]] Bezahlte Gold-Mitgliedschaften schalten den vollen Zugriff frei und sind in drei Laufzeiten erhältlich: 1 Monat, 3 Monate und 12 Monate.[[adultfriendfinder.gold]] Die Preise werden beim Checkout angezeigt.",
+            "Die Abrechnung erscheint als \"FFNHelp.com*FRIENDF\" auf den Auszügen.[[adultfriendfinder.descriptor]] Nutzer können die automatische Verlängerung für 1, 2 oder 3 Monate pausieren oder im Bereich „Abrechnungshistorie“ vollständig kündigen.[[adultfriendfinder.renew]] Zu den Zahlungsoptionen gehören gängige Kreditkarten, Girokonten, Lastschrift und Geschenkkarten.[[adultfriendfinder.pay]]",
+            "Die Kontoverwaltung ermöglicht es Nutzern, ihr Profil auszublenden oder unter Einstellungen vollständig zu löschen.[[adultfriendfinder.close]] Datenschutzpräferenzen steuern die Sichtbarkeit für Gäste und Suchmaschinen sowie die Nutzung von Fotos in Newslettern.[[adultfriendfinder.privacy]] Die Altersverifizierung wird durch Yoti durchgeführt, wo dies gesetzlich vorgeschrieben ist.[[adultfriendfinder.av]]"
+          ]
+        },
+        {
+          "h2": "Vergleich der Erstattungsrichtlinien und Kündigung",
+          "body": [
+            "Die Erstattungsrichtlinien variieren erheblich zwischen diesen Plattformen. Feeld gibt an, dass das Löschen eines Kontos ein über den App Store gekauften Majestic-Abo nicht kündigt, was bedeutet, dass Nutzer Kündigungen über Apple oder Google verwalten müssen.[[feeld.delete]] Spezifische Erstattungsbedingungen für Feeld sind in den Quellen, die wir geprüft haben, nicht dokumentiert.",
+            "Ashley Madison gibt an, dass Käufe im Allgemeinen endgültig sind und es keine Erstattungen für ungenutzte Abo-Zeit gibt.[[ashley-madison.refunds]] App-Store-Käufe müssen über Apple erstattet werden, während E-Transfers und Geldanweisungen nicht erstattungsfähig sind.[[ashley-madison.refunddetail]] Gesetzliche Widerrufsrechte können je nach lokalem Recht gelten.[[ashley-madison.refunds]]",
+            "AdultFriendFinder ermöglicht es Nutzern, die automatische Verlängerung direkt in ihren Kontoeinstellungen zu pausieren oder zu kündigen.[[adultfriendfinder.renew]] Abrechnungsfragen für diese Plattform werden über eine gebührenfreie Telefonleitung für Einwohner der USA und Kanadas bearbeitet.[[adultfriendfinder.billphone]]"
+          ]
+        },
+        {
+          "h2": "Datenschutzfunktionen und Datensicherheit",
+          "body": [
+            "Feeld enthält technische Datenschutzfunktionen wie Screenshot-Prävention für Chat-Bilder, einen Inkognito-Modus, um Profile aus Feeds auszublenden, und Videos zum einmaligen Ansehen.[[feeld.privacy]] Die Plattform gibt an, immer werbefrei zu sein.[[feeld.adfree]]",
+            "Ashley Madison hebt anonyme Abrechnung und Foto-Verschlüsselung als wichtige Datenschutzmaßnahmen hervor.[[ashley-madison.privacy]] Es ist jedoch wichtig zu beachten, dass der Betreiber sich 2016 mit der FTC wegen Sicherheitspraktiken im Zusammenhang mit einem Datenleck von 2015 geeinigt hat.[[ashley-madison.settlement]] Die Einigung betraf irreführende Sicherheitsbehauptungen und unvollständige Löschoptionen.[[ashley-madison.settlement]]",
+            "AdultFriendFinder bietet Datenschutzkontrollen für die Profilsichtbarkeit und die Nutzung von Fotos in Marketingmaterialien.[[adultfriendfinder.privacy]] Es bietet auch eine freiwillige Altersverifizierung für ein Badge zusätzlich zur obligatorischen Verifizierung, wo dies gesetzlich vorgeschrieben ist.[[adultfriendfinder.av]]"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ist Feeld im Vergleich zu seinen Alternativen kostenlos?",
+          "a": "Feeld kann mit Kernfunktionen kostenlos heruntergeladen und genutzt werden, während Majestic die einzige bezahlte Mitgliedschaft ist.[[feeld.free]] AdultFriendFinder bietet ebenfalls eine kostenlose Standard-Mitgliedschaft mit eingeschränktem Zugriff.[[adultfriendfinder.free]] Ashley Madison erlaubt kostenlose tägliche Winks, erfordert aber Credits für die meisten Kommunikationen.[[ashley-madison.freeperks]]"
+        },
+        {
+          "q": "Welche Alternative bietet die diskreteste Abrechnung?",
+          "a": "Ashley Madison verwendet einen diskreten Deskriptor, der seinen Namen nicht auf Kontoauszügen erwähnt, obwohl Bank-Overrides auftreten können.[[ashley-madison.descriptor]] AdultFriendFinder berechnet als \"FFNHelp.com*FRIENDF\".[[adultfriendfinder.descriptor]] Feeld-Abrechnungsdeskriptoren sind in den Quellen, die wir geprüft haben, nicht dokumentiert."
+        },
+        {
+          "q": "Kann ich eine Erstattung erhalten, wenn ich mein Abo kündige?",
+          "a": "Ashley Madison gibt an, dass Käufe im Allgemeinen endgültig sind und es keine Erstattungen für ungenutzte Zeit gibt, außer wo lokales Recht Widerrufsrechte vorsieht.[[ashley-madison.refunds]] Feeld erfordert eine Kündigung über den App Store, und Erstattungsrichtlinien sind in den Quellen, die wir geprüft haben, nicht dokumentiert.[[feeld.delete]] AdultFriendFinder ermöglicht die Kündigung der automatischen Verlängerung, aber Erstattungsbedingungen sind in den Quellen, die wir geprüft haben, nicht explizit angegeben."
+        },
+        {
+          "q": "Wie lösche ich mein Konto auf diesen Plattformen?",
+          "a": "Feeld-Konten können in der App unter Einstellungen > App-Einstellungen gelöscht werden.[[feeld.delete]] Ashley Madison bietet vorübergehende Deaktivierung oder vollständige Löschung, wobei Daten bei Deaktivierung 12 Monate lang aufbewahrt werden.[[ashley-madison.deactivation]] AdultFriendFinder ermöglicht das Ausblenden oder Löschen des Profils unter Einstellungen > Konto schließen.[[adultfriendfinder.close]]"
+        }
+      ]
+    },
+    "ru": {
+      "keyword": "аналоги feeld",
+      "crumb": "Аналоги Feeld",
+      "title": "Аналоги Feeld: цены, приватность и возврат (2026)",
+      "description": "Сравните аналоги Feeld, такие как Ashley Madison и AdultFriendFinder, по цене, конфиденциальным платежам и настройкам приватности.",
+      "h1": "Аналоги Feeld: нейтральное сравнение цен, приватности и политик",
+      "lead": "Пользователи, ищущие аналоги Feeld, часто обращают внимание на другие модели ценообразования, строгий контроль конфиденциальности или специфические сообщества. В этом руководстве Feeld сравнивается с Ashley Madison и AdultFriendFinder на основе задокументированных затрат, политик возврата средств и функций управления аккаунтом.",
+      "card": "Сравнение Feeld, Ashley Madison и AdultFriendFinder по стоимости, приватности и возврату средств.",
+      "sections": [
+        {
+          "h2": "Почему пользователи ищут аналоги Feeld",
+          "body": [
+            "Feeld предлагает бесплатный базовый функционал и платную подписку Majestic для расширенных возможностей.[[feeld.free]] Уровень Majestic добавляет неограниченные лайки, режим инкогнито и возможность видеть, кто поставил вам лайк.[[feeld.majestic]] В американском App Store эта подписка стоит $29.99 за 30 дней, $49.99 за 90 дней или $149.99 за один год.[[feeld.iap]]",
+            "На главной странице Feeld сообщает о более чем 14 миллионах пользователей.[[feeld.scale]]"
+          ]
+        },
+        {
+          "h2": "Ashley Madison: модель с кредитами и конфиденциальные платежи",
+          "body": [
+            "Новые участники получают стартовый пакет из 100 кредитов, но бесплатных пробных периодов нет.[[ashley-madison.credits]] Кредиты необходимы для отправки сообщений, сигналов Winks и запросов Private Key сверх бесплатных дневных лимитов.[[ashley-madison.creditsuse]]",
+            "В американском App Store пакеты кредитов стоят от $41.99 до $93.99 для стартовых опций и от $99.99 до $120.99 для премиум-пакетов.[[ashley-madison.iap]] Платформа делает акцент на дискретности, используя дескриптор в выписке, который не упоминает Ashley Madison.[[ashley-madison.descriptor]] Однако при использовании Apple Pay или через настройки банка название все же может отображаться.[[ashley-madison.descriptor]]",
+            "Функции приватности включают шифрование фото, обмен私人ными изображениями с разрешения и скрытый режим для устройств iOS.[[ashley-madison.privacy]] Участники могут выбрать временную деактивацию или полное удаление, хотя данные при деактивации хранятся 12 месяцев для возможного восстановления.[[ashley-madison.deactivation]] Сайт ориентирован на одиноких людей, открытые отношения и этичную немоногамию.[[ashley-madison.inclusive]] Подробнее см. в нашем [обзоре Ashley Madison](/ru/reviews/ashley-madison/)."
+          ]
+        },
+        {
+          "h2": "AdultFriendFinder: уровни подписки и управление аккаунтом",
+          "body": [
+            "AdultFriendFinder предлагает бесплатное стандартное членство, которое включает доступ к блогам, группам по интересам и шоу живых моделей.[[adultfriendfinder.free]] Платные подписки Gold открывают полный доступ и доступны на три срока: 1 месяц, 3 месяца и 12 месяцев.[[adultfriendfinder.gold]] Цены отображаются при оформлении заказа.",
+            "В выписках платеж проходит как \"FFNHelp.com*FRIENDF\".[[adultfriendfinder.descriptor]] Пользователи могут приостановить автопродление на 1, 2 или 3 месяца либо отменить его полностью через раздел истории платежей.[[adultfriendfinder.renew]] Варианты оплаты включают основные кредитные карты, чековые счета, прямой дебет и подарочные карты.[[adultfriendfinder.pay]]",
+            "Управление аккаунтом позволяет скрыть профиль или удалить его полностью в разделе настроек.[[adultfriendfinder.close]] Настройки приватности контролируют видимость для гостей и поисковых систем, а также использование фото в рассылках.[[adultfriendfinder.privacy]] Проверка возраста проводится через Yoti там, где это требуется по закону.[[adultfriendfinder.av]]"
+          ]
+        },
+        {
+          "h2": "Сравнение политик возврата и отмены подписки",
+          "body": [
+            "Политики возврата значительно различаются на этих платформах. Feeld указывает, что удаление аккаунта не отменяет подписку Majestic, купленную через магазин приложений, подразумевая, что пользователи должны управлять отменой через Apple или Google.[[feeld.delete]] Конкретные условия возврата для Feeld не задокументированы в источниках, которые мы проверили.",
+            "Ashley Madison заявляет, что покупки обычно являются окончательными, и возврат средств за неиспользованное время подписки не производится.[[ashley-madison.refunds]] Покупки в App Store необходимо возвращать через Apple, а электронные переводы и денежные заказы возврату не подлежат.[[ashley-madison.refunddetail]] Законные права на охлаждение могут применяться в зависимости от местного законодательства.[[ashley-madison.refunds]]",
+            "AdultFriendFinder позволяет пользователям приостанавливать или отменять автопродление непосредственно в настройках аккаунта.[[adultfriendfinder.renew]] Вопросы биллинга для этой платформы решаются через бесплатную телефонную линию для жителей США и Канады.[[adultfriendfinder.billphone]]"
+          ]
+        },
+        {
+          "h2": "Функции приватности и защита данных",
+          "body": [
+            "Feeld включает технические функции приватности, такие как предотвращение скриншотов для изображений в чате, режим инкогнито для скрытия профилей из лент и видео для одноразового просмотра.[[feeld.privacy]] Платформа заявляет, что всегда работает без рекламы.[[feeld.adfree]]",
+            "Ashley Madison выделяет анонимный биллинг и шифрование фото как ключевые меры приватности.[[ashley-madison.privacy]] Однако важно отметить, что оператор урегулировал спор с FTC в 2016 году из-за практик безопасности, связанных с утечкой данных в 2015 году.[[ashley-madison.settlement]] Урегулирование касалось вводящих в заблуждение заявлений о безопасности и неполных вариантов удаления.[[ashley-madison.settlement]]",
+            "AdultFriendFinder предоставляет элементы управления приватностью для видимости профиля и использования фото в маркетинговых материалах.[[adultfriendfinder.privacy]] Также предлагается добровольная проверка возраста для получения значка в дополнение к обязательной верификации там, где это требуется по закону.[[adultfriendfinder.av]]"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Является ли Feeld бесплатным по сравнению с аналогами?",
+          "a": "Feeld можно бесплатно скачать и использовать с базовыми функциями, а Majestic — единственная платная подписка.[[feeld.free]] AdultFriendFinder также предлагает бесплатное стандартное членство с ограниченным доступом.[[adultfriendfinder.free]] Ashley Madison позволяет бесплатно отправлять ежедневные сигналы Winks, но для большинства коммуникаций требуются кредиты.[[ashley-madison.freeperks]]"
+        },
+        {
+          "q": "Какой аналог предлагает наиболее конфиденциальный биллинг?",
+          "a": "Ashley Madison использует дискретный дескриптор, который не упоминает ее название в выписках по карте, хотя возможны исключения со стороны банка.[[ashley-madison.descriptor]] AdultFriendFinder выставляет счета как \"FFNHelp.com*FRIENDF\".[[adultfriendfinder.descriptor]] Дескрипторы биллинга Feeld не задокументированы в источниках, которые мы проверили."
+        },
+        {
+          "q": "Могу ли я получить возврат средств при отмене подписки?",
+          "a": "Ashley Madison заявляет, что покупки обычно окончательны, и возврат за неиспользованное время не производится, за исключением случаев, предусмотренных местным законодательством.[[ashley-madison.refunds]] Feeld требует отмены через магазин приложений, а политика возврата не задокументирована в источниках, которые мы проверили.[[feeld.delete]] AdultFriendFinder позволяет отменить автопродление, но условия возврата явно не указаны в источниках, которые мы проверили."
+        },
+        {
+          "q": "Как удалить аккаунт на этих платформах?",
+          "a": "Аккаунты Feeld можно удалить в приложении в разделе Settings > App Settings.[[feeld.delete]] Ashley Madison предлагает временную деактивацию или полное удаление, при этом данные хранятся 12 месяцев в случае деактивации.[[ashley-madison.deactivation]] AdultFriendFinder позволяет скрыть профиль или удалить его в разделе Settings > Close Account.[[adultfriendfinder.close]]"
+        }
+      ]
+    }
+  }
+}
