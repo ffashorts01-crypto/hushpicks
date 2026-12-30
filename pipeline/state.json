@@ -295,6 +295,20 @@
         "ru": 0.0148
       },
       "cost_usd": 0.0447
+    },
+    {
+      "ts": "2026-12-30T15:07:58.339Z",
+      "path": "compare/fanvue-vs-fansly",
+      "status": "published",
+      "title": "Fanvue vs Fansly (2026): Billing, Privacy & Price Compared",
+      "locales": [
+        "ru"
+      ],
+      "loc_cost_usd": {
+        "de": 0.0502,
+        "ru": 0.0101
+      },
+      "cost_usd": 0.092
     }
   ]
 }

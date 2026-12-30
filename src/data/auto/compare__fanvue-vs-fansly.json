@@ -1,0 +1,159 @@
+{
+  "path": "compare/fanvue-vs-fansly",
+  "type": "compare",
+  "cat": "fan",
+  "platforms": [
+    "fanvue",
+    "fansly"
+  ],
+  "crumb": "Fanvue vs Fansly",
+  "keyword": "fanvue vs fansly",
+  "published": "2026-12-30",
+  "checked": "2026-12-01",
+  "title": "Fanvue vs Fansly (2026): Billing, Privacy & Price Compared",
+  "description": "Compare Fanvue and Fansly on billing, refunds, privacy, and pricing. See which creator subscription platform fits your needs in 2026.",
+  "h1": "Fanvue vs Fansly: Side-by-Side Comparison of Costs and Features (2026)",
+  "lead": "Fanvue and Fansly are both subscription platforms, but they differ in currency handling, refund policies, and privacy tools. Fanvue bills in local currency with clear AI labeling, while Fansly processes all transactions in USD and offers tiered subscription options.[[fanvue.currency]][[fansly.usd]] This guide breaks down the key differences to help you choose.",
+  "card": "Neutral Fanvue vs Fansly: billing, refunds, privacy & best fit.",
+  "sections": [
+    {
+      "h2": "Pricing and Payment Methods",
+      "body": [
+        "On Fanvue, creators set monthly subscription prices between $3.99 and $100, and fans are billed in their local currency.[[fanvue.subprice]][[fanvue.currency]] The platform accepts Visa, Mastercard, Apple Pay, Google Pay, PIX in Brazil, and wallet credits topped up by card, Apple Pay, or crypto, but it does not accept PayPal, Discover, or bank transfers.[[fanvue.pay]] VAT or sales tax is added depending on your location and shown before payment.[[fanvue.vat]]",
+        "Fansly processes all purchases and tips in USD, regardless of where the fan lives.[[fansly.usd]] Creators can offer multiple subscription tiers, first-month promotions, private discount codes, and multi-month plans paid upfront.[[fansly.tiers]][[fansly.deals]] While specific payment methods are not detailed in the sources we checked, Fansly states that payment details are not stored on its servers and transactions go through third-party processors.[[fansly.nostore]]"
+      ]
+    },
+    {
+      "h2": "Billing Cycles and Renewals",
+      "body": [
+        "Fanvue subscriptions bill in 30-day cycles and renew automatically unless cancelled.[[fanvue.cycle]] If a creator changes their price, fans must opt in to the new rate or their auto-renewal turns off, ensuring the price never rises without agreement.[[fanvue.pricechange]] Some creators also offer 3, 6, or 12-month bundles paid upfront at a discount.[[fanvue.bundles]]",
+        "On Fansly, most subscriptions run from calendar day to calendar day, with the end date shown at checkout and on the Subscriptions page.[[fansly.length]] Auto-renew is on by default but can be disabled per subscription, and access continues until the end of the paid period.[[fansly.renew]] Switching tiers starts the new tier at full price and forfeits any remaining time on the old one.[[fansly.tiers]] Fansly may charge an inactive status fee of $5 a month if an account has no activity for 12 consecutive months, deducted only from the Fansly Wallet balance.[[fansly.inactive]]"
+      ]
+    },
+    {
+      "h2": "Refunds and Dispute Resolution",
+      "body": [
+        "Fanvue states that payments are generally non-refundable, including renewals not cancelled in time, converted trials, tips, and accessed pay-per-view content.[[fanvue.refund]][[fanvue.norefund]] However, it reviews cases such as double charges, inaccessible content, or undelivered custom requests, replying within 5 business days.[[fanvue.refund]] Raising a chargeback with a bank leads to the account being banned.[[fanvue.chargeback]]",
+        "Fansly also considers purchases final, but a subscription may be refunded to your Fansly balance if a creator fails to deliver promised content and blocks you.[[fansly.refund]] Other cases can be sent to support for review by emailing the transaction ID, date, amount, and evidence.[[fansly.dispute]] The sources we checked do not specify if Fansly bans accounts for chargebacks."
+      ]
+    },
+    {
+      "h2": "Privacy and Account Security",
+      "body": [
+        "Fanvue assigns fans a random username and display name, and creators cannot see email addresses, card details, or purchase history.[[fanvue.anon]] Charges appear on statements as \"FANVUE\" or \"SHIFT HOLDINGS LTD\" with no creator name.[[fanvue.statement]] Optional two-factor authentication is available via an authenticator app, and age verification uses an Ondato selfie in certain regions.[[fanvue.twofa]][[fanvue.av]]",
+        "Fansly offers two-factor authentication with an authenticator app and requires age verification through Ondato in specific countries and US states.[[fansly.nostore]][[fansly.av]] The platform states that payment details are not stored on Fansly.[[fansly.nostore]] It is not documented in the sources we checked whether Fansly uses discreet billing names on bank statements."
+      ]
+    },
+    {
+      "h2": "Content Access and Platform Features",
+      "body": [
+        "Fanvue allows pay-per-view purchases to remain accessible after a subscription ends unless the creator deletes them.[[fanvue.ppv]] The platform welcomes AI creators, requiring every AI account to show an AI tag in the bio and be tied to a verified person.[[fanvue.ai]][[fanvue.aitag]] Fans receive an email reminder 24 hours before a free trial converts to a paid subscription.[[fanvue.reminder]]",
+        "On Fansly, purchased media stays viewable in the Media Collection but cannot be downloaded, while content received in return for a tip may not remain available.[[fansly.collection]][[fansly.tipcontent]] The platform features a personalised For You Page that recommends creators beyond those you follow.[[fansly.fyp]] Following creators is free, but subscribing requires payment.[[fansly.follow]]"
+      ]
+    },
+    {
+      "h2": "Who Each Platform Suits",
+      "body": [
+        "Fanvue may suit users who prefer billing in their local currency, want clear AI content labeling, and value discreet statement descriptors.[[fanvue.currency]][[fanvue.aitag]][[fanvue.statement]] Its policy of keeping pay-per-view content accessible after subscription ends may also appeal to frequent buyers of individual posts.[[fanvue.ppv]] For more details, see our [Fanvue review](/reviews/fanvue/).",
+        "Fansly may be better for users comfortable with USD transactions who want tiered subscription options and promotional discounts.[[fansly.usd]][[fansly.tiers]][[fansly.deals]] Its For You Page helps discover new creators, and the ability to refund to a wallet balance in specific dispute cases offers a different resolution path.[[fansly.fyp]][[fansly.refund]] Learn more in our [Fansly review](/reviews/fansly/)."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Fanvue or Fansly bill in local currency?",
+      "a": "Fanvue bills fans in their local currency, while Fansly processes all purchases and tips in USD.[[fanvue.currency]][[fansly.usd]]"
+    },
+    {
+      "q": "Can I get a refund on Fanvue or Fansly?",
+      "a": "Both platforms generally consider payments final, but Fanvue reviews specific cases like double charges or undelivered content, and Fansly may refund to your wallet balance if a creator blocks you after failing to deliver promised content.[[fanvue.refund]][[fansly.refund]]"
+    },
+    {
+      "q": "Are my payment details visible to creators?",
+      "a": "On Fanvue, creators cannot see your email, card details, or purchase history, and charges appear as \"FANVUE\" or \"SHIFT HOLDINGS LTD\".[[fanvue.anon]][[fanvue.statement]] Fansly states that payment details are not stored on its platform, but it is not documented in the sources we checked if creators see any billing information.[[fansly.nostore]]"
+    },
+    {
+      "q": "What happens if I cancel my subscription?",
+      "a": "On Fanvue, you must cancel by the day before renewal in Settings, and access continues until the end of the paid period.[[fanvue.cancel]] On Fansly, you can disable auto-renew per subscription, and access also continues until the end of the current billing cycle.[[fansly.renew]]"
+    }
+  ],
+  "cta": [
+    "fanvue",
+    "fansly"
+  ],
+  "model": "qwen3.7-plus",
+  "generated": "2026-12-30T15:01:00.898Z",
+  "locales": {
+    "ru": {
+      "keyword": "fanvue или fansly",
+      "crumb": "Fanvue против Fansly",
+      "title": "Fanvue или Fansly (2026): цены, оплата и приватность",
+      "description": "Сравнение Fanvue и Fansly: условия оплаты, возвраты, конфиденциальность и тарифы. Узнайте, какая платформа подписок подходит вам в 2026 году.",
+      "h1": "Fanvue или Fansly: сравнение стоимости и функций (2026)",
+      "lead": "Fanvue и Fansly — это платформы по подписке, но они различаются обработкой валют, политикой возвратов и инструментами конфиденциальности. Fanvue списывает средства в местной валюте с четкой маркировкой ИИ-контента, тогда как Fansly проводит все транзакции в долларах США и предлагает многоуровневые подписки.[[fanvue.currency]][[fansly.usd]] Это руководство поможет разобраться в ключевых отличиях.",
+      "card": "Нейтральное сравнение Fanvue и Fansly: оплата, возвраты, приватность.",
+      "sections": [
+        {
+          "h2": "Цены и способы оплаты",
+          "body": [
+            "На Fanvue авторы устанавливают ежемесячную цену подписки от $3.99 до $100, а фанатам выставляются счета в их местной валюте.[[fanvue.subprice]][[fanvue.currency]] Платформа принимает Visa, Mastercard, Apple Pay, Google Pay, PIX в Бразилии и пополнение кошелька картой, Apple Pay или криптовалютой, но не поддерживает PayPal, Discover или банковские переводы.[[fanvue.pay]] НДС или налог с продаж добавляется в зависимости от вашего местоположения и отображается перед оплатой.[[fanvue.vat]]",
+            "Fansly обрабатывает все покупки и чаевые в долларах США, независимо от места жительства фаната.[[fansly.usd]] Авторы могут предлагать несколько уровней подписки, акции на первый месяц, личные промокоды и планы на несколько месяцев с предоплатой.[[fansly.tiers]][[fansly.deals]] Хотя конкретные способы оплаты не детализированы в источниках, которые мы проверили, Fansly заявляет, что платежные данные не хранятся на ее серверах, а транзакции проходят через сторонние процессинговые центры.[[fansly.nostore]]"
+          ]
+        },
+        {
+          "h2": "Циклы выставления счетов и продления",
+          "body": [
+            "Подписки на Fanvue оплачиваются циклами по 30 дней и продлеваются автоматически, если не отменены.[[fanvue.cycle]] Если автор меняет цену, фанаты должны согласиться с новой ставкой, иначе автопродление отключится, что гарантирует отсутствие повышения цены без согласия.[[fanvue.pricechange]] Некоторые авторы также предлагают пакеты на 3, 6 или 12 месяцев с предоплатой со скидкой.[[fanvue.bundles]]",
+            "На Fansly большинство подписок действуют от календарного дня до календарного дня, дата окончания указывается при оформлении заказа и на странице «Подписки».[[fansly.length]] Автопродление включено по умолчанию, но его можно отключить для каждой подписки отдельно, при этом доступ сохраняется до конца оплаченного периода.[[fansly.renew]] Переход на другой уровень тарифа начинается по полной цене, а оставшееся время старого тарифа аннулируется.[[fansly.tiers]] Fansly может взимать плату за неактивность в размере $5 в месяц, если аккаунт не проявляет активности в течение 12 месяцев подряд, списывая средства только с баланса кошелька Fansly.[[fansly.inactive]]"
+          ]
+        },
+        {
+          "h2": "Возврат средств и разрешение споров",
+          "body": [
+            "Fanvue указывает, что платежи обычно не подлежат возврату, включая вовремя не отмененные продления, конвертированные пробные периоды, чаевые и просмотренный платный контент.[[fanvue.refund]][[fanvue.norefund]] Однако платформа рассматривает случаи двойных списаний, недоступного контента или невыполненных индивидуальных заказов, отвечая в течение 5 рабочих дней.[[fanvue.refund]] Инициирование чарджбэка через банк приводит к блокировке аккаунта.[[fanvue.chargeback]]",
+            "Fansly также считает покупки окончательными, но подписка может быть возвращена на баланс Fansly, если автор не предоставил обещанный контент и заблокировал вас.[[fansly.refund]] Другие случаи можно направить в службу поддержки для рассмотрения, отправив ID транзакции, дату, сумму и доказательства.[[fansly.dispute]] В источниках, которые мы проверили, не указано, блокирует ли Fansly аккаунты за чарджбэки."
+          ]
+        },
+        {
+          "h2": "Конфиденциальность и безопасность аккаунта",
+          "body": [
+            "Fanvue присваивает фанатам случайное имя пользователя и отображаемое имя, а авторы не видят адреса электронной почты, данные карт или историю покупок.[[fanvue.anon]] В выписках платежи отображаются как «FANVUE» или «SHIFT HOLDINGS LTD» без имени автора.[[fanvue.statement]] Доступна опциональная двухфакторная аутентификация через приложение-аутентификатор, а проверка возраста в определенных регионах проводится через selfie-верификацию Ondato.[[fanvue.twofa]][[fanvue.av]]",
+            "Fansly предлагает двухфакторную аутентификацию с помощью приложения-аутентификатора и требует проверки возраста через Ondato в конкретных странах и штатах США.[[fansly.nostore]][[fansly.av]] Платформа заявляет, что платежные данные не хранятся в системе Fansly.[[fansly.nostore]] В источниках, которые мы проверили, не документировано, использует ли Fansly нейтральные названия платежей в банковских выписках."
+          ]
+        },
+        {
+          "h2": "Доступ к контенту и функции платформы",
+          "body": [
+            "Fanvue позволяет сохранять доступ к покупкам pay-per-view после окончания подписки, если автор не удалит их.[[fanvue.ppv]] Платформа приветствует авторов, использующих ИИ, требуя, чтобы каждый ИИ-аккаунт имел отметку AI в биографии и был привязан к верифицированному человеку.[[fanvue.ai]][[fanvue.aitag]] Фанаты получают напоминание по электронной почте за 24 часа до конвертации бесплатного пробного периода в платную подписку.[[fanvue.reminder]]",
+            "На Fansly купленные медиафайлы остаются доступными для просмотра в коллекции Media Collection, но их нельзя скачать, тогда как контент, полученный за чаевые, может стать недоступным.[[fansly.collection]][[fansly.tipcontent]] Платформа имеет персонализированную страницу «Для вас», которая рекомендует авторов, на которых вы не подписаны.[[fansly.fyp]] Подписка на авторов бесплатна, но для доступа к эксклюзивному контенту требуется оплата.[[fansly.follow]]"
+          ]
+        },
+        {
+          "h2": "Кому подходит каждая платформа",
+          "body": [
+            "Fanvue может подойти пользователям, которые предпочитают оплату в местной валюте, хотят четкой маркировки ИИ-контента и ценят дискретные формулировки в банковских выписках.[[fanvue.currency]][[fanvue.aitag]][[fanvue.statement]] Политика сохранения доступа к платному контенту после окончания подписки также может понравиться тем, кто часто покупает отдельные посты.[[fanvue.ppv]] Подробнее читайте в нашем [обзоре Fanvue](/ru/reviews/fanvue/).",
+            "Fansly может быть лучше для пользователей, которым комфортны транзакции в долларах США и которые хотят многоуровневые варианты подписки и промо-скидки.[[fansly.usd]][[fansly.tiers]][[fansly.deals]] Страница «Для вас» помогает находить новых авторов, а возможность возврата средств на баланс кошелька в определенных спорных ситуациях предлагает иной путь решения проблем.[[fansly.fyp]][[fansly.refund]] Узнайте больше в нашем [обзоре Fansly](/ru/reviews/fansly/)."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Fanvue или Fansly выставляют счета в местной валюте?",
+          "a": "Fanvue выставляет счета фанатам в их местной валюте, тогда как Fansly обрабатывает все покупки и чаевые в долларах США.[[fanvue.currency]][[fansly.usd]]"
+        },
+        {
+          "q": "Могу ли я получить возврат средств на Fanvue или Fansly?",
+          "a": "Обе платформы обычно считают платежи окончательными, но Fanvue рассматривает конкретные случаи, такие как двойные списания или непредоставленный контент, а Fansly может вернуть средства на баланс вашего кошелька, если автор заблокировал вас, не выполнив обещания.[[fanvue.refund]][[fansly.refund]]"
+        },
+        {
+          "q": "Видят ли авторы мои платежные данные?",
+          "a": "На Fanvue авторы не видят ваш email, данные карты или историю покупок, а платежи отображаются как «FANVUE» или «SHIFT HOLDINGS LTD».[[fanvue.anon]][[fanvue.statement]] Fansly заявляет, что платежные данные не хранятся на платформе, но в источниках, которые мы проверили, не документировано, видят ли авторы какую-либо billing-информацию.[[fansly.nostore]]"
+        },
+        {
+          "q": "Что произойдет, если я отменю подписку?",
+          "a": "На Fanvue необходимо отменить подписку до дня продления в настройках, и доступ сохраняется до конца оплаченного периода.[[fanvue.cancel]] На Fansly можно отключить автопродление для каждой подписки, и доступ также продолжается до конца текущего цикла выставления счетов.[[fansly.renew]]"
+        }
+      ]
+    }
+  }
+}
