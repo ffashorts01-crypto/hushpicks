@@ -309,6 +309,20 @@
         "ru": 0.0101
       },
       "cost_usd": 0.092
+    },
+    {
+      "ts": "2026-12-31T15:24:57.170Z",
+      "path": "compare/onlyfans-vs-loyalfans",
+      "status": "published",
+      "title": "OnlyFans vs LoyalFans (2026): Pricing, Billing & Privacy",
+      "locales": [
+        "de"
+      ],
+      "loc_cost_usd": {
+        "de": 0.0501,
+        "ru": 0.0456
+      },
+      "cost_usd": 0.1325
     }
   ]
 }
