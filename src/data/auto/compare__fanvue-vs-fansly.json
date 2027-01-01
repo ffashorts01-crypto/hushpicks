@@ -13,13 +13,13 @@
   "title": "Fanvue vs Fansly (2026): Billing, Privacy & Price Compared",
   "description": "Compare Fanvue and Fansly on billing, refunds, privacy, and pricing. See which creator subscription platform fits your needs in 2026.",
   "h1": "Fanvue vs Fansly: Side-by-Side Comparison of Costs and Features (2026)",
-  "lead": "Fanvue and Fansly are both subscription platforms, but they differ in currency handling, refund policies, and privacy tools. Fanvue bills in local currency with clear AI labeling, while Fansly processes all transactions in USD and offers tiered subscription options.[[fanvue.currency]][[fansly.usd]] This guide breaks down the key differences to help you choose.",
+  "lead": "Fanvue and Fansly are both subscription platforms, but they differ in currency handling, refund policies, and privacy tools. Fanvue bills in local currency in the US, UK, eurozone or Brazil with clear AI labeling, while Fansly processes all transactions in USD and offers tiered subscription options.[[fanvue.currency]][[fansly.usd]] This guide breaks down the key differences to help you choose.",
   "card": "Neutral Fanvue vs Fansly: billing, refunds, privacy & best fit.",
   "sections": [
     {
       "h2": "Pricing and Payment Methods",
       "body": [
-        "On Fanvue, creators set monthly subscription prices between $3.99 and $100, and fans are billed in their local currency.[[fanvue.subprice]][[fanvue.currency]] The platform accepts Visa, Mastercard, Apple Pay, Google Pay, PIX in Brazil, and wallet credits topped up by card, Apple Pay, or crypto, but it does not accept PayPal, Discover, or bank transfers.[[fanvue.pay]] VAT or sales tax is added depending on your location and shown before payment.[[fanvue.vat]]",
+        "On Fanvue, creators set monthly subscription prices between $3.99 and $100, and fans are billed in their local currency in the US, UK, eurozone or Brazil.[[fanvue.subprice]][[fanvue.currency]] The platform accepts Visa, Mastercard, Apple Pay, Google Pay, PIX in Brazil, and wallet credits topped up by card, Apple Pay, or crypto, plus PayPal for tips, paid posts, paid messages, media links and Wallet top-ups; it does not accept Discover or bank transfers.[[fanvue.pay]] VAT or sales tax is added depending on your location and shown before payment.[[fanvue.vat]]",
         "Fansly processes all purchases and tips in USD, regardless of where the fan lives.[[fansly.usd]] Creators can offer multiple subscription tiers, first-month promotions, private discount codes, and multi-month plans paid upfront.[[fansly.tiers]][[fansly.deals]] While specific payment methods are not detailed in the sources we checked, Fansly states that payment details are not stored on its servers and transactions go through third-party processors.[[fansly.nostore]]"
       ]
     },
@@ -54,7 +54,7 @@
     {
       "h2": "Who Each Platform Suits",
       "body": [
-        "Fanvue may suit users who prefer billing in their local currency, want clear AI content labeling, and value discreet statement descriptors.[[fanvue.currency]][[fanvue.aitag]][[fanvue.statement]] Its policy of keeping pay-per-view content accessible after subscription ends may also appeal to frequent buyers of individual posts.[[fanvue.ppv]] For more details, see our [Fanvue review](/reviews/fanvue/).",
+        "Fanvue may suit users who prefer billing in their local currency in the US, UK, eurozone or Brazil, want clear AI content labeling, and value discreet statement descriptors.[[fanvue.currency]][[fanvue.aitag]][[fanvue.statement]] Its policy of keeping pay-per-view content accessible after subscription ends may also appeal to frequent buyers of individual posts.[[fanvue.ppv]] For more details, see our [Fanvue review](/reviews/fanvue/).",
         "Fansly may be better for users comfortable with USD transactions who want tiered subscription options and promotional discounts.[[fansly.usd]][[fansly.tiers]][[fansly.deals]] Its For You Page helps discover new creators, and the ability to refund to a wallet balance in specific dispute cases offers a different resolution path.[[fansly.fyp]][[fansly.refund]] Learn more in our [Fansly review](/reviews/fansly/)."
       ]
     }
@@ -62,7 +62,7 @@
   "faq": [
     {
       "q": "Does Fanvue or Fansly bill in local currency?",
-      "a": "Fanvue bills fans in their local currency, while Fansly processes all purchases and tips in USD.[[fanvue.currency]][[fansly.usd]]"
+      "a": "Fanvue bills fans in their local currency in the US, UK, eurozone or Brazil, while Fansly processes all purchases and tips in USD.[[fanvue.currency]][[fansly.usd]]"
     },
     {
       "q": "Can I get a refund on Fanvue or Fansly?",
@@ -90,13 +90,13 @@
       "title": "Fanvue или Fansly (2026): цены, оплата и приватность",
       "description": "Сравнение Fanvue и Fansly: условия оплаты, возвраты, конфиденциальность и тарифы. Узнайте, какая платформа подписок подходит вам в 2026 году.",
       "h1": "Fanvue или Fansly: сравнение стоимости и функций (2026)",
-      "lead": "Fanvue и Fansly — это платформы по подписке, но они различаются обработкой валют, политикой возвратов и инструментами конфиденциальности. Fanvue списывает средства в местной валюте с четкой маркировкой ИИ-контента, тогда как Fansly проводит все транзакции в долларах США и предлагает многоуровневые подписки.[[fanvue.currency]][[fansly.usd]] Это руководство поможет разобраться в ключевых отличиях.",
+      "lead": "Fanvue и Fansly — это платформы по подписке, но они различаются обработкой валют, политикой возвратов и инструментами конфиденциальности. Fanvue списывает средства в местной валюте (в США, Великобритании, еврозоне и Бразилии) с четкой маркировкой ИИ-контента, тогда как Fansly проводит все транзакции в долларах США и предлагает многоуровневые подписки.[[fanvue.currency]][[fansly.usd]] Это руководство поможет разобраться в ключевых отличиях.",
       "card": "Нейтральное сравнение Fanvue и Fansly: оплата, возвраты, приватность.",
       "sections": [
         {
           "h2": "Цены и способы оплаты",
           "body": [
-            "На Fanvue авторы устанавливают ежемесячную цену подписки от $3.99 до $100, а фанатам выставляются счета в их местной валюте.[[fanvue.subprice]][[fanvue.currency]] Платформа принимает Visa, Mastercard, Apple Pay, Google Pay, PIX в Бразилии и пополнение кошелька картой, Apple Pay или криптовалютой, но не поддерживает PayPal, Discover или банковские переводы.[[fanvue.pay]] НДС или налог с продаж добавляется в зависимости от вашего местоположения и отображается перед оплатой.[[fanvue.vat]]",
+            "На Fanvue авторы устанавливают ежемесячную цену подписки от $3.99 до $100, а фанатам выставляются счета в их местной валюте (в США, Великобритании, еврозоне и Бразилии).[[fanvue.subprice]][[fanvue.currency]] Платформа принимает Visa, Mastercard, Apple Pay, Google Pay, PIX в Бразилии и пополнение кошелька картой, Apple Pay или криптовалютой, а также PayPal для чаевых, платных постов, платных сообщений, медиассылок и пополнения кошелька; Discover и банковские переводы не поддерживаются.[[fanvue.pay]] НДС или налог с продаж добавляется в зависимости от вашего местоположения и отображается перед оплатой.[[fanvue.vat]]",
             "Fansly обрабатывает все покупки и чаевые в долларах США, независимо от места жительства фаната.[[fansly.usd]] Авторы могут предлагать несколько уровней подписки, акции на первый месяц, личные промокоды и планы на несколько месяцев с предоплатой.[[fansly.tiers]][[fansly.deals]] Хотя конкретные способы оплаты не детализированы в источниках, которые мы проверили, Fansly заявляет, что платежные данные не хранятся на ее серверах, а транзакции проходят через сторонние процессинговые центры.[[fansly.nostore]]"
           ]
         },
@@ -131,7 +131,7 @@
         {
           "h2": "Кому подходит каждая платформа",
           "body": [
-            "Fanvue может подойти пользователям, которые предпочитают оплату в местной валюте, хотят четкой маркировки ИИ-контента и ценят дискретные формулировки в банковских выписках.[[fanvue.currency]][[fanvue.aitag]][[fanvue.statement]] Политика сохранения доступа к платному контенту после окончания подписки также может понравиться тем, кто часто покупает отдельные посты.[[fanvue.ppv]] Подробнее читайте в нашем [обзоре Fanvue](/ru/reviews/fanvue/).",
+            "Fanvue может подойти пользователям, которые предпочитают оплату в местной валюте (в США, Великобритании, еврозоне и Бразилии), хотят четкой маркировки ИИ-контента и ценят дискретные формулировки в банковских выписках.[[fanvue.currency]][[fanvue.aitag]][[fanvue.statement]] Политика сохранения доступа к платному контенту после окончания подписки также может понравиться тем, кто часто покупает отдельные посты.[[fanvue.ppv]] Подробнее читайте в нашем [обзоре Fanvue](/ru/reviews/fanvue/).",
             "Fansly может быть лучше для пользователей, которым комфортны транзакции в долларах США и которые хотят многоуровневые варианты подписки и промо-скидки.[[fansly.usd]][[fansly.tiers]][[fansly.deals]] Страница «Для вас» помогает находить новых авторов, а возможность возврата средств на баланс кошелька в определенных спорных ситуациях предлагает иной путь решения проблем.[[fansly.fyp]][[fansly.refund]] Узнайте больше в нашем [обзоре Fansly](/ru/reviews/fansly/)."
           ]
         }
@@ -139,7 +139,7 @@
       "faq": [
         {
           "q": "Fanvue или Fansly выставляют счета в местной валюте?",
-          "a": "Fanvue выставляет счета фанатам в их местной валюте, тогда как Fansly обрабатывает все покупки и чаевые в долларах США.[[fanvue.currency]][[fansly.usd]]"
+          "a": "Fanvue выставляет счета фанатам в их местной валюте (в США, Великобритании, еврозоне и Бразилии), тогда как Fansly обрабатывает все покупки и чаевые в долларах США.[[fanvue.currency]][[fansly.usd]]"
         },
         {
           "q": "Могу ли я получить возврат средств на Fanvue или Fansly?",

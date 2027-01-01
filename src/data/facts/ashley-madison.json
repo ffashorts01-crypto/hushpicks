@@ -1,7 +1,7 @@
 {
   "platform": "ashley-madison",
   "name": "Ashley Madison",
-  "checked": "2026-12-01",
+  "checked": "2027-01-01",
   "facts": [
     {
       "id": "credits",
@@ -19,10 +19,10 @@
     },
     {
       "id": "iap",
-      "text": "US App Store in-app purchases (top items listed on 29 Nov 2026): Introductory Package at $41.99, $69.99, $71.99, $84.99, $89.99 or $93.99; Premium Package at $99.99, $104.99 or $120.99; Mobile Access $19.99. Apple does not show how many credits each item contains.",
+      "text": "US App Store in-app purchases (top items listed on 1 Jan 2027): Introductory Package at $71.99 or $84.99; Premium Package at $104.99 or $120.99; Elite Package at $149.99, $186.99 or $197.99; Ultimate Package $249.99; 50 Credit Promo $14.99; Ashley Madison Preferred $32.99. Apple does not show how many credits each item contains.",
       "source": "https://apps.apple.com/us/app/ashley-madison-discreet-dating/id359478823",
       "source_type": "app_store",
-      "checked": "2026-11-29"
+      "checked": "2027-01-01"
     },
     {
       "id": "descriptor",
@@ -57,21 +57,21 @@
       "text": "The site lists photo encryption, permission-based private image sharing, a stealth mode on iOS and anonymous billing.",
       "source": "https://www.ashleymadison.com/",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "operator",
       "text": "Operated by Ruby Life Inc.; the site says it has been running since 2002.",
       "source": "https://www.ashleymadison.com/",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "inclusive",
       "text": "The site addresses singles, open relationships, polyamory and ethical non-monogamy as well as married members.",
       "source": "https://www.ashleymadison.com/",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "creditsuse",
@@ -110,24 +110,24 @@
     },
     {
       "id": "appstore",
-      "text": "The US App Store lists the Ashley Madison app as free with in-app purchases, rated 18+, with 4.1 stars from 79K ratings (read 6 Dec 2026). The listing names Discreet Match, Stealth Mode for iOS, private photo masking, discreet billing, profile verification and report and block tools.",
+      "text": "The US App Store lists the Ashley Madison app as free with in-app purchases, rated 18+, with 4.1 stars from 80K ratings (read 1 Jan 2027). The listing names Discreet Match, Stealth Mode for iOS, private photo masking, discreet billing, profile verification and report and block tools.",
       "source": "https://apps.apple.com/us/app/ashley-madison-discreet-dating/id359478823",
       "source_type": "official",
-      "checked": "2026-12-06"
+      "checked": "2027-01-01"
     },
     {
       "id": "gplay",
-      "text": "Google Play lists the Ashley Madison app as free with in-app purchases, rated 18+ (USK), with 2.3 stars from 21.4K reviews and 1M+ downloads (read 6 Dec 2026). The listing says card charges appear as \"AMDA\" rather than Ashley Madison unless the bank or card company changes it.",
+      "text": "Google Play lists the Ashley Madison app as free with in-app purchases, rated 18+ (USK), with 2.3 stars from 21.4K reviews and 1M+ downloads (read 1 Jan 2027). The listing says card charges appear as \"AMDA\" rather than Ashley Madison unless the bank or card company changes it.",
       "source": "https://play.google.com/store/apps/details?id=com.ashleymadison.mobile&hl=en_US",
       "source_type": "official",
-      "checked": "2026-12-06"
+      "checked": "2027-01-01"
     },
     {
       "id": "settlement",
       "text": "In December 2016 the owner of AshleyMadison.com settled with the FTC and 13 states plus the District of Columbia over the July 2015 hack that exposed member data. The investigation found lax security, misleading security claims, an incomplete \"Full Delete\" option and fake female \"engager profiles\" used to sell credits. The owner paid $1,657,000 immediately (the rest of a $17.5 million judgment was suspended) and agreed to a stronger data-security program and not to create fake profiles.",
       "source": "https://ag.ny.gov/press-release/2016/ag-schneiderman-announces-175-million-settlement-owner-ashleymadisoncom-joint",
       "source_type": "official",
-      "checked": "2026-12-06"
+      "checked": "2027-01-01"
     }
   ]
 }

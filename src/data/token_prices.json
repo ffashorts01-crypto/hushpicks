@@ -1,6 +1,6 @@
 {
   "_readme": "Official cam-site token/credit purchase prices for the public calculator. Refresh this file in the monthly price update. Include a platform only when its packages or per-token rates were read from an official help or prices page on the checked date. Do not invent packs from third-party checkout reports.",
-  "checked": "2026-11-29",
+  "checked": "2027-01-01",
   "currency": "USD",
   "platforms": [
     {
@@ -45,7 +45,7 @@
         {
           "title": "What is a supporter membership?",
           "url": "https://support.chaturbate.com/hc/en-us/articles/360038443751-What-is-a-supporter-membership",
-          "checked": "2026-11-29",
+          "checked": "2027-01-01",
           "note_en": "States that a one-time bonus of 200 free tokens is worth $20.99.",
           "note_de": "Nennt einen einmaligen Bonus von 200 Tokens im Wert von 20,99 USD.",
           "note_ru": "Указано, что разовый бонус 200 бесплатных токенов стоит 20,99 USD."
@@ -53,7 +53,7 @@
         {
           "title": "How do I buy tokens?",
           "url": "https://support.chaturbate.com/hc/en-us/articles/360036511091-How-do-I-buy-tokens",
-          "checked": "2026-11-29",
+          "checked": "2027-01-01",
           "note_en": "Wire transfers are credited at $0.08 per token (minimum $250; $1,000 buys 12,500 tokens). Cryptocurrency is described as the best rate, with a 250-token minimum, but no public rate is listed.",
           "note_de": "Überweisungen werden mit 0,08 USD pro Token gutgeschrieben (mindestens 250 USD; 1.000 USD ergeben 12.500 Tokens). Kryptowährung wird als bester Kurs beschrieben, Mindestmenge 250 Tokens, ohne veröffentlichten Kurs.",
           "note_ru": "Банковские переводы зачисляются по 0,08 USD за токен (минимум 250 USD; 1 000 USD дают 12 500 токенов). Криптовалюта описана как лучший курс, минимум 250 токенов, но публичный курс не указан."
@@ -61,7 +61,7 @@
         {
           "title": "Do token prices include VAT? Why is my token price higher?",
           "url": "https://support.chaturbate.com/hc/en-us/articles/54134890355988-Do-token-prices-include-VAT-Why-is-my-token-price-higher",
-          "checked": "2026-11-29",
+          "checked": "2027-01-01",
           "note_en": "VAT may be included in the price shown, depending on region. The price can update after billing details are entered, and the updated price is shown before you pay.",
           "note_de": "Je nach Region kann die MwSt. im angezeigten Preis enthalten sein. Der Preis kann sich nach Eingabe der Zahlungsdaten ändern und wird vor dem Kauf angezeigt.",
           "note_ru": "В зависимости от региона НДС может уже входить в показанную цену. Цена может обновиться после ввода платёжных данных и показывается до оплаты."
@@ -125,7 +125,7 @@
         {
           "title": "How much does Stripchat pay: payout percentage explained",
           "url": "https://support.stripchat.com/hc/en-us/articles/4410727786769-How-much-does-Stripchat-pay-payout-percentage-explained",
-          "checked": "2026-11-29",
+          "checked": "2027-01-01",
           "note_en": "Official example table image (Tkn Package / Price / Cost Per Tkn / Model Payout 0.05 / Percentage). Models are always paid $0.05 per token.",
           "note_de": "Offizielle Beispieltabelle als Bild (Tkn Package / Price / Cost Per Tkn / Model Payout 0.05 / Percentage). Models erhalten stets 0,05 USD pro Token.",
           "note_ru": "Официальная примерная таблица-изображение (Tkn Package / Price / Cost Per Tkn / Model Payout 0.05 / Percentage). Моделям всегда платят 0,05 USD за токен."
@@ -133,7 +133,7 @@
         {
           "title": "How much is a Stripchat token price: value and cost for models",
           "url": "https://support.stripchat.com/hc/en-us/articles/4410734353553-How-much-is-a-Stripchat-token-price-value-and-cost-for-models",
-          "checked": "2026-11-29",
+          "checked": "2027-01-01",
           "note_en": "Each token has a price of $0.05 USD for models.",
           "note_de": "Jeder Token hat für Models einen Wert von 0,05 USD.",
           "note_ru": "Для моделей каждый токен стоит 0,05 USD."
@@ -141,7 +141,7 @@
         {
           "title": "How much does a token cost?",
           "url": "https://support.stripchat.com/hc/en-us/articles/4410727942545-How-much-does-a-token-cost",
-          "checked": "2026-11-29",
+          "checked": "2027-01-01",
           "note_en": "Bigger packages have a higher discount. Available methods, packages and prices are shown after clicking the green plus button and depend on country.",
           "note_de": "Größere Pakete haben einen höheren Rabatt. Zahlungsarten, Pakete und Preise erscheinen nach einem Klick auf das grüne Plus und hängen vom Land ab.",
           "note_ru": "У более крупных пакетов выше скидка. Доступные способы, пакеты и цены появляются после нажатия зелёного плюса и зависят от страны."
@@ -149,7 +149,7 @@
         {
           "title": "How does Stripchat work: guide for models and studios",
           "url": "https://support.stripchat.com/hc/en-us/articles/15307096703889-How-does-Stripchat-work-guide-for-models-and-studios",
-          "checked": "2026-11-29",
+          "checked": "2027-01-01",
           "note_en": "States 1 token = $0.05 for the model.",
           "note_de": "Nennt: 1 Token = 0,05 USD für das Model.",
           "note_ru": "Указано: 1 токен = 0,05 USD для модели."
@@ -161,7 +161,7 @@
       "name": "CamSoda",
       "unit": "token",
       "unitPlural": "tokens",
-      "enabled": true,
+      "enabled": false,
       "affiliate": null,
       "review": null,
       "review_de": null,
@@ -169,38 +169,7 @@
       "packagesKindNote_en": "Current token packages published on CamSoda's official helpdesk article (updated 2 December 2025, re-read 29 November 2026). Final checkout pricing can still vary by country.",
       "packagesKindNote_de": "Aktuelle Token-Pakete aus dem offiziellen CamSoda-Hilfeartikel (aktualisiert am 2. Dezember 2025, erneut gelesen am 29. November 2026). Der endgültige Preis an der Kasse kann je nach Land abweichen.",
       "packagesKindNote_ru": "Актуальные пакеты токенов из официальной статьи справки CamSoda (обновлена 2 декабря 2025 года, повторно прочитана 29 ноября 2026 года). Итоговая цена на кассе всё равно может зависеть от страны.",
-      "packages": [
-        {
-          "id": "cs-100",
-          "tokens": 100,
-          "price": 9.99,
-          "perTokenOfficial": 0.1
-        },
-        {
-          "id": "cs-210",
-          "tokens": 210,
-          "price": 19.99,
-          "perTokenOfficial": 0.095
-        },
-        {
-          "id": "cs-550",
-          "tokens": 550,
-          "price": 49.99,
-          "perTokenOfficial": 0.091
-        },
-        {
-          "id": "cs-1205",
-          "tokens": 1205,
-          "price": 99.99,
-          "perTokenOfficial": 0.083
-        },
-        {
-          "id": "cs-3100",
-          "tokens": 3100,
-          "price": 249.99,
-          "perTokenOfficial": 0.081
-        }
-      ],
+      "packages": [],
       "modelPayoutPerToken": 0.05,
       "sources": [
         {
@@ -211,7 +180,8 @@
           "note_de": "Offizielle Pakettabelle in USD. Tokens sind für Models 0,05 USD wert.",
           "note_ru": "Официальная таблица пакетов в USD. Для моделей токен стоит 0,05 USD."
         }
-      ]
+      ],
+      "disabledNote": "Disabled 2027-01-01: the official package-price article (47005742992915) returns 404 and CamSoda's current billing help lists no package prices."
     }
   ],
   "excluded": [
@@ -228,6 +198,13 @@
       "reason_en": "The official FAQ confirms credit packages (for example a 27.99-credit pack that unlocks Premium, SmartBuy defaulting to that pack, Peek at 1.99 credits and Snapshot at 0.5 credits) but does not list dollar or euro prices for those packs. Checkout prices were not verified today.",
       "reason_de": "Das offizielle FAQ bestätigt Credit-Pakete (zum Beispiel 27,99 Credits für Premium, SmartBuy mit diesem Standardpaket, Peek für 1,99 Credits und Snapshot für 0,5 Credits), nennt aber keine Dollar- oder Euro-Preise. Kassenpreise wurden heute nicht geprüft.",
       "reason_ru": "Официальный FAQ подтверждает пакеты кредитов (например пакет 27,99 кредита, открывающий Premium, SmartBuy с этим пакетом по умолчанию, Peek за 1,99 кредита и Snapshot за 0,5 кредита), но не указывает цены пакетов в долларах или евро. Цены на кассе сегодня не проверялись."
+    },
+    {
+      "id": "camsoda",
+      "name": "CamSoda",
+      "reason_en": "Removed on 1 January 2027: the help article with its package table no longer exists, and the current billing help describes bonus-token packs without listing prices.",
+      "reason_de": "Am 1. Januar 2027 entfernt: Den Hilfeartikel mit der Pakettabelle gibt es nicht mehr, und die aktuelle Abrechnungshilfe beschreibt Pakete mit Bonus-Tokens, ohne Preise zu nennen.",
+      "reason_ru": "Убран 1 января 2027 года: статьи справки с таблицей пакетов больше нет, а текущая справка по оплате описывает пакеты с бонусными токенами без цен."
     }
   ]
 }

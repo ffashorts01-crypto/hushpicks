@@ -49,7 +49,7 @@
     {
       "h2": "Privacy and age checks",
       "body": [
-        "Stripchat offers two-factor authentication for user accounts[[stripchat.twofa]] and lets you deactivate your account in Settings and Privacy; permanent deletion is a separate process.[[stripchat.deactivate]] Where local law requires it, explicit content stays blurred until you verify your age, and Stripchat says it receives only the pass result.[[stripchat.av]]",
+        "Stripchat offers two-factor authentication for user accounts[[stripchat.twofa]] and lets you delete your account in Settings and Privacy; it becomes inactive at once and its data is deleted automatically after 18 months.[[stripchat.deactivate]] Where local law requires it, explicit content stays blurred until you verify your age, and Stripchat says it receives only the pass result.[[stripchat.av]]",
         "LiveJasmin members can delete their data via Privacy Settings and \"Forget My Data\".[[livejasmin.forget]] Visitors from Germany are told that local law requires age verification.[[livejasmin.av]]"
       ]
     }
@@ -120,7 +120,7 @@
         {
           "h2": "Datenschutz und Altersprüfung",
           "body": [
-            "Stripchat bietet Zwei-Faktor-Authentifizierung für Nutzerkonten[[stripchat.twofa]] und lässt dich dein Konto in „Einstellungen und Datenschutz“ deaktivieren; die endgültige Löschung ist ein separater Prozess.[[stripchat.deactivate]] Wo das lokale Recht es verlangt, bleiben explizite Inhalte unscharf, bis du dein Alter bestätigst; Stripchat erhält laut eigener Angabe nur das Ergebnis.[[stripchat.av]]",
+            "Stripchat bietet Zwei-Faktor-Authentifizierung für Nutzerkonten[[stripchat.twofa]] und lässt dich dein Konto in „Einstellungen und Datenschutz“ löschen; es ist sofort inaktiv, und die Daten werden nach 18 Monaten automatisch gelöscht.[[stripchat.deactivate]] Wo das lokale Recht es verlangt, bleiben explizite Inhalte unscharf, bis du dein Alter bestätigst; Stripchat erhält laut eigener Angabe nur das Ergebnis.[[stripchat.av]]",
             "LiveJasmin-Mitglieder können ihre Daten über die Datenschutzeinstellungen und „Forget My Data“ löschen.[[livejasmin.forget]] Besucher aus Deutschland erfahren, dass das lokale Recht eine Altersprüfung verlangt.[[livejasmin.av]]"
           ]
         }
@@ -185,7 +185,7 @@
         {
           "h2": "Приватность и проверка возраста",
           "body": [
-            "Stripchat предлагает двухфакторную аутентификацию для аккаунтов[[stripchat.twofa]] и позволяет деактивировать аккаунт в Settings and Privacy; полное удаление — отдельная процедура.[[stripchat.deactivate]] Там, где этого требует закон, откровенный контент остаётся размытым, пока вы не подтвердите возраст; Stripchat пишет, что получает только результат проверки.[[stripchat.av]]",
+            "Stripchat предлагает двухфакторную аутентификацию для аккаунтов[[stripchat.twofa]] и позволяет удалить аккаунт в Settings and Privacy; он сразу становится неактивным, а данные автоматически удаляются через 18 месяцев.[[stripchat.deactivate]] Там, где этого требует закон, откровенный контент остаётся размытым, пока вы не подтвердите возраст; Stripchat пишет, что получает только результат проверки.[[stripchat.av]]",
             "Участники LiveJasmin могут удалить свои данные в Privacy Settings через «Forget My Data».[[livejasmin.forget]] Посетителям из Германии сообщают, что местный закон требует проверки возраста.[[livejasmin.av]]"
           ]
         }

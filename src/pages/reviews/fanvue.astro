@@ -9,14 +9,14 @@ const P = 'fanvue';
   description="Fanvue reviewed for fans from its own help center: how subscriptions renew, VAT and fees, refund rules, AI creator labels, billing name and privacy."
   h1="Fanvue review for fans (2026): renewals, refunds, AI creators and privacy"
   lead="Fanvue is a subscription platform where fans pay creators, including openly labelled AI creators. Here is what its help center says about billing, renewals, refunds and your privacy as a fan."
-  skipIf="you want to pay with PayPal or expect refunds on renewals you forgot to cancel."
+  skipIf="you want to pay for subscriptions with PayPal or expect refunds on renewals you forgot to cancel."
   quick={[
     { label: 'Joining', value: 'Free; 18+ only' },
-    { label: 'Prices', value: 'Set by each creator; billed in your local currency' },
+    { label: 'Prices', value: 'Set by each creator; local currency in the US, UK, eurozone and Brazil' },
     { label: 'Extra charges', value: 'VAT or sales tax and a transaction fee, shown before you pay' },
     { label: 'Renewal', value: '30-day cycles; trial reminder 24 hours before it converts' },
     { label: 'On your statement', value: '"FANVUE" or "SHIFT HOLDINGS LTD", never the creator name' },
-    { label: 'Payment', value: 'Visa, Mastercard, Apple Pay, Google Pay, PIX, Wallet credits; no PayPal' },
+    { label: 'Payment', value: 'Visa, Mastercard, Apple Pay, Google Pay, PIX, Wallet credits; PayPal only for tips, paid posts/messages and top-ups' },
     { label: 'Refunds', value: 'Case review for problems; renewals, tips and converted trials excluded' },
     { label: 'AI creators', value: 'Must carry an AI tag in their bio' },
   ]}
@@ -24,8 +24,8 @@ const P = 'fanvue';
 
   <section id="costs"><h2>What you pay</h2>
     <p>Joining Fanvue is free and limited to adults.<Src p={P} f="join" /> Each creator sets their own prices, so there is no single Fanvue price. Some creators offer 3, 6 or 12-month bundles paid upfront at a discount.<Src p={P} f="bundles" /></p>
-    <p>You are billed in your local currency.<Src p={P} f="currency" /> On top of the creator's price, VAT or sales tax is added depending on where you live, and it is shown before you pay. Fanvue's own UK example turns a $10.00 price into $12.04: a $0.20 transaction fee plus 20% VAT.<Src p={P} f="vat" /></p>
-    <p><strong>Payment methods.</strong> Visa and Mastercard (credit or debit), Apple Pay, Google Pay, PIX in Brazil and Wallet credits, which you can top up by card, Apple Pay or crypto. PayPal, Discover and bank transfers are not accepted.<Src p={P} f="pay" /></p>
+    <p>If you are in the US, UK, eurozone or Brazil, you are charged in your local currency; your bank may add a currency-exchange fee.<Src p={P} f="currency" /> On top of the creator's price, VAT or sales tax is added depending on where you live, and it is shown before you pay. Fanvue's own UK example turns a $10.00 price into $12.04: a $0.20 transaction fee plus 20% VAT.<Src p={P} f="vat" /></p>
+    <p><strong>Payment methods.</strong> Visa and Mastercard (credit or debit), Apple Pay, Google Pay, PIX in Brazil and Wallet credits, which you can top up by card, Apple Pay or crypto. PayPal is listed for tips, paid posts, paid messages, media links and Wallet top-ups. Discover, Zelle, Cash App and bank transfers or direct debit are not accepted.<Src p={P} f="pay" /></p>
     <p>Pay-per-view purchases stay accessible after a subscription ends unless the creator deletes them.<Src p={P} f="ppv" /></p>
   </section>
 
@@ -59,7 +59,7 @@ const P = 'fanvue';
     <details><summary>Is Fanvue free to join?</summary><p>Yes. You pay only for the creators you subscribe to and the content or tips you buy.</p></details>
     <details><summary>What shows on my bank statement?</summary><p>"FANVUE" or "SHIFT HOLDINGS LTD", without the creator's name.</p></details>
     <details><summary>Why did I pay more than the listed price?</summary><p>VAT or sales tax and a transaction fee are added depending on where you live; they are shown before you pay.</p></details>
-    <details><summary>Can I use PayPal on Fanvue?</summary><p>No. Fanvue accepts Visa, Mastercard, Apple Pay, Google Pay, PIX and Wallet credits.</p></details>
+    <details><summary>Can I use PayPal on Fanvue?</summary><p>Partly. Fanvue lists PayPal for tips, paid posts, paid messages, media links and Wallet top-ups; subscriptions are not on that list. It also accepts Visa, Mastercard, Apple Pay, Google Pay, PIX and Wallet credits.</p></details>
     <details><summary>How is Fanvue different from OnlyFans?</summary><p>For fans, the main differences are local-currency billing, the trial reminder and price-rise opt-in, and AI creator labels. See our <a href="/alternatives/onlyfans/">OnlyFans alternatives</a> comparison.</p></details>
   </section>
 </ReviewPage>

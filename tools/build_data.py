@@ -59,7 +59,7 @@ U={ # source URLs
  "sc_refund":"https://support.stripchat.com/hc/en-us/articles/12809525558417-Tokens-Refund-Policy",
  "sc_paymentico":"https://support.stripchat.com/hc/en-us/articles/51423609884433-Why-does-Paymentico-appear-on-my-bank-statement",
  "sc_cards":"https://support.stripchat.com/hc/en-us/articles/4410734519825-Can-I-buy-tokens-with-a-debit-prepaid-virtual-card",
- "sc_delete":"https://support.stripchat.com/hc/en-us/articles/4410727951505-How-to-delete-Stripchat-account-permanently",
+ "sc_delete":"https://support.stripchat.com/hc/en-us/articles/46051103546129-How-to-delete-my-account",
  "sc_2fa":"https://support.stripchat.com/hc/en-us/articles/4410727918481-Two-factor-authentication-how-to-set-it-up",
  "sc_home":"https://stripchat.com/",
  "cb_supp":"https://support.chaturbate.com/hc/en-us/articles/360038443751-What-is-a-supporter-membership",
@@ -440,7 +440,7 @@ addf("fanvue",
 )
 sig("fanvue", S1=["delete"], S3=["av"], S4=["anon","twofa"], T1=["cancel"], T2=["refund"])
 PL("fanvue")["pros"]=[("Price never goes up without your agreement","pricechange"),("Reminder 24 hours before a trial converts","reminder"),("Anonymous fan profiles, optional 2FA","anon,twofa"),("Billed in local currency, several payment options","currency,pay")]
-PL("fanvue")["cons"]=[("Mostly non-refundable; refunds are case-by-case","refund,norefund"),("Transaction fee and VAT can be added on top of the creator's price","vat"),("No PayPal","pay"),("AI creators sit alongside human creators; check the AI tag","aitag")]
+PL("fanvue")["cons"]=[("Mostly non-refundable; refunds are case-by-case","refund,norefund"),("Transaction fee and VAT can be added on top of the creator's price","vat"),("PayPal listed only for tips, paid posts and messages and Wallet top-ups","pay"),("AI creators sit alongside human creators; check the AI tag","aitag")]
 
 setf("fansly","inactive","An inactive status charge of $5 a month may be applied if your account has no activity for 12 consecutive months. The fee is deducted only from your Fansly Wallet, not from your saved payment method, and repeats monthly until the balance reaches $0 or you log back in.")
 setf("fansly","av","Age verification through Ondato (live selfie, sometimes ID) is required in the UK, Australia, Brazil and Germany and in several US states; Fansly receives only the confirmation.")
@@ -536,6 +536,7 @@ for _p in P:
         if _f["source"] in _rr: _f["checked"]=D2
 
 # Facts for pages about services we do not rate (no score, no CTA): src/data/extra_facts.json
+def setx(k, fid, text): next(f for f in EXTRA[k]["facts"] if f["id"]==fid)["text"]=text
 EXTRA={"character-ai":{"name":"Character.AI","home":"https://character.ai/","facts":[
  {"id":"free","text":"Character.AI says it offers free, unlimited messaging to all users.","source":"https://support.character.ai/hc/en-us/articles/55845963766555-C-ai-FAQ"},
  {"id":"plus","text":"c.ai+ adds skipping waiting rooms, faster replies (about 2–3x), a members' community channel and a badge; the help page says reply content is the same as on the free plan.","source":"https://support.character.ai/hc/en-us/articles/55845963766555-C-ai-FAQ"},
@@ -547,9 +548,25 @@ EXTRA={"character-ai":{"name":"Character.AI","home":"https://character.ai/","fac
  {"id":"memory","text":"Characters have a limited conversation context, so they can appear to forget things not mentioned recently.","source":"https://support.character.ai/hc/en-us/articles/15063870278171-Why-do-Characters-forget-things"},
  {"id":"export","text":"You can export your data and chats from Profile settings on the web and in the app.","source":"https://support.character.ai/hc/en-us/articles/30299431702555-How-do-I-export-all-my-data-How-can-I-export-my-chats"},
 ]}}
-for _e in EXTRA.values():
-    for _f in _e["facts"]: _f["checked"]=D2
-json.dump(EXTRA,open(f"{OUT}/src/data/extra_facts.json","w"),indent=2,ensure_ascii=False)
+EXTRA["camsoda"]={"name":"CamSoda","home":"https://www.camsoda.com/","facts":[
+ {"id":"ageverify","text":"Where local law requires it, CamSoda shows a censored site until you verify your age; methods, which vary by location, are a free credit-card check, Fast Face Scan, ID check, Yoti Digital ID or a Live ID Check with an agent. CamSoda says it does not keep ID documents or face scans once verification is complete.","source":"https://camsoda.zendesk.com/hc/en-us/articles/58469607788947-Age-Verification-Requirements-Methods-Troubleshooting"},
+ {"id":"premium","text":"Basic membership is free. CamSoda Premium costs $19.95 a month, renews monthly until cancelled and adds ad-free browsing, private messaging, adding friends, invisible mode, tip volume control and a one-time bonus of 200 free tokens.","source":"https://camsoda.zendesk.com/hc/en-us/articles/58469536529171-Membership-Upgrading-to-Premium-Membership-Benefits"},
+ {"id":"packs","text":"Tokens are bought by choosing a package in the Add Tokens window. Some packages include bonus tokens already counted in the advertised amount, for example 200 tokens (5% bonus), 550 tokens (17% bonus) and 800 tokens (20% bonus).","source":"https://camsoda.zendesk.com/hc/en-us/articles/58469543166611-Billing-Purchasing-Tokens-Accepted-Payment-Methods-Declined-Purchases"},
+ {"id":"pay","text":"Payment options include most major credit and debit cards, PayPal, cryptocurrency, money orders and US retail gift cards, depending on account and region; checks and Cash App are not accepted. Crypto and gift-card purchases can take up to 24 hours to arrive.","source":"https://camsoda.zendesk.com/hc/en-us/articles/58469543166611-Billing-Purchasing-Tokens-Accepted-Payment-Methods-Declined-Purchases"},
+ {"id":"refund","text":"Requests for a money refund on token purchases, including unused tokens, are reviewed case by case by customer support; approval is not guaranteed.","source":"https://camsoda.zendesk.com/hc/en-us/articles/58663471785107-Monetary-Refunds-Token-Purchases-Unused-Tokens-Money-Back"},
+ {"id":"cancel","text":"Premium is cancelled under Membership Settings > Cancel Membership; the perks stay active until the subscription expires, and a confirmation email is sent.","source":"https://camsoda.zendesk.com/hc/en-us/articles/58469543680787-Membership-Canceling-Premium-or-Fan-Club-Subscriptions"},
+]}
+# CamSoda's old token-package article (47005742992915) now returns 404 and the new help center publishes no package prices: the "packages" fact was dropped on 2027-01-01.
+for _k,_e in EXTRA.items():
+    for _f in _e["facts"]: _f.setdefault("checked",D2)
+setx("character-ai","iap","US App Store in-app purchases: Character.AI+ at $9.99 and $94.99, Character.AI Lite at $4.99 and $2.49, Charms packs from $0.99 to $99.99.")
+D4="2027-01-01"
+_V4=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"verified_2027-01-01.json")))
+_vx={tuple(k) for k in _V4["extra"]}
+for _k,_e in EXTRA.items():
+    for _f in _e["facts"]:
+        if (_k,_f["id"]) in _vx: _f["checked"]=D4
+json.dump(EXTRA,open(f"{OUT}/src/data/extra_facts.json","w"),indent=2,ensure_ascii=False); open(f"{OUT}/src/data/extra_facts.json","a").write("\n")
 with open(f"{OUT}/docs/extra-facts.csv","w",newline="") as f:
     w=csv.writer(f); w.writerow(["service","fact_id","fact","source_url","checked"])
     for k,e in EXTRA.items():
@@ -572,7 +589,33 @@ for _p in P:
         if (_p["id"],_f["id"]) in _v: _f["checked"]=D3
     _p["checked"]=max(_f["checked"] for _f in _p["facts"])
 
-SH={'candy-ai': ('€9.99 first month, then €13.99/mo (EUR display)', '5 messages in total', '"EverAI"'), 'replika': ('$7.99–$14.99 monthly items (US App Store)', 'Free Use tier', 'Not documented'), 'nomi': ('$15.99/mo Standard (US App Store)', '50 messages per day', 'Not documented'), 'kindroid': ('$15.99/mo (US App Store); web usually cheaper', 'One-time preview, then read-only', 'Not documented'), 'onlyfans': ('Creator-set: $4.99–$50/mo, or free pages', 'Free creator pages exist', '"OnlyFans", "OF" or "OnlyFans.com"'), 'fansly': ('Creator-set, charged in USD', 'Free following', 'Not documented'), 'fanvue': ('Creator-set, billed in local currency', 'Creator trials with 24h reminder', '"FANVUE" or "SHIFT HOLDINGS LTD"'), 'loyalfans': ('Creator-set; 30-day access per subscription', 'Free posts; card needed for trials', 'Not documented'), 'stripchat': ('Tokens; prices shown in your account, vary by country', 'Free to watch', 'Paymentico or another provider'), 'chaturbate': ('Supporter $19.95/mo; tokens bought separately', 'Not confirmed in official help', 'Not documented'), 'livejasmin': ('Credits; Premium from a 27.99-credit purchase', 'Free Chat area', '"JWSbill.com" or "CCbill.com"'), 'ashley-madison': ('Credit packages, $14.99–$249.99 (US App Store)', 'Daily Winks and Private Key requests', 'Discreet descriptor'), 'adultfriendfinder': ('Gold for 1, 3 or 12 months; price at checkout', 'Free sign-up', '"FFNHelp.com*FRIENDF"'), 'feeld': ('Majestic $29.99 per 30 days (US App Store)', 'Core features free', 'Not documented')}
+# Facts added by hand on 2026-12-06 (tools/facts_2026-12-06.json), now authored here so build_data.py stays the source of truth.
+U.update({"am_gplay":"https://play.google.com/store/apps/details?id=com.ashleymadison.mobile&hl=en_US",
+ "am_settlement":"https://ag.ny.gov/press-release/2016/ag-schneiderman-announces-175-million-settlement-owner-ashleymadisoncom-joint"})
+addf("ashley-madison",
+ F("appstore","The US App Store lists the Ashley Madison app as free with in-app purchases, rated 18+, with 4.1 stars from 79K ratings (read 6 Dec 2026). The listing names Discreet Match, Stealth Mode for iOS, private photo masking, discreet billing, profile verification and report and block tools.","am_as",d="2026-12-06"),
+ F("gplay","Google Play lists the Ashley Madison app as free with in-app purchases, rated 18+ (USK), with 2.3 stars from 21.4K reviews and 1M+ downloads (read 6 Dec 2026). The listing says card charges appear as \"AMDA\" rather than Ashley Madison unless the bank or card company changes it.","am_gplay",d="2026-12-06"),
+ F("settlement","In December 2016 the owner of AshleyMadison.com settled with the FTC and 13 states plus the District of Columbia over the July 2015 hack that exposed member data. The investigation found lax security, misleading security claims, an incomplete \"Full Delete\" option and fake female \"engager profiles\" used to sell credits. The owner paid $1,657,000 immediately (the rest of a $17.5 million judgment was suspended) and agreed to a stronger data-security program and not to create fake profiles.","am_settlement",d="2026-12-06"),
+)
+for _f in PL("fansly")["facts"]:
+    if _f["id"] in ("inactive","secure"): _f["checked"]=max(_f["checked"],"2026-12-01")
+
+# Monthly refresh 2027-01-01: facts re-read against their official source today (see tools/verified_2027-01-01.json).
+# Facts whose source could not be read today (OnlyFans help SPA, Ashley Madison help center 403, LiveJasmin FAQ/home, AFF/LoyalFans homepages) keep their previous check date.
+setf("candy-ai","price","Premium shown in EUR on 1 Jan 2027 (viewed from Germany): 12 months at €3.99/month, 3 months at €8.99/month, or 1 month at €9.99 for the first month, then €13.99/month.")
+setf("ashley-madison","iap","US App Store in-app purchases (top items listed on 1 Jan 2027): Introductory Package at $71.99 or $84.99; Premium Package at $104.99 or $120.99; Elite Package at $149.99, $186.99 or $197.99; Ultimate Package $249.99; 50 Credit Promo $14.99; Ashley Madison Preferred $32.99. Apple does not show how many credits each item contains.")
+setf("ashley-madison","appstore","The US App Store lists the Ashley Madison app as free with in-app purchases, rated 18+, with 4.1 stars from 80K ratings (read 1 Jan 2027). The listing names Discreet Match, Stealth Mode for iOS, private photo masking, discreet billing, profile verification and report and block tools.")
+setf("ashley-madison","gplay","Google Play lists the Ashley Madison app as free with in-app purchases, rated 18+ (USK), with 2.3 stars from 21.4K reviews and 1M+ downloads (read 1 Jan 2027). The listing says card charges appear as \"AMDA\" rather than Ashley Madison unless the bank or card company changes it.")
+setf("fanvue","pay","Accepted: Visa and Mastercard (credit/debit, including Visa or Mastercard gift/prepaid cards), Apple Pay, Google Pay, PIX (Brazil), Wallet credits (top-up by card, Apple Pay or crypto) and PayPal for tips, paid posts, paid messages, media links and Wallet top-ups. Not accepted: Discover, Zelle, Cash App, bank transfers or direct debit, store gift cards.")
+setf("fanvue","currency","Fans in the US, UK, eurozone or Brazil are charged in their local currency; the bank converts the payment and may add a currency-exchange fee.")
+setf("stripchat","deactivate","Accounts can be deleted under Settings and Privacy > Delete Account; the account becomes inactive at once, can be reactivated until it is permanently deleted, and all data is deleted automatically after 18 months.")
+_v4={tuple(k) for k in _V4["platforms"]}
+for _p in P:
+    for _f in _p["facts"]:
+        if (_p["id"],_f["id"]) in _v4: _f["checked"]=D4
+    _p["checked"]=max(_f["checked"] for _f in _p["facts"])
+
+SH={'candy-ai': ('€9.99 first month, then €13.99/mo (EUR display)', '5 messages in total', '"EverAI"'), 'replika': ('$7.99–$14.99 monthly items (US App Store)', 'Free Use tier', 'Not documented'), 'nomi': ('$15.99/mo Standard (US App Store)', '50 messages per day', 'Not documented'), 'kindroid': ('$15.99/mo (US App Store); web usually cheaper', 'One-time preview, then read-only', 'Not documented'), 'onlyfans': ('Creator-set: $4.99–$50/mo, or free pages', 'Free creator pages exist', '"OnlyFans", "OF" or "OnlyFans.com"'), 'fansly': ('Creator-set, charged in USD', 'Free following', 'Not documented'), 'fanvue': ('Creator-set; local currency in the US, UK, eurozone and Brazil', 'Creator trials with 24h reminder', '"FANVUE" or "SHIFT HOLDINGS LTD"'), 'loyalfans': ('Creator-set; 30-day access per subscription', 'Free posts; card needed for trials', 'Not documented'), 'stripchat': ('Tokens; prices shown in your account, vary by country', 'Free to watch', 'Paymentico or another provider'), 'chaturbate': ('Supporter $19.95/mo; tokens bought separately', 'Not confirmed in official help', 'Not documented'), 'livejasmin': ('Credits; Premium from a 27.99-credit purchase', 'Free Chat area', '"JWSbill.com" or "CCbill.com"'), 'ashley-madison': ('Credit packages, $14.99–$249.99 (US App Store)', 'Daily Winks and Private Key requests', 'Discreet descriptor'), 'adultfriendfinder': ('Gold for 1, 3 or 12 months; price at checkout', 'Free sign-up', '"FFNHelp.com*FRIENDF"'), 'feeld': ('Majestic $29.99 per 30 days (US App Store)', 'Core features free', 'Not documented')}
 for p in P: p["price_short"],p["free_short"],p["billing_short"]=SH[p["id"]]
 def r05(x): return round(x*2)/2
 rows=[]
@@ -611,7 +654,7 @@ if os.path.exists(_ap):  # keep real affiliate URLs already entered by hand
     _old=json.load(open(_ap)).get("links",{})
     for k,v in aff["links"].items():
         if k in _old: v.update({x:_old[k][x] for x in ("url","network","status","subid_param") if x in _old[k]})
-json.dump(aff,open(_ap,"w"),indent=2,ensure_ascii=False)
+json.dump(aff,open(_ap,"w"),indent=2,ensure_ascii=False); open(_ap,"a").write("\n")
 for c in ["ai","fan","cam","dating"]:
     print(c,[(p["name"],p["score"],p["breakdown"],f'{p["signals_met"]}/{p["signals_total"]}') for p in sorted(P,key=lambda x:-x["score"]) if p["category"]==c])
 print("facts:",sum(len(p["facts"]) for p in P))

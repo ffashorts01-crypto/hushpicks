@@ -7,55 +7,55 @@
         "id": "free",
         "text": "Character.AI says it offers free, unlimited messaging to all users.",
         "source": "https://support.character.ai/hc/en-us/articles/55845963766555-C-ai-FAQ",
-        "checked": "2026-11-29"
+        "checked": "2027-01-01"
       },
       {
         "id": "plus",
         "text": "c.ai+ adds skipping waiting rooms, faster replies (about 2–3x), a members' community channel and a badge; the help page says reply content is the same as on the free plan.",
         "source": "https://support.character.ai/hc/en-us/articles/55845963766555-C-ai-FAQ",
-        "checked": "2026-11-29"
+        "checked": "2027-01-01"
       },
       {
         "id": "pay",
         "text": "c.ai+ can be paid by credit card, Apple Pay or Google Pay and cancelled from your profile.",
         "source": "https://support.character.ai/hc/en-us/articles/55845963766555-C-ai-FAQ",
-        "checked": "2026-11-29"
+        "checked": "2027-01-01"
       },
       {
         "id": "lite",
         "text": "(c.ai) lite sits between free and c.ai+: a daily amount of premium chat-style messages, fewer ads, 30 memory pins instead of 15 and chat customization; c.ai+ has no ads and unlimited premium chats.",
         "source": "https://support.character.ai/hc/en-us/articles/56173313531675-About-c-ai-lite",
-        "checked": "2026-11-29"
+        "checked": "2027-01-01"
       },
       {
         "id": "iap",
-        "text": "US App Store in-app purchases: Character.AI+ at $9.99 and $94.99, Character.AI Lite at $4.99, Charms packs from $0.99 to $99.99.",
+        "text": "US App Store in-app purchases: Character.AI+ at $9.99 and $94.99, Character.AI Lite at $4.99 and $2.49, Charms packs from $0.99 to $99.99.",
         "source": "https://apps.apple.com/us/app/character-ai-chat-talk-text/id1671705818",
-        "checked": "2026-11-29"
+        "checked": "2027-01-01"
       },
       {
         "id": "app",
         "text": "The iOS app is sold by Character Technologies, Inc. and rated 18+ in the US App Store.",
         "source": "https://apps.apple.com/us/app/character-ai-chat-talk-text/id1671705818",
-        "checked": "2026-11-29"
+        "checked": "2027-01-01"
       },
       {
         "id": "nsfw",
         "text": "Pornographic content is against Character.AI's terms of service, and the help center says it will not be supported in the future.",
         "source": "https://support.character.ai/hc/en-us/articles/15063955587611-What-about-NSFW",
-        "checked": "2026-11-29"
+        "checked": "2027-01-01"
       },
       {
         "id": "memory",
         "text": "Characters have a limited conversation context, so they can appear to forget things not mentioned recently.",
         "source": "https://support.character.ai/hc/en-us/articles/15063870278171-Why-do-Characters-forget-things",
-        "checked": "2026-11-29"
+        "checked": "2027-01-01"
       },
       {
         "id": "export",
         "text": "You can export your data and chats from Profile settings on the web and in the app.",
         "source": "https://support.character.ai/hc/en-us/articles/30299431702555-How-do-I-export-all-my-data-How-can-I-export-my-chats",
-        "checked": "2026-11-29"
+        "checked": "2027-01-01"
       }
     ]
   },
@@ -64,16 +64,40 @@
     "home": "https://www.camsoda.com/",
     "facts": [
       {
-        "id": "packages",
-        "text": "CamSoda lists five token packages: 100 tokens for $9.99, 210 for $19.99, 550 for $49.99, 1205 for $99.99 and 3100 for $249.99; tokens are worth $0.05 to models.",
-        "source": "https://camsoda.zendesk.com/hc/en-us/articles/47005742992915-How-much-is-a-token-and-what-are-the-token-packages-available",
-        "checked": "2026-12-06"
+        "id": "ageverify",
+        "text": "Where local law requires it, CamSoda shows a censored site until you verify your age; methods, which vary by location, are a free credit-card check, Fast Face Scan, ID check, Yoti Digital ID or a Live ID Check with an agent. CamSoda says it does not keep ID documents or face scans once verification is complete.",
+        "source": "https://camsoda.zendesk.com/hc/en-us/articles/58469607788947-Age-Verification-Requirements-Methods-Troubleshooting",
+        "checked": "2027-01-01"
       },
       {
-        "id": "ageverify",
-        "text": "Where local law requires it, CamSoda asks you to verify your age after sign-up; options (availability varies by location) are a free credit-card check, face scan, ID check, Yoti Digital ID or a live ID check.",
-        "source": "https://camsodamodelsupport.zendesk.com/hc/en-us/articles/49691953860627-Why-do-I-need-to-age-verify-myself-to-access-CamSoda",
-        "checked": "2026-12-06"
+        "id": "premium",
+        "text": "Basic membership is free. CamSoda Premium costs $19.95 a month, renews monthly until cancelled and adds ad-free browsing, private messaging, adding friends, invisible mode, tip volume control and a one-time bonus of 200 free tokens.",
+        "source": "https://camsoda.zendesk.com/hc/en-us/articles/58469536529171-Membership-Upgrading-to-Premium-Membership-Benefits",
+        "checked": "2027-01-01"
+      },
+      {
+        "id": "packs",
+        "text": "Tokens are bought by choosing a package in the Add Tokens window. Some packages include bonus tokens already counted in the advertised amount, for example 200 tokens (5% bonus), 550 tokens (17% bonus) and 800 tokens (20% bonus).",
+        "source": "https://camsoda.zendesk.com/hc/en-us/articles/58469543166611-Billing-Purchasing-Tokens-Accepted-Payment-Methods-Declined-Purchases",
+        "checked": "2027-01-01"
+      },
+      {
+        "id": "pay",
+        "text": "Payment options include most major credit and debit cards, PayPal, cryptocurrency, money orders and US retail gift cards, depending on account and region; checks and Cash App are not accepted. Crypto and gift-card purchases can take up to 24 hours to arrive.",
+        "source": "https://camsoda.zendesk.com/hc/en-us/articles/58469543166611-Billing-Purchasing-Tokens-Accepted-Payment-Methods-Declined-Purchases",
+        "checked": "2027-01-01"
+      },
+      {
+        "id": "refund",
+        "text": "Requests for a money refund on token purchases, including unused tokens, are reviewed case by case by customer support; approval is not guaranteed.",
+        "source": "https://camsoda.zendesk.com/hc/en-us/articles/58663471785107-Monetary-Refunds-Token-Purchases-Unused-Tokens-Money-Back",
+        "checked": "2027-01-01"
+      },
+      {
+        "id": "cancel",
+        "text": "Premium is cancelled under Membership Settings > Cancel Membership; the perks stay active until the subscription expires, and a confirmation email is sent.",
+        "source": "https://camsoda.zendesk.com/hc/en-us/articles/58469543680787-Membership-Canceling-Premium-or-Fan-Club-Subscriptions",
+        "checked": "2027-01-01"
       }
     ]
   }

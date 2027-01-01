@@ -1,49 +1,49 @@
 {
   "platform": "loyalfans",
   "name": "LoyalFans",
-  "checked": "2026-12-01",
+  "checked": "2027-01-01",
   "facts": [
     {
       "id": "signup",
       "text": "Fan accounts are free to create; sign-up asks you to confirm you are 18+.",
       "source": "https://loyalfans.zendesk.com/hc/en-us/articles/9454876274204-How-to-sign-up-for-LoyalFans-com",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "sub",
       "text": "A subscription gives 30 days of access to a creator's timeline, including subscriber-only posts as well as free posts.",
       "source": "https://loyalfans.zendesk.com/hc/en-us/articles/9455788025244-What-do-you-get-with-a-subscription",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "trials",
       "text": "Free trials need a registered card; a 10-cent test charge is made and refunded.",
       "source": "https://loyalfans.zendesk.com/hc/en-us/articles/9455895732380-Free-Trials-Discounted-Subscriptions-and-Bundles",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "bundles",
       "text": "Creators may offer 3, 6 or 12-month bundles that renew for the same length unless cancelled.",
       "source": "https://loyalfans.zendesk.com/hc/en-us/articles/9455895732380-Free-Trials-Discounted-Subscriptions-and-Bundles",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "cancel",
       "text": "Active subscriptions can be cancelled from the subscribed list or the creator's timeline.",
       "source": "https://loyalfans.zendesk.com/hc/en-us/articles/9455677313820-How-to-cancel-a-subscription",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "store",
       "text": "A video store sells streaming and downloadable clips; not all creators allow downloads.",
       "source": "https://loyalfans.zendesk.com/hc/en-us/articles/9455997880348-Video-Store-Streaming-Downloads-and-Discounts",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "av",

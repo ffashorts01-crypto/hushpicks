@@ -92,7 +92,7 @@
         "Keine offizielle iOS-App im US App Store gefunden"
       ],
       "facts": {
-        "price": "Premium am 29. November 2026 in EUR angezeigt (Aufruf aus Deutschland): 12 Monate zu 3,99 €/Monat, 3 Monate zu 8,99 €/Monat oder 1 Monat zu 9,99 € im ersten Monat, danach 13,99 €/Monat.",
+        "price": "Premium am 1. Januar 2027 in EUR angezeigt (Aufruf aus Deutschland): 12 Monate zu 3,99 €/Monat, 3 Monate zu 8,99 €/Monat oder 1 Monat zu 9,99 € im ersten Monat, danach 13,99 €/Monat.",
         "paid": "Bezahlte Tarife enthalten unbegrenzten Chat und 100 Tokens pro Monat; Jahresabos erhalten die 100 Tokens monatlich, nicht auf einmal.",
         "plus": "Premium Plus nennt 330 Tokens pro Monat, 20 Speicherplätze, 5 Chat-Klone und 10 % Bonus-Tokens auf Aufladungen bei Quartals- und Jahrestarifen.",
         "free": "Kostenlose Nutzerinnen und Nutzer können insgesamt 5 Nachrichten an alle Figuren senden, eine eigene Figur anlegen und ein Bild erzeugen.",
@@ -275,7 +275,7 @@
     "fanvue": {
       "tagline": "Creator-Abo-Plattform, die auch gekennzeichnete KI-Creatorinnen und -Creator aufnimmt.",
       "best_for": "Fans, die klare Verlängerungsregeln, Abrechnung in Landeswährung und Zahlungsmöglichkeiten außer Karten wollen.",
-      "price_short": "Vom Creator festgelegt, Abrechnung in Landeswährung",
+      "price_short": "Vom Creator festgelegt; Landeswährung in USA, UK, Eurozone und Brasilien",
       "free_short": "Creator-Tests mit Erinnerung 24 Stunden vorher",
       "billing_short": "„FANVUE“ oder „SHIFT HOLDINGS LTD“",
       "pros": [
@@ -287,7 +287,7 @@
       "cons": [
         "Meist nicht erstattungsfähig; Erstattungen im Einzelfall",
         "Transaktionsgebühr und MwSt. können auf den Creator-Preis aufgeschlagen werden",
-        "Kein PayPal",
+        "PayPal nur für Trinkgelder, bezahlte Posts und Nachrichten sowie Wallet-Aufladungen vorgesehen",
         "KI-Accounts stehen neben menschlichen; prüfe das KI-Kennzeichen"
       ],
       "facts": {
@@ -295,8 +295,8 @@
         "bundles": "Manche Accounts bieten 3-, 6- oder 12-Monats-Bundles zum Vorzugspreis, im Voraus bezahlt.",
         "reminder": "Fanvue mailt 24 Stunden, bevor ein Gratis-Test zum bezahlten Abo wird.",
         "pricechange": "Bei einer Preisanpassung stimmst du dem neuen Preis zu oder die automatische Verlängerung wird ausgeschaltet; der Preis steigt nie ohne Zustimmung.",
-        "currency": "Fans werden in ihrer Landeswährung belastet.",
-        "pay": "Akzeptiert: Visa und Mastercard (Kredit/Debit), Apple Pay, Google Pay, PIX (Brasilien) und Wallet-Guthaben (Aufladung per Karte, Apple Pay oder Krypto). Nicht akzeptiert: PayPal, Discover, Überweisungen.",
+        "currency": "Fans in den USA, in Großbritannien, in der Eurozone oder in Brasilien zahlen in ihrer Landeswährung; die Bank rechnet um und kann eine Wechselkursgebühr berechnen.",
+        "pay": "Akzeptiert: Visa und Mastercard (Kredit/Debit, auch Visa- oder Mastercard-Geschenk-/Prepaidkarten), Apple Pay, Google Pay, PIX (Brasilien), Wallet-Guthaben (Aufladung per Karte, Apple Pay oder Krypto) sowie PayPal für Trinkgelder, bezahlte Posts, bezahlte Nachrichten, Medienlinks und Wallet-Aufladungen. Nicht akzeptiert: Discover, Zelle, Cash App, Überweisung oder Lastschrift, Geschenkkarten von Geschäften.",
         "statement": "Alle Belastungen erscheinen als „FANVUE“ oder „SHIFT HOLDINGS LTD“, ohne Creator-Namen.",
         "ppv": "Pay-per-View-Käufe bleiben nach dem Ende eines Abos zugänglich, sofern sie nicht gelöscht werden.",
         "ai": "In der Bio kann ein KI-Kennzeichen stehen; originale KI-Creatorinnen und -Creator sind auf der Plattform willkommen.",
@@ -362,7 +362,7 @@
         "refund": "Erstattungsanträge müssen innerhalb von 48 Stunden nach dem strittigen Ereignis eingehen; Private Shows über 5 Minuten sind nicht vollständig erstattungsfähig.",
         "descriptor": "Kartenbelastungen können unter Paymentico oder einem anderen Zahlungsanbieter statt unter Stripchat erscheinen.",
         "cards": "Visa, Mastercard, Maestro, Discover, Diners Club und JCB werden akzeptiert, einschließlich Prepaid- und virtueller Karten.",
-        "deactivate": "Konten können unter Settings and Privacy deaktiviert werden; die endgültige Löschung ist ein eigener Vorgang.",
+        "deactivate": "Konten lassen sich unter Settings and Privacy > Delete Account löschen; das Konto ist sofort inaktiv, kann bis zur endgültigen Löschung reaktiviert werden, und alle Daten werden nach 18 Monaten automatisch gelöscht.",
         "twofa": "Zwei-Faktor-Authentifizierung ist für Nutzerkonten verfügbar.",
         "av": "Wo es das lokale Recht verlangt, bleiben explizite Streams unscharf, bis du dein Alter per Video-Selfie, Ausweis oder einem anderen Weg über einen Partner bestätigst; Stripchat sagt, es erhalte nur das Bestehen-Ergebnis.",
         "paymethods": "Je nach Land kannst du Tokens per Karte, PayPal, paysafecard, Alipay/UPI, Sofort, Mobilfunkrechnung, Gutscheinkarten oder Kryptowährung kaufen.",
@@ -453,7 +453,7 @@
       "facts": {
         "credits": "Ashley Madison hat keine Gratis-Tests; neuen Mitgliedern wird ein Introductory Package mit 100 Credits angeboten.",
         "freeperks": "Tägliche kostenlose Winks, tägliche kostenlose Private-Key-Anfragen, unbegrenzte Favorites und Zugang zu Discover sind für Mitglieder enthalten.",
-        "iap": "In-App-Käufe im US App Store (wichtigste Einträge am 29. November 2026): Introductory Package zu 41,99, 69,99, 71,99, 84,99, 89,99 oder 93,99 USD; Premium Package zu 99,99, 104,99 oder 120,99 USD; Mobile Access 19,99 USD. Apple zeigt nicht, wie viele Credits jeder Artikel enthält.",
+        "iap": "In-App-Käufe im US App Store (wichtigste Einträge am 1. Januar 2027): Introductory Package zu 71,99 oder 84,99 USD; Premium Package zu 104,99 oder 120,99 USD; Elite Package zu 149,99, 186,99 oder 197,99 USD; Ultimate Package 249,99 USD; 50 Credit Promo 14,99 USD; Ashley Madison Preferred 32,99 USD. Apple zeigt nicht, wie viele Credits jeder Artikel enthält.",
         "descriptor": "Kartenbelastungen nutzen einen diskreten Buchungstext ohne den Namen Ashley Madison; Apple Pay, Google Pay oder iTunes können den Namen zeigen, und Banken können ihn überschreiben.",
         "pay": "Akzeptiert: gängige Kreditkarten (einschließlich Prepaid), PayPal, Google Pay (USA) und Money Orders (USA/Kanada); Karten Dritter sind nicht erlaubt.",
         "refunds": "Käufe sind in der Regel endgültig; ungenutzte Abo-Zeit wird nicht erstattet, gesetzliche Widerrufsrechte gelten aber dort, wo sie vorgesehen sind.",
@@ -466,8 +466,8 @@
         "topup": "Auto-Credit Top-Up füllt Credits nach, wenn das Guthaben auf 12 oder weniger fällt, mit dem zuletzt gekauften Paket (dem 200-Credit-Paket, wenn zuvor das Introductory Package mit 100 Credits gekauft wurde).",
         "collect": "Eine Collect Message lässt die empfangende Person die Credits zahlen, um zu lesen und zu antworten, sofern sie zustimmt.",
         "refunddetail": "App-Store-Käufe werden nur über Apple erstattet; e-Transfers und Money Orders sind nicht erstattungsfähig; wo eine gesetzliche Widerrufsfrist gilt, geht eine anteilige Erstattung an eine erstattungsfähige Zahlungsmethode wie eine Karte.",
-        "appstore": "Der US App Store listet die Ashley-Madison-App als kostenlos mit In-App-Käufen, ab 18, mit 4,1 Sternen aus 79 Tsd. Bewertungen (gelesen am 6. Dez. 2026). Die Beschreibung nennt Discreet Match, Stealth Mode für iOS, Foto-Maskierung, diskrete Abrechnung, Profilverifizierung sowie Melde- und Blockierfunktionen.",
-        "gplay": "Google Play listet die Ashley-Madison-App als kostenlos mit In-App-Käufen, ab 18 (USK), mit 2,3 Sternen aus 21,4 Tsd. Bewertungen und über 1 Mio. Downloads (gelesen am 6. Dez. 2026). Laut Eintrag erscheinen Kartenbelastungen als „AMDA“ statt Ashley Madison, sofern Bank oder Kartenfirma das nicht ändern.",
+        "appstore": "Der US App Store listet die Ashley-Madison-App als kostenlos mit In-App-Käufen, ab 18, mit 4,1 Sternen aus 80 Tsd. Bewertungen (gelesen am 1. Jan. 2027). Die Beschreibung nennt Discreet Match, Stealth Mode für iOS, Foto-Maskierung, diskrete Abrechnung, Profilverifizierung sowie Melde- und Blockierfunktionen.",
+        "gplay": "Google Play listet die Ashley-Madison-App als kostenlos mit In-App-Käufen, ab 18 (USK), mit 2,3 Sternen aus 21,4 Tsd. Bewertungen und über 1 Mio. Downloads (gelesen am 1. Jan. 2027). Laut Eintrag erscheinen Kartenbelastungen als „AMDA“ statt Ashley Madison, sofern Bank oder Kartenfirma das nicht ändern.",
         "settlement": "Im Dezember 2016 einigte sich der Eigentümer von AshleyMadison.com mit der FTC sowie 13 Bundesstaaten und dem District of Columbia wegen des Hacks vom Juli 2015, bei dem Mitgliederdaten offengelegt wurden. Die Untersuchung fand lasche Sicherheit, irreführende Sicherheitsversprechen, eine unvollständige „Full Delete“-Option und gefälschte weibliche „Engager-Profile“, mit denen Credits verkauft wurden. Der Eigentümer zahlte sofort 1.657.000 USD (der Rest eines Urteils über 17,5 Mio. USD wurde ausgesetzt) und sagte ein stärkeres Datensicherheitsprogramm und den Verzicht auf Fake-Profile zu."
       }
     },

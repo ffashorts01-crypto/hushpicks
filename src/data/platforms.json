@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-01",
+  "checked": "2027-01-01",
   "checked_full": "2026-11-28",
   "criteria": [
     {
@@ -263,7 +263,7 @@
           "scale"
         ]
       },
-      "checked": "2026-12-01",
+      "checked": "2027-01-01",
       "price_short": "€9.99 first month, then €13.99/mo (EUR display)",
       "free_short": "5 messages in total",
       "billing_short": "\"EverAI\"",
@@ -281,129 +281,129 @@
       "facts_file": "src/data/facts/candy-ai.json",
       "fact_index": {
         "price": {
-          "text": "Premium shown in EUR on 1 Dec 2026 (viewed from Germany): 12 months at €3.99/month, 3 months at €8.99/month, or 1 month at €9.99 for the first month, then €13.99/month.",
+          "text": "Premium shown in EUR on 1 Jan 2027 (viewed from Germany): 12 months at €3.99/month, 3 months at €8.99/month, or 1 month at €9.99 for the first month, then €13.99/month.",
           "source": "https://candy.ai/subscriptions",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "paid": {
           "text": "Paid plans include unlimited chat and 100 tokens per month; yearly subscribers receive their 100 tokens monthly, not all at once.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/44102896051481-What-can-I-do-as-a-paid-user",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "plus": {
           "text": "Premium Plus lists 330 tokens per month, 20 memory slots, 5 chat clones and 10% bonus tokens on top-ups for quarterly and yearly plans.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/55659274151961-What-is-Premium-Plus",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "free": {
           "text": "Free users can send up to 5 messages in total (across all characters), create one custom character and generate one image.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/44221410602649-What-can-I-do-as-a-free-user",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "tokens": {
           "text": "Tokens pay for image and video generation, creating a custom AI, listening to voice messages, voice calls (beta) and private content packs.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/44107152413721-What-can-I-do-with-tokens",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "refund": {
           "text": "Refunds can generally be requested within 24 hours of payment if no more than 20 tokens were used; only card payments qualify.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/31412767929881-Am-I-eligible-for-a-refund",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "billing": {
           "text": "Card statements show the charge as \"EverAI\".",
           "source": "https://everai.zendesk.com/hc/en-us/articles/37774302428057-What-s-the-charge-in-the-billing-statement",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "pay": {
           "text": "Accepted payment methods include credit and debit cards, cryptocurrency, Apple Pay, Google Pay and bank transfer (Volt, Pix).",
           "source": "https://everai.zendesk.com/hc/en-us/articles/37064851811737-What-are-the-accepted-payment-methods",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "delete": {
           "text": "Accounts can be deleted in Settings (\"Danger Zone\"); some data is kept for legally mandated periods.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/44221693958169-How-can-I-delete-my-account-with-you",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "cancel": {
           "text": "Cancelling stops renewals and Premium stays active to the end of the billing period; a refund is a separate request.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/63174958446617-Does-Canceling-My-Subscription-Automatically-Give-Me-a-Refund",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "scale": {
           "text": "The subscription page states \"Trusted by 50M Users\" (self-reported).",
           "source": "https://candy.ai/subscriptions",
-          "checked": "2026-11-29"
+          "checked": "2027-01-01"
         },
         "operator": {
           "text": "Candy AI is operated by EverAI Limited, registered in Malta under company number C107181.",
           "source": "https://candy.ai/terms-of-service",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "cancelhow": {
           "text": "You cancel under My Profile > Settings > Unsubscribe.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/31412787067289-How-do-I-cancel-my-subscription",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "nopause": {
           "text": "Subscriptions cannot be paused, only cancelled.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/58410808564633-Can-I-pause-my-subscription",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "euwithdraw": {
           "text": "EU and UK residents may withdraw within 14 days of the first purchase; the refund is reduced in proportion to what was already used, and the right does not apply to renewals.",
           "source": "https://candy.ai/terms-of-service",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "tokenrefund": {
           "text": "Separately bought token packages can be refunded only within 24 hours, only if unused and only for card payments.",
           "source": "https://candy.ai/terms-of-service",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "tokensterms": {
           "text": "The Terms of Service say unused tokens expire when a cancelled subscription ends and do not carry over to a new subscription.",
           "source": "https://candy.ai/terms-of-service",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "tokenshelp": {
           "text": "A help-center article says cancelling does not delete your token balance, which stays on the account but is hidden while you are on the free plan.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/61543100180121-Do-I-lose-my-content-and-tokens-after-I-cancel-my-subscription-and-my-account-goes-back-to-the-Free-service",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "topup": {
           "text": "Extra tokens can be bought at any time from the tokens page.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/44222011761305-What-if-I-run-out-of-tokens-before-the-end-of-the-month",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "proactive": {
           "text": "Characters in \"Realistic\" chat mode can send photos, voice notes and videos without being asked; this can be switched off in the chat.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/61541831061145-Why-does-my-AI-proactively-send-photos-voice-notes-and-videos-even-if-I-didn-t-request-them",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "persona": {
           "text": "\"Create Your Persona\" lets you describe yourself so characters refer to you consistently.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/64284894876313-What-is-Create-Your-Persona",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "norecover": {
           "text": "Deleted conversations cannot be recovered.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/59631283142041-Can-I-recover-accidentally-deleted-conversations",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "delmedia": {
           "text": "Generated images and videos can be deleted one by one from the Collection.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/64284254089497-How-can-I-delete-images-and-videos-I-generated",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "delcancel": {
           "text": "Deleting the account before the renewal date also cancels an active subscription.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/48427415348761-I-ve-deleted-my-account-Why-do-you-keep-on-charging-me",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "langs": {
           "text": "The site officially supports English and French.",
           "source": "https://everai.zendesk.com/hc/en-us/articles/59118716494233-Can-Candy-ai-be-used-in-Japanese-or-French",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         }
       }
     },
@@ -508,7 +508,7 @@
         "C1": null,
         "C2": null
       },
-      "checked": "2026-12-01",
+      "checked": "2027-01-01",
       "price_short": "$7.99–$14.99 monthly items (US App Store)",
       "free_short": "Free Use tier",
       "billing_short": "Not documented",
@@ -528,47 +528,47 @@
         "plans": {
           "text": "Replika offers Free Use plus three paid programs: Pro, Ultra and Platinum. Prices are shown in the app and the relevant store.",
           "source": "https://help.replika.com/hc/en-us/articles/39551043419149-Choosing-a-Subscription",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "iap": {
           "text": "The US App Store lists in-app price points of $7.99 and $14.99 (monthly items), $49.99 and $69.99 (annual items) and \"Replika Platinum\" at $89.99; Apple does not label which item belongs to which tier.",
           "source": "https://apps.apple.com/us/app/replika-ai-companion-chat/id1158555867",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "pro": {
           "text": "Pro unlocks relationship status, premium activities, selfies, image generation, voice messaging, background calls, daily gems and premium voices.",
           "source": "https://help.replika.com/hc/en-us/articles/39551043419149-Choosing-a-Subscription",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "ultra": {
           "text": "Ultra adds smarter replies, self-reflections and the ability to save memories and see which are used; it is sold as an annual plan.",
           "source": "https://help.replika.com/hc/en-us/articles/37292892831885-What-is-Replika-Ultra",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "refund": {
           "text": "No refunds for partial-month periods; subscriptions can be changed or cancelled only through the marketplace where they were bought.",
           "source": "https://help.replika.com/hc/en-us/articles/39551043419149-Choosing-a-Subscription",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "delete": {
           "text": "Accounts can be deleted in the app or at my.replika.com; deletion is permanent.",
           "source": "https://help.replika.com/hc/en-us/articles/115001095932-How-do-I-delete-my-account",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "retention": {
           "text": "While an account is open, text history is kept for 24 months and photos, videos and voice messages for 12 months; profile data is deleted within 60 days after the account is deleted.",
           "source": "https://replika.com/legal/privacy/en",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "app": {
           "text": "Official iOS app by Luka, Inc., rated 18+ in the US App Store; avatar customization and image generation are listed features.",
           "source": "https://apps.apple.com/us/app/replika-ai-companion-chat/id1158555867",
-          "checked": "2026-11-29"
+          "checked": "2027-01-01"
         },
         "prodetail": {
           "text": "Replika Pro lets you set the relationship status to Romantic Partner, unblurs romantic selfies, and adds voice messages, background calls, roleplay in voice and AR calls and premium voices.",
           "source": "https://help.replika.com/hc/en-us/articles/360032500052-What-is-Replika-Pro",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         }
       }
     },
@@ -664,7 +664,7 @@
         "C1": null,
         "C2": null
       },
-      "checked": "2026-12-01",
+      "checked": "2027-01-01",
       "price_short": "$15.99/mo Standard (US App Store)",
       "free_short": "50 messages per day",
       "billing_short": "Not documented",
@@ -684,37 +684,37 @@
         "iap": {
           "text": "US App Store in-app purchases: Standard Plan $15.99, Standard Plan Quarterly $39.99, Standard Plan Yearly $99.99; Launch Plan Monthly $9.99 and Yearly $59.99; credit packs from $4.99 (40 credits) to $99.99 (1,800 credits).",
           "source": "https://apps.apple.com/us/app/nomi-ai-companion-with-a-soul/id6450270929",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "free": {
           "text": "Nomi's wiki describes an indefinite free plan with 50 messages per day.",
           "source": "https://wiki.nomi.ai/Does_Nomi_offer_refunds%3F",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "refund": {
           "text": "Payments are non-refundable except at Nomi's discretion; no refunds for unused time, partial months or downgrades.",
           "source": "https://nomi.ai/refund-policy/",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "downgrade": {
           "text": "After downgrading to free, one-on-one chats continue, while group chats, video creation, voice messages and calls become read-only.",
           "source": "https://nomi.ai/refund-policy/",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "cancel": {
           "text": "Subscriptions renew automatically; cancelling keeps benefits until the end of the period. Cancel where you bought it; deleting the app does not cancel. Web purchases are cancelled in the Subscription tab.",
           "source": "https://nomi.ai/cancellation-policy/",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "features": {
           "text": "App Store description lists short- and long-term memory, selfies, voice messages, group chat and customizable backstories.",
           "source": "https://apps.apple.com/us/app/nomi-ai-companion-with-a-soul/id6450270929",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "app": {
           "text": "iOS app sold by AI GLIMPSE INC, rated 18+ in the US App Store.",
           "source": "https://apps.apple.com/us/app/nomi-ai-companion-with-a-soul/id6450270929",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         }
       }
     },
@@ -814,7 +814,7 @@
         "C1": null,
         "C2": null
       },
-      "checked": "2026-12-01",
+      "checked": "2027-01-01",
       "price_short": "$15.99/mo (US App Store); web usually cheaper",
       "free_short": "One-time preview, then read-only",
       "billing_short": "Not documented",
@@ -834,47 +834,47 @@
         "iap": {
           "text": "US App Store in-app purchases: Kindroid Subscription $15.99, 3-month $42.99, yearly $159.99; Ultra add-on $28.99 and MAX add-on $68.99.",
           "source": "https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "checkout": {
           "text": "Kindroid's docs say the exact price for your country and platform is shown at checkout and buying on the web is usually cheaper than through app stores.",
           "source": "https://kindroid.ai/v2/docs/in-app-purchases/",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "trial": {
           "text": "New users can get a 3-day trial that needs a payment method and converts to a subscription unless cancelled; an email reminder is sent 1 day before it converts.",
           "source": "https://kindroid.ai/v2/docs/subscriptions/",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "nofree": {
           "text": "There is no ongoing free tier: each person gets one new-account preview (50 messages, or 15 in some regions, 5 selfies, 5,000 audio credits and up to 2 Kindroids), after which the account becomes read-only until subscribing.",
           "source": "https://kindroid.ai/v2/docs/subscriptions/",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "refund": {
           "text": "Refunds are considered case by case; generally all sales are final.",
           "source": "https://kindroid.ai/v2/docs/subscriptions/",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "cancel": {
           "text": "Web subscriptions are managed at Profile > Billing; app store subscriptions through the store.",
           "source": "https://kindroid.ai/v2/docs/subscriptions/",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "export": {
           "text": "Read-only accounts can still view, export and delete their content.",
           "source": "https://kindroid.ai/v2/docs/subscriptions/",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "features": {
           "text": "App Store description lists long-term memory, real-time voice calls, live video calls, AI selfies and fully customizable characters.",
           "source": "https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "app": {
           "text": "iOS app sold by Beautifully Incorporated, rated 18+ in the US App Store.",
           "source": "https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         }
       }
     },
@@ -1189,7 +1189,7 @@
         ],
         "C2": null
       },
-      "checked": "2026-12-01",
+      "checked": "2027-01-01",
       "price_short": "Creator-set, charged in USD",
       "free_short": "Free following",
       "billing_short": "Not documented",
@@ -1209,72 +1209,72 @@
         "follow": {
           "text": "Following creators is free; subscribing is paid, each creator sets perks and prices, and subscriptions auto-renew unless switched off.",
           "source": "https://help.fansly.com/en/articles/12313819-difference-between-following-and-subscribing",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "tiers": {
           "text": "Creators can offer multiple tiers; switching tiers starts the new tier at full price and forfeits remaining time on the old one.",
           "source": "https://help.fansly.com/en/articles/12314338-changing-subscription-tiers",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "renew": {
           "text": "Auto-renew is on by default and can be disabled per subscription; access continues to the end of the period.",
           "source": "https://help.fansly.com/en/articles/12314286-what-is-auto-renew",
-          "checked": "2026-11-29"
+          "checked": "2027-01-01"
         },
         "usd": {
           "text": "All purchases and tips are shown and processed in USD.",
           "source": "https://help.fansly.com/en/articles/10544591-what-currency-does-fansly-use",
-          "checked": "2026-11-29"
+          "checked": "2027-01-01"
         },
         "inactive": {
           "text": "An inactive status charge of $5 a month may be applied if your account has no activity for 12 consecutive months. The fee is deducted only from your Fansly Wallet, not from your saved payment method, and repeats monthly until the balance reaches $0 or you log back in.",
           "source": "https://help.fansly.com/en/articles/12328836-what-is-an-inactive-status-charge",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "av": {
           "text": "Age verification through Ondato (live selfie, sometimes ID) is required in the UK, Australia, Brazil and Germany and in several US states; Fansly receives only the confirmation.",
           "source": "https://help.fansly.com/en/articles/11845000-global-age-verification-requirement",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "fyp": {
           "text": "A personalised For You Page recommends creators beyond the ones you follow.",
           "source": "https://help.fansly.com/en/articles/12845175-how-can-i-find-new-content",
-          "checked": "2026-11-29"
+          "checked": "2027-01-01"
         },
         "collection": {
           "text": "Purchased media cannot be downloaded but stays viewable in your Media Collection.",
           "source": "https://help.fansly.com/en/articles/10544527-downloading-media-on-fansly",
-          "checked": "2026-11-29"
+          "checked": "2027-01-01"
         },
         "refund": {
           "text": "Purchases are generally final; a subscription may be refunded to your Fansly balance if a creator fails to deliver promised content and blocks you, and other cases can be sent to support for case-by-case review.",
           "source": "https://help.fansly.com/en/articles/10544590-requesting-a-refund",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "dispute": {
           "text": "To dispute a charge, email support with the transaction ID, date, amount and evidence; Fansly reviews each case.",
           "source": "https://help.fansly.com/en/articles/12314588-disputing-a-transaction",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "deals": {
           "text": "Creators can offer first-month promotions, private discount codes and multi-month plans paid upfront; promotions show the regular price that follows.",
           "source": "https://help.fansly.com/en/articles/12314521-special-subscription-deals",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "nostore": {
           "text": "Fansly says your payment details are not stored on Fansly and payments go through third-party processors; 2FA with an authenticator app is available.",
           "source": "https://help.fansly.com/en/articles/10544579-is-my-account-information-secure",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "length": {
           "text": "Most subscriptions run from calendar day to calendar day; the end date is shown at checkout and on your Subscriptions page.",
           "source": "https://help.fansly.com/en/articles/12314425-how-long-does-a-subscription-last",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "tipcontent": {
           "text": "Media bought directly stays in your Purchases collection; content received in return for a tip may not stay available.",
           "source": "https://help.fansly.com/en/articles/12314594-my-purchased-content",
-          "checked": "2026-11-29"
+          "checked": "2027-01-01"
         }
       }
     },
@@ -1329,7 +1329,7 @@
           ]
         },
         {
-          "text": "No PayPal",
+          "text": "PayPal listed only for tips, paid posts and messages and Wallet top-ups",
           "facts": [
             "pay"
           ]
@@ -1393,8 +1393,8 @@
         "C1": null,
         "C2": null
       },
-      "checked": "2026-12-01",
-      "price_short": "Creator-set, billed in local currency",
+      "checked": "2027-01-01",
+      "price_short": "Creator-set; local currency in the US, UK, eurozone and Brazil",
       "free_short": "Creator trials with 24h reminder",
       "billing_short": "\"FANVUE\" or \"SHIFT HOLDINGS LTD\"",
       "breakdown": {
@@ -1413,107 +1413,107 @@
         "cycle": {
           "text": "Subscriptions bill in 30-day cycles and renew automatically unless you cancel; renewal and trial end dates are listed under Settings > Payments & Subscriptions > Manage My Subscriptions. The subscribe pop-up shows the price, renewal cycle and any trial or discount terms.",
           "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "bundles": {
           "text": "Some creators offer 3, 6 or 12-month bundles paid upfront at a discount.",
           "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "reminder": {
           "text": "Fanvue emails fans 24 hours before a free trial converts to a paid subscription.",
           "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "pricechange": {
           "text": "When a creator changes price, fans either opt in to the new price or their auto-renewal is turned off; the price never rises without agreement.",
           "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "currency": {
-          "text": "Fans are billed in their local currency.",
+          "text": "Fans in the US, UK, eurozone or Brazil are charged in their local currency; the bank converts the payment and may add a currency-exchange fee.",
           "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "pay": {
-          "text": "Accepted: Visa and Mastercard (credit/debit), Apple Pay, Google Pay, PIX (Brazil) and Wallet credits (top-up by card, Apple Pay or crypto). Not accepted: PayPal, Discover, bank transfers.",
+          "text": "Accepted: Visa and Mastercard (credit/debit, including Visa or Mastercard gift/prepaid cards), Apple Pay, Google Pay, PIX (Brazil), Wallet credits (top-up by card, Apple Pay or crypto) and PayPal for tips, paid posts, paid messages, media links and Wallet top-ups. Not accepted: Discover, Zelle, Cash App, bank transfers or direct debit, store gift cards.",
           "source": "https://help.fanvue.com/en/articles/7860539-payment-methods-on-fanvue",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "statement": {
           "text": "All charges appear as \"FANVUE\" or \"SHIFT HOLDINGS LTD\", with no creator name.",
           "source": "https://help.fanvue.com/en/articles/10476796-how-does-fanvue-show-up-on-my-bank-statement",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "ppv": {
           "text": "Pay-per-view purchases stay accessible after a subscription ends unless the creator deletes them.",
           "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "ai": {
           "text": "Creator bios can carry an AI label; original AI creators are welcome on the platform.",
           "source": "https://help.fanvue.com/en/articles/7860795-how-do-fanvue-subscriptions-work",
-          "checked": "2026-11-28"
+          "checked": "2027-01-01"
         },
         "join": {
           "text": "Free to join; 18+ only.",
           "source": "https://www.fanvue.com/",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "refund": {
           "text": "Payments are generally non-refundable, but Fanvue reviews cases such as double charges, content you could not access, content clearly different from its description or an undelivered custom request, and replies within 5 business days.",
           "source": "https://help.fanvue.com/en/articles/7860540-can-i-get-a-refund",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "norefund": {
           "text": "Not refundable: renewals you did not cancel in time, trials that converted, tips, pay-per-view you accessed, and subscriptions to creators whose AI label was visible when you subscribed.",
           "source": "https://help.fanvue.com/en/articles/7860540-can-i-get-a-refund",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "chargeback": {
           "text": "Fanvue says raising a chargeback with your bank leads to the account being banned.",
           "source": "https://help.fanvue.com/en/articles/7860540-can-i-get-a-refund",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "cancel": {
           "text": "Cancel in Settings > Payments & Subscriptions > Manage My Subscriptions, by the day before renewal; access continues to the end of the paid period.",
           "source": "https://help.fanvue.com/en/articles/7860541-how-do-i-cancel-a-subscription",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "anon": {
           "text": "Fans get a random username and display name and never need a real name or photo; creators cannot see your email, card details or purchase history.",
           "source": "https://help.fanvue.com/en/articles/7860544-can-i-be-an-anonymous-fan-on-fanvue",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "aitag": {
           "text": "Every AI creator must show an AI tag in their bio, and every creator account, AI ones included, is tied to a verified person.",
           "source": "https://help.fanvue.com/en/articles/14290142-how-do-i-know-if-a-creator-is-ai",
-          "checked": "2026-11-29"
+          "checked": "2027-01-01"
         },
         "delete": {
           "text": "Fan accounts can be deleted in Settings > Account; active subscriptions end immediately and you have 30 days to request a copy of your data.",
           "source": "https://help.fanvue.com/en/articles/14186002-how-to-edit-or-delete-my-fan-account",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "av": {
           "text": "Age checks use an Ondato selfie (sometimes an ID) when you first view adult content in places that require it, currently including the UK, France, Germany, Italy, Ireland, Australia and some US states; Fanvue keeps only the result and date.",
           "source": "https://help.fanvue.com/en/articles/14184584-age-verification-on-fanvue",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "vat": {
           "text": "VAT or sales tax is added depending on where you live and shown before you pay; Fanvue's UK example turns a $10.00 price into $12.04 with a $0.20 transaction fee and 20% VAT.",
           "source": "https://help.fanvue.com/en/articles/7860519-vat-for-fans-what-it-is-and-when-you-pay-it",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "twofa": {
           "text": "Optional two-factor authentication with an authenticator app.",
           "source": "https://help.fanvue.com/en/articles/17505253-two-factor-authentication-2fa",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "subprice": {
           "text": "Creators can set a monthly subscription price from $3.99 to $100, and can also sell subscriptions in bundles.",
           "source": "https://help.fanvue.com/en/articles/7860744-how-do-i-set-or-change-my-subscription-price",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         }
       }
     },
@@ -1603,7 +1603,7 @@
         ],
         "C2": null
       },
-      "checked": "2026-12-01",
+      "checked": "2027-01-01",
       "price_short": "Creator-set; 30-day access per subscription",
       "free_short": "Free posts; card needed for trials",
       "billing_short": "Not documented",
@@ -1623,32 +1623,32 @@
         "signup": {
           "text": "Fan accounts are free to create; sign-up asks you to confirm you are 18+.",
           "source": "https://loyalfans.zendesk.com/hc/en-us/articles/9454876274204-How-to-sign-up-for-LoyalFans-com",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "sub": {
           "text": "A subscription gives 30 days of access to a creator's timeline, including subscriber-only posts as well as free posts.",
           "source": "https://loyalfans.zendesk.com/hc/en-us/articles/9455788025244-What-do-you-get-with-a-subscription",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "trials": {
           "text": "Free trials need a registered card; a 10-cent test charge is made and refunded.",
           "source": "https://loyalfans.zendesk.com/hc/en-us/articles/9455895732380-Free-Trials-Discounted-Subscriptions-and-Bundles",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "bundles": {
           "text": "Creators may offer 3, 6 or 12-month bundles that renew for the same length unless cancelled.",
           "source": "https://loyalfans.zendesk.com/hc/en-us/articles/9455895732380-Free-Trials-Discounted-Subscriptions-and-Bundles",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "cancel": {
           "text": "Active subscriptions can be cancelled from the subscribed list or the creator's timeline.",
           "source": "https://loyalfans.zendesk.com/hc/en-us/articles/9455677313820-How-to-cancel-a-subscription",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "store": {
           "text": "A video store sells streaming and downloadable clips; not all creators allow downloads.",
           "source": "https://loyalfans.zendesk.com/hc/en-us/articles/9455997880348-Video-Store-Streaming-Downloads-and-Discounts",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "av": {
           "text": "Visitors in Germany must verify their age; LoyalFans says it does not collect or store identifying information in that process (seen on the homepage from Germany).",
@@ -1760,7 +1760,7 @@
         "C1": null,
         "C2": null
       },
-      "checked": "2026-12-01",
+      "checked": "2027-01-01",
       "price_short": "Tokens; prices shown in your account, vary by country",
       "free_short": "Free to watch",
       "billing_short": "Paymentico or another provider",
@@ -1780,97 +1780,97 @@
         "free": {
           "text": "Stripchat describes itself as free to use in any browser; tokens are optional.",
           "source": "https://support.stripchat.com/hc/en-us/articles/4410728046481-What-is-Stripchat-and-is-it-free-to-use",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "tokens": {
           "text": "Tokens pay for tips and for Private, Exclusive Private, Spy and Group shows and model albums.",
           "source": "https://support.stripchat.com/hc/en-us/articles/4410728004113-What-are-Stripchat-tokens-and-why-do-I-need-them",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "cost": {
           "text": "Token packages and prices depend on country and payment method and are shown after clicking the plus button; bigger packages carry bigger discounts.",
           "source": "https://support.stripchat.com/hc/en-us/articles/4410727942545-How-much-does-a-token-cost",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "ultimate": {
           "text": "Ultimate membership adds invisible mode, anonymous tips, unlimited private messages and stream previews; it can be monthly or annual (annual includes 2 free months) and does not include tokens.",
           "source": "https://support.stripchat.com/hc/en-us/articles/4410734551057-What-is-Ultimate-subscription-and-how-can-I-become-an-Ultimate-member",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "refund": {
           "text": "Refund requests must arrive within 48 hours of the disputed event; Private shows over 5 minutes are not fully refundable.",
           "source": "https://support.stripchat.com/hc/en-us/articles/12809525558417-Tokens-Refund-Policy",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "descriptor": {
           "text": "Card charges may appear under Paymentico or another payment provider rather than Stripchat.",
           "source": "https://support.stripchat.com/hc/en-us/articles/51423609884433-Why-does-Paymentico-appear-on-my-bank-statement",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "cards": {
           "text": "Visa, Mastercard, Maestro, Discover, Diners Club and JCB are accepted, including prepaid and virtual cards.",
           "source": "https://support.stripchat.com/hc/en-us/articles/4410734519825-Can-I-buy-tokens-with-a-debit-prepaid-virtual-card",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "deactivate": {
-          "text": "Accounts can be deactivated in Settings and Privacy; permanent deletion is a separate process.",
-          "source": "https://support.stripchat.com/hc/en-us/articles/4410727951505-How-to-delete-Stripchat-account-permanently",
-          "checked": "2026-11-29"
+          "text": "Accounts can be deleted under Settings and Privacy > Delete Account; the account becomes inactive at once, can be reactivated until it is permanently deleted, and all data is deleted automatically after 18 months.",
+          "source": "https://support.stripchat.com/hc/en-us/articles/46051103546129-How-to-delete-my-account",
+          "checked": "2027-01-01"
         },
         "twofa": {
           "text": "Two-factor authentication is available for user accounts.",
           "source": "https://support.stripchat.com/hc/en-us/articles/4410727918481-Two-factor-authentication-how-to-set-it-up",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "av": {
           "text": "Where local law requires it, explicit content stays blurred until you verify your age by video selfie, ID or another method through a partner; Stripchat says it receives only the pass result.",
           "source": "https://support.stripchat.com/hc/en-us/articles/52485210391185-How-to-complete-age-verification",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "paymethods": {
           "text": "Depending on country, tokens can be bought by card, PayPal, paysafecard, Alipay/UPI, Sofort, mobile billing, gift cards or cryptocurrency.",
           "source": "https://support.stripchat.com/hc/en-us/articles/4410727944977-How-to-buy-Stripchat-tokens-purchase-guide",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "packages": {
           "text": "Package sizes depend on your location and personal offers, and prices can vary by payment method.",
           "source": "https://support.stripchat.com/hc/en-us/articles/4410727944977-How-to-buy-Stripchat-tokens-purchase-guide",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "giveaway": {
           "text": "Every hour 50 free tokens go to 10 users with a verified email who join the giveaway; prizes must be claimed within 10 minutes.",
           "source": "https://support.stripchat.com/hc/en-us/articles/4410727906577-I-did-not-receive-free-tokens-token-giveaway-when-I-signed-up",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "pchat": {
           "text": "Private chat is available during a Private show; with Ultimate you can message any model at any time.",
           "source": "https://support.stripchat.com/hc/en-us/articles/53400881352209-How-does-Private-chat-with-models-work",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "vr": {
           "text": "VR streams run in a headset's own browser at vr.stripchat.com; Meta Quest headsets and Apple Vision Pro are among the recommended devices.",
           "source": "https://support.stripchat.com/hc/en-us/articles/15270406972945-How-to-enjoy-VR-on-our-platform",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "ultpromo": {
           "text": "Some card-paid token packages include 7 free days of Ultimate for users who never had it.",
           "source": "https://support.stripchat.com/hc/en-us/articles/4410734480913-Ultimate-Subscription-Promotion",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "nocoupons": {
           "text": "Stripchat does not issue discount coupons; eligible discounts appear in your account and seasonal promotions are announced by email.",
           "source": "https://support.stripchat.com/hc/en-us/articles/50548484955793-Do-you-offer-token-discounts",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "signup": {
           "text": "Creating an account is free; a single-use password is emailed at sign-up.",
           "source": "https://support.stripchat.com/hc/en-us/articles/4410734571537-How-can-I-create-a-user-account",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "tiprefund": {
           "text": "Tips are refunded only if there was a clear agreement on the request and amount, and Spy shows are not covered by the refund policy.",
           "source": "https://support.stripchat.com/hc/en-us/articles/12809525558417-Tokens-Refund-Policy",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         }
       }
     },
@@ -1963,7 +1963,7 @@
         "C1": null,
         "C2": null
       },
-      "checked": "2026-12-01",
+      "checked": "2027-01-01",
       "price_short": "Supporter $19.95/mo; tokens bought separately",
       "free_short": "Not confirmed in official help",
       "billing_short": "Not documented",
@@ -1983,52 +1983,52 @@
         "supporter": {
           "text": "Supporter membership costs $19.95/month and adds an ad-free interface, private messages, anonymous tipping, room previews and a one-time bonus of 200 tokens.",
           "source": "https://support.chaturbate.com/hc/en-us/articles/360038443751-What-is-a-supporter-membership",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "pay": {
           "text": "Tokens can be bought by Visa, Mastercard or Discover card, cryptocurrency (minimum 250 tokens), wire transfer (minimum $250, credited at $0.08 per token) or certified check/money order (minimum $160).",
           "source": "https://support.chaturbate.com/hc/en-us/articles/360036511091-How-do-I-buy-tokens",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "vat": {
           "text": "Depending on region, VAT may be included in the token price shown.",
           "source": "https://support.chaturbate.com/hc/en-us/articles/54134890355988-Do-token-prices-include-VAT-Why-is-my-token-price-higher",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "refund": {
           "text": "Billing questions and refunds go to a billing support phone line; refunds related to a broadcaster interaction go through a support ticket. Tips are voluntary.",
           "source": "https://support.chaturbate.com/hc/en-us/articles/360034119311-How-do-I-get-a-refund",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "deactivate": {
           "text": "Accounts can be disabled from a link on the home page; accounts disabled for more than 120 days cannot be reactivated.",
           "source": "https://support.chaturbate.com/hc/en-us/articles/360036103452-How-do-I-deactivate-my-account",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "cancel": {
           "text": "Supporter memberships are managed in My Profile > Memberships, with an email confirming the end date.",
           "source": "https://support.chaturbate.com/hc/en-us/articles/360036468611-How-do-I-cancel-my-supporter-membership",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "av": {
           "text": "Visitors from Germany are asked to verify their age (face scan or AgeKey) before entering (observed from Germany).",
           "source": "https://chaturbate.com/",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "tickets": {
           "text": "Some broadcasters sell tickets to shows, paid by tipping the requested number of tokens; once the show starts it is hidden from everyone without a ticket.",
           "source": "https://support.chaturbate.com/hc/en-us/articles/360035585012-How-do-I-buy-tickets-to-a-show",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "fanclub": {
           "text": "Fan club memberships are cancelled under My Profile > Memberships, with a confirmation email showing when access ends.",
           "source": "https://support.chaturbate.com/hc/en-us/articles/360037110472-How-do-I-cancel-a-fan-club-membership",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "mobile": {
           "text": "The site works on mobile devices: you can watch, hear sound, tip and chat.",
           "source": "https://support.chaturbate.com/hc/en-us/articles/360036142412-Can-I-view-the-site-on-a-mobile-device",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         }
       }
     },
@@ -2300,7 +2300,7 @@
         ],
         "C2": null
       },
-      "checked": "2026-12-06",
+      "checked": "2027-01-01",
       "price_short": "Credit packages, $14.99–$249.99 (US App Store)",
       "free_short": "Daily Winks and Private Key requests",
       "billing_short": "Discreet descriptor",
@@ -2328,9 +2328,9 @@
           "checked": "2026-11-29"
         },
         "iap": {
-          "text": "US App Store in-app purchases (top items listed on 29 Nov 2026): Introductory Package at $41.99, $69.99, $71.99, $84.99, $89.99 or $93.99; Premium Package at $99.99, $104.99 or $120.99; Mobile Access $19.99. Apple does not show how many credits each item contains.",
+          "text": "US App Store in-app purchases (top items listed on 1 Jan 2027): Introductory Package at $71.99 or $84.99; Premium Package at $104.99 or $120.99; Elite Package at $149.99, $186.99 or $197.99; Ultimate Package $249.99; 50 Credit Promo $14.99; Ashley Madison Preferred $32.99. Apple does not show how many credits each item contains.",
           "source": "https://apps.apple.com/us/app/ashley-madison-discreet-dating/id359478823",
-          "checked": "2026-11-29"
+          "checked": "2027-01-01"
         },
         "descriptor": {
           "text": "Card charges use a discreet descriptor that does not mention Ashley Madison; Apple Pay, Google Pay or iTunes may show the name, and banks can override it.",
@@ -2355,17 +2355,17 @@
         "privacy": {
           "text": "The site lists photo encryption, permission-based private image sharing, a stealth mode on iOS and anonymous billing.",
           "source": "https://www.ashleymadison.com/",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "operator": {
           "text": "Operated by Ruby Life Inc.; the site says it has been running since 2002.",
           "source": "https://www.ashleymadison.com/",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "inclusive": {
           "text": "The site addresses singles, open relationships, polyamory and ethical non-monogamy as well as married members.",
           "source": "https://www.ashleymadison.com/",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "creditsuse": {
           "text": "Membership is free, but credits are needed to send messages, Winks and Private Key requests beyond the free daily ones; after a first message, further non-priority messages to the same member are free.",
@@ -2393,19 +2393,19 @@
           "checked": "2026-11-29"
         },
         "appstore": {
-          "text": "The US App Store lists the Ashley Madison app as free with in-app purchases, rated 18+, with 4.1 stars from 79K ratings (read 6 Dec 2026). The listing names Discreet Match, Stealth Mode for iOS, private photo masking, discreet billing, profile verification and report and block tools.",
+          "text": "The US App Store lists the Ashley Madison app as free with in-app purchases, rated 18+, with 4.1 stars from 80K ratings (read 1 Jan 2027). The listing names Discreet Match, Stealth Mode for iOS, private photo masking, discreet billing, profile verification and report and block tools.",
           "source": "https://apps.apple.com/us/app/ashley-madison-discreet-dating/id359478823",
-          "checked": "2026-12-06"
+          "checked": "2027-01-01"
         },
         "gplay": {
-          "text": "Google Play lists the Ashley Madison app as free with in-app purchases, rated 18+ (USK), with 2.3 stars from 21.4K reviews and 1M+ downloads (read 6 Dec 2026). The listing says card charges appear as \"AMDA\" rather than Ashley Madison unless the bank or card company changes it.",
+          "text": "Google Play lists the Ashley Madison app as free with in-app purchases, rated 18+ (USK), with 2.3 stars from 21.4K reviews and 1M+ downloads (read 1 Jan 2027). The listing says card charges appear as \"AMDA\" rather than Ashley Madison unless the bank or card company changes it.",
           "source": "https://play.google.com/store/apps/details?id=com.ashleymadison.mobile&hl=en_US",
-          "checked": "2026-12-06"
+          "checked": "2027-01-01"
         },
         "settlement": {
           "text": "In December 2016 the owner of AshleyMadison.com settled with the FTC and 13 states plus the District of Columbia over the July 2015 hack that exposed member data. The investigation found lax security, misleading security claims, an incomplete \"Full Delete\" option and fake female \"engager profiles\" used to sell credits. The owner paid $1,657,000 immediately (the rest of a $17.5 million judgment was suspended) and agreed to a stronger data-security program and not to create fake profiles.",
           "source": "https://ag.ny.gov/press-release/2016/ag-schneiderman-announces-175-million-settlement-owner-ashleymadisoncom-joint",
-          "checked": "2026-12-06"
+          "checked": "2027-01-01"
         }
       }
     },
@@ -2510,7 +2510,7 @@
         ],
         "C2": null
       },
-      "checked": "2026-12-01",
+      "checked": "2027-01-01",
       "price_short": "Gold for 1, 3 or 12 months; price at checkout",
       "free_short": "Free sign-up",
       "billing_short": "\"FFNHelp.com*FRIENDF\"",
@@ -2530,27 +2530,27 @@
         "gold": {
           "text": "There are three starter Gold packages: 1 month, 3 months and 12 months; prices are shown on the order page.",
           "source": "https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587413511828-How-do-I-upgrade-my-membership",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "descriptor": {
           "text": "Orders are billed as \"FFNHelp.com*FRIENDF\".",
           "source": "https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587306714260-What-shows-on-my-bill-when-I-upgrade",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "renew": {
           "text": "Auto-renew can be paused for 1, 2 or 3 months or cancelled in Billing History & Credit Card Info.",
           "source": "https://adultfriendfinder.zendesk.com/hc/en-us/articles/45587472858004-What-is-Auto-Renew-and-how-do-I-turn-it-on-off",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "pay": {
           "text": "Payment options include credit cards (Visa, Mastercard, Discover), checking account (US), direct debit, gift cards, cash/check/money order and SMS.",
           "source": "https://adultfriendfinder.zendesk.com/hc/en-us/articles/45814641957908-Payment-Options",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "av": {
           "text": "Where the law requires it, age is verified through Yoti (selfie age estimation or ID); members can also verify voluntarily for a verified badge.",
           "source": "https://adultfriendfinder.zendesk.com/hc/en-us/articles/45814846072852-Age-Verification",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "join": {
           "text": "Sign-up is free; the homepage states adults 18+ only and discreet billing.",
@@ -2560,22 +2560,22 @@
         "free": {
           "text": "Standard membership is free and includes blogs, interest groups, member stories, contests and live model shows and chats; paid upgrades unlock full access.",
           "source": "https://adultfriendfinder.zendesk.com/hc/en-us/articles/45015961031316-Is-membership-really-free",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "close": {
           "text": "Under Settings > Close Account you can hide your profile or delete the account by confirming with your password.",
           "source": "https://adultfriendfinder.zendesk.com/hc/en-us/articles/45586799141140-Closing-Account",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "privacy": {
           "text": "Privacy Preferences control your profile's visibility to guests and search engines, whether others see that you viewed their profile, and the use of your photos in newsletters and social media.",
           "source": "https://adultfriendfinder.zendesk.com/hc/en-us/articles/45586600692500-Privacy-Preferences",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "billphone": {
           "text": "Billing questions go to a toll-free phone line (US and Canada only).",
           "source": "https://adultfriendfinder.zendesk.com/hc/en-us/articles/45814575349268-I-have-a-question-about-my-bill",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         }
       }
     },
@@ -2673,7 +2673,7 @@
           "scale"
         ]
       },
-      "checked": "2026-12-01",
+      "checked": "2027-01-01",
       "price_short": "Majestic $29.99 per 30 days (US App Store)",
       "free_short": "Core features free",
       "billing_short": "Not documented",
@@ -2693,42 +2693,42 @@
         "free": {
           "text": "Feeld is free to download and use; Majestic is the only paid membership.",
           "source": "https://support.feeld.co/hc/en-gb/articles/9406793654556-Majestic-membership-explained",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "iap": {
           "text": "US App Store: Majestic Membership $29.99 for 30 days, $49.99 for 90 days, $149.99 for 1 year; single Ping $2.99.",
           "source": "https://apps.apple.com/us/app/feeld-open-curious-dating/id887914690",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "majestic": {
           "text": "Majestic adds unlimited likes, seeing who liked you, incognito mode and more.",
           "source": "https://support.feeld.co/hc/en-gb/articles/9406793654556-Majestic-membership-explained",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "privacy": {
           "text": "Chat images cannot be screenshotted; incognito hides your profile in the feed; photo timers and view-once videos are available.",
           "source": "https://feeld.co/",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "adfree": {
           "text": "Feeld says it is always ad-free.",
           "source": "https://feeld.co/",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "delete": {
           "text": "Accounts can be deleted in the app under Settings > App Settings; deleting does not cancel a Majestic subscription bought through an app store.",
           "source": "https://support.feeld.co/hc/en-gb/articles/9406766899484-Delete-your-account",
-          "checked": "2026-12-01"
+          "checked": "2027-01-01"
         },
         "scale": {
           "text": "The homepage claims \"14M+ people\" (self-reported).",
           "source": "https://feeld.co/",
-          "checked": "2026-11-28"
+          "checked": "2027-01-01"
         },
         "app": {
           "text": "iOS app by Feeld Ltd, rated 18+ in the US App Store.",
           "source": "https://apps.apple.com/us/app/feeld-open-curious-dating/id887914690",
-          "checked": "2026-11-28"
+          "checked": "2027-01-01"
         }
       }
     }

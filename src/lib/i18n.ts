@@ -326,7 +326,7 @@ export const GUIDES_L: Record<Lang, Record<Cat, { href: string; title: string; b
       { href: '/de/guides/how-much-does-onlyfans-cost/', title: 'OnlyFans-Kosten', blurb: 'Abo-Spanne, Trinkgeld, Limits, Steuer und Bundles.' },
     ],
     cam: [
-      { href: '/de/tools/token-rechner/', title: 'Token-Rechner', blurb: 'Tokens von Chaturbate, Stripchat und CamSoda in US-Dollar umrechnen.' },
+      { href: '/de/tools/token-rechner/', title: 'Token-Rechner', blurb: 'Tokens von Chaturbate und Stripchat in US-Dollar umrechnen.' },
       { href: '/de/reviews/stripchat/', title: 'Stripchat-Test', blurb: 'Kostenloses Zuschauen, Tokens, Ultimate und Datenschutz.' },
       { href: '/de/reviews/chaturbate/', title: 'Chaturbate-Test', blurb: 'Supporter-Mitgliedschaft, Token-Zahlung, Rückerstattung und Altersprüfung.' },
       { href: '/de/compare/stripchat-vs-chaturbate/', title: 'Stripchat vs Chaturbate', blurb: 'Tokens, Mitgliedschaften, Erstattung und Buchungstexte.' },
@@ -361,7 +361,7 @@ export const GUIDES_L: Record<Lang, Record<Cat, { href: string; title: string; b
       { href: '/ru/guides/how-much-does-onlyfans-cost/', title: 'Сколько стоит OnlyFans', blurb: 'Диапазон подписки, чаевые, лимиты, налог и пакеты.' },
     ],
     cam: [
-      { href: '/ru/tools/token-calculator/', title: 'Калькулятор токенов', blurb: 'Пересчёт токенов Chaturbate, Stripchat и CamSoda в доллары США.' },
+      { href: '/ru/tools/token-calculator/', title: 'Калькулятор токенов', blurb: 'Пересчёт токенов Chaturbate и Stripchat в доллары США.' },
       { href: '/ru/reviews/stripchat/', title: 'Обзор Stripchat', blurb: 'Бесплатный просмотр, токены, Ultimate и конфиденциальность.' },
       { href: '/ru/reviews/chaturbate/', title: 'Обзор Chaturbate', blurb: 'Членство Supporter, оплата токенов, возвраты и проверка возраста.' },
       { href: '/ru/compare/stripchat-vs-chaturbate/', title: 'Stripchat или Chaturbate', blurb: 'Бесплатный доступ, токены, членства и возвраты рядом.' },

@@ -95,7 +95,7 @@ export const GUIDES: Record<Cat, { href: string; title: string; blurb: string }[
     { href: '/guides/how-much-does-onlyfans-cost/', title: 'How much does OnlyFans cost?', blurb: 'Subscription range, tips, limits, tax and bundles.' },
   ],
   cam: [
-    { href: '/tools/token-calculator/', title: 'Token price calculator', blurb: 'Convert Chaturbate, Stripchat and CamSoda tokens to US dollars.' },
+    { href: '/tools/token-calculator/', title: 'Token price calculator', blurb: 'Convert Chaturbate and Stripchat tokens to US dollars.' },
     { href: '/reviews/stripchat/', title: 'Stripchat review', blurb: 'Free access, tokens, Ultimate and privacy.' },
     { href: '/reviews/chaturbate/', title: 'Chaturbate review', blurb: 'Supporter membership, token payments, refunds and age checks.' },
     { href: '/compare/stripchat-vs-chaturbate/', title: 'Stripchat vs Chaturbate', blurb: 'Free access, tokens, memberships and refunds side by side.' },

@@ -1,105 +1,105 @@
 {
   "platform": "fansly",
   "name": "Fansly",
-  "checked": "2026-12-01",
+  "checked": "2027-01-01",
   "facts": [
     {
       "id": "follow",
       "text": "Following creators is free; subscribing is paid, each creator sets perks and prices, and subscriptions auto-renew unless switched off.",
       "source": "https://help.fansly.com/en/articles/12313819-difference-between-following-and-subscribing",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "tiers",
       "text": "Creators can offer multiple tiers; switching tiers starts the new tier at full price and forfeits remaining time on the old one.",
       "source": "https://help.fansly.com/en/articles/12314338-changing-subscription-tiers",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "renew",
       "text": "Auto-renew is on by default and can be disabled per subscription; access continues to the end of the period.",
       "source": "https://help.fansly.com/en/articles/12314286-what-is-auto-renew",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2027-01-01"
     },
     {
       "id": "usd",
       "text": "All purchases and tips are shown and processed in USD.",
       "source": "https://help.fansly.com/en/articles/10544591-what-currency-does-fansly-use",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2027-01-01"
     },
     {
       "id": "inactive",
       "text": "An inactive status charge of $5 a month may be applied if your account has no activity for 12 consecutive months. The fee is deducted only from your Fansly Wallet, not from your saved payment method, and repeats monthly until the balance reaches $0 or you log back in.",
       "source": "https://help.fansly.com/en/articles/12328836-what-is-an-inactive-status-charge",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "av",
       "text": "Age verification through Ondato (live selfie, sometimes ID) is required in the UK, Australia, Brazil and Germany and in several US states; Fansly receives only the confirmation.",
       "source": "https://help.fansly.com/en/articles/11845000-global-age-verification-requirement",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "fyp",
       "text": "A personalised For You Page recommends creators beyond the ones you follow.",
       "source": "https://help.fansly.com/en/articles/12845175-how-can-i-find-new-content",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2027-01-01"
     },
     {
       "id": "collection",
       "text": "Purchased media cannot be downloaded but stays viewable in your Media Collection.",
       "source": "https://help.fansly.com/en/articles/10544527-downloading-media-on-fansly",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2027-01-01"
     },
     {
       "id": "refund",
       "text": "Purchases are generally final; a subscription may be refunded to your Fansly balance if a creator fails to deliver promised content and blocks you, and other cases can be sent to support for case-by-case review.",
       "source": "https://help.fansly.com/en/articles/10544590-requesting-a-refund",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "dispute",
       "text": "To dispute a charge, email support with the transaction ID, date, amount and evidence; Fansly reviews each case.",
       "source": "https://help.fansly.com/en/articles/12314588-disputing-a-transaction",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "deals",
       "text": "Creators can offer first-month promotions, private discount codes and multi-month plans paid upfront; promotions show the regular price that follows.",
       "source": "https://help.fansly.com/en/articles/12314521-special-subscription-deals",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "nostore",
       "text": "Fansly says your payment details are not stored on Fansly and payments go through third-party processors; 2FA with an authenticator app is available.",
       "source": "https://help.fansly.com/en/articles/10544579-is-my-account-information-secure",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "length",
       "text": "Most subscriptions run from calendar day to calendar day; the end date is shown at checkout and on your Subscriptions page.",
       "source": "https://help.fansly.com/en/articles/12314425-how-long-does-a-subscription-last",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "tipcontent",
       "text": "Media bought directly stays in your Purchases collection; content received in return for a tip may not stay available.",
       "source": "https://help.fansly.com/en/articles/12314594-my-purchased-content",
       "source_type": "official",
-      "checked": "2026-11-29"
+      "checked": "2027-01-01"
     }
   ]
 }

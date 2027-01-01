@@ -1,70 +1,70 @@
 {
   "platform": "kindroid",
   "name": "Kindroid",
-  "checked": "2026-12-01",
+  "checked": "2027-01-01",
   "facts": [
     {
       "id": "iap",
       "text": "US App Store in-app purchases: Kindroid Subscription $15.99, 3-month $42.99, yearly $159.99; Ultra add-on $28.99 and MAX add-on $68.99.",
       "source": "https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161",
       "source_type": "app_store",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "checkout",
       "text": "Kindroid's docs say the exact price for your country and platform is shown at checkout and buying on the web is usually cheaper than through app stores.",
       "source": "https://kindroid.ai/v2/docs/in-app-purchases/",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "trial",
       "text": "New users can get a 3-day trial that needs a payment method and converts to a subscription unless cancelled; an email reminder is sent 1 day before it converts.",
       "source": "https://kindroid.ai/v2/docs/subscriptions/",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "nofree",
       "text": "There is no ongoing free tier: each person gets one new-account preview (50 messages, or 15 in some regions, 5 selfies, 5,000 audio credits and up to 2 Kindroids), after which the account becomes read-only until subscribing.",
       "source": "https://kindroid.ai/v2/docs/subscriptions/",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "refund",
       "text": "Refunds are considered case by case; generally all sales are final.",
       "source": "https://kindroid.ai/v2/docs/subscriptions/",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "cancel",
       "text": "Web subscriptions are managed at Profile > Billing; app store subscriptions through the store.",
       "source": "https://kindroid.ai/v2/docs/subscriptions/",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "export",
       "text": "Read-only accounts can still view, export and delete their content.",
       "source": "https://kindroid.ai/v2/docs/subscriptions/",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "features",
       "text": "App Store description lists long-term memory, real-time voice calls, live video calls, AI selfies and fully customizable characters.",
       "source": "https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161",
       "source_type": "app_store",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "app",
       "text": "iOS app sold by Beautifully Incorporated, rated 18+ in the US App Store.",
       "source": "https://apps.apple.com/us/app/kindroid-your-personal-ai/id6451038161",
       "source_type": "app_store",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     }
   ]
 }

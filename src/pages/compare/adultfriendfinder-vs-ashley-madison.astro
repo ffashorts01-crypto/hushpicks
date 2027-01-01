@@ -13,7 +13,7 @@ const rows: [string, string, [string, string][], string, [string, string][]][] =
   ['Joining', 'Free; standard membership stays free', [['adultfriendfinder', 'free']], 'Free; no free trial', [['ashley-madison', 'credits']]],
   ['Free features', 'Blogs, interest groups, member stories, contests, live model shows and chats', [['adultfriendfinder', 'free']], 'Daily Winks and Private Key requests, Favorites, Discover', [['ashley-madison', 'freeperks']]],
   ['How you pay', 'Gold membership: 1, 3 or 12 months', [['adultfriendfinder', 'gold']], 'Credit packages; 100-credit introductory package', [['ashley-madison', 'credits'], ['ashley-madison', 'creditsuse']]],
-  ['Published prices', 'Shown on the order page', [['adultfriendfinder', 'gold']], 'US App Store: $41.99–$120.99 packages', [['ashley-madison', 'iap']]],
+  ['Published prices', 'Shown on the order page', [['adultfriendfinder', 'gold']], 'US App Store: top items $14.99–$249.99', [['ashley-madison', 'iap']]],
   ['Auto-renew / top-up', 'Auto-renew can be paused 1–3 months or cancelled', [['adultfriendfinder', 'renew']], 'Auto-Credit Top-Up at 12 credits; Priority Messages on by default', [['ashley-madison', 'topup'], ['ashley-madison', 'priority']]],
   ['Payment methods', 'Cards, US checking, direct debit, gift cards, cash/check/money order, SMS', [['adultfriendfinder', 'pay']], 'Cards (prepaid too), PayPal, Google Pay (US), money orders', [['ashley-madison', 'pay']]],
   ['Bank statement', '"FFNHelp.com*FRIENDF"', [['adultfriendfinder', 'descriptor']], 'Discreet descriptor without the name (cards)', [['ashley-madison', 'descriptor']]],
@@ -64,7 +64,7 @@ const crit = DATA.criteria.map((c) => `${c.label} ${(am.breakdown as Record<stri
     <section style="display:grid;gap:16px;margin:12px 0 28px"><h2 style="margin:0">Scores and sources</h2><PlatformCard p={am} /><PlatformCard p={af} /></section>
     <section class="prose" style="padding-bottom:36px">
       <h2>Questions people ask</h2>
-      <details><summary>Which is cheaper, AdultFriendFinder or Ashley Madison?</summary><p>They charge differently. AdultFriendFinder sells Gold memberships (price shown at checkout); Ashley Madison sells credit packages, from $41.99 in the US App Store on 29 November 2026.</p></details>
+      <details><summary>Which is cheaper, AdultFriendFinder or Ashley Madison?</summary><p>They charge differently. AdultFriendFinder sells Gold memberships (price shown at checkout); Ashley Madison sells credit packages, from $14.99 (50 Credit Promo) in the US App Store on 1 January 2027.</p></details>
       <details><summary>Which is more discreet?</summary><p>Ashley Madison's card descriptor leaves out its name, and it offers private photo keys and stealth mode. AdultFriendFinder's descriptor is "FFNHelp.com*FRIENDF".</p></details>
       <details><summary>Can I use either for free?</summary><p>Yes, to a point. AdultFriendFinder's standard membership is free with community features; Ashley Madison gives free daily Winks and Private Key requests but charges credits to message.</p></details>
       <p class="small muted">More: <a href="/reviews/ashley-madison/">Ashley Madison review</a> · <a href={CATS.dating.list}>{CATS.dating.listName.toLowerCase()}</a> · <a href={CATS.dating.hub}>adult dating overview</a>.</p>

@@ -1,63 +1,63 @@
 {
   "platform": "feeld",
   "name": "Feeld",
-  "checked": "2026-12-01",
+  "checked": "2027-01-01",
   "facts": [
     {
       "id": "free",
       "text": "Feeld is free to download and use; Majestic is the only paid membership.",
       "source": "https://support.feeld.co/hc/en-gb/articles/9406793654556-Majestic-membership-explained",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "iap",
       "text": "US App Store: Majestic Membership $29.99 for 30 days, $49.99 for 90 days, $149.99 for 1 year; single Ping $2.99.",
       "source": "https://apps.apple.com/us/app/feeld-open-curious-dating/id887914690",
       "source_type": "app_store",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "majestic",
       "text": "Majestic adds unlimited likes, seeing who liked you, incognito mode and more.",
       "source": "https://support.feeld.co/hc/en-gb/articles/9406793654556-Majestic-membership-explained",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "privacy",
       "text": "Chat images cannot be screenshotted; incognito hides your profile in the feed; photo timers and view-once videos are available.",
       "source": "https://feeld.co/",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "adfree",
       "text": "Feeld says it is always ad-free.",
       "source": "https://feeld.co/",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "delete",
       "text": "Accounts can be deleted in the app under Settings > App Settings; deleting does not cancel a Majestic subscription bought through an app store.",
       "source": "https://support.feeld.co/hc/en-gb/articles/9406766899484-Delete-your-account",
       "source_type": "official",
-      "checked": "2026-12-01"
+      "checked": "2027-01-01"
     },
     {
       "id": "scale",
       "text": "The homepage claims \"14M+ people\" (self-reported).",
       "source": "https://feeld.co/",
       "source_type": "official",
-      "checked": "2026-11-28"
+      "checked": "2027-01-01"
     },
     {
       "id": "app",
       "text": "iOS app by Feeld Ltd, rated 18+ in the US App Store.",
       "source": "https://apps.apple.com/us/app/feeld-open-curious-dating/id887914690",
       "source_type": "app_store",
-      "checked": "2026-11-28"
+      "checked": "2027-01-01"
     }
   ]
 }

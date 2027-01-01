@@ -9,14 +9,14 @@ const P = 'fanvue';
   description="Fanvue aus Fansicht, aus dem Hilfecenter: Verlängerung, MwSt. und Gebühren, Erstattungsregeln, KI-Kennzeichnung, Buchungstext und Datenschutz."
   h1="Fanvue-Test für Fans 2026: Verlängerung, Erstattung, KI-Accounts und Datenschutz"
   lead="Fanvue ist eine Abo-Plattform, auf der Fans Creatorinnen und Creator bezahlen, auch offen als KI gekennzeichnete Accounts. Das sagt das Hilfecenter zu Abrechnung, Verlängerung, Erstattung und Datenschutz."
-  skipIf="du mit PayPal zahlen oder Erstattungen für vergessene Verlängerungen erwartest."
+  skipIf="du Abos mit PayPal zahlen oder Erstattungen für vergessene Verlängerungen erwartest."
   quick={[
     { label: 'Beitritt', value: 'Kostenlos; nur 18+' },
-    { label: 'Preise', value: 'Von jeder Person festgelegt; Abrechnung in der Landeswährung' },
+    { label: 'Preise', value: 'Von jeder Person festgelegt; Landeswährung in USA, UK, Eurozone und Brasilien' },
     { label: 'Zusatzabgaben', value: 'MwSt. oder Umsatzsteuer und eine Transaktionsgebühr, sichtbar vor der Zahlung' },
     { label: 'Verlängerung', value: '30-Tage-Zyklen; Test-Erinnerung 24 Stunden vor der Umwandlung' },
     { label: 'Auf dem Kontoauszug', value: '„FANVUE“ oder „SHIFT HOLDINGS LTD“, nie der Creator-Name' },
-    { label: 'Zahlung', value: 'Visa, Mastercard, Apple Pay, Google Pay, PIX, Wallet-Guthaben; kein PayPal' },
+    { label: 'Zahlung', value: 'Visa, Mastercard, Apple Pay, Google Pay, PIX, Wallet-Guthaben; PayPal nur für Trinkgelder, bezahlte Posts/Nachrichten und Aufladungen' },
     { label: 'Rückerstattung', value: 'Einzelfallprüfung bei Problemen; Verlängerungen, Trinkgelder und umgewandelte Tests ausgeschlossen' },
     { label: 'KI-Accounts', value: 'Müssen in der Bio ein KI-Label tragen' },
   ]}
@@ -24,8 +24,8 @@ const P = 'fanvue';
 
   <section id="costs"><h2>Was du zahlst</h2>
     <p>Fanvue beizutreten ist kostenlos und nur für Erwachsene.<Src p={P} f="join" /> Jede Person legt die Preise selbst fest, deshalb gibt es keinen einheitlichen Fanvue-Preis. Manche bieten 3-, 6- oder 12-Monats-Bundles mit Rabatt, im Voraus bezahlt.<Src p={P} f="bundles" /></p>
-    <p>Abgerechnet wird in deiner Landeswährung.<Src p={P} f="currency" /> Zusätzlich zum Creator-Preis kommen je nach Wohnort MwSt. oder Umsatzsteuer dazu, sichtbar vor der Zahlung. Im britischen Beispiel von Fanvue wird aus 10,00 USD ein Betrag von 12,04 USD: 0,20 USD Transaktionsgebühr plus 20 % MwSt.<Src p={P} f="vat" /></p>
-    <p><strong>Zahlungsmethoden.</strong> Visa und Mastercard (Kredit oder Debit), Apple Pay, Google Pay, PIX in Brasilien und Wallet-Guthaben, das du per Karte, Apple Pay oder Krypto aufladen kannst. PayPal, Discover und Überweisungen werden nicht akzeptiert.<Src p={P} f="pay" /></p>
+    <p>In den USA, in Großbritannien, in der Eurozone und in Brasilien wird in deiner Landeswährung abgerechnet; deine Bank kann eine Wechselkursgebühr berechnen.<Src p={P} f="currency" /> Zusätzlich zum Creator-Preis kommen je nach Wohnort MwSt. oder Umsatzsteuer dazu, sichtbar vor der Zahlung. Im britischen Beispiel von Fanvue wird aus 10,00 USD ein Betrag von 12,04 USD: 0,20 USD Transaktionsgebühr plus 20 % MwSt.<Src p={P} f="vat" /></p>
+    <p><strong>Zahlungsmethoden.</strong> Visa und Mastercard (Kredit oder Debit), Apple Pay, Google Pay, PIX in Brasilien und Wallet-Guthaben, das du per Karte, Apple Pay oder Krypto aufladen kannst. PayPal ist für Trinkgelder, bezahlte Posts, bezahlte Nachrichten, Medienlinks und Wallet-Aufladungen vorgesehen. Discover, Zelle, Cash App sowie Überweisung oder Lastschrift werden nicht akzeptiert.<Src p={P} f="pay" /></p>
     <p>Pay-per-View-Käufe bleiben nach dem Ende eines Abos zugänglich, außer die Person löscht sie.<Src p={P} f="ppv" /></p>
   </section>
 
@@ -59,7 +59,7 @@ const P = 'fanvue';
     <details><summary>Ist Fanvue kostenlos beizutreten?</summary><p>Ja. Du zahlst nur für die Accounts, die du abonnierst, und für Inhalte oder Trinkgelder, die du kaufst.</p></details>
     <details><summary>Was steht auf meinem Kontoauszug?</summary><p>„FANVUE“ oder „SHIFT HOLDINGS LTD“, ohne den Namen der Creatorin oder des Creators.</p></details>
     <details><summary>Warum habe ich mehr als den Listenpreis bezahlt?</summary><p>Je nach Wohnort kommen MwSt. oder Umsatzsteuer und eine Transaktionsgebühr dazu; beides wird vor der Zahlung angezeigt.</p></details>
-    <details><summary>Kann ich bei Fanvue mit PayPal zahlen?</summary><p>Nein. Fanvue akzeptiert Visa, Mastercard, Apple Pay, Google Pay, PIX und Wallet-Guthaben.</p></details>
+    <details><summary>Kann ich bei Fanvue mit PayPal zahlen?</summary><p>Teilweise. Fanvue nennt PayPal für Trinkgelder, bezahlte Posts, bezahlte Nachrichten, Medienlinks und Wallet-Aufladungen; Abos stehen nicht auf dieser Liste. Außerdem akzeptiert Fanvue Visa, Mastercard, Apple Pay, Google Pay, PIX und Wallet-Guthaben.</p></details>
     <details><summary>Worin unterscheidet sich Fanvue von OnlyFans?</summary><p>Für Fans vor allem: Abrechnung in der Landeswährung, die Test-Erinnerung und die Zustimmung bei Preiserhöhungen sowie KI-Labels. Siehe den Vergleich der <a href="/de/alternatives/onlyfans/">OnlyFans-Alternativen</a> und <a href="/de/compare/fansly-vs-onlyfans/">Fansly vs OnlyFans</a>.</p></details>
   </section>
 </ReviewPage>
