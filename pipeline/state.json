@@ -2,7 +2,8 @@
   "attempts": {
     "guides/stripchat-token-prices": 2,
     "compare/replika-vs-kindroid": 2,
-    "alternatives/stripchat": 1
+    "alternatives/stripchat": 1,
+    "compare/feeld-vs-adultfriendfinder": 1
   },
   "log": [
     {
@@ -323,6 +324,14 @@
         "ru": 0.0456
       },
       "cost_usd": 0.1325
+    },
+    {
+      "ts": "2027-01-01T15:43:05.201Z",
+      "path": "compare/feeld-vs-adultfriendfinder",
+      "status": "skipped",
+      "reason": "GUARD: article too short: 614 words (min 650)",
+      "attempt": 1,
+      "cost_usd": 0.0153
     }
   ]
 }
